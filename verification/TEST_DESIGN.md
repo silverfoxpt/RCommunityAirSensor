@@ -77,3 +77,18 @@ The original copy reports ten missing-argument/routing/state failures (default r
 REQ-F16-001 follows the user's approval to remove unused private-file reads. Oracle: both existing offline downloader test files must load and execute their unchanged assertions without the ignored `.RExtEnvTest`. TC-F16-001/002 identify those existing workflow executions. No new test, fixture or dependency is needed for this deletion.
 
 The same full-suite command in a tracked-only copy fails at both unused reads before the change and passes after it. The private file remains absent. No synthetic DCF or extra lubridate attachment is supplied by the runner; existing test/package setup still applies. [F16/RESOLUTION.md](F16/RESOLUTION.md) links both logs. This establishes removal of the setup dependency; it does not independently validate scientific expectations in every existing test or resolve F-17.
+
+## F-05 Celsius regression design
+
+REQ-F05-001 comes from the user's choice of Celsius after the explicit 60 degrees C alternative. Independent oracle: 140 degrees F equals exactly 60 degrees C; the existing documented strict comparison excludes exactly 60 and includes 60.1/70. No production helper calculates expected values.
+
+| Case | Independent pass condition | Detectable defect |
+| --- | --- | --- |
+| TC-F05-001 | Raw/value temperature metric names return only 60.1 and 70 as spikes from -5, 25, 59.9, 60, 60.1, 70, NA | Fahrenheit numeric cutoff or non-strict boundary; value conversion |
+| TC-F05-002 | Explicit Celsius cutoff is respected and spike values retain their input units | Ignored override or implicit conversion |
+| TC-F05-003 | PM/NO2 defaults still flag only values strictly above 100 | Unrelated variable threshold changed |
+| TC-F05-004 | Real template temperature plot labels degrees C and preserves negative/high Celsius values | Fahrenheit label, Fahrenheit conversion, or fixed-limit clipping |
+
+Template verification extracts only required actual function definitions and the temperature-plot assignment from the R Markdown source. It builds ggplot data without rendering a PDF or evaluating service/table chunks. The source copy includes tracked data-raw templates. The template-only test explicitly skips if that repository asset is absent in an installed-package layout; helper cases still execute. No new library attachment masks separate F-17 concerns. Expected plot values and spike rows are hand-specified. Planned isolated mutations restore 140, change > to >=, restore the Fahrenheit label and reintroduce fixed temperature limits.
+
+Execution: the original source produces exactly four behavioral failures (two default-temperature cases, label and clipped values). Corrected source passes all four cases / ten assertions without skips. All four planned isolated mutations are detected by their expected cases, and the restored full suite passes. [F05/RESOLUTION.md](F05/RESOLUTION.md) records exact scope, commands and raw evidence. Pollutant controls preserve existing interfaces; they do not independently approve those scientific thresholds. No full PDF or live service is exercised.

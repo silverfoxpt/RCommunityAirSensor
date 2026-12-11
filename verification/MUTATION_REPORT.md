@@ -66,3 +66,16 @@ All eight mutants exit 1 with expected core-test assertions; no survivor/equival
 ## F-16 setup sensitivity
 
 No new production mutation was introduced for the eight-line test-setup deletion. The before/after full-suite experiment provides direct sensitivity evidence: the original unused private reads produce two file-level setup errors with the ignored DCF absent; deleting them lets the unchanged fixture assertions execute and the suite pass. [F16/baseline-suite.log](F16/baseline-suite.log) and [F16/after-suite.log](F16/after-suite.log) retain the results. These are configuration failures in the baseline, not behavioral mutation kills or a scientific mutation score.
+
+## F-05 Celsius screening and display sensitivity
+
+Four isolated defects were introduced individually and restored byte-for-byte by [F05/run_mutations.R](F05/run_mutations.R). All four exit 1 through expected behavioral assertions; no survivor/equivalent mutant was observed in this set.
+
+| Mutation | Defect | Actual detecting cases |
+| --- | --- | --- |
+| M-F05-001 | Restore numeric cutoff 140 | TC-F05-001 |
+| M-F05-002 | Change strict > to >= | TC-F05-001; TC-F05-002; TC-F05-003 |
+| M-F05-003 | Restore Fahrenheit graph label | TC-F05-004 |
+| M-F05-004 | Restore temperature limits 0 to 135 | TC-F05-004 |
+
+[F05/MUTATIONS.csv](F05/MUTATIONS.csv) records exact statements and per-mutant logs. These are assertion failures, not setup/compilation failures; no reporting cap was reached. [F05/RESTORATION_HASHES.csv](F05/RESTORATION_HASHES.csv) confirms corrected shared helper/template hashes match restored copies; the subsequent full suite passes. No shared-source mutation or scientific mutation score is claimed. Full PDF generation, other plot ranges and separate provider unit contracts were not mutated.

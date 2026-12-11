@@ -19,6 +19,7 @@
 #' - Missing timestamps assume expected hourly data points
 #' - Prolonged sequences include runs of zero values, NA values, or repeated values
 #' - Trend analysis examines the full dataset for dominant monotonic patterns
+#' - Clarity temperature measurements and thresholds use degrees Celsius; values are not converted.
 #'
 #' @param data Data frame containing sensor measurements with timestamp and value columns.
 #' @param timestampName Character string naming the timestamp column in \code{data}.
@@ -29,7 +30,7 @@
 #' @param trend_domination_threshold Numeric threshold (0-1) for percentage of readings in a dominant trend. Defaults to 0.95.
 #' @param pm25_threshold Numeric spike threshold for PM2.5 measurements. Defaults to 100.
 #' @param no2_threshold Numeric spike threshold for NO2 measurements. Defaults to 100.
-#' @param temperature_threshold Numeric spike threshold for temperature measurements. Defaults to 140.
+#' @param temperature_threshold Numeric spike threshold in degrees Celsius. Defaults to 60 (equivalent to 140 degrees Fahrenheit). Values strictly above the threshold are flagged.
 #' @param humidity_threshold Numeric spike threshold for humidity measurements. Defaults to 101.
 #'
 #' @return A list with elements:
@@ -76,7 +77,7 @@ test_sensor_malfunction_result_report_clarity <- function(
   trend_domination_threshold = 0.95,
   pm25_threshold = 100,
   no2_threshold = 100,
-  temperature_threshold = 140,
+  temperature_threshold = 60,
   humidity_threshold = 101
 ) {
   # Check if data contains the required columns

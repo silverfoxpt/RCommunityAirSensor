@@ -15,7 +15,10 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-03: partial PurpleAir downloads marked complete | Resolved for approved incomplete/no-completion-log/console-error rule | Five new cases pass; recorded fixture passes with synthetic setup; four mutations detected; build passes; prerequisite nrow defect fixed |
 | F-04A: records-folder propagation | Resolved within approved records scope | Seven source files updated; 8 cases / 44 assertions pass; 8 mutants detected; both recorded workflows and build pass |
 | F-04B: archive/upload-folder propagation | Awaiting user decision | Separate UPLOAD_ROOT_FOLDER/Qualtrics snapshot paths; no code changes in this branch |
-| F-05 through F-20 | Not yet discussed | Open; see FINDINGS.md; F-16 errors reproduced before/after F-01 through F-03 |
+| F-05: Clarity temperature units | Resolved within approved Clarity Celsius scope | Cutoff 60 degrees C; Celsius label; temperature axis follows data; 4 cases / 10 assertions and full suite pass; 4 mutants detected |
+| F-06 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
+| F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.
 
@@ -87,3 +90,13 @@ After the user asked about the connected F-16 errors, investigation confirmed th
 User decision (2026-12-10): "Yup, if its unused, just remove it."
 
 Removed only the unused reads, their comments and blank lines from both tests. Full-suite baseline: two setup errors, exit 1. After removal: all suite tests pass, exit 0, with existing warnings and the ignored file absent. No new configuration, test or dependency was added. [F16/RESOLUTION.md](F16/RESOLUTION.md) preserves evidence. Status: **resolved within the test-setup scope**. F-17 remains separately open; F-04B is still awaiting a decision.
+
+## F-05: Clarity temperature units
+
+The user requested continuation to F-05. Rechecked the current public provider dictionary and the complete temperature report path: Clarity Celsius values reach the helper and plot without conversion, while the helper uses 140 and the plot labels Fahrenheit. The draft describes 140 degrees F, equivalent to 60 degrees C. [F05/DISCUSSION.md](F05/DISCUSSION.md) records source references, numeric implications, alternatives and the separate fixed-plot-range limitation.
+
+Status: **awaiting user decision** on the intended cutoff and reporting units. No correction or new test is approved/implemented. Neither "need confirmation" nor "decide later" has been chosen by the user.
+
+User decision: "Ah... okey. Keep everything in Celsius for consistency". This selects the offered Clarity Celsius alternative with the equivalent 60 degrees C cutoff, explicit Celsius threshold documentation and Celsius labels. Data-driven limits will preserve temperature readings without inventing a numeric Celsius display cutoff. This is the discussed Clarity scope; no conversion of PurpleAir input/archive contracts is inferred. Status: **approved; verification pending**. The prior discussion paragraph records the earlier pending state.
+
+Implemented the default/unit contract, Celsius label and temperature limits derived from data. One Rd page regenerated; existing expectations and provider/archive values unchanged. Four new cases / ten assertions pass, all four targeted mutations are detected, restored-source hashes match and the full suite passes with existing warnings. [F05/RESOLUTION.md](F05/RESOLUTION.md) records commands, evidence and limits. Current status: **resolved within the approved Clarity Celsius scope**. No full report/PDF, installed-layout asset fix or broader scientific correctness is claimed.

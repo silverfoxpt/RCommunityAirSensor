@@ -1,0 +1,52 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/CoAirSensor-F05-8a680de149fd495f942ce9b052d1477e 
+Filter: ^Clarity_Temperature$ 
+Clarity_Temperature: 1.2.345...
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_Temperature.R:52:5'): TC-F05-001: Clarity raw and v
+result$spikes$value (`actual`) not identical to c(60.1, 70) (`expected`).
+
+  `actual`: 60 60.1 70
+`expected`:    60.1 70
+temperatureInternal1HourMean.raw
+
+-- 2. Failure ('test-Clarity_Temperature.R:52:5'): TC-F05-001: Clarity raw and v
+result$spikes$value (`actual`) not identical to c(60.1, 70) (`expected`).
+
+  `actual`: 60 60.1 70
+`expected`:    60.1 70
+temperatureInternal1HourMean.value
+
+-- 3. Failure ('test-Clarity_Temperature.R:61:3'): TC-F05-002: explicit temperat
+result$spikes$value (`actual`) not identical to c(50.1, 60) (`expected`).
+
+  `actual`: 50 50.1 60
+`expected`:    50.1 60
+
+-- 4. Failure ('test-Clarity_Temperature.R:67:5'): TC-F05-003: Celsius correctio
+result$spikes$value (`actual`) not identical to 100.1 (`expected`).
+
+  `actual`: 100 100.1
+`expected`:     100.1
+pm2_5ConcMass1HourMean.value
+
+-- 5. Failure ('test-Clarity_Temperature.R:67:5'): TC-F05-003: Celsius correctio
+result$spikes$value (`actual`) not identical to 100.1 (`expected`).
+
+  `actual`: 100 100.1
+`expected`:     100.1
+no2Conc1HourMean.value
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1 

@@ -2,13 +2,13 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
-Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
+Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Status: step 1 complete; F-01 through F-03, F-04A records-folder behavior and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04 is partially resolved: F-04B archive/upload/Qualtrics roots, F-05 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
+Status: step 1 complete; F-01 through F-03, F-04A records-folder behavior, F-05 Clarity Celsius and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04 is partially resolved: F-04B archive/upload/Qualtrics roots, F-06 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
 
-Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records decisions and bounded results. F-01 through F-03, F-04A and F-16 are resolved within approved scopes; F-04B awaits a decision. Investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers; the latest F-16 section records the now-passing suite.
+Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records decisions and bounded results. F-01 through F-03, F-04A, F-05 and F-16 are resolved within approved scopes; F-04B awaits a decision. Investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers; the F-16 and F-05 sections record subsequent passing suites.
 
 ## Investigation outcome
 
@@ -130,3 +130,21 @@ Baseline `c023449204858105c76921b87f0d1d3101826376`; the user approved removing 
 The ordinary full-suite baseline in a fresh tracked-only source copy has exactly two read.dcf setup errors (exit 1). After deletion the same command passes the full suite (exit 0), including both recorded download workflows, without a private/synthetic DCF or an additional runner attachment of lubridate. Existing test/package setup still applies. Locale and dependency-build-version warnings remain. Independent review found no blocker. REQ-F16-001 maps to execution IDs TC-F16-001/002 for the existing fixture tests; no new test was added.
 
 [F16/RESOLUTION.md](F16/RESOLUTION.md) records the command, raw logs, hashes and limits. F-16 is resolved for this setup behavior. F-17 remains an open namespace/runtime finding despite this passing run. No full R CMD check, new package build, coverage measurement, live-service operation or broader scientific verification was performed for this test-only deletion.
+
+## F-05 approved Clarity Celsius correction
+
+Baseline 26c4f52235772e2c78693d18d0452f3b9495a102 includes the user's F-16 commit. The user selected the Celsius alternative: Clarity values remain Celsius, the default spike cutoff becomes 60 degrees C (equivalent to 140 degrees F), and report labels state Celsius. Temperature plot limits now follow the data rather than inventing a Celsius range. The helper's explicit threshold contract and generated Rd specify Celsius. Other variable plot limits and provider/archive contracts are preserved.
+
+| Activity | Result |
+| --- | --- |
+| Existing full-suite baseline | Pass, exit 0; existing warnings |
+| New tests against original source | Four expected behavioral failures; no setup errors/skips |
+| Corrected new tests | Four cases / ten assertions pass, exit 0 |
+| Full suite after restoration | Pass, exit 0; template case executes without skip |
+| Isolated mutations | All four detected by expected behavioral assertions |
+| Documentation | One Rd page regenerated; tools::checkRd passes |
+| Independent code/test review | No blocking finding across five axes |
+
+REQ-F05-001 maps to TC-F05-001 through TC-F05-004. [F05/RESOLUTION.md](F05/RESOLUTION.md) records independent numeric oracles, actual template/ggplot construction, raw logs, exact mutation changes and SHA-256 restoration/file checks. The template-only case skips if repository source assets are absent in an installed/check layout; none of the executed source-copy cases skipped. No extra library attachment was added to mask F-17.
+
+Verification is limited to helper behavior and actual plot construction, plus the existing offline suite. Full PDF/report rendering, installed-layout assets (F-18), broad scientific thresholds and namespace/runtime compatibility (F-17) remain unverified. No new package build, full R CMD check, coverage measurement, live API, private configuration or production-data write was performed. Existing R 4.4.2 locale/dependency-build warnings remain recorded. F-04B still awaits its separate decision.

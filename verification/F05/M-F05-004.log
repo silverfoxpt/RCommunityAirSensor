@@ -1,0 +1,25 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/CoAirSensor-F05-8a680de149fd495f942ce9b052d1477e 
+Filter: ^Clarity_Temperature$ 
+Clarity_Temperature: .........1
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_Temperature.R:78:3'): TC-F05-004: actual report gra
+ggplot2::ggplot_build(plot)$data[[1]]$y (`actual`) not identical to `values` (`expected`).
+
+  `actual`:   NA 25.0 60.0 70.0    NA
+`expected`: -5.0 25.0 60.0 70.0 160.0
+
+== DONE ========================================================================
+Keep trying!
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1 

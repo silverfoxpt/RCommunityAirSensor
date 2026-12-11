@@ -1,6 +1,6 @@
 # Requirements evidence intake
 
-Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, approved F-01 through F-03, F-04A records-folder and F-16 test-setup requirements are recorded below. F-04B archive/upload-root behavior and other findings remain unresolved. The implementation is not treated as the authority.
+Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, approved F-01 through F-03, F-04A records-folder, F-05 Celsius and F-16 test-setup requirements are recorded below. F-04B archive/upload-root behavior and other findings remain unresolved. The implementation is not treated as the authority.
 
 | Area | Evidence available | Open authority/interpretation |
 | --- | --- | --- |
@@ -56,3 +56,11 @@ TC-F04-001 through TC-F04-008 map to this requirement in `tests/testthat/test-Re
 Authority/confidence: **Verified requirement authority** from the user's 2026-12-10 approval to remove the private-file reads if unused. Both downloader test files assigned env_path/envs without consuming them. Their unused `.RExtEnvTest` reads must be removed while preserving existing dummy credentials, offline fixtures and assertions.
 
 TC-F16-001 and TC-F16-002 identify execution of the existing Clarity and PurpleAir fixture tests without that ignored file. They are execution-evidence IDs, not new tests. The full suite previously stopped at both reads; after their removal it passes with existing warnings. [F16/RESOLUTION.md](F16/RESOLUTION.md) records this bounded setup verification. Scientific validity and the separate F-17 dependency concerns are outside this decision.
+
+## REQ-F05-001: retain Celsius in Clarity screening and reports
+
+Authority/confidence: **Verified requirement authority** from the user's 2026-12-10 choice, "Ah... okey. Keep everything in Celsius for consistency", following the offered Clarity Celsius/60-degree alternative. For this F-05 decision, Clarity API/archive/report temperature values remain Celsius. The default spike threshold is 60 degrees C, equivalent to the previously discussed 140 degrees F; comparison remains strictly greater than the threshold. Explicit temperature_threshold arguments use degrees C. Graph labels must state Celsius and plotting must preserve supplied temperature values.
+
+Temperature plot limits are derived from the supplied data, rather than assigning an arbitrary numeric Celsius limit. This is an implementation choice supporting the approved display-unit correction and avoiding censorship of negative or high values. Other series' plot limits remain outside this change. The decision concerns the Clarity path discussed in F-05; PurpleAir's provider-specific unit contract is not changed.
+
+TC-F05-001 through TC-F05-004 exercise the default Celsius boundary, explicit Celsius threshold, existing other-variable thresholds and the actual temperature template plot. Four cases / ten assertions pass, all four targeted mutations are detected and the full suite passes with existing warnings. Original discussion remains in [F05/DISCUSSION.md](F05/DISCUSSION.md); execution and limits are in [F05/RESOLUTION.md](F05/RESOLUTION.md). Verification status: resolved within the approved Clarity Celsius scope; full report/PDF generation remains untested.

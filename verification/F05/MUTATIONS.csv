@@ -1,0 +1,5 @@
+"Mutation_ID","File","Original","Mutated","Expected_Tests","Actual_Tests","Exit_Code","Detected","Log"
+"M-F05-001","R/Report_HelperClarity.R","temperature_threshold = 60,","temperature_threshold = 140,","TC-F05-001","TC-F05-001",1,TRUE,"verification/F05/M-F05-001.log"
+"M-F05-002","R/Report_HelperClarity.R","dplyr::filter(value > spike_threshold)","dplyr::filter(value >= spike_threshold)","TC-F05-001;TC-F05-002;TC-F05-003","TC-F05-001;TC-F05-002;TC-F05-003",1,TRUE,"verification/F05/M-F05-002.log"
+"M-F05-003","data-raw/Report_ClarityTemplate.Rmd","expression(""Temperature (""*degree*""C)"")","expression(""Temperature (""*degree*""F)"")","TC-F05-004","TC-F05-004",1,TRUE,"verification/F05/M-F05-003.log"
+"M-F05-004","data-raw/Report_ClarityTemplate.Rmd","YLimits = c(NA_real_, NA_real_)","YLimits = c(0, 135)","TC-F05-004","TC-F05-004",1,TRUE,"verification/F05/M-F05-004.log"
