@@ -14,7 +14,8 @@ test_sensor_malfunction_result_report_purpleAir(
   trend_domination_threshold = 0.95,
   pm25_threshold = 100,
   temperature_threshold = 140,
-  humidity_threshold = 101
+  humidity_threshold = 101,
+  timezone = "UTC"
 )
 }
 \arguments{
@@ -37,6 +38,8 @@ test_sensor_malfunction_result_report_purpleAir(
 \item{temperature_threshold}{Numeric spike threshold for temperature measurements. Defaults to 140.}
 
 \item{humidity_threshold}{Numeric spike threshold for humidity measurements. Defaults to 101.}
+
+\item{timezone}{Timezone for the returned timestamps. Defaults to UTC.}
 }
 \value{
 A list with elements:

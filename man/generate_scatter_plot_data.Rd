@@ -11,7 +11,8 @@ generate_scatter_plot_data(
   renameName,
   newLabel,
   type = "PM25",
-  start_date = NULL
+  start_date = NULL,
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -30,6 +31,8 @@ measured variables named by \code{columnName1} and \code{columnName2}.}
 
 \item{start_date}{Optional Date or coercible value indicating the month
 start (defaults to \code{params$myData$Date} when available).}
+
+\item{timezone}{Timezone for plot dates and timestamps. Defaults to fixed UTC-05:00.}
 }
 \value{
 A \code{ggplot} object showing daily points for the month.

@@ -10,4 +10,12 @@ The user approved keeping the cutoff and showing the reading and timestamp for e
 
 ## Plot limits
 
-The 0–60 plotting scale removes values outside that range before boxplot statistics and the mean line are calculated. An offline example supplied 10, 20, 30, and 90 µg/m³ at the same hour of day on four dates. The plot calculated a median and mean of 20. The four measurements have a median of 25 and a mean of 37.5. The display and statistical treatment are awaiting the user's decision. [Plot helper](../../R/Analysis_HelperFunction.R#L722), [example script](show_plot_limits.R), and [recorded output](plot-limits-example.txt).
+The original 0–60 plotting scale removed values outside that range before boxplot statistics and the mean line were calculated. An offline example supplied 10, 20, 30, and 90 µg/m³ at the same hour of day on four dates. The original plot calculated a median and mean of 20. The user approved computing medians using the above-range positive readings, keeping 60 as the displayed maximum, and listing the out-of-range high readings beneath the graph. With the correction, the plot reports a median of 25 and a mean of 37.5, and the note lists the 90 reading with its timestamp. [Original output](plot-limits-example.txt), [corrected output](plot-limits-after.txt), and [resolution](RESOLUTION.md#limit-the-plot-display-to-60).
+
+## Timezone used by plots
+
+The original analytical helpers used fixed UTC−05 for the date, weekday, and hour-of-day groupings. An offline example converts the same UTC clock time in winter and summer using the report's fixed offset and `America/New_York`. On July 15 at 04:30 UTC, the report's default yields July 14 at 23:30, while local Eastern time yields July 15 at 00:30. The user approved fixed UTC−05 as the default and a `timezone` argument for analysis and both instant reports. [Example](show_plot_timezones.R), [recorded output](plot-timezone-example.txt), and [resolution](RESOLUTION.md#choose-the-report-timezone).
+
+## Reference monitors in raw boxplots
+
+Both report introductions say that reference data appear on the calibrated series. The paired boxplots pass the combined sensor and reference datasets to the helper for both series. A synthetic reference monitor with values in both fields produced a box for each series. The four recorded Clarity fixtures had reference rows with zero nonmissing raw PM2.5 or NO2 measurements. The discrepancy can arise when a reference row supplies a nonmissing raw value. Explicit enforcement of the reference policy is awaiting a decision. [PM2.5 template](../../data-raw/Analysis_TemplatePM2_5.Rmd#L22), [NO2 template](../../data-raw/Analysis_TemplateNO2.Rmd#L23), and [offline result](reference-boxplots-example.txt).

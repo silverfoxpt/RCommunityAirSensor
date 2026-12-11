@@ -31,6 +31,7 @@
 #' @param pm25_threshold Numeric spike threshold for PM2.5 measurements. Defaults to 100.
 #' @param temperature_threshold Numeric spike threshold for temperature measurements. Defaults to 140.
 #' @param humidity_threshold Numeric spike threshold for humidity measurements. Defaults to 101.
+#' @param timezone Timezone for the returned timestamps. Defaults to UTC.
 #'
 #' @return A list with elements:
 #'   \item{error}{Character string indicating validation errors, or NA if none.}
@@ -76,8 +77,10 @@ test_sensor_malfunction_result_report_purpleAir <- function(
   trend_domination_threshold = 0.95,
   pm25_threshold = 100,
   temperature_threshold = 140,
-  humidity_threshold = 101
+  humidity_threshold = 101,
+  timezone = "UTC"
 ) {
+  timezone <- normalize_report_timezone(timezone)
   # Check if data contains the required columns
   if (!(timestampName %in% names(data))) {
     warning(paste("Timestamp column", timestampName, "not found in data. Returning empty result."))
@@ -93,7 +96,7 @@ test_sensor_malfunction_result_report_purpleAir <- function(
   data <- data %>%
     dplyr::rename(`timestamp` := !!timestampName) %>%
     dplyr::rename(`value` := !!valueName) %>%
-    dplyr::mutate(timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")) %>%
+    dplyr::mutate(timestamp = report_time(timestamp, .env$timezone)) %>%
     dplyr::arrange(timestamp)
 
   # Type boolean check
@@ -126,16 +129,15 @@ test_sensor_malfunction_result_report_purpleAir <- function(
 
   ## --- 1.2. Detect Missing Timestamps ----
   # Convert UNIX timestamps to POSIXct and adjust for PurpleAir's 1-hour lag
-  start_time <- as.POSIXct(start_time, origin = "1970-01-01", tz = "UTC")
-  current_time <- as.POSIXct(current_time, origin = "1970-01-01", tz = "UTC")
+  start_time <- report_time(start_time, "UTC")
+  current_time <- report_time(current_time, "UTC")
 
   # Ensure rounding to full hours
   start_time <- lubridate::ceiling_date(start_time, unit = "hour")
   current_time <- lubridate::floor_date(current_time, unit = "hour")
 
   # Generate expected timestamps
-  expected_timestamps <- tibble::tibble(timestamp = seq(from = start_time, to = current_time, by = 3600)) %>%
-    dplyr::mutate(timestamp = as.POSIXct(timestamp, tz = "UTC"))
+  expected_timestamps <- tibble::tibble(timestamp = report_time(seq(from = start_time, to = current_time, by = 3600), timezone))
 
   # Identify missing timestamps by performing an anti-join
   missing_timestamps <- expected_timestamps %>%

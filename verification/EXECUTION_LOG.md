@@ -196,3 +196,11 @@ Five cases and 23 assertions passed against the corrected source. A narrow PDF t
 ## F-13 Cutoff disclosure
 
 On 2026-12-11 (America/New_York), the pre-change suite passed on a tracked copy at `d737d26`. The F-13 regression suite exercised both templates, cutoff equality, original timestamps, grouped plot layouts and a table with every value above the cutoff. The corrected source passed six cases and detected three isolated mutations. The full suite passed after restoration. Both synthetic PDF reports rendered with TinyTeX outside the sandbox. The knitted reports contained all independently counted warning entries. [Commands and evidence](F13/RESOLUTION.md).
+
+## F-13 Plot range
+
+The pre-change suite passed on a tracked copy at `147e8dc`. The corrected source passed nine cases and detected four temporary mutations. The full test suite passed after restoration, and Roxygen and `tools::checkRd()` passed. Both synthetic PDF reports rendered. The knitted report files contained the 134 and 325 expected timestamped entries and both threshold headings. [Commands and evidence](F13/RESOLUTION.md#limit-the-plot-display-to-60).
+
+## F-13 Report timezone
+
+The baseline included the previously approved plot changes in the worktree. Seven timezone cases passed in the corrected source. Both analysis templates and both instant templates knitted with synthetic inputs. The instant entry point tests captured provider UTC bounds for the local March reporting month and verified the differently timed status and archive entries. Three isolated mutations were detected and restored. [Commands and evidence](F13/RESOLUTION.md#choose-the-report-timezone).

@@ -3,6 +3,7 @@ params:
   title: "My title"
   myData: "`r list()`"
   debugTurnOn: TRUE
+  timezone: "Etc/GMT+5"
   start_date: '`r as.Date("2026-04-01")`'
 title: "`r params$title`" 
 author: "Hillsborough County CAMN Network" 
@@ -57,7 +58,8 @@ plot <- generate_double_box_plot(
   dataInfo = params$myData[["CombinedInfo"]],
   renameLegend1 = "Raw",
   renameLegend2 = "Calibrated",
-  type = "PM25"
+  type = "PM25",
+  timezone = params$timezone
 )
 PrintGraphsTwoColumns(plot, show_cutoff_details = TRUE)
 ```
@@ -86,7 +88,8 @@ trends_graph <- purrr::map2(
      "pm2_5ConcMass24HourMean.value",
      expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
      paste(x, " - ", y, sep = ""),
-     start_date = params$start_date
+     start_date = params$start_date,
+     timezone = params$timezone
     )
     return(plot)
   }
@@ -110,7 +113,8 @@ trends_graph <- purrr::map(
                                    paste(x, " - ", params$myData[["CombinedInfoRefCo"]] %>% 
                                                    dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
                                          , sep = ""),
-                                   start_date = params$start_date
+                                   start_date = params$start_date,
+                                   timezone = params$timezone
     )
     return(plot)
   }
@@ -133,7 +137,8 @@ trends_graph <- purrr::map(
                                    paste(x, " - ", params$myData[["CombinedInfoPark"]] %>% 
                                                    dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
                                          , sep = ""),
-                                   start_date = params$start_date
+                                   start_date = params$start_date,
+                                   timezone = params$timezone
     )
     return(plot)
   }
@@ -156,7 +161,8 @@ trends_graph <- purrr::map(
                                    paste(x, " - ", params$myData[["CombinedInfoNonPark"]] %>% 
                                                    dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
                                          , sep = ""),
-                                   start_date = params$start_date
+                                   start_date = params$start_date,
+                                   timezone = params$timezone
     )
     return(plot)
   }
@@ -179,7 +185,8 @@ diurnal_graph <- purrr::map(
       expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
       paste(x, " - ", params$myData[["CombinedInfoRefCo"]] %>% 
            dplyr::filter(DeviceID == !!x) %>% 
-           dplyr::pull(SiteName), sep = "")
+           dplyr::pull(SiteName), sep = ""),
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -201,7 +208,8 @@ diurnal_graph <- purrr::map(
       expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
       paste(x, " - ", params$myData[["CombinedInfoPark"]] %>% 
            dplyr::filter(DeviceID == !!x) %>% 
-           dplyr::pull(SiteName), sep = "")
+           dplyr::pull(SiteName), sep = ""),
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -223,7 +231,8 @@ diurnal_graph <- purrr::map(
       expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
       paste(x, " - ", params$myData[["CombinedInfoNonPark"]] %>% 
            dplyr::filter(DeviceID == !!x) %>% 
-           dplyr::pull(SiteName), sep = "")
+           dplyr::pull(SiteName), sep = ""),
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -246,7 +255,8 @@ weekly_graph <- purrr::map(
                                    paste(x, " - ", params$myData[["CombinedInfoRefCo"]] %>% 
                                             dplyr::filter(DeviceID == !!x) %>% 
                                             dplyr::pull(SiteName), sep = ""),
-                                   start_date = params$start_date
+                                   start_date = params$start_date,
+                                   timezone = params$timezone
     )
     return(plot)
   }
@@ -267,7 +277,8 @@ weekly_graph <- purrr::map(
                                    paste(x, " - ", params$myData[["CombinedInfoPark"]] %>% 
                                             dplyr::filter(DeviceID == !!x) %>% 
                                             dplyr::pull(SiteName), sep = ""),
-                                   start_date = params$start_date
+                                   start_date = params$start_date,
+                                   timezone = params$timezone
     )
     return(plot)
   }
@@ -288,7 +299,8 @@ weekly_graph <- purrr::map(
                                    paste(x, " - ", params$myData[["CombinedInfoNonPark"]] %>% 
                                             dplyr::filter(DeviceID == !!x) %>% 
                                             dplyr::pull(SiteName), sep = ""),
-                                   start_date = params$start_date
+                                   start_date = params$start_date,
+                                   timezone = params$timezone
     )
     return(plot)
   }

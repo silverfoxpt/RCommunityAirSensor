@@ -12,7 +12,8 @@ generate_sitebase_scatter_plot_data(
   renameName,
   newLabel,
   type = "PM25",
-  start_date = NULL
+  start_date = NULL,
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -32,6 +33,8 @@ collection where each element contains a \code{startOfPeriod} and measurement co
 \item{type}{Character; one of \code{"PM25"} or \code{"NO2"} used to choose annotations.}
 
 \item{start_date}{Optional Date or coercible value indicating the month start.}
+
+\item{timezone}{Timezone for plot dates and timestamps. Defaults to fixed UTC-05:00.}
 }
 \value{
 A \code{ggplot} object or \code{NULL} if there are not enough distinct datasources.

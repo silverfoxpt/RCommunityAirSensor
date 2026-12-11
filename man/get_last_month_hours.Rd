@@ -4,17 +4,19 @@
 \alias{get_last_month_hours}
 \title{Calculate Total Hours in Previous Month}
 \usage{
-get_last_month_hours(date_str)
+get_last_month_hours(date_str, tz = "UTC")
 }
 \arguments{
 \item{date_str}{Character string or Date object representing the reference date}
+
+\item{tz}{Timezone used for the calendar month. Defaults to UTC.}
 }
 \value{
 Numeric value representing total hours in previous month
 }
 \description{
-Calculates the total number of hours in the month preceding the given date.
-Useful for time-based calculations and data validation.
+Counts hourly UTC timestamps within the previous calendar month in the
+selected timezone. Useful for validating hourly sensor data.
 }
 \examples{
 \dontrun{

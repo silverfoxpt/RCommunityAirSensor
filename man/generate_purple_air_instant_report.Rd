@@ -14,7 +14,8 @@ generate_purple_air_instant_report(
   debug_turn_on = TRUE,
   online_threshold_seconds = 600,
   rate_delay_seconds = 2,
-  request_pause_seconds = 2
+  request_pause_seconds = 2,
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -37,6 +38,9 @@ generate_purple_air_instant_report(
 \item{rate_delay_seconds}{Numeric delay in seconds used for the API rate limiter. Defaults to 2.}
 
 \item{request_pause_seconds}{Numeric pause in seconds inserted after the status request. Defaults to 2.}
+
+\item{timezone}{IANA timezone for the reporting month, plots and displayed timestamps.
+Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} for Eastern time with daylight saving.}
 }
 \value{
 NULL. The function is called for its side effects.

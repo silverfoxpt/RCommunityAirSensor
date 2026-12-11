@@ -153,3 +153,24 @@ All five mutations were detected. The driver restored each file byte for byte, a
 | M-F13-003 | Omit the detail list beneath a full-width figure | TC-F13-004 |
 
 The isolated driver restored the original helper bytes after each mutation. [Driver](F13/run_mutations.R) and [run log](F13/mutation-run.log).
+
+## F-13 Analytical plot range
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F13-004 | Apply the 60 cutoff before calculating boxplot statistics | TC-F13-007 |
+| M-F13-005 | Treat a reading of exactly 60 as outside the display range | TC-F13-007 |
+| M-F13-006 | Omit the timestamped readings between the two thresholds | TC-F13-004 |
+| M-F13-007 | Report the reading at 500 in the higher-threshold note | TC-F13-003 |
+
+The run used a temporary copy and restored the original helper bytes after each mutation. [Driver](F13/run_mutations.R) and [run log](F13/plot-range-mutations.log).
+
+## F-13 Configurable report timezone
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F13-008 | Group by UTC hour after conversion to the selected timezone | TC-F13-010 |
+| M-F13-009 | Drop the timezone before calling the report templates | TC-F13-013 |
+| M-F13-010 | Construct the PurpleAir instant query from UTC calendar month boundaries | TC-F13-016 |
+
+The isolated source copy was restored byte for byte. [Driver](F13/run_mutations.R) and [run log](F13/timezone-mutations.log).

@@ -1,0 +1,50 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-timezone-2b4338fe542b43268c4119b800f88d1c
+Filter: ^Report_Timezone$
+Report_Timezone: W123456
+
+== Warnings ====================================================================
+1. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:5:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+== Failed ======================================================================
+-- 1. Error ('test-Report_Timezone.R:6:3'): TC-F13-010: the default is fixed UTC
+Error in `generate_diurnal_boxplot_data(input, "reading", "PM2.5", "Eastern",
+    timezone = "America/New_York")`: unused argument (timezone = "America/New_York")
+
+-- 2. Error ('test-Report_Timezone.R:31:5'): TC-F13-011: both daily plot types u
+Error in `generate_scatter_plot_data(obs, "raw", "calibrated", "PM2.5",
+    "Daily", start_date = date, timezone = timezone)`: unused argument (timezone = timezone)
+
+-- 3. Error ('test-Report_Timezone.R:46:3'): TC-F13-012: provider QA distinguish
+Error in `test_sensor_malfunction_result_report_clarity(data.frame(stamp = c(first,
+    last), pm2_5 = c(10, 15)), "stamp", "pm2_5", first, "2026-11-01T08:00:00Z",
+    timezone = tz)`: unused argument (timezone = tz)
+
+-- 4. Error ('test-Report_Timezone.R:87:3'): TC-F13-013: analysis forwards the z
+Error in `workflow(as.POSIXct("2026-07-01 04:30:00", tz = "UTC"), root,
+    pm25, no2, timezone = "America/New_York")`: unused argument (timezone = "America/New_York")
+
+-- 5. Error ('test-Report_Timezone.R:109:5'): TC-F13-014: instant plots use the
+Error in `plot_env$generate_scatter_plot_data(input, column, "Temperature",
+    "Timezone", timezone = "America/New_York")`: unused argument (timezone = "America/New_York")
+
+-- 6. Error ('test-Report_Timezone.R:121:3'): TC-F13-015: input formats preserve
+Error in `format_report_time(c(stamp, other_form, NA_character_), "America/New_York")`: could not find function "format_report_time"
+Backtrace:
+    x
+ 1. \-testthat::expect_identical(...) at test-Report_Timezone.R:121:3
+ 2.   \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3.     \-rlang::eval_bare(expr, quo_get_env(quo))
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

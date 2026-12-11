@@ -27,6 +27,7 @@ f05_temperature_plot <- function(measurements) {
   template_environment$convert_to_time <- convert_to_time
   template_environment$params <- list(
     debugTurnOn = TRUE,
+    timezone = "Etc/GMT+5",
     myData = list(RecentSensorData = list(SYNTHETIC = measurements))
   )
   # Extract actual template code without rendering or running unrelated chunks.

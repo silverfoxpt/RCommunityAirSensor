@@ -15,7 +15,8 @@ test_sensor_malfunction_result_report_clarity(
   pm25_threshold = 100,
   no2_threshold = 100,
   temperature_threshold = 60,
-  humidity_threshold = 101
+  humidity_threshold = 101,
+  timezone = "UTC"
 )
 }
 \arguments{
@@ -27,7 +28,7 @@ test_sensor_malfunction_result_report_clarity(
 
 \item{start_time}{POSIXct or character timestamp (ISO 8601 format) for expected data range start.}
 
-\item{current_time}{POSIXct or character timestamp (ISO 8601 format) for expected data range end.}
+\item{current_time}{POSIXct or character timestamp (ISO 8601 format) for the exclusive end of the expected range.}
 
 \item{prolonged_seq_hours}{Numeric threshold (hours) for detecting prolonged constant sequences. Defaults to 12.}
 
@@ -40,6 +41,8 @@ test_sensor_malfunction_result_report_clarity(
 \item{temperature_threshold}{Numeric spike threshold in degrees Celsius. Defaults to 60 (equivalent to 140 degrees Fahrenheit). Values strictly above the threshold are flagged.}
 
 \item{humidity_threshold}{Numeric spike threshold for humidity measurements. Defaults to 101.}
+
+\item{timezone}{Timezone for the returned timestamps. Defaults to UTC.}
 }
 \value{
 A list with elements:

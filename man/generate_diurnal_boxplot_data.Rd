@@ -9,7 +9,8 @@ generate_diurnal_boxplot_data(
   columnName,
   renameName,
   newLabel,
-  type = "PM25"
+  type = "PM25",
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -23,6 +24,8 @@ variable column named by \code{columnName}.}
 \item{newLabel}{Plot title string.}
 
 \item{type}{Character; one of \code{"PM25"} or \code{"NO2"} used to choose annotations.}
+
+\item{timezone}{Timezone for grouping by hour and displaying timestamps. Defaults to fixed UTC-05:00.}
 }
 \value{
 A \code{ggplot} object showing hourly boxplots for the available data.

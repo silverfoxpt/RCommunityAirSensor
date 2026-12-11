@@ -1,0 +1,142 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-timezone-2b4338fe542b43268c4119b800f88d1c 
+Filter: ^Report_Timezone$ 
+Report_Timezone: WW......WW..WW..WW..........1..........2.3---
+params:
+  title: "My title"
+  myData: ""
+  debugTurnOn: TRUE
+  timezone: "Etc/GMT+5"
+title: "Status of Clarity sensors - 2026-04-01" 
+author: "Hillsborough County CAMN Network" 
+output: pdf_document
+geometry: margin=1.5cm
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{threeparttable}
+  - \usepackage{colortbl}
+---
+
+
+
+# 1. Current sensors' status
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Quitting from :136-159 [unnamed-chunk-2]
+
+
+== Warnings ====================================================================
+1. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:5:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+2. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:6:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+3. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:15:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:17:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+6. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+7. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+8. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+== Failed ======================================================================
+-- 1. Error ('test-Report_Timezone.R:91:3'): TC-F13-013: analysis forwards the z
+Error in `vapply(render_params, `[[`, character(1L), "timezone")`: values must be length 1,
+ but FUN(X[[1]]) result is length 0
+Backtrace:
+    x
+ 1. +-testthat::expect_identical(...) at test-Report_Timezone.R:91:3
+ 2. | \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3. |   \-rlang::eval_bare(expr, quo_get_env(quo))
+ 4. +-base::unname(vapply(render_params, `[[`, character(1L), "timezone"))
+ 5. \-base::vapply(render_params, `[[`, character(1L), "timezone")
+
+-- 2. Failure ('test-Report_Timezone.R:202:5'): TC-F13-016: both instant entry p
+requested$params$timezone (`actual`) not identical to "America/New_York" (`expected`).
+
+`actual` is NULL
+`expected` is a character vector ('America/New_York')
+Clarity
+
+-- 3. Error ('test-Report_Timezone.R:209:5'): TC-F13-016: both instant entry poi
+<dplyr:::mutate_error/rlang_error/error/condition>
+Error in `dplyr::mutate(., `Last seen` = format_report_time(`Last seen`, 
+    params$timezone))`: i In argument: `Last seen = format_report_time(`Last seen`, params$timezone)`.
+Caused by error:
+! timezone must be an IANA name such as "America/New_York", "UTC", or "UTC-5".
+Backtrace:
+     x
+  1. +-knitr::knit(...) at test-Report_Timezone.R:209:5
+  2. | \-knitr:::process_file(text, output)
+  3. |   +-xfun:::handle_error(...)
+  4. |   +-base::withCallingHandlers(...)
+  5. |   \-knitr:::process_group(group)
+  6. |     \-knitr:::call_block(x)
+  7. |       \-knitr:::block_exec(params)
+  8. |         \-knitr:::eng_r(options)
+  9. |           +-knitr:::in_input_dir(...)
+ 10. |           | \-knitr:::in_dir(input_dir(), expr)
+ 11. |           \-knitr (local) evaluate(...)
+ 12. |             \-evaluate::evaluate(...)
+ 13. |               +-base::withRestarts(...)
+ 14. |               | \-base (local) withRestartList(expr, restarts)
+ 15. |               |   +-base (local) withOneRestart(withRestartList(expr, restarts[-nr]), restarts[[nr]])
+ 16. |               |   | \-base (local) doWithOneRestart(return(expr), restart)
+ 17. |               |   \-base (local) withRestartList(expr, restarts[-nr])
+ 18. |               |     \-base (local) withOneRestart(expr, restarts[[1L]])
+ 19. |               |       \-base (local) doWithOneRestart(return(expr), restart)
+ 20. |               +-evaluate:::with_handlers(...)
+ 21. |               | +-base::eval(call)
+ 22. |               | | \-base::eval(call)
+ 23. |               | \-base::withCallingHandlers(...)
+ 24. |               +-base::withVisible(eval(expr, envir))
+ 25. |               \-base::eval(expr, envir)
+ 26. |                 \-base::eval(expr, envir)
+ 27. |                   \-... %>% ...
+ 28. +-dplyr::mutate(...)
+ 29. +-dplyr:::mutate.data.frame(., `Last seen` = format_report_time(`Last seen`, params$timezone))
+ 30. | \-dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+ 31. |   +-base::withCallingHandlers(...)
+ 32. |   \-dplyr:::mutate_col(dots[[i]], data, mask, new_columns)
+ 33. |     \-mask$eval_all_mutate(quo)
+ 34. |       \-dplyr (local) eval()
+ 35. +-CoAirSensor::format_report_time(`Last seen`, params$timezone)
+ 36. | \-CoAirSensor::normalize_report_timezone(timezone) at RCommunityAirSensor-F13-timezone-2b4338fe542b43268c4119b800f88d1c/R/Helper_Time.R:30:3
+ 37. |   \-base::stop(...) at RCommunityAirSensor-F13-timezone-2b4338fe542b43268c4119b800f88d1c/R/Helper_Time.R:7:3
+ 38. \-base::.handleSimpleError(...)
+ 39.   \-dplyr (local) h(simpleError(msg, call))
+ 40.     \-rlang::abort(message, class = error_class, parent = parent, call = error_call)
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

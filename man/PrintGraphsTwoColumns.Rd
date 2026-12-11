@@ -9,7 +9,7 @@ PrintGraphsTwoColumns(myGraph, show_cutoff_details = FALSE)
 \arguments{
 \item{myGraph}{A list of ggplot/patchwork objects, or one ggplot to print at full width.}
 
-\item{show_cutoff_details}{Print any analytical cutoff readings beneath the graphs as Markdown.}
+\item{show_cutoff_details}{Print readings above the analytical plot maximum beneath the graphs as Markdown.}
 }
 \value{
 NULL (called for side effects - prints plots).

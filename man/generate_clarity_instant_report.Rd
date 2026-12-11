@@ -13,7 +13,8 @@ generate_clarity_instant_report(
   output_file = NULL,
   debug_turn_on = TRUE,
   status_threshold_seconds = 600,
-  request_pause_seconds = 2
+  request_pause_seconds = 2,
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -34,6 +35,9 @@ generate_clarity_instant_report(
 \item{status_threshold_seconds}{Numeric threshold in seconds for marking a device as online. Defaults to 600.}
 
 \item{request_pause_seconds}{Numeric pause in seconds inserted after the status request. Defaults to 2.}
+
+\item{timezone}{IANA timezone for the reporting month, plots and displayed timestamps.
+Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} for Eastern time with daylight saving.}
 }
 \value{
 NULL. The function is called for its side effects.

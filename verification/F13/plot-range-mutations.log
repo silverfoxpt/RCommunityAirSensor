@@ -1,0 +1,11 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+M-F13-004 detected by TC-F13-007
+M-F13-005 detected by TC-F13-007
+M-F13-006 detected by TC-F13-004
+M-F13-007 detected by TC-F13-003
+Rscript exit code: 0
+SHA-256 workspace and restored helper: 3D20125B5C2513C355A3B589B6CB24C9576FD20CB401AF2881CEACF8407F13C7

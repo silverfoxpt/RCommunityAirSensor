@@ -34,6 +34,8 @@
 #' @param debug_turn_on Logical indicating whether report debugging output should be enabled in the template. Defaults to `TRUE`.
 #' @param status_threshold_seconds Numeric threshold in seconds for marking a device as online. Defaults to 600.
 #' @param request_pause_seconds Numeric pause in seconds inserted after the status request. Defaults to 2.
+#' @param timezone IANA timezone for the reporting month, plots and displayed timestamps.
+#'   Defaults to fixed UTC-05:00 (`"Etc/GMT+5"`). Use `"America/New_York"` for Eastern time with daylight saving.
 #'
 #' @return NULL. The function is called for its side effects.
 #'
@@ -70,8 +72,10 @@ generate_clarity_instant_report <- function(
   output_file = NULL,
   debug_turn_on = TRUE,
   status_threshold_seconds = 600,
-  request_pause_seconds = 2
+  request_pause_seconds = 2,
+  timezone = "Etc/GMT+5"
 ) {
+  timezone <- normalize_report_timezone(timezone)
   if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER.")
   }
@@ -94,16 +98,13 @@ generate_clarity_instant_report <- function(
     stop("CAMNMonitorTracking.xlsx is missing or has an invalid structure under records_root_folder.")
   }
 
-  report_date <- lubridate::as_date(current_date)
+  report_date <- report_date_in_timezone(current_date, timezone)
   current_time_utc <- lubridate::now(tzone = "UTC")
 
-  calc_time <- previous_month_bounds(report_date)
-  calc_time_day_only <- previous_month_bounds(report_date, date_only = TRUE)
-
-  start_of_last_month <- calc_time_day_only$start
-  start_of_current_month <- calc_time_day_only$end
-  start_time_ISO <- calc_time$start
-  end_time_ISO <- calc_time$end
+  month_window <- previous_month_bounds(report_date, tz = timezone, iso8601 = FALSE, nextMonth = TRUE)
+  start_of_last_month <- format(month_window$start, "%Y-%m-%d", tz = timezone)
+  start_time_ISO <- format_timestamp(month_window$start)
+  end_time_ISO <- format_timestamp(month_window$end)
 
   sites_info <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_root_folder)
 
@@ -133,7 +134,7 @@ generate_clarity_instant_report <- function(
     ) %>%
     dplyr::mutate(
       `Device Online` = dplyr::if_else(
-        as.numeric(difftime(current_time_utc, convert_to_time(lastReadingReceivedAt, original_format = "%Y-%m-%dT%H:%M:%OSZ"), units = "secs")) <= status_threshold_seconds,
+        as.numeric(difftime(current_time_utc, report_time(lastReadingReceivedAt, "UTC"), units = "secs")) <= status_threshold_seconds,
         "Yes",
         "No"
       )
@@ -198,7 +199,7 @@ generate_clarity_instant_report <- function(
     if (length(issues) > 0) stringr::str_c(issues, collapse = "\n") else "No problem"
   }
 
-  month_hours <- get_last_month_hours(date_str = report_date)
+  month_hours <- get_last_month_hours(date_str = report_date, tz = timezone)
   graph_test <- tibble::tibble(
     sensor_index = device_id,
     `PM2.5 Graph` = NA_character_,
@@ -216,10 +217,10 @@ generate_clarity_instant_report <- function(
       y <- as.character(y)
 
       results <- list(
-        "PM2.5 Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "pm2_5ConcMass1HourMean.value", start_time_ISO, end_time_ISO),
-        "NO2 Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "no2Conc1HourMean.value", start_time_ISO, end_time_ISO),
-        "Temperature Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "temperatureInternal1HourMean.raw", start_time_ISO, end_time_ISO),
-        "Humidity Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "relHumidInternal1HourMean.raw", start_time_ISO, end_time_ISO)
+        "PM2.5 Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "pm2_5ConcMass1HourMean.value", start_time_ISO, end_time_ISO, timezone = timezone),
+        "NO2 Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "no2Conc1HourMean.value", start_time_ISO, end_time_ISO, timezone = timezone),
+        "Temperature Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "temperatureInternal1HourMean.raw", start_time_ISO, end_time_ISO, timezone = timezone),
+        "Humidity Graph" = test_sensor_malfunction_result_report_clarity(x, "startOfPeriod", "relHumidInternal1HourMean.raw", start_time_ISO, end_time_ISO, timezone = timezone)
       )
 
       if (!y %in% acc$sensor_index) {
@@ -232,7 +233,7 @@ generate_clarity_instant_report <- function(
           names(results),
           ~ ifelse(
             sensor_index == y,
-            summarize_issues(results[[cur_column()]], month_hours),
+            summarize_issues(results[[dplyr::cur_column()]], month_hours),
             .x
           )
         )
@@ -290,6 +291,7 @@ generate_clarity_instant_report <- function(
       })
     )
 
+  # The CSV downloads use UTC calendar-month intervals for archive checks.
   count_this_month <- get_last_month_hours(date_str = report_date)
   data_to_check_completeness <- archived_clarity$Hourly
   complete_test <- tibble::tibble(sensor_index = device_id) %>%
@@ -331,11 +333,11 @@ generate_clarity_instant_report <- function(
 
   rmarkdown::render(
     template_path,
-    params = list(
+    params = report_template_params(template_path, list(
       title = report_title,
       myData = processed_report,
       debugTurnOn = debug_turn_on
-    ),
+    ), timezone),
     output_file = output_file
   )
 

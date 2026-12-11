@@ -13,7 +13,8 @@ generate_double_box_plot(
   dataInfo,
   renameLegend1,
   renameLegend2,
-  type = NULL
+  type = NULL,
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -33,7 +34,9 @@ generate_double_box_plot(
 
 \item{renameLegend2}{Legend label for second variable.}
 
-\item{type}{Optional pollutant (\code{"PM25"} or \code{"NO2"}) for the descriptive-table cutoff warning.}
+\item{type}{Optional pollutant (\code{"PM25"} or \code{"NO2"}) for the warnings below the figure.}
+
+\item{timezone}{Timezone for timestamps in the warnings. Defaults to fixed UTC-05:00.}
 }
 \value{
 A \code{ggplot} object.

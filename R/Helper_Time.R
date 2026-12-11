@@ -1,3 +1,44 @@
+# Report clocks use IANA zones. The fixed UTC-05 alias is independent of DST.
+normalize_report_timezone <- function(timezone) {
+  if (is.character(timezone) && length(timezone) == 1L && !is.na(timezone)) {
+    if (timezone %in% c("UTC-5", "UTC-05", "UTC-05:00")) return("Etc/GMT+5")
+    if (timezone %in% c("UTC", OlsonNames())) return(timezone)
+  }
+  stop('timezone must be an IANA name such as "America/New_York", "UTC", or "UTC-5".', call. = FALSE)
+}
+
+report_timezone_label <- function(timezone) {
+  if (timezone == "Etc/GMT+5") "UTC-05:00" else timezone
+}
+
+report_time <- function(timestamp, timezone) {
+  # Provider timestamps without an explicit offset and epochs are in UTC.
+  instant <- if (is.character(timestamp) || is.factor(timestamp)) {
+    lubridate::parse_date_time(as.character(timestamp), c("ymd HMSz", "ymd HMS", "ymd"),
+                               tz = "UTC", quiet = TRUE)
+  } else {
+    as.POSIXct(timestamp, origin = "1970-01-01", tz = "UTC")
+  }
+  lubridate::with_tz(instant, tzone = timezone)
+}
+
+report_date_in_timezone <- function(date, timezone) {
+  if (inherits(date, "POSIXt")) as.Date(date, tz = timezone) else lubridate::as_date(date)
+}
+
+format_report_time <- function(timestamp, timezone) {
+  timezone <- normalize_report_timezone(timezone)
+  format_timestamp(report_time(timestamp, timezone), tz = timezone)
+}
+
+report_template_params <- function(path, params, timezone) {
+  # Older custom templates can still render with their original parameter list.
+  if ("timezone" %in% names(rmarkdown::yaml_front_matter(path)$params)) {
+    params$timezone <- timezone
+  }
+  params
+}
+
 #' Calculate Previous Month Date Boundaries
 #'
 #' Calculates the start and end timestamps for the previous month relative
@@ -36,17 +77,18 @@
 #' @concept addRoxygenComments:true
 previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = FALSE, nextMonth = FALSE) {
   # Convert the input time to a POSIXct object in the specified timezone
+  if (inherits(time, "Date")) time <- as.character(time)
   time <- as.POSIXct(time, tz = tz)
   
   # Determine the first moment of the current month at midnight
-  current_month_start <- as.POSIXct(format(time, "%Y-%m-01 00:00:00"), tz = tz)
+  current_month_start <- as.POSIXct(format(time, "%Y-%m-01 00:00:00", tz = tz), tz = tz)
   
   # The last moment of the previous month is one second before the current month begins
   previous_month_end <- current_month_start - 1
   
   # The first moment of the previous month is at midnight on its first day
   previous_month_start <- as.POSIXct(
-    paste0(format(previous_month_end, "%Y-%m-01"), " 00:00:00"),
+    paste0(format(previous_month_end, "%Y-%m-01", tz = tz), " 00:00:00"),
     tz = tz
   )
   
@@ -55,8 +97,8 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
   
   # If only the day is required, return in "YYYY-MM-DD" format
   if (date_only) {
-    start_str <- format(previous_month_start, "%Y-%m-%d")
-    end_str   <- format(chosen_end, "%Y-%m-%d")
+    start_str <- format(previous_month_start, "%Y-%m-%d", tz = tz)
+    end_str   <- format(chosen_end, "%Y-%m-%d", tz = tz)
     return(list(start = start_str, end = end_str))
   }
   
@@ -156,10 +198,11 @@ convert_to_time <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%
 
 #' Calculate Total Hours in Previous Month
 #'
-#' Calculates the total number of hours in the month preceding the given date.
-#' Useful for time-based calculations and data validation.
+#' Counts hourly UTC timestamps within the previous calendar month in the
+#' selected timezone. Useful for validating hourly sensor data.
 #'
 #' @param date_str Character string or Date object representing the reference date
+#' @param tz Timezone used for the calendar month. Defaults to UTC.
 #'
 #' @return Numeric value representing total hours in previous month
 #'
@@ -178,11 +221,11 @@ convert_to_time <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-get_last_month_hours <- function(date_str) {
-  date <- as.Date(date_str)
-  last_month <- lubridate::floor_date(date, "month") - lubridate::days(1)  # Get last month's last day
-  hours <- lubridate::day(last_month) * 24  # Convert days to hours
-  return(hours)
+get_last_month_hours <- function(date_str, tz = "UTC") {
+  bounds <- previous_month_bounds(date_str, tz = tz, iso8601 = FALSE, nextMonth = TRUE)
+  first_hour <- lubridate::ceiling_date(report_time(bounds$start, "UTC"), "hour")
+  end_hour <- lubridate::ceiling_date(report_time(bounds$end, "UTC"), "hour")
+  as.numeric(difftime(end_hour, first_hour, units = "hours"))
 }
 
 # Update: 23/10/2025

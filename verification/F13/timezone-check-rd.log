@@ -1,0 +1,17 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+man/render_monthly_analysis_reports.Rd passed checkRd with package encoding UTF-8
+man/generate_double_box_plot.Rd passed checkRd with package encoding UTF-8
+man/generate_scatter_plot_data.Rd passed checkRd with package encoding UTF-8
+man/generate_diurnal_boxplot_data.Rd passed checkRd with package encoding UTF-8
+man/generate_weekly_boxplot_data.Rd passed checkRd with package encoding UTF-8
+man/generate_sitebase_scatter_plot_data.Rd passed checkRd with package encoding UTF-8
+man/get_last_month_hours.Rd passed checkRd with package encoding UTF-8
+man/generate_clarity_instant_report.Rd passed checkRd with package encoding UTF-8
+man/generate_purple_air_instant_report.Rd passed checkRd with package encoding UTF-8
+man/test_sensor_malfunction_result_report_clarity.Rd passed checkRd with package encoding UTF-8
+man/test_sensor_malfunction_result_report_purpleAir.Rd passed checkRd with package encoding UTF-8
+Rscript exit code: 0

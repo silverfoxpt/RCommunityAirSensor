@@ -7,8 +7,7 @@ Sys.setenv(RSTUDIO_PANDOC = arguments[[2L]])
 source_copy <- arguments[[1L]]
 report <- new.env(parent = globalenv())
 report$`%>%` <- magrittr::`%>%`
-report$months <- function(n) lubridate::period(month = n)
-report$days <- function(n) lubridate::period(day = n)
+sys.source(file.path(source_copy, "R", "Helper_Time.R"), envir = report)
 sys.source(file.path(source_copy, "R", "Analysis_HelperFunction.R"), envir = report)
 
 monitor_info <- data.frame(DeviceID = c("TEST-A", "TEST-B"), ShortCode = "TEST",
@@ -25,7 +24,7 @@ hourly <- list(
 )
 daily <- list(
   `TEST-A` = data.frame(datasourceId = "TEST-A", startOfPeriod = timestamps[1:2],
-                        pm2_5ConcMass24HourMean.raw = c(500, 620), pm2_5ConcMass24HourMean.value = c(12, 640)),
+                        pm2_5ConcMass24HourMean.raw = c(500, 620), pm2_5ConcMass24HourMean.value = c(78, 640)),
   `TEST-B` = data.frame(datasourceId = "TEST-B", startOfPeriod = timestamps[1:2],
                         pm2_5ConcMass24HourMean.raw = c(10, 15), pm2_5ConcMass24HourMean.value = c(12, 16))
 )
@@ -47,21 +46,25 @@ for (pollutant in c("PM2_5", "NO2")) {
   output <- rmarkdown::render(template, envir = report, clean = FALSE, quiet = TRUE, run_pandoc = !knit_only,
                               output_format = rmarkdown::pdf_document(keep_tex = TRUE),
                               params = list(myData = report_data, title = pollutant,
-                                            start_date = as.Date("2026-04-01"), debugTurnOn = TRUE))
+                                            start_date = as.Date("2026-04-01"), debugTurnOn = TRUE,
+                                            timezone = "America/New_York"))
   markdown <- if (knit_only) file.path(output_dir, basename(output)) else sub("[.]pdf$", ".knit.md", output)
   lines <- readLines(markdown, warn = FALSE)
   markdown_entries <- grep("^- 2026-04-", lines, value = TRUE)
-  # PM2.5 has two daily paired entries plus 64 each in the hour/day-of-week plots.
-  # NO2 has 130 raw and 64 calibrated entries in the paired plot, plus 64 in each hourly group plot.
-  expected <- if (pollutant == "PM2_5") 130L else 322L
+  # PM2.5 has four daily paired entries plus 65 in each hourly group plot.
+  # NO2 has 130 raw and 65 calibrated paired entries, plus 65 in each hourly group plot.
+  expected <- if (pollutant == "PM2_5") 134L else 325L
   stopifnot(length(markdown_entries) == expected)
-  stopifnot(any(grepl(tail(timestamps, 1L), markdown_entries, fixed = TRUE)))
+  last_local_timestamp <- "2026-04-04T19:00:00-04:00"
+  stopifnot(any(grepl(last_local_timestamp, markdown_entries, fixed = TRUE)))
+  stopifnot(any(grepl("Readings above 60", lines, fixed = TRUE)),
+            any(grepl("Readings above 500", lines, fixed = TRUE)))
   cat(pollutant, "render:", basename(output), "| Markdown entries:", length(markdown_entries), "\n")
   if (verify_pdf_text && !knit_only) {
     pages <- pdftools::pdf_text(output)
     text <- paste(pages, collapse = "\n")
     stopifnot(grepl("Readings above 500", text, fixed = TRUE),
-              grepl(tail(timestamps, 1L), text, fixed = TRUE))
+              grepl(last_local_timestamp, text, fixed = TRUE))
     cat("PDF pages:", length(pages), "| warning and last timestamp found in PDF text\n")
   }
 }

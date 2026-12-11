@@ -3,6 +3,7 @@ params:
   title: "My title"
   myData: "`r list()`"
   debugTurnOn: TRUE
+  timezone: "Etc/GMT+5"
 title: "`r params$title`" 
 author: "Hillsborough County CAMN Network" 
 output: pdf_document
@@ -104,31 +105,28 @@ colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_
   return(ft)
 }
 
-generate_scatter_plot_data <- function(data, columnName, renameName, newLabel) {
+generate_scatter_plot_data <- function(data, columnName, renameName, newLabel, timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
   if (is.null(columnName) || !(columnName %in% names(data))) {
     warning("Invalid column name provided. Returning an empty plot.")
-    return(ggplot() + theme_void() + ggtitle(paste("No Data Available", "-\n", newLabel)))
+    return(ggplot2::ggplot() + ggplot2::theme_void() + ggplot2::ggtitle(paste("No Data Available", "-\n", newLabel)))
   }
   
   data <- data %>%
     dplyr::mutate(y_value = !!rlang::sym(columnName)) %>%
     dplyr::mutate(y_value = as.numeric(y_value)) %>%
-    dplyr::mutate(time_stamp = convert_to_time(startOfPeriod, original_format = "%Y-%m-%dT%H:%M:%SZ"))
+    dplyr::mutate(time_stamp = report_time(startOfPeriod, .env$timezone))
   
-  # Extract min and max dates
-  startDate <- as.Date(min(data$time_stamp, na.rm = TRUE)) %>% lubridate::date()
-  endDate <- as.Date(max(data$time_stamp, na.rm = TRUE)) %>% lubridate::date()
   sideValues <- get_lineplot_info(columnName)
   
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = time_stamp, y = y_value)) +
     ggplot2::geom_line(color = sideValues$Color) +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = "Date", y = renameName, title = newLabel) +
+    ggplot2::labs(x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel) +
     ggplot2::ylim(sideValues$YLimits) +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
     ggplot2::scale_x_datetime(
-      breaks = seq.POSIXt(as.POSIXct(startDate, tz = "UTC"), as.POSIXct(endDate, tz = "UTC"), by = "2 days"),
-      date_labels = "%m / %d"
+      date_breaks = "2 days", date_labels = "%m / %d", timezone = timezone
     )
   return(plot)
 }
@@ -142,7 +140,8 @@ choosenData <- params$myData$StatusCheck %>%
                 signalLevel,
                 batteryChargePercent) %>%
   dplyr::rename(`Device ID` = DeviceID, Code = ShortCode, `Last seen` = lastReadingReceivedAt,
-                Signal = signalLevel, Battery = batteryChargePercent, `Overall Status` = overallStatus)
+                Signal = signalLevel, Battery = batteryChargePercent, `Overall Status` = overallStatus) %>%
+  dplyr::mutate(`Last seen` = format_report_time(`Last seen`, params$timezone))
 
 tb <- flextable::flextable(choosenData) %>%
   FitFlextableToPage() %>%
@@ -262,7 +261,7 @@ pm25graph <- purrr::map2(
   .f = ~ generate_scatter_plot_data(
     .x, "pm2_5ConcMass1HourMean.value",
     expression("PM 2.5 (µg/m"^{3}*")"),
-    paste("PM2.5 - ", .y, sep = "")
+    paste("PM2.5 - ", .y, sep = ""), timezone = params$timezone
   )
 )
 
@@ -272,7 +271,7 @@ no2graph <- purrr::map2(
   .f = ~ generate_scatter_plot_data(
     .x, "no2Conc1HourMean.value", 
     "NO2 (ppb)",
-    paste("NO2 - ", .y, sep = "")
+    paste("NO2 - ", .y, sep = ""), timezone = params$timezone
   )
 )
 
@@ -282,7 +281,7 @@ tempGraph <- purrr::map2(
   .f = ~ generate_scatter_plot_data(
     .x, "temperatureInternal1HourMean.raw", 
     expression("Temperature ("*degree*"C)"),
-    paste("Temp. - ", .y, sep = "")
+    paste("Temp. - ", .y, sep = ""), timezone = params$timezone
   )
 )
 
@@ -292,13 +291,13 @@ humidgraph <- purrr::map2(
   .f = ~ generate_scatter_plot_data(
     .x, "relHumidInternal1HourMean.raw", 
     "Humidity (%)",
-    paste("Humid. - ", .y, sep = "")
+    paste("Humid. - ", .y, sep = ""), timezone = params$timezone
   )
 )
 
 for (i in seq_along(pm25graph)) {
-  combinedGraph <- pm25graph[[i]] + no2graph[[i]] + tempGraph[[i]] + humidgraph[[i]] +
-    patchwork::plot_layout(ncol = 4, nrow = 1)
+  combinedGraph <- patchwork::wrap_plots(pm25graph[[i]], no2graph[[i]], tempGraph[[i]], humidgraph[[i]],
+                                         ncol = 4, nrow = 1)
   print(combinedGraph)
 }
 ```
@@ -316,8 +315,8 @@ archive_data_sample <- purrr::map2(
       
       # Select 10 random rows or all rows if less than 10
       sampled_x <- x %>%
-        sample_n(size = min(5, nrow(x))) %>%
-        select(
+        dplyr::sample_n(size = min(5, nrow(x))) %>%
+        dplyr::select(
           ID = datasourceId,
           Time = startOfPeriod,
           `PM25 Raw` = `pm2_5ConcMass1HourMean.raw`,
@@ -328,7 +327,8 @@ archive_data_sample <- purrr::map2(
           `Temp Value` = `temperatureInternal1HourMean.value`,
           `Humid. Raw` = `relHumidInternal1HourMean.raw`,
           `Humid. Value` = `relHumidInternal1HourMean.value`
-        )
+        ) %>%
+        dplyr::mutate(Time = format_report_time(Time, params$timezone))
       
       return(sampled_x)
     }

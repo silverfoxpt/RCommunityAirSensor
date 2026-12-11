@@ -70,7 +70,7 @@ load_data_from_month_clarity <- function(start_date_of_month,
   }
 
   start_date <- lubridate::as_date(start_date_of_month)
-  end_date <- (start_date + months(1)) - days(1)
+  end_date <- (start_date + lubridate::period(month = 1)) - 1L
 
   clarity_folder <- file.path(
     upload_root_folder,
@@ -279,7 +279,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
   }
 
   start_date <- lubridate::as_date(start_date_of_month)
-  end_date <- (start_date + months(1)) - days(1)
+  end_date <- (start_date + lubridate::period(month = 1)) - 1L
 
   purple_air_folder <- file.path(
     upload_root_folder,
@@ -426,6 +426,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #' @param debug_turn_on Logical value passed to the report templates.
 #' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
 #'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#' @param timezone IANA timezone for report dates, grouping and timestamp labels.
+#'   Defaults to fixed UTC-05:00 (`"Etc/GMT+5"`). Use `"America/New_York"` for Eastern time with daylight saving.
 #'
 #' @return A named list containing the combined analysis data and the render output paths.
 #'
@@ -457,7 +459,9 @@ render_monthly_analysis_reports <- function(start_date_of_month,
                                            pm25_template_path = file.path("data-raw", "Analysis_TemplatePM2_5.Rmd"),
                                            no2_template_path = file.path("data-raw", "Analysis_TemplateNO2.Rmd"),
                                            debug_turn_on = TRUE,
-                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
+                                           timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
@@ -468,38 +472,37 @@ render_monthly_analysis_reports <- function(start_date_of_month,
     stop("NO2 template not found: ", no2_template_path)
   }
 
+  current_date <- lubridate::floor_date(report_date_in_timezone(start_date_of_month, timezone), "month")
   clarity_data <- load_data_from_month_clarity(
-    start_date_of_month = start_date_of_month,
+    start_date_of_month = current_date,
     upload_root_folder = upload_root_folder,
     records_folder = records_folder
   )
   purple_air_data <- load_data_from_month_purpleAir(
-    start_date_of_month = start_date_of_month,
+    start_date_of_month = current_date,
     upload_root_folder = upload_root_folder,
     records_folder = records_folder
   )
 
   combined_data <- duplicate_data(c(clarity_data, purple_air_data))
-  current_date <- lubridate::as_date(start_date_of_month)
-
   pm25_output <- rmarkdown::render(
     input = pm25_template_path,
-    params = list(
+    params = report_template_params(pm25_template_path, list(
       title = paste("PM2.5 Data Analysis for CAMN sensors - Month of ", format(current_date, "%Y-%m"), sep = ""),
       myData = combined_data,
       debugTurnOn = debug_turn_on,
       start_date = current_date
-    )
+    ), timezone)
   )
 
   no2_output <- rmarkdown::render(
     input = no2_template_path,
-    params = list(
+    params = report_template_params(no2_template_path, list(
       title = paste("NO2 Data Analysis for CAMN sensors - Month of ", format(current_date, "%Y-%m"), sep = ""),
       myData = combined_data,
       debugTurnOn = debug_turn_on,
       start_date = current_date
-    )
+    ), timezone)
   )
 
   invisible(list(

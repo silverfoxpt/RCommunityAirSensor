@@ -25,13 +25,14 @@
 #' @param timestampName Character string naming the timestamp column in \code{data}.
 #' @param valueName Character string naming the measurement column in \code{data}.
 #' @param start_time POSIXct or character timestamp (ISO 8601 format) for expected data range start.
-#' @param current_time POSIXct or character timestamp (ISO 8601 format) for expected data range end.
+#' @param current_time POSIXct or character timestamp (ISO 8601 format) for the exclusive end of the expected range.
 #' @param prolonged_seq_hours Numeric threshold (hours) for detecting prolonged constant sequences. Defaults to 12.
 #' @param trend_domination_threshold Numeric threshold (0-1) for percentage of readings in a dominant trend. Defaults to 0.95.
 #' @param pm25_threshold Numeric spike threshold for PM2.5 measurements. Defaults to 100.
 #' @param no2_threshold Numeric spike threshold for NO2 measurements. Defaults to 100.
 #' @param temperature_threshold Numeric spike threshold in degrees Celsius. Defaults to 60 (equivalent to 140 degrees Fahrenheit). Values strictly above the threshold are flagged.
 #' @param humidity_threshold Numeric spike threshold for humidity measurements. Defaults to 101.
+#' @param timezone Timezone for the returned timestamps. Defaults to UTC.
 #'
 #' @return A list with elements:
 #'   \item{error}{Character string indicating validation errors, or NA if none.}
@@ -78,8 +79,10 @@ test_sensor_malfunction_result_report_clarity <- function(
   pm25_threshold = 100,
   no2_threshold = 100,
   temperature_threshold = 60,
-  humidity_threshold = 101
+  humidity_threshold = 101,
+  timezone = "UTC"
 ) {
+  timezone <- normalize_report_timezone(timezone)
   # Check if data contains the required columns
   if (!(timestampName %in% names(data))) {
     warning(paste("Timestamp column", timestampName, "not found in data. Returning empty result."))
@@ -94,7 +97,7 @@ test_sensor_malfunction_result_report_clarity <- function(
   data <- data %>%
     dplyr::rename(`timestamp` := !!timestampName) %>%
     dplyr::rename(`value` := !!valueName) %>%
-    dplyr::mutate(timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")) %>%
+    dplyr::mutate(timestamp = report_time(timestamp, .env$timezone)) %>%
     dplyr::arrange(timestamp)
   
   # Type boolean check
@@ -129,13 +132,11 @@ test_sensor_malfunction_result_report_clarity <- function(
   
   ## --- 1.2. Detect Missing Timestamps ----
   # Ensure rounding to full hours
-  start_time <- lubridate::ceiling_date(start_time %>% as.POSIXct(format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), unit = "hour")
-  current_time <- lubridate::floor_date(current_time %>% as.POSIXct(format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") - lubridate::hours(1), 
-                             unit = "hour")
+  start_time <- lubridate::ceiling_date(report_time(start_time, "UTC"), unit = "hour")
+  current_time <- lubridate::floor_date(report_time(current_time, "UTC") - 1, unit = "hour")
   
   # Generate expected timestamps
-  expected_timestamps <- tibble::tibble(timestamp = seq(from = start_time, to = current_time, by = 3600)) %>%
-    dplyr::mutate(timestamp = as.POSIXct(timestamp, tz = "UTC"))
+  expected_timestamps <- tibble::tibble(timestamp = report_time(seq(from = start_time, to = current_time, by = 3600), timezone))
   
   # Identify missing timestamps by performing an anti-join
   missing_timestamps <- expected_timestamps %>%

@@ -285,21 +285,27 @@ GetAnnotateInfoForScatterplot <- function(type) {
 }
 
 analysis_table_cutoff <- 500
+analysis_plot_max <- 60
 
-analysis_cutoff_readings <- function(data, series_labels = NULL) {
+analysis_plot_window <- function() {
+  # Apply the display range after computing boxplots and summaries.
+  list(
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0)),
+    ggplot2::coord_cartesian(ylim = c(0, analysis_plot_max))
+  )
+}
+
+analysis_out_of_range_readings <- function(data, timezone, series_labels = NULL) {
   values <- data$y_value
   if (!is.numeric(values)) {
     values <- suppressWarnings(as.double(as.character(values)))
   }
-  above <- which(values > analysis_table_cutoff)
+  above <- which(values > analysis_plot_max)
   if (!length(above)) return(NULL)
 
   timestamps <- data$startOfPeriod[above]
-  if (inherits(timestamps, "POSIXt")) {
-    timestamps <- format(timestamps, "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC")
-  }
   data.frame(
-    timestamp = if (is.null(timestamps)) NA_character_ else as.character(timestamps),
+    timestamp = if (is.null(timestamps)) NA_character_ else format_report_time(timestamps, timezone),
     device = if (is.null(data$datasourceId)) "" else as.character(data$datasourceId[above]),
     series = if (is.null(series_labels)) "" else unname(series_labels[data$variable[above]]),
     value = values[above]
@@ -309,9 +315,14 @@ analysis_cutoff_readings <- function(data, series_labels = NULL) {
 add_analysis_cutoff_warning <- function(plot, readings, type) {
   if (is.null(readings)) return(plot)
 
-  count <- nrow(readings)
-  warning_text <- sprintf("Warning: %d %s above %s.", count,
-                          if (count == 1L) "reading" else "readings", analysis_table_cutoff)
+  warning_for_limit <- function(count, limit) {
+    sprintf("Warning: %d %s above %s.", count, if (count == 1L) "reading" else "readings", limit)
+  }
+  above_table_cutoff <- readings$value > analysis_table_cutoff
+  warning_text <- warning_for_limit(nrow(readings), analysis_plot_max)
+  if (any(above_table_cutoff)) {
+    warning_text <- c(warning_text, warning_for_limit(sum(above_table_cutoff), analysis_table_cutoff))
+  }
   caption <- paste(c(plot$labels$caption, warning_text), collapse = "\n")
   plot <- plot + ggplot2::labs(caption = caption)
 
@@ -329,9 +340,14 @@ add_analysis_cutoff_warning <- function(plot, readings, type) {
   series <- ifelse(!is.na(readings$series) & nzchar(readings$series),
                    paste0(escape_markdown(readings$series), ", "), "")
   entries <- paste0("- ", escape_markdown(timestamp), " - ", device, series, readings$value, " ", unit)
+  format_entries <- function(entries, heading) {
+    if (!length(entries)) return("")
+    paste0("\n\n**", heading, title, "**\n\n", paste(entries, collapse = "\n"), "\n\n")
+  }
   attr(plot, "analysis_cutoff_details") <- paste0(
-    "\n\n**Readings above ", analysis_table_cutoff, title, "**\n\n",
-    paste(entries, collapse = "\n"), "\n\n"
+    format_entries(entries[!above_table_cutoff],
+                   sprintf("Readings above %s (up to %s)", analysis_plot_max, analysis_table_cutoff)),
+    format_entries(entries[above_table_cutoff], paste("Readings above", analysis_table_cutoff))
   )
   plot
 }
@@ -342,7 +358,7 @@ add_analysis_cutoff_warning <- function(plot, readings, type) {
 #' `patchwork::plot_layout`. Accepts NULL placeholders in the list.
 #'
 #' @param myGraph A list of ggplot/patchwork objects, or one ggplot to print at full width.
-#' @param show_cutoff_details Print any analytical cutoff readings beneath the graphs as Markdown.
+#' @param show_cutoff_details Print readings above the analytical plot maximum beneath the graphs as Markdown.
 #' @return NULL (called for side effects - prints plots).
 #' @export
 #' @concept role:helper
@@ -461,7 +477,8 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 #' @param dataInfo Monitor metadata table.
 #' @param renameLegend1 Legend label for first variable.
 #' @param renameLegend2 Legend label for second variable.
-#' @param type Optional pollutant (`"PM25"` or `"NO2"`) for the descriptive-table cutoff warning.
+#' @param type Optional pollutant (`"PM25"` or `"NO2"`) for the warnings below the figure.
+#' @param timezone Timezone for timestamps in the warnings. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object.
 #' @export
 #' @concept role:helper
@@ -472,7 +489,8 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_double_box_plot <- function(datafiles, columnName1, columnName2, renameName, newLabel, dataInfo, renameLegend1, renameLegend2, type = NULL) {
+generate_double_box_plot <- function(datafiles, columnName1, columnName2, renameName, newLabel, dataInfo, renameLegend1, renameLegend2, type = NULL,
+                                     timezone = "Etc/GMT+5") {
   timestamp_column <- if (is.null(type)) character() else "startOfPeriod"
   dataTb <- purrr::map_dfr(
     .x = datafiles,
@@ -501,7 +519,7 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     ggplot2::geom_boxplot() +
     ggplot2::theme_classic() +
     ggplot2::labs(x = "Short Code", y = renameName, color = "Legend", title = newLabel) +
-    ggplot2::ylim(0, 60) +
+    analysis_plot_window() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 55, vjust = 0.5),
                    legend.position = c(0.8, 0.9),
                    legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
@@ -509,8 +527,9 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     ggplot2::scale_fill_discrete(labels = variable_labels, na.translate = FALSE) +
     ggplot2::scale_x_discrete(labels = label_map)
   if (!is.null(type)) {
+    timezone <- normalize_report_timezone(timezone)
     series_labels <- setNames(variable_labels, c(columnName1, columnName2))
-    plot <- add_analysis_cutoff_warning(plot, analysis_cutoff_readings(dataTb, series_labels), type)
+    plot <- add_analysis_cutoff_warning(plot, analysis_out_of_range_readings(dataTb, timezone, series_labels), type)
   }
   return(plot)
 }
@@ -601,6 +620,7 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
 #' @param type Character; one of `"PM25"` or `"NO2"` used to choose annotations.
 #' @param start_date Optional Date or coercible value indicating the month
 #'   start (defaults to `params$myData$Date` when available).
+#' @param timezone Timezone for plot dates and timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object showing daily points for the month.
 #' @export
 #' @concept role:helper
@@ -611,7 +631,9 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_scatter_plot_data <- function(data, columnName1, columnName2, renameName, newLabel, type = "PM25", start_date = NULL) {
+generate_scatter_plot_data <- function(data, columnName1, columnName2, renameName, newLabel, type = "PM25", start_date = NULL,
+                                       timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
   data <- data %>%
     dplyr::mutate(!!rlang::sym(columnName1) := as.double(!!rlang::sym(columnName1))) %>%
     dplyr::mutate(!!rlang::sym(columnName2) := as.double(!!rlang::sym(columnName2))) %>%
@@ -621,21 +643,16 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
     dplyr::mutate(y_value = as.double(y_value))
 
   variable_labels <- setNames(c("Raw Values", "Calibrated Values"), c(columnName1, columnName2))
-  cutoff_readings <- analysis_cutoff_readings(data, variable_labels)
+  cutoff_readings <- analysis_out_of_range_readings(data, timezone, variable_labels)
 
-  data <- data %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(startOfPeriod = as.POSIXct(startOfPeriod, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>%
-                    format("%Y-%m-%d", tz = "Etc/GMT+5") %>%
-                    as.Date()) %>%
-    dplyr::ungroup()
+  data <- dplyr::mutate(data, startOfPeriod = as.Date(report_time(startOfPeriod, .env$timezone), tz = .env$timezone))
 
   # Determine start and end dates: prefer explicit param, fall back to params$myData if present.
   if (is.null(start_date)) {
     if (exists("params", envir = .GlobalEnv)) {
       prm <- get("params", envir = .GlobalEnv)
       if (!is.null(prm$myData$Date)) {
-        startDate <- lubridate::as_date(prm$myData$Date)
+        startDate <- report_date_in_timezone(prm$myData$Date, timezone)
       } else {
         stop("start_date must be provided when params$myData$Date is not available")
       }
@@ -643,9 +660,9 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
       stop("start_date must be provided when params is not present in the global environment")
     }
   } else {
-    startDate <- lubridate::as_date(start_date)
+    startDate <- report_date_in_timezone(start_date, timezone)
   }
-  endDate <- (startDate + months(1)) - days(1)
+  endDate <- (startDate + lubridate::period(month = 1)) - 1L
 
   tmpDf <- data.frame(startOfPeriod = seq.Date(startDate, endDate, by = "day"))
   data <- dplyr::full_join(tmpDf, data, by = "startOfPeriod")
@@ -665,9 +682,9 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_point() +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = "Date", y = renameName, color = "Legend", title = newLabel,
+    ggplot2::labs(x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
                   caption = annotateInfo$referenceNote) +
-    ggplot2::ylim(0, 60) +
+    analysis_plot_window() +
     ggplot2::scale_color_discrete(labels = variable_labels, na.translate = FALSE) +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
                    legend.position = c(0.8, 0.82),
@@ -691,6 +708,7 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
 #' @param renameName Y-axis label string.
 #' @param newLabel Plot title string.
 #' @param type Character; one of `"PM25"` or `"NO2"` used to choose annotations.
+#' @param timezone Timezone for grouping by hour and displaying timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object showing hourly boxplots for the available data.
 #' @export
 #' @concept role:helper
@@ -701,23 +719,17 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25") {
+generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25", timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
   lev <- as.character(0:23)
   data <- data %>%
     dplyr::mutate(!!rlang::sym(columnName) := as.double(!!rlang::sym(columnName))) %>%
     dplyr::mutate(y_value = !!rlang::sym(columnName))
-  cutoff_readings <- analysis_cutoff_readings(data)
+  cutoff_readings <- analysis_out_of_range_readings(data, timezone)
 
-  # Convert the original data's startOfPeriod column to POSIXct with the same timezone
   data <- data %>%
-    dplyr::mutate(startOfPeriod = as.POSIXct(startOfPeriod, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>%
-                    lubridate::with_tz(tzone = "Etc/GMT+5"))
-
-  # Group data by hours in day
-  data <- data %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(hourTime = factor(lubridate::hour(startOfPeriod), levels = 0:23, labels = lev)) %>%
-    dplyr::ungroup()
+    dplyr::mutate(startOfPeriod = report_time(startOfPeriod, .env$timezone),
+                  hourTime = factor(lubridate::hour(startOfPeriod), levels = 0:23, labels = lev))
 
   annotateInfo <- GetAnnotateInfoForScatterplot(type)
 
@@ -730,9 +742,9 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = "Time of Day (UTC-05:00)", y = renameName, color = "Legend", title = newLabel,
+    ggplot2::labs(x = paste0("Time of Day (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
                   caption = annotateInfo$referenceNote) +
-    ggplot2::ylim(0, 60) +
+    analysis_plot_window() +
     ggplot2::theme_classic() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
     ggplot2::scale_x_discrete(limits = lev, drop = FALSE, labels = lev)
@@ -754,6 +766,7 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
 #' @param newLabel Plot title string.
 #' @param type Character; one of `"PM25"` or `"NO2"` used to choose annotations.
 #' @param start_date Optional Date or coercible value indicating the month start.
+#' @param timezone Timezone for grouping by weekday and displaying timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object showing day-of-week boxplots for the month.
 #' @export
 #' @concept role:helper
@@ -764,40 +777,35 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25", start_date = NULL) {
+generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25", start_date = NULL,
+                                        timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
   lev = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
   data <- data %>%
     dplyr::mutate(!!rlang::sym(columnName) := as.double(!!rlang::sym(columnName))) %>%
     dplyr::mutate(y_value = !!rlang::sym(columnName))
-  cutoff_readings <- analysis_cutoff_readings(data)
+  cutoff_readings <- analysis_out_of_range_readings(data, timezone)
 
-  data <- data %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(startOfPeriod = as.POSIXct(startOfPeriod, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>%
-                    format("%Y-%m-%d", tz = "Etc/GMT+5") %>%
-                    as.Date()) %>%
-    dplyr::ungroup()
+  data <- dplyr::mutate(data, startOfPeriod = as.Date(report_time(startOfPeriod, .env$timezone), tz = .env$timezone))
 
   # Define the full date range for the month
   if (is.null(start_date)) {
     if (exists("params", envir = .GlobalEnv)) {
       prm <- get("params", envir = .GlobalEnv)
       if (!is.null(prm$myData$Date)) {
-        startDate <- lubridate::as_date(prm$myData$Date)
+        startDate <- report_date_in_timezone(prm$myData$Date, timezone)
       } else stop("start_date required when params$myData$Date is not available")
     } else stop("start_date required when params is not present in the global environment")
   } else {
-    startDate <- lubridate::as_date(start_date)
+    startDate <- report_date_in_timezone(start_date, timezone)
   }
-  endDate <- (startDate + months(1)) - days(1)
+  endDate <- (startDate + lubridate::period(month = 1)) - 1L
   tmpDf <- data.frame(startOfPeriod = seq.Date(startDate, endDate, by = "day"))
   data <- dplyr::full_join(tmpDf, data, by = "startOfPeriod")
 
   # Group data by days in week
-  data <- data %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(dayTime = factor(lubridate::wday(startOfPeriod, abbr = T, label = T), levels = lev)) %>%
-    dplyr::ungroup()
+  data <- dplyr::mutate(data, dayTime = factor(lubridate::wday(startOfPeriod, week_start = 1),
+                                              levels = seq_along(lev), labels = lev))
 
   annotateInfo <- GetAnnotateInfoForScatterplot(type)
 
@@ -810,9 +818,9 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = "Day of Week", y = renameName, color = "Legend", title = newLabel,
+    ggplot2::labs(x = paste0("Day of Week (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
                   caption = annotateInfo$referenceNote) +
-    ggplot2::ylim(0, 60) +
+    analysis_plot_window() +
     ggplot2::theme_classic() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
     ggplot2::scale_x_discrete(labels = lev)
@@ -837,6 +845,7 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
 #' @param newLabel Plot title string.
 #' @param type Character; one of `"PM25"` or `"NO2"` used to choose annotations.
 #' @param start_date Optional Date or coercible value indicating the month start.
+#' @param timezone Timezone for plot dates and timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object or `NULL` if there are not enough distinct datasources.
 #' @export
 #' @concept role:helper
@@ -847,7 +856,9 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, columnName, renameName, newLabel, type = "PM25", start_date = NULL) {
+generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, columnName, renameName, newLabel, type = "PM25", start_date = NULL,
+                                               timezone = "Etc/GMT+5") {
+    timezone <- normalize_report_timezone(timezone)
     sitesInfo <- infoData %>%
       dplyr::filter(ShortCode == shortToFilter) %>%
       dplyr::pull(DeviceID)
@@ -859,7 +870,7 @@ generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, c
     if (unique(sitesData %>% dplyr::pull(datasourceId)) %>% length() <= 1) {
       return(NULL);
     }
-    cutoff_readings <- analysis_cutoff_readings(sitesData)
+    cutoff_readings <- analysis_out_of_range_readings(sitesData, timezone)
 
     sitesData <- sitesData %>%
       dplyr::mutate(Label = dplyr::if_else(grepl("^R", sourceId),
@@ -869,24 +880,19 @@ generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, c
       )
 
     # Define the full date range for the month and normalize dates
-    sitesData <- sitesData %>%
-      dplyr::rowwise() %>%
-      dplyr::mutate(startOfPeriod = as.POSIXct(startOfPeriod, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>%
-                      format("%Y-%m-%d", tz = "Etc/GMT+5") %>%
-                      as.Date()) %>%
-      dplyr::ungroup()
+    sitesData <- dplyr::mutate(sitesData, startOfPeriod = as.Date(report_time(startOfPeriod, .env$timezone), tz = .env$timezone))
 
     if (is.null(start_date)) {
       if (exists("params", envir = .GlobalEnv)) {
         prm <- get("params", envir = .GlobalEnv)
         if (!is.null(prm$myData$Date)) {
-          startDate <- lubridate::as_date(prm$myData$Date)
+          startDate <- report_date_in_timezone(prm$myData$Date, timezone)
         } else stop("start_date required when params$myData$Date is not available")
       } else stop("start_date required when params is not present in the global environment")
     } else {
-      startDate <- lubridate::as_date(start_date)
+      startDate <- report_date_in_timezone(start_date, timezone)
     }
-    endDate <- (startDate + months(1)) - days(1)
+    endDate <- (startDate + lubridate::period(month = 1)) - 1L
     tmpDf <- data.frame(startOfPeriod = seq.Date(startDate, endDate, by = "day"))
     sitesData <- dplyr::full_join(tmpDf, sitesData, by = "startOfPeriod")
 
@@ -900,9 +906,9 @@ generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, c
       ggplot2::annotate("text", x = min(sitesData$startOfPeriod, na.rm = TRUE), y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
                         vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
       ggplot2::geom_point() +
-      ggplot2::labs(x = "Date", y = renameName, color = "Legend", title = newLabel,
+      ggplot2::labs(x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
                     caption = annotateInfo$referenceNote) +
-      ggplot2::ylim(0, 60) +
+      analysis_plot_window() +
       ggplot2::theme_classic() +
       ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
                      legend.position = c(0.8, 0.85),

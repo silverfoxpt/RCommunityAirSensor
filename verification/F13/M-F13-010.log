@@ -1,0 +1,64 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-timezone-2b4338fe542b43268c4119b800f88d1c 
+Filter: ^Report_Timezone$ 
+Report_Timezone: WW......WW..WW..WW.............................12.3..
+
+== Warnings ====================================================================
+1. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:5:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+2. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:6:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+3. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:15:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:17:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+6. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+7. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+8. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Report_Timezone.R:200:5'): TC-F13-016: both instant entry p
+requested$bounds (`actual`) not identical to c("2026-03-01T05:00:00Z", "2026-04-01T04:00:00Z") (`expected`).
+
+`actual`:   "2026-03-01T00:00:00Z" "2026-04-01T00:00:00Z"
+`expected`: "2026-03-01T05:00:00Z" "2026-04-01T04:00:00Z"
+PurpleAir
+
+-- 2. Failure ('test-Report_Timezone.R:201:5'): TC-F13-016: both instant entry p
+requested$archive_month (`actual`) not identical to "2026-03-01" (`expected`).
+
+`actual`:   "2026-02-28"
+`expected`: "2026-03-01"
+PurpleAir
+
+-- 3. Failure ('test-Report_Timezone.R:204:5'): TC-F13-016: both instant entry p
+graphs[["PM2.5 Graph"]] does not match "Timestamps missing: 99.73%".
+Actual value: "Timestamps missing: 100.00%"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Report_Timezone.R:204:5
+ 2.   \-testthat:::expect_match_(...)
+
+== DONE ========================================================================
+Frustration is a natural part of programming :)
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

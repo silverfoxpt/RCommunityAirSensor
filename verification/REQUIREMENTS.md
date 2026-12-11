@@ -114,3 +114,11 @@ TC-F12-001 through TC-F12-005 verified the plot and template behavior. A rendere
 ## REQ-F13-001 Disclose readings above the descriptive-table cutoff
 
 The user approved retaining the inclusive table maximum of 500 and requested a warning below any affected graph with the value and time of every reading above 500. This applies to the PM2.5 and NO2 analytical reports. Use the supplied observation timestamps, which preserve their time even on plots grouped by date, hour of day, or day of week. Include device and series where applicable to distinguish measurements. The other analytical reporting policies in F-13 remain open. [Discussion](F13/DISCUSSION.md).
+
+## REQ-F13-002 Limit the plot display to 60 and preserve the plotted statistics
+
+The user approved keeping the upper plot limit at 60 and including positive readings above it in the boxplot medians. The analytical plots calculate their statistics from the available measurements before applying the display range. Flag readings strictly above 60 underneath the corresponding figures with their value and original timestamp. Readings above 500 appear in the existing 500 warning list. [Discussion](F13/DISCUSSION.md#plot-limits).
+
+## REQ-F13-003 Choose a report timezone and convert before grouping
+
+The user approved fixed UTC-05:00 as the default for the analysis and both instant report entry points. An explicit `timezone` selects an IANA timezone. The report converts timestamps to that clock before assigning days, weekdays, or hours. Instant report queries use the local previous month through the exclusive start of the next month, expressed in UTC for the providers. The displayed axes, last-seen times, archived samples and plot warning entries use the selected timezone. The archived input files use the original UTC download calendar. [Clarity report request](https://api-docs.clarity.io/v2/measurements/report-request.html) and [PurpleAir history requests](https://community.purpleair.com/t/loop-api-calls-for-historical-data/4623).

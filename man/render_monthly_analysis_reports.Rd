@@ -10,7 +10,8 @@ render_monthly_analysis_reports(
   pm25_template_path = file.path("data-raw", "Analysis_TemplatePM2_5.Rmd"),
   no2_template_path = file.path("data-raw", "Analysis_TemplateNO2.Rmd"),
   debug_turn_on = TRUE,
-  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -27,6 +28,9 @@ Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 
 \item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
 \code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
+
+\item{timezone}{IANA timezone for report dates, grouping and timestamp labels.
+Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} for Eastern time with daylight saving.}
 }
 \value{
 A named list containing the combined analysis data and the render output paths.

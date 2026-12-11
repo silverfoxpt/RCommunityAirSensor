@@ -20,7 +20,7 @@ F-11 follow-up recovered the inclusive trend cutoff in the draft and reproduced 
 
 F-12 follow-up corrected and verified the PM2.5 24-hour reference annotation and caption across the affected plot types. The two NO2 template labels now identify their hourly inputs accurately. [F12/RESOLUTION.md](F12/RESOLUTION.md).
 
-F-13 follow-up retains the approved table cutoff and reports readings above 500 beneath the affected PM2.5 and NO2 plots. The plot-range, timezone and reference-series questions remain open. [F13/RESOLUTION.md](F13/RESOLUTION.md).
+F-13 follow-up retains the table cutoff at 500, calculates plot statistics before applying the 0–60 display range, and lists readings above 60 beneath the affected PM2.5 and NO2 plots. The analysis and both instant reports accept `timezone` with fixed UTC−05 as the default. Reference-series enforcement remains open. [F13/RESOLUTION.md](F13/RESOLUTION.md).
 
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |

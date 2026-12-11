@@ -35,6 +35,8 @@
 #' @param online_threshold_seconds Numeric threshold in seconds for marking a device as online. Defaults to 600.
 #' @param rate_delay_seconds Numeric delay in seconds used for the API rate limiter. Defaults to 2.
 #' @param request_pause_seconds Numeric pause in seconds inserted after the status request. Defaults to 2.
+#' @param timezone IANA timezone for the reporting month, plots and displayed timestamps.
+#'   Defaults to fixed UTC-05:00 (`"Etc/GMT+5"`). Use `"America/New_York"` for Eastern time with daylight saving.
 #'
 #' @return NULL. The function is called for its side effects.
 #'
@@ -72,8 +74,10 @@ generate_purple_air_instant_report <- function(
   debug_turn_on = TRUE,
   online_threshold_seconds = 600,
   rate_delay_seconds = 2,
-  request_pause_seconds = 2
+  request_pause_seconds = 2,
+  timezone = "Etc/GMT+5"
 ) {
+  timezone <- normalize_report_timezone(timezone)
   if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER.")
   }
@@ -96,23 +100,19 @@ generate_purple_air_instant_report <- function(
     stop("CAMNMonitorTracking.xlsx is missing or has an invalid structure under records_root_folder.")
   }
 
-  report_date <- lubridate::as_date(current_date)
-  current_time_utc <- current_date
-  current_time_unix <- as.numeric(current_time_utc)
-  last_month <- current_time_utc - months(1)
-
-  start_time_UNIX <- lubridate::floor_date(last_month, unit = "month") %>%
-    as.numeric()
-  end_time_UNIX <- (lubridate::ceiling_date(last_month, unit = "month") - lubridate::seconds(1)) %>%
-    as.numeric()
-
-  calc_time <- previous_month_bounds(report_date, iso8601 = FALSE, date_only = TRUE)
-  start_of_last_month <- calc_time$start
-  end_of_last_month <- calc_time$end
-
-  calc_time_pa <- previous_month_bounds(report_date, nextMonth = TRUE)
-  start_timestamp <- calc_time_pa$start
-  end_timestamp <- calc_time_pa$end
+  report_date <- report_date_in_timezone(current_date, timezone)
+  reference_time <- if (inherits(current_date, "Date")) {
+    as.POSIXct(as.character(current_date), tz = timezone)
+  } else {
+    current_date
+  }
+  current_time_unix <- as.numeric(as.POSIXct(reference_time))
+  month_window <- previous_month_bounds(report_date, tz = timezone, iso8601 = FALSE, nextMonth = TRUE)
+  start_of_last_month <- format(month_window$start, "%Y-%m-%d", tz = timezone)
+  start_timestamp <- format_timestamp(month_window$start)
+  end_timestamp <- format_timestamp(month_window$end)
+  start_time_UNIX <- as.numeric(month_window$start)
+  end_time_UNIX <- as.numeric(month_window$end) - 1
 
   sites_info <- read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = records_root_folder)
   sensor_ids <- sites_info[["DeviceID"]]
@@ -188,7 +188,7 @@ generate_purple_air_instant_report <- function(
     if (length(issues) > 0) stringr::str_c(issues, collapse = "\n") else "No problem"
   }
 
-  month_hours <- get_last_month_hours(date_str = report_date)
+  month_hours <- get_last_month_hours(date_str = report_date, tz = timezone)
   graph_test <- tibble::tibble(
     sensor_index = sensor_ids,
     `PM2.5 Graph` = NA_character_,
@@ -205,9 +205,9 @@ generate_purple_air_instant_report <- function(
       y <- as.character(y)
 
       results <- list(
-        "PM2.5 Graph" = test_sensor_malfunction_result_report_purpleAir(x, "time_stamp", "pm2.5_atm", start_time_UNIX, end_time_UNIX),
-        "Temperature Graph" = test_sensor_malfunction_result_report_purpleAir(x, "time_stamp", "temperature", start_time_UNIX, end_time_UNIX),
-        "Humidity Graph" = test_sensor_malfunction_result_report_purpleAir(x, "time_stamp", "humidity", start_time_UNIX, end_time_UNIX)
+        "PM2.5 Graph" = test_sensor_malfunction_result_report_purpleAir(x, "time_stamp", "pm2.5_atm", start_time_UNIX, end_time_UNIX, timezone = timezone),
+        "Temperature Graph" = test_sensor_malfunction_result_report_purpleAir(x, "time_stamp", "temperature", start_time_UNIX, end_time_UNIX, timezone = timezone),
+        "Humidity Graph" = test_sensor_malfunction_result_report_purpleAir(x, "time_stamp", "humidity", start_time_UNIX, end_time_UNIX, timezone = timezone)
       )
 
       if (!y %in% acc$sensor_index) {
@@ -220,7 +220,7 @@ generate_purple_air_instant_report <- function(
           names(results),
           ~ ifelse(
             sensor_index == y,
-            summarize_issues(results[[cur_column()]], month_hours),
+            summarize_issues(results[[dplyr::cur_column()]], month_hours),
             .x
           )
         )
@@ -267,6 +267,7 @@ generate_purple_air_instant_report <- function(
       })
     )
 
+  # The CSV downloads use UTC calendar-month intervals for archive checks.
   count_this_month <- get_last_month_hours(date_str = report_date)
   data_to_check_completeness <- archived$Hourly
   complete_test <- tibble::tibble(sensor_index = sensor_ids) %>%
@@ -305,11 +306,11 @@ generate_purple_air_instant_report <- function(
 
   rmarkdown::render(
     template_path,
-    params = list(
+    params = report_template_params(template_path, list(
       title = report_title,
       myData = processed_report,
       debugTurnOn = debug_turn_on
-    ),
+    ), timezone),
     output_file = output_file
   )
 

@@ -189,3 +189,29 @@ Use known values of 10, 500, 500.01, and 610 with distinct timestamps. The first
 | TC-F13-004 | Both template chunks place the paired boxplot warning list below the figure |
 | TC-F13-005 | Both plots in a two-column row are represented when a NULL placeholder is skipped |
 | TC-F13-006 | When every reading exceeds 500, the summary can be printed with count zero and blank statistics |
+
+## F-13 Analytical plot range
+
+Use 10, 20, 60, and 90 in a single boxplot group. The median is `(20 + 60) / 2 = 40` and the mean is `180 / 4 = 45`, with a display window of 0–60. The plotted group still includes 90 in its statistics. The warning list includes 90 and its supplied timestamp. A value of 60 alone must leave the 60 warning absent. Exercise the actual report chunks for both pollutants, and check the previous threshold at exactly 500 alongside values strictly above it.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F13-003 | Exactly 500 is listed in the plot warning and omitted from the higher-threshold warning |
+| TC-F13-004 | Both templates print the two warning thresholds and their readings below the exported figure |
+| TC-F13-007 | Hour-of-day boxes and mean lines include above-range readings, with a display maximum of 60 and a strict warning boundary |
+| TC-F13-008 | Day-of-week boxes and mean lines preserve the observations above the display maximum |
+| TC-F13-009 | Both paired boxes use their full input and each above-range reading appears once in the notes |
+
+## F-13 Configurable report timezone
+
+On July 13 at 04:30 UTC, fixed UTC-05 yields Sunday at 23:30 and Eastern daylight time yields Monday at 00:30. In January both offsets are UTC-05. For a March report in local Eastern time, the provider window is March 1 at 05:00 UTC through April 1 at 04:00 UTC, an exclusive end and 743 hourly samples. A separate fall-back case distinguishes the two occurrences of 01:00 by offset. Tests use known input instants and synthetic provider payloads.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F13-010 | Default and selected hour and weekday groups use the converted clock, including the out-of-range timestamp |
+| TC-F13-011 | Daily device and site-comparison plots use the selected calendar date |
+| TC-F13-012 | QA distinguishes repeated wall times and counts hourly samples in months with offset changes |
+| TC-F13-013 | Analysis forwards the selected timezone to both templates and selects the archive month by the report clock |
+| TC-F13-014 | Both instant templates plot the original instants in the chosen timezone and label the datetime axis accordingly |
+| TC-F13-015 | UTC strings, explicit offsets, epochs and missing values preserve the intended timestamps |
+| TC-F13-016 | Both instant entry points use the local month at the provider boundary and knit actual report templates with the selected timezone |

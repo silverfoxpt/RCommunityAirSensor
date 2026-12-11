@@ -10,7 +10,8 @@ generate_weekly_boxplot_data(
   renameName,
   newLabel,
   type = "PM25",
-  start_date = NULL
+  start_date = NULL,
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
@@ -26,6 +27,8 @@ variable column named by \code{columnName}.}
 \item{type}{Character; one of \code{"PM25"} or \code{"NO2"} used to choose annotations.}
 
 \item{start_date}{Optional Date or coercible value indicating the month start.}
+
+\item{timezone}{Timezone for grouping by weekday and displaying timestamps. Defaults to fixed UTC-05:00.}
 }
 \value{
 A \code{ggplot} object showing day-of-week boxplots for the month.

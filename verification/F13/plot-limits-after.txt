@@ -1,0 +1,23 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Warning message:
+Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+Ignoring unknown labels:
+* colour : "Legend"
+Readings in one hour-of-day group: 10, 20, 30, 90
+Median calculated by the boxplot: 25
+Mean calculated by the blue line: 37.5
+Median of all four readings: 25
+Mean of all four readings: 37.5
+Displayed y range: 0 to 60
+
+
+**Readings above 60 (up to 500) in Hourly example**
+
+- 2026-04-05T07:00:00Z - 90 $\mu\mathrm{g}/\mathrm{m}^3$
+
+Rscript exit code: 0
