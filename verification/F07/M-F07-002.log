@@ -1,0 +1,41 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364 
+Filter: ^Clarity_HistoricalReport$ 
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+....[1] "Fetched report"
+.[1] "Fetched report"
+.1.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+..[1] "Fetched report"
+...
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_HistoricalReport.R:80:3'): TC-F07-004: an in-progre
+`poll("REPORT-A", "dummy-key")` did not throw the expected error.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1

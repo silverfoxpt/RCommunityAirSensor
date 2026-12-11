@@ -70,3 +70,11 @@ TC-F05-001 through TC-F05-004 exercise the default Celsius boundary, explicit Ce
 On 2026-12-11 the user approved treating `relHumidInternal1HourMean.raw` as humidity in the Clarity helper. The helper's documented humidity default and the project draft specify 101% relative humidity. A reading qualifies as a spike only when it exceeds the applicable cutoff. An explicit `humidity_threshold` supplies that cutoff for the Clarity field under the existing helper contract. [Decision and source evidence](F06/DISCUSSION.md).
 
 The default and override were verified through TC-F06-001 and TC-F06-002. TC-F06-003 checks the existing thresholds for conventional humidity names and unclassified fields. [F06/RESOLUTION.md](F06/RESOLUTION.md).
+
+## REQ-F07-001 Clarity historical report diagnostics
+
+The user approved continued use of the first URL on 2026-12-11, with a console note pointing to Clarity's polling guide if the one-file behavior changes. A report containing additional URLs must warn and still download the first file. Both historical retrieval entry points use this policy.
+
+A failed report, exhausted polling, or unavailable file must raise an actionable error at retrieval. Include the report ID when available and the provider's reason when supplied. A failed monthly run must remain eligible for retry. [Discussion and provider evidence](F07/DISCUSSION.md).
+
+TC-F07-001 through TC-F07-007 verified this policy with synthetic report responses, controlled file fetches, and the monthly completion log. [F07/RESOLUTION.md](F07/RESOLUTION.md).

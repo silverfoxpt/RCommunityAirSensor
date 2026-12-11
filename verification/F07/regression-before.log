@@ -1,0 +1,126 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364
+Filter: ^Clarity_HistoricalReport$
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+1..[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+23.[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+45..[1] "Fetched report"
+[1] "Got report"
+W6[1] "Fetched report"
+[1] "Got report"
+78.[1] "Fetched report"
+[1] "Got report"
+9[1] "Fetched report"
+a[1] "Fetched report"
+[1] "Got report"
+Wb
+
+== Warnings ====================================================================
+1. TC-F07-003: failure surfaces the provider reason for both retrieval paths ('test-Clarity_HistoricalReport.R:68:5') - Report generation failed. Check API key and parameters.
+
+2. TC-F07-007: a failed monthly run preserves its completion log and can retry ('test-Clarity_HistoricalReport.R:129:5') - Report generation failed. Check API key and parameters.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_HistoricalReport.R:38:3'): TC-F07-001: one URL prin
+`result <- f07_org_data(fetch_csv_func = fetch)` did not throw the expected message.
+Backtrace:
+    x
+ 1. +-testthat::expect_no_warning(...) at test-Clarity_HistoricalReport.R:38:3
+ 2. | \-testthat:::expect_no_(...)
+ 3. |   \-testthat:::quasi_capture(enquo(object), NULL, capture)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-rlang::try_fetch(...)
+ 6. |     |   \-base::withCallingHandlers(...)
+ 7. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 8. \-testthat::expect_message(...)
+
+-- 2. Failure ('test-Clarity_HistoricalReport.R:58:5'): TC-F07-002: extra URLs w
+`result <- get_data()` did not throw the expected message.
+Backtrace:
+    x
+ 1. +-testthat::expect_warning(...) at test-Clarity_HistoricalReport.R:58:5
+ 2. | \-testthat:::expect_condition_matching(...)
+ 3. |   \-testthat:::quasi_capture(...)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-base::withCallingHandlers(...)
+ 6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 7. \-testthat::expect_message(result <- get_data(), "Refer to the Clarity polling guide")
+
+-- 3. Failure ('test-Clarity_HistoricalReport.R:58:5'): TC-F07-002: extra URLs w
+`expect_message(result <- get_data(), "Refer to the Clarity polling guide")` did not throw the expected warning.
+
+-- 4. Failure ('test-Clarity_HistoricalReport.R:58:5'): TC-F07-002: extra URLs w
+`result <- get_data()` did not throw the expected message.
+Backtrace:
+    x
+ 1. +-testthat::expect_warning(...) at test-Clarity_HistoricalReport.R:58:5
+ 2. | \-testthat:::expect_condition_matching(...)
+ 3. |   \-testthat:::quasi_capture(...)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-base::withCallingHandlers(...)
+ 6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 7. \-testthat::expect_message(result <- get_data(), "Refer to the Clarity polling guide")
+
+-- 5. Failure ('test-Clarity_HistoricalReport.R:58:5'): TC-F07-002: extra URLs w
+`expect_message(result <- get_data(), "Refer to the Clarity polling guide")` did not throw the expected warning.
+
+-- 6. Failure ('test-Clarity_HistoricalReport.R:68:5'): TC-F07-003: failure surf
+`get_data()` did not throw the expected error.
+
+-- 7. Failure ('test-Clarity_HistoricalReport.R:68:5'): TC-F07-003: failure surf
+`get_data()` did not throw the expected error.
+
+-- 8. Failure ('test-Clarity_HistoricalReport.R:80:3'): TC-F07-004: an in-progre
+`poll("REPORT-A", "dummy-key")` did not throw the expected error.
+
+-- 9. Error ('test-Clarity_HistoricalReport.R:87:12'): TC-F07-005: missing or un
+Error: File expired
+Backtrace:
+    x
+ 1. +-testthat::expect_error(...) at test-Clarity_HistoricalReport.R:88:3
+ 2. | \-testthat:::expect_condition_matching(...)
+ 3. |   \-testthat:::quasi_capture(...)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-base::withCallingHandlers(...)
+ 6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 7. \-CoAirSensor (local) f07_org_data(fetch_csv_func = fetch)
+ 8.   \-CoAirSensor::clarity_get_organization_data(...) at test-Clarity_HistoricalReport.R:17:3
+ 9.     \-CoAirSensor (local) fetch_csv_func(getReport$urls[[1]], getReport$reportId) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:422:5
+
+-- 10. Error ('test-Clarity_HistoricalReport.R:97:3'): TC-F07-006: malformed and
+Error in `if (resp_body[["reportStatus"]] != "in-progress") {
+    return(resp_body)
+}`: argument is of length zero
+Backtrace:
+    x
+ 1. +-testthat::expect_error(f07_org_data(), "REPORT-A returned an invalid status") at test-Clarity_HistoricalReport.R:97:3
+ 2. | \-testthat:::expect_condition_matching(...)
+ 3. |   \-testthat:::quasi_capture(...)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-base::withCallingHandlers(...)
+ 6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 7. \-CoAirSensor (local) f07_org_data()
+ 8.   \-CoAirSensor::clarity_get_organization_data(...) at test-Clarity_HistoricalReport.R:17:3
+ 9.     \-CoAirSensor::clarity_poll_report_status(...) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:418:3
+  ... and 1 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

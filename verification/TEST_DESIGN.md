@@ -104,3 +104,19 @@ REQ-F06-001 applies the documented 101% default and strict comparison to the rep
 | TC-F06-003 | From 100, 100.5, 101 and 101.1, existing `Humidity` naming flags 101.1, and an unclassified column flags 100.5, 101 and 101.1 | Regression in existing recognition or generic fallback |
 
 The default and override cases failed on the original source with the expected additional spikes. All three cases and four assertions passed with the correction. [F06/RESOLUTION.md](F06/RESOLUTION.md).
+
+## F-07 Clarity historical report diagnostics
+
+REQ-F07-001 takes the URL policy and console requirements from the user's decision. Mock the network and pause boundaries and use a distinct timestamp in each file to verify which content is returned. Use a temporary completion log to verify retry eligibility.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F07-001 | One URL prints the provider guide note and returns the first file without warning |
+| TC-F07-002 | Two URLs produce the note and one warning, and both retrieval entry points read only the first file |
+| TC-F07-003 | Provider-declared failure raises an error with report ID and provider reason in both entry points |
+| TC-F07-004 | Fifty pending responses exhaust the polling budget and raise an explicit timeout |
+| TC-F07-005 | A successful job without a download URL, or a file fetch that fails, produces a report-specific error |
+| TC-F07-006 | Invalid status, failed poll request and missing report ID are identified at retrieval |
+| TC-F07-007 | A failed monthly request raises the provider error and preserves the completion log so the next invocation can try again |
+
+The targeted suite passed seven cases and 26 assertions with the correction. It uses local mocks at the HTTP and sleep boundaries, with the retrieval helpers, poller and monthly workflow executed as production code. [F07/RESOLUTION.md](F07/RESOLUTION.md).

@@ -156,3 +156,9 @@ The user requested stopping for the day and saving context for a new session. Co
 On 2026-12-11 (America/New_York), a synthetic example reproduced the threshold mismatch in the helper and extracted report summary. The user approved recognizing the actual Clarity humidity field. On baseline `1415381`, the full suite passed in a temporary copy of 241 tracked package and template paths. New tests against that copy reproduced two assertion failures for the default and explicit humidity thresholds.
 
 After updating the field match, the three humidity regression cases passed with four assertions, and the sample report summary changed from four outliers to two. Both isolated mutations produced the expected failures. The full suite passed after restoring the helper. The tested helper and test file match workspace SHA-256 hashes. The runs used R 4.4.2 and recorded the existing locale and dependency-version warnings. [Commands and evidence](F06/RESOLUTION.md).
+
+## F-07 Clarity historical report diagnostics
+
+On 2026-12-11 (America/New_York), the original historical retrieval behavior was reproduced with mocked responses. The user preserved the first-file policy and authorized the polling-guide note, warning for additional URLs, and clear retrieval errors. The existing suite passed at `cf59390` in a temporary copy of 242 tracked files. The new regressions reproduced missing diagnostics on the original source.
+
+The corrected helper passed seven cases and 26 assertions. The third mutation produced the intended diagnostic mismatch as a test error. The initial mutation driver only counted failure headings, so it was updated to count both error and failure headings for the target test file. All three mutations were detected on rerun, and the full suite passed after byte restoration. Roxygen regenerated the three changed help pages, which passed `tools::checkRd`. The five verified file hashes match the workspace. [Commands and evidence](F07/RESOLUTION.md).

@@ -27,11 +27,16 @@ clarity_get_single_device_data(
 \item{endT}{Character string with ISO end timestamp}
 }
 \value{
-Data frame with sensor measurements or "EmptyData" string if failed
+Data frame with sensor measurements. Report or download failures raise an error.
 }
 \description{
 Retrieves air quality data for a specific Clarity device by creating a report
 request and polling until completion, then downloading the CSV data.
+}
+\details{
+The first URL is downloaded. The console points to the
+\href{https://api-docs.clarity.io/v2/measurements/report-request-poll.html}{Clarity polling guide}
+and warns if the report contains additional URLs.
 }
 \examples{
 \dontrun{

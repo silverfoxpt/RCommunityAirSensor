@@ -163,7 +163,10 @@ clarity_post_single_device_report <- function(deviceID, organization, clarityKey
 #' @param startT Character string with ISO start timestamp
 #' @param endT Character string with ISO end timestamp
 #'
-#' @return Data frame with sensor measurements or "EmptyData" string if failed
+#' @return Data frame with sensor measurements. Report or download failures raise an error.
+#' @details The first URL is downloaded. The console points to the
+#'   [Clarity polling guide](https://api-docs.clarity.io/v2/measurements/report-request-poll.html)
+#'   and warns if the report contains additional URLs.
 #'
 #' @examples
 #' \dontrun{
@@ -184,16 +187,10 @@ clarity_get_single_device_data <- function(deviceID, orgID, clarityKey, averageT
                                              startT, endT)
   print("Fetched report")
 
-  getReport <- clarity_poll_report_status(fetchReport$reportId, clarityKey)
-  print("Got report")
-
-  if (getReport$reportStatus == "succeeded") {
-    mainData <- clarity_fetch_csv_from_url(getReport$urls[[1]])
-    print("Got CSV file")
-    return(mainData)
-  } else { #do something here?
-    return("EmptyData")
-  }
+  clarity_download_report_csv(
+    fetchReport$reportId, clarityKey,
+    function(url, reportId) clarity_fetch_csv_from_url(url)
+  )
 }
 
 # Data processing functions ----
@@ -238,29 +235,80 @@ clarity_fetch_csv_from_url_through_httr2 <- function(clarityURL, clarityReportId
 #' Poll Clarity API for report completion
 #'
 #' Polls the Clarity API report endpoint until the report is ready or timeout.
-#' Waits up to 500 seconds (50 iterations × 10 seconds) for completion.
+#' Checks at most 50 times, with 10 seconds between checks.
 #'
 #' @param reportId Character string of the report ID to check
 #' @param clarityKey Character string containing the Clarity API key
 #'
-#' @return List containing the report status and download URLs when ready
+#' @return List containing the status and download URLs of a successful report.
+#'   Failed reports, invalid responses and poll exhaustion raise an error.
 #'
 #' @keywords internal
 clarity_poll_report_status <- function(reportId, clarityKey) {
-  for (c in 1:50) {
+  max_attempts <- 50L
+  for (attempt in seq_len(max_attempts)) {
     req <- glue::glue("https://clarity-data-api.clarity.io/v2/report-requests/{reportId}") %>%
       httr2::request() %>%
       httr2::req_headers("x-api-key" = clarityKey) %>%
       httr2::req_method("GET")
 
-    response <- httr2::req_perform(req)
-    resp_body <- httr2::resp_body_json(response)  #get response's body
-
-    if (resp_body[['reportStatus']] != "in-progress") {
+    resp_body <- tryCatch(
+      httr2::resp_body_json(httr2::req_perform(req)),
+      error = function(err) {
+        stop("Could not check Clarity report ", reportId, ". ", conditionMessage(err), call. = FALSE)
+      }
+    )
+    status <- if (is.list(resp_body)) resp_body[["reportStatus"]]
+    if (identical(status, "succeeded")) {
       return(resp_body)
     }
-    Sys.sleep(10)
+    if (identical(status, "failed")) {
+      detail <- resp_body[["message"]]
+      if (!is.character(detail) || !isTRUE(nzchar(detail, keepNA = TRUE))) {
+        detail <- "Clarity did not provide a reason."
+      }
+      stop("Clarity report ", reportId, " failed. ", detail, call. = FALSE)
+    }
+    if (!identical(status, "in-progress")) {
+      stop("Clarity report ", reportId, " returned an invalid status.", call. = FALSE)
+    }
+    if (attempt < max_attempts) {
+      Sys.sleep(10)
+    }
   }
+  stop("Clarity report ", reportId, " timed out after ", max_attempts, " status checks.", call. = FALSE)
+}
+
+clarity_download_report_csv <- function(reportId, clarityKey, fetch_csv_func) {
+  if (!is.character(reportId) || !isTRUE(nzchar(reportId, keepNA = TRUE))) {
+    stop("Clarity did not return a historical report ID.", call. = FALSE)
+  }
+
+  report <- clarity_poll_report_status(reportId, clarityKey)
+  print("Got report")
+  urls <- report[["urls"]]
+  url <- if (length(urls) > 0L) urls[[1L]]
+  if (!is.character(url) || !isTRUE(nzchar(url, keepNA = TRUE))) {
+    stop("Clarity report ", reportId, " has no usable download URL.", call. = FALSE)
+  }
+
+  polling_guide <- "https://api-docs.clarity.io/v2/measurements/report-request-poll.html"
+  message("Clarity currently documents one download URL per report. ",
+          "Refer to the Clarity polling guide if this changes. ", polling_guide)
+  if (length(urls) > 1L) {
+    warning("Clarity report ", reportId, " returned ", length(urls), " download URLs. ",
+            "Downloading the first URL. ", polling_guide, call. = FALSE)
+  }
+
+  data <- tryCatch(
+    fetch_csv_func(url, reportId),
+    error = function(err) {
+      stop("Could not download the CSV for Clarity report ", reportId, ". ",
+           conditionMessage(err), call. = FALSE)
+    }
+  )
+  print("Got CSV file")
+  data
 }
 
 #' Split Clarity data by datasource IDs
@@ -388,17 +436,20 @@ clarity_post_organization_report <- function(organization, clarityKey, averageTi
 #' @param startT Character string with ISO start timestamp
 #' @param endT Character string with ISO end timestamp
 #'
-#' @return Data frame with all organization sensor data or "EmptyData" if failed
+#' @return Data frame with organization sensor data. Report or download failures raise an error.
 #'
 #' @details
 #' This is the primary function used by save_clarity_to_csv() to download
 #' data for entire organizations rather than individual sensors, which reduce API calls.
+#' The first URL is downloaded. The console points to the
+#' [Clarity polling guide](https://api-docs.clarity.io/v2/measurements/report-request-poll.html)
+#' and warns if the report contains additional URLs.
 #'
 #' @param fetch_csv_func Function used to fetch and parse the CSV payload.
 #'
 #' @examples
 #' \dontrun{
-#' org_data <- get_clarity_data_custom_v2_ORG(
+#' org_data <- clarity_get_organization_data(
 #'   orgID = "ORG123",
 #'   clarityKey = "api_key",
 #'   averageTime = "day",
@@ -415,19 +466,7 @@ clarity_get_organization_data <- function(orgID, clarityKey, averageTime, startT
                                                      startT, endT)
   print("Fetched report")
 
-  getReport <- clarity_poll_report_status(fetchReport$reportId, clarityKey)
-  print("Got report")
-
-  if (getReport$reportStatus == "succeeded") {
-    mainData <- fetch_csv_func(getReport$urls[[1]], getReport$reportId)
-    print("Got CSV file")
-    return(mainData)
-  }
-
-  else {
-    warning("Report generation failed. Check API key and parameters.")
-    return("EmptyData")
-  }
+  clarity_download_report_csv(fetchReport$reportId, clarityKey, fetch_csv_func)
 }
 
 # Status monitoring ----

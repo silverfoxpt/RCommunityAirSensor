@@ -1,0 +1,89 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364 
+Filter: ^Clarity_HistoricalReport$ 
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+....[1] "Fetched report"
+1..[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+2
+
+== Failed ======================================================================
+-- 1. Error ('test-Clarity_HistoricalReport.R:68:5'): TC-F07-003: failure surfac
+Error: Clarity report REPORT-A failed.
+Backtrace:
+     x
+  1. +-testthat::expect_error(...) at test-Clarity_HistoricalReport.R:68:5
+  2. | \-testthat:::expect_condition_matching(...)
+  3. |   \-testthat:::quasi_capture(...)
+  4. |     +-testthat (local) .capture(...)
+  5. |     | \-base::withCallingHandlers(...)
+  6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+  7. \-CoAirSensor (local) get_data()
+  8.   \-CoAirSensor::clarity_get_organization_data(...) at test-Clarity_HistoricalReport.R:17:3
+  9.     \-CoAirSensor::clarity_download_report_csv(...) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:469:3
+ 10.       \-CoAirSensor::clarity_poll_report_status(reportId, clarityKey) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:287:3
+
+-- 2. Error ('test-Clarity_HistoricalReport.R:129:5'): TC-F07-007: a failed mont
+<purrr_error_indexed/rlang_error/error/condition>
+Error in `purrr::map(.x = uniqueOrgID, .f = function(x, y) clarity_get_organization_data(x, 
+    clarity_api_key, period, start_time_ISO, end_time_ISO))`: i In index: 1.
+Caused by error:
+! Clarity report REPORT-A failed.
+Backtrace:
+     x
+  1. +-testthat::expect_error(...) at test-Clarity_HistoricalReport.R:129:5
+  2. | \-testthat:::expect_condition_matching(...)
+  3. |   \-testthat:::quasi_capture(...)
+  4. |     +-testthat (local) .capture(...)
+  5. |     | \-base::withCallingHandlers(...)
+  6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+  7. +-CoAirSensor::save_clarity_to_csv(...)
+  8. | +-... %>% dplyr::ungroup() at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_Clarity.R:197:5
+  9. | \-purrr::map(...)
+ 10. |   \-purrr:::map_("list", .x, .f, ..., .progress = .progress)
+ 11. |     +-purrr:::with_indexed_errors(...)
+ 12. |     | \-base::withCallingHandlers(...)
+ 13. |     +-purrr:::call_with_cleanup(...)
+ 14. |     \-CoAirSensor (local) .f(.x[[i]], ...)
+ 15. |       \-CoAirSensor::clarity_get_organization_data(...) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_Clarity.R:199:12
+ 16. |         \-CoAirSensor::clarity_download_report_csv(...) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:469:3
+ 17. |           \-CoAirSensor::clarity_poll_report_status(reportId, clarityKey) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:287:3
+ 18. |             \-base::stop("Clarity report ", reportId, " failed.", call. = FALSE) at RCommunityAirSensor-F07-tests-fe40bf9e-5f80-4555-9922-010a9c505364/R/Download_HelperClarity.R:270:7
+ 19. +-dplyr::ungroup(.)
+ 20. +-dplyr::mutate(., endOfPeriod = format_timestamp(endOfPeriod))
+ 21. +-dplyr::mutate(., startOfPeriod = format_timestamp(startOfPeriod))
+ 22. +-dplyr::rowwise(.)
+ 23. +-dplyr::bind_rows(.)
+ 24. | \-rlang::list2(...)
+ 25. \-base::.handleSimpleError(...)
+ 26.   \-purrr (local) h(simpleError(msg, call))
+ 27.     \-cli::cli_abort(...)
+ 28.       \-rlang::abort(...)
+
+== DONE ========================================================================
+Don't worry, you'll get it.
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1

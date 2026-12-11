@@ -27,7 +27,7 @@ clarity_get_organization_data(
 \item{fetch_csv_func}{Function used to fetch and parse the CSV payload.}
 }
 \value{
-Data frame with all organization sensor data or "EmptyData" if failed
+Data frame with organization sensor data. Report or download failures raise an error.
 }
 \description{
 Retrieves air quality data for all devices within a Clarity organization.
@@ -36,10 +36,13 @@ Creates report request, polls for completion, then downloads the data.
 \details{
 This is the primary function used by save_clarity_to_csv() to download
 data for entire organizations rather than individual sensors, which reduce API calls.
+The first URL is downloaded. The console points to the
+\href{https://api-docs.clarity.io/v2/measurements/report-request-poll.html}{Clarity polling guide}
+and warns if the report contains additional URLs.
 }
 \examples{
 \dontrun{
-org_data <- get_clarity_data_custom_v2_ORG(
+org_data <- clarity_get_organization_data(
   orgID = "ORG123",
   clarityKey = "api_key",
   averageTime = "day",

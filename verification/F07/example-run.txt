@@ -1,0 +1,42 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+
+Two-file success response:
+Files listed: first.csv, second.csv
+Fixture timestamps: 2026-01-01T00:00:00Z, 2026-01-01T01:00:00Z
+[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+Status polls: 1
+organization files read: first.csv
+organization timestamps returned: 2026-01-01T00:00:00Z
+[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+Status polls: 1
+device files read: first.csv
+device timestamps returned: 2026-01-01T00:00:00Z
+
+Provider-declared failure:
+[1] "Fetched report"
+[1] "Got report"
+Status polls: 1
+Warning message:
+In helper$clarity_get_organization_data("ORG", "dummy-key", "hour",  :
+  Report generation failed. Check API key and parameters.
+Helper returned: EmptyData (type: character )
+Downstream bind_rows error: Argument 1 must be a data frame or a named atomic vector.
+
+Poll exhaustion:
+Status polls: 50
+Poll helper returned: NULL
+[1] "Fetched report"
+[1] "Got report"
+Retrieval helper error: argument is of length zero
+Status polls: 50
+NULL
+Rscript exit code: 0

@@ -88,3 +88,13 @@ Four isolated defects were introduced individually and restored byte-for-byte by
 | M-F06-002 | Use 101 for all recognized humidity fields even when an override is supplied | TC-F06-002 |
 
 Both mutations triggered the expected assertion failures in an isolated source copy. The driver restored the helper byte for byte after each mutation. The final source hashes match the workspace and the full suite passed after restoration. [Driver](F06/run_mutations.R), [run log](F06/mutation-run.log) and [hashes](F06/FINAL_FILE_HASHES.csv).
+
+## F-07 Clarity historical report diagnostics
+
+| Mutation | Temporary defect | Detecting cases |
+| --- | --- | --- |
+| M-F07-001 | Suppress the warning for exactly two URLs | TC-F07-002 |
+| M-F07-002 | Return NULL when the polling budget is exhausted | TC-F07-004 |
+| M-F07-003 | Omit the provider's failure reason | TC-F07-003 and TC-F07-007 |
+
+All three mutants were detected by targeted test expectations. The third mutation surfaces as a test error because `expect_error()` rethrows errors whose text fails to match the expected reason. The driver restored the helper after each mutation, and the restored source matches the tested workspace hash. [Driver](F07/run_mutations.R), [run log](F07/mutation-run.log) and [hashes](F07/FINAL_FILE_HASHES.csv).

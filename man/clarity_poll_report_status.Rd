@@ -12,10 +12,11 @@ clarity_poll_report_status(reportId, clarityKey)
 \item{clarityKey}{Character string containing the Clarity API key}
 }
 \value{
-List containing the report status and download URLs when ready
+List containing the status and download URLs of a successful report.
+Failed reports, invalid responses and poll exhaustion raise an error.
 }
 \description{
 Polls the Clarity API report endpoint until the report is ready or timeout.
-Waits up to 500 seconds (50 iterations × 10 seconds) for completion.
+Checks at most 50 times, with 10 seconds between checks.
 }
 \keyword{internal}
