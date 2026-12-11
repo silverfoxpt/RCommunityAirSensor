@@ -130,3 +130,11 @@ The user confirmed that reference monitors provide calibrated comparison measure
 ## REQ-F14-001 Count each expected archive hour once per field
 
 The user approved correcting archived completeness and recording the duplicate scenario as an edge case. For each sensor and field, count each expected UTC hour in the archive month when at least one row at that timestamp has a nonmissing value. Exclude repeated observations, invalid or off-grid timestamps, and times outside the archive month from the coverage count. Keep the existing result categories and compare coverage with the UTC archive month. [Discussion](F14/DISCUSSION.md#archived-completeness-counts-rows).
+
+## REQ-F15-001 Validate PurpleAir sensor indexes at four through six digits
+
+The user approved applying the provider's published range to every existing PurpleAir sensor ID check. Accept indexes made up of four through six decimal digits in monitor tracking and archive filenames. Use the full ID to associate archived files and report labels. Record the range in the PurpleAir instructions in a new SOP revision. [PurpleAir sensor index guide](https://community.purpleair.com/t/sensor-indexes-and-read-keys/4000) and [discussion](F15/DISCUSSION.md#sensor-id-lengths).
+
+## REQ-F15-002 Cite the PurpleAir calibrated estimate in the report
+
+Place a note at the start of the calibrated daily PM2.5 statistics section identifying the PurpleAir `pm2.5_alt` estimate as ALT-CF3 and linking to the method's documentation. [PurpleAir API documentation](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442) and [Wallace et al. (2021)](https://doi.org/10.1016/j.atmosenv.2021.118432).

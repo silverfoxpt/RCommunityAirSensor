@@ -39,7 +39,7 @@ names, and returns the data structures used by the analysis reports.
 
 \strong{Data processing details:}
 \itemize{
-\item Datasource IDs are parsed from filenames using the embedded sensor identifier.
+\item Datasource IDs are parsed from the four- to six-digit sensor indexes in filenames.
 \item Files are kept only when a \code{time_stamp} column exists.
 \item The returned lists are named by the parsed datasource ID.
 \item The metadata table is filtered to the loaded device IDs before returning.

@@ -1,0 +1,19 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Changed DOCX parts: word/document.xml, word/header1.xml
+SOP: Monthly Air Sensor Data Check | Revision No.: 5 | Date: 12/11/26
+The PurpleAir sensor index uses the published range of 4 to 6 digits in the monitor workbook, archive readers, and reports.
+Use the PurpleAir sensor index in the API ID field on the MonitorStatus sheet. Enter it as 4 to 6 digits.
+F1c_SOP-MonthlyAirSensorDataCheck - v4 Full Automation.docx | document summary rows: 134
+F1c_SOP-MonthlyAirSensorDataCheck - v5 Full Automation.docx | document summary rows: 135
+Warning messages:
+1: In xml_find_all.xml_node(doc, "/cp:coreProperties/*") :
+  Undefined namespace prefix [1219]
+2: In xml_find_all.xml_node(doc, "/cp:coreProperties/*") :
+  Undefined namespace prefix [1219]
+v4 SHA-256: 8D5EBF7F222FFE29C2F5FCD3614437B1BD84D2493D4C31C7172B0DFB904704F3
+v5 SHA-256: 062BADEA382CAC6F99E85E404B83EB31BDFFC26C1D992740192AFDAE86B3539C
+Rscript exit code: 0

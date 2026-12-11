@@ -1,0 +1,13 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Report files: C:\Users\ACCOUN~2\AppData\Local\Temp\RCommunityAirSensor-F15-alt-033a809ad71848e3a1ab7502c51e61c7\f13-rendered-reports-5c145b56cfe 
+! (null): fatal: Can't get long name for C:\Users\ACCOUN~2\AppData.
+System.Management.Automation.RemoteException
+! .
+System.Management.Automation.RemoteException
+Error: LaTeX failed to compile Analysis_TemplatePM2_5.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See Analysis_TemplatePM2_5.log for more info.
+Execution halted
+Rscript exit code: 1

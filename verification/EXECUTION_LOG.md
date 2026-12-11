@@ -212,3 +212,9 @@ The baseline passed at `639761c`. Four reference-series cases passed on the corr
 ## F-14 Archived completeness
 
 The baseline passed on a tracked copy at `8f29371`. Both instant report workflows initially reported 99.60% missing for a synthetic UTC March archive with one observed hour, a duplicate, and a row from April. The corrected workflows report 99.87% missing. The duplicate edge case and other archive regressions passed, all four isolated mutations were detected, and the full suite passed after restoration. [Evidence](F14/RESOLUTION.md).
+
+## F-15 PurpleAir ID range
+
+The baseline passed at `31e9f3c`. The new regressions exposed workbook, archive and instant report ID inconsistencies. Three corrected cases and 15 assertions passed. All three isolated mutations were detected and the full suite passed after restoration. The three regenerated help topics passed `checkRd()`. The revised SOP opened and its content comparison passed. [Evidence](F15/RESOLUTION.md).
+
+The ALT-CF3 note appeared immediately below the calibrated daily PM2.5 statistics heading in Pandoc HTML. Both links were present in HTML and LaTeX. The local TinyTeX path error stopped PDF compilation. [Knit check](F15/alt-report-knit.log) and [PDF log](F15/alt-report-render.log).

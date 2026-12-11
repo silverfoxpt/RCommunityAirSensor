@@ -1,0 +1,11 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+M-F15-001 detected by TC-F15-001
+M-F15-002 detected by TC-F15-002
+M-F15-003 detected by TC-F15-003
+Rscript exit code: 0
+SHA-256 restored R/Helper_File.R BD90E7BBD25C48C96C41D6859A5163DA9559C49048CEFBAB519C0DB8EAFEC348
+SHA-256 restored R/Report_GeneratePurpleAir.R B5820AFF0858BAD4BA7576E798F65F27615552A40560BC468CCB7526275E6FEA

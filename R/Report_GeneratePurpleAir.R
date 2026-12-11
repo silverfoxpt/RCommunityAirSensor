@@ -230,23 +230,13 @@ generate_purple_air_instant_report <- function(
 
   archived <- load_purple_air_data_from_archive(start_of_last_month)
   fields <- c("temperature", "humidity", "pm2.5_alt", "pm2.5_atm", "pm2.5_cf_1")
+  daily_archive_ids <- purpleair_id_from_filename(archived$DailyLabel$Filename)
+  hourly_archive_ids <- purpleair_id_from_filename(archived$HourlyLabel$Filename)
 
   archive_test <- tibble::tibble(sensor_index = sensor_ids) %>%
     dplyr::mutate(
-      `Daily Label` = purrr::map_chr(sensor_index, ~ {
-        if (any(stringr::str_detect(as.character(archived$DailyLabel), .x))) {
-          "Exist"
-        } else {
-          "Non-exist"
-        }
-      }),
-      `Hourly Label` = purrr::map_chr(sensor_index, ~ {
-        if (any(stringr::str_detect(as.character(archived$HourlyLabel), .x))) {
-          "Exist"
-        } else {
-          "Non-exist"
-        }
-      }),
+      `Daily Label` = dplyr::if_else(sensor_index %in% .env$daily_archive_ids, "Exist", "Non-exist"),
+      `Hourly Label` = dplyr::if_else(sensor_index %in% .env$hourly_archive_ids, "Exist", "Non-exist"),
       `Daily Headers` = purrr::map_chr(sensor_index, ~ {
         if (is.null(archived$Daily) || is.null(archived$Daily[[.x]])) {
           "Missing"

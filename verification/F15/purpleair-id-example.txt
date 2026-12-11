@@ -1,0 +1,19 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R version 4.4.2 (2024-10-31 ucrt)
+ Digits      ID Workbook Archive_daily Archive_hourly Analysis
+      4    1234    FALSE         FALSE          FALSE    FALSE
+      5   12345     TRUE         FALSE          FALSE    FALSE
+      6  123456     TRUE          TRUE           TRUE     TRUE
+      7 1234567     TRUE         FALSE          FALSE    FALSE
+Actual keys on the archived hourly data list:
+c(NA, NA, "123456", NA)
+
+ID lengths in the bundled example workbook's PurpleAir sensor list:
+digits
+6
+8
+Rscript exit code: 0

@@ -1,0 +1,9 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+man/load_data_from_month_purpleAir.Rd passed checkRd
+man/load_purple_air_data_from_archive.Rd passed checkRd
+man/read_monitor_info_from_monitor_tracking.Rd passed checkRd
+Rscript exit code: 0

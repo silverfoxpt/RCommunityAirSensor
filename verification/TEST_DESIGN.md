@@ -238,3 +238,15 @@ Use four expected hours ending April 30 at 23:00 UTC. With three covered hours, 
 | TC-F14-003 | Each field covers an hour if any row there has a nonmissing measurement |
 | TC-F14-004 | Absent fields return `Null`, and present fields in an empty table report 100% missing |
 | TC-F14-005 | Both instant report entry points give the correct archived percentage for the UTC month and render their templates |
+
+## F-15 PurpleAir ID range
+
+Use four, five, and six digit IDs with neighboring invalid lengths and malformed text. Include numeric spreadsheet cells for values such as 100000, which R can otherwise stringify with scientific notation. Generate files with known IDs, including a seven-digit candidate with a later four- or five-digit token. The instant report case supplies only the `12345` archive and expects the separately tracked `1234` to have no archive label.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F15-001 | Both numeric and text workbook columns retain the full four-, five- and six-digit indexes |
+| TC-F15-002 | Both readers keep valid daily and hourly archive keys and reject invalid ID tokens, including files with a later numeric token |
+| TC-F15-003 | An instant report finds the archived daily and hourly files only for the matching sensor |
+
+TC-F15-004 uses the existing synthetic analysis report check. In Pandoc output for the PM2.5 template, the first paragraph under the calibrated daily statistics heading must identify ALT-CF3 and the `pm2.5_alt` field. The paragraph must link to PurpleAir's field documentation and the Wallace et al. paper. [Execution](F15/alt-report-knit.log).

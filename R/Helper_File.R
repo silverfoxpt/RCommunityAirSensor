@@ -53,7 +53,7 @@ create_new_folder <- function(folderPath, root_path = NULL) {
 #' @details
 #' Reads from MonitorStatus sheet and applies type-specific filtering:
 #' - Clarity: CN prefix, device ID starts with "D", valid organization ID
-#' - PurpleAir: PA prefix, numeric device ID, public data sharing
+#' - PurpleAir: PA prefix, four- to six-digit sensor index, public data sharing
 #' - Qualtrics: Non-empty rows, valid short codes, public sharing
 #'
 #' @examples
@@ -110,11 +110,10 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
     # Get reference site short codes for co-located identification
     reference_shortcodes <- get_reference_site_shortcodes(records_folder = records_folder)
 
-    # Filter for PurpleAir sensors: PA prefix, numeric device ID, public data sharing
     sitesInfo <- readMonitorTracking %>%
       dplyr::filter(substr(Label, 1, 2) == "PA")  %>%
-      dplyr::filter(grepl("^\\d{5,}$", DeviceID)) %>%
-      dplyr::filter(grepl("public", `Data Sharing Setting`)) %>%
+      dplyr::mutate(DeviceID = normalize_purpleair_sensor_ids(DeviceID)) %>%
+      dplyr::filter(!is.na(DeviceID), grepl("public", `Data Sharing Setting`)) %>%
       dplyr::mutate(Type = "PurpleAir") %>%
       # Classify sites by location type for analysis (using dynamic reference codes)
       dplyr::mutate(Subtype = dplyr::case_when(
@@ -234,6 +233,43 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
   return(readReferenceTracking)
 }
 
+normalize_purpleair_sensor_ids <- function(ids) {
+  if (is.numeric(ids)) {
+    # Workbook cells can be numeric, including indexes R would print in scientific notation.
+    whole <- is.finite(ids) & ids == trunc(ids)
+    ids <- ifelse(whole, sprintf("%.0f", ids), NA_character_)
+  }
+  ids <- as.character(ids)
+  ids[!grepl("\\A[0-9]{4,6}\\z", ids, perl = TRUE)] <- NA_character_
+  ids
+}
+
+purpleair_id_from_filename <- function(path) {
+  filenames <- basename(as.character(path))
+  # Read the ID token in the standard filename before looking elsewhere in legacy names.
+  prefix <- "^(?:[0-9]{8}-[0-9]{8}_)?(?:PA|PurpleAir)_(?:(?:Daily|Hourly)_)?"
+  ids <- stringr::str_match(filenames, paste0(prefix, "([^_-]*)-"))[, 2L]
+  legacy <- is.na(ids)
+  ids[legacy] <- stringr::str_extract(filenames[legacy], "(?<=_)[0-9]+(?=-)")
+  normalize_purpleair_sensor_ids(ids)
+}
+
+purpleair_archive_files <- function(folder) {
+  filenames <- list.files(folder, pattern = "\\.csv$", full.names = TRUE)
+  tibble::tibble(Filename = filenames, DeviceID = purpleair_id_from_filename(filenames)) %>%
+    dplyr::filter(!is.na(DeviceID))
+}
+
+read_purpleair_archive_data <- function(files) {
+  paths <- purrr::set_names(files$Filename, files$DeviceID)
+  data <- purrr::map(paths, function(path) {
+    readings <- read.csv(path)
+    if (!"time_stamp" %in% names(readings)) return(NULL)
+    tibble::as_tibble(readings)
+  }) %>% purrr::compact()
+  purrr::imap(data, ~ dplyr::mutate(.x, startOfPeriod = time_stamp, datasourceId = .y))
+}
+
 #' Load PurpleAir Data from Archive
 #'
 #' Loads previously saved PurpleAir sensor data from CSV archive files.
@@ -244,9 +280,8 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
 #' @return List containing Daily and Hourly data frames with corresponding file labels
 #'
 #' @details
-#' Searches for CSV files in the PurpleAir archive folder and loads data
-#' that contains valid time_stamp columns. Returns organized lists for
-#' both daily and hourly aggregation periods.
+#' Loads daily and hourly CSVs with a four- to six-digit sensor index in the
+#' filename and a `time_stamp` column. The returned lists are named by sensor index.
 #'
 #' @examples
 #' \dontrun{
@@ -277,59 +312,16 @@ load_purple_air_data_from_archive <- function(startDateOfMonth) {
     paste(sensorType, startDate, endDate, sep = ".")
   )
 
-  # Get list of CSV files in the archive folder
-  fileNames <- list.files(path = folderName, pattern = "\\.csv$", full.names = TRUE)
-  files <- data.frame(Filename = fileNames) %>% dplyr::as_tibble()
+  files <- purpleair_archive_files(folderName)
+  dailyFiles <- dplyr::filter(files, grepl("Daily", Filename))
+  hourlyFiles <- dplyr::filter(files, grepl("Hourly", Filename))
 
-  # Process daily data files
-  dailyFiles <- files %>%
-    dplyr::filter(grepl("Daily", Filename))
-
-  # Extract sensor IDs from filenames for labeling
-  sensorIDList <- purrr::map_chr(dailyFiles$Filename, \(x) stringr::str_extract(x, "(?<=_)\\d{6}(?=-)") %||% "")
-  # Load daily CSV files and organize by sensor ID
-  dailyData <- dailyFiles %>%
-    dplyr::pull(Filename) %>%
-    purrr::set_names(., purrr::map_chr(., \(x) stringr::str_extract(x, "(?<=_)\\d{6}(?=-)") %||% "")) %>%
-    purrr::map(
-      .f = \(x) {
-        df <- read.csv(x)
-        # Only process files with valid time_stamp column
-        if ("time_stamp" %in% colnames(df)) (dplyr::as_tibble(df) %>% dplyr::mutate(startOfPeriod = time_stamp))
-        else NULL
-      }
-    ) %>%
-    purrr::compact() %>%
-    # Add datasource ID to each dataset
-    purrr::imap(~.x %>% dplyr::mutate(datasourceId = .y))
-
-  # Load hourly data (same process as daily)
-  hourlyFiles <- files %>%
-    dplyr::filter(grepl("Hourly", Filename))
-
-  # Load hourly CSV files and organize by sensor ID
-  hourlyData <- hourlyFiles %>%
-    dplyr::pull(Filename) %>%
-    purrr::set_names(., purrr::map_chr(., \(x) stringr::str_extract(x, "(?<=_)\\d{6}(?=-)") %||% "")) %>%
-    purrr::map(
-      .f = \(x) {
-        df <- read.csv(x)
-        # Only process files with valid time_stamp column
-        if ("time_stamp" %in% colnames(df)) (dplyr::as_tibble(df) %>%
-                                               dplyr::mutate(startOfPeriod = time_stamp))
-        else NULL
-      }
-    ) %>%
-    purrr::compact() %>%
-    # Add datasource ID to each dataset
-    purrr::imap(~.x %>% dplyr::mutate(datasourceId = .y))
-
-  return(list(
-    Daily = dailyData,
-    DailyLabel = dailyFiles,
-    Hourly = hourlyData,
-    HourlyLabel = hourlyFiles
-  ))
+  list(
+    Daily = read_purpleair_archive_data(dailyFiles),
+    DailyLabel = dplyr::select(dailyFiles, Filename),
+    Hourly = read_purpleair_archive_data(hourlyFiles),
+    HourlyLabel = dplyr::select(hourlyFiles, Filename)
+  )
 }
 
 #' Load Clarity Data from Archive

@@ -195,3 +195,13 @@ The isolated source copy was restored byte for byte. [Driver](F13/run_mutations.
 | M-F14-004 | Cover an hour even when all values for the field are missing | TC-F14-003 |
 
 All four mutations were detected and the isolated helper was restored byte for byte. [Driver](F14/run_archive_mutations.R) and [run log](F14/archive-mutations.log).
+
+## F-15 PurpleAir ID range
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F15-001 | Allow IDs with at least five digits in the workbook | TC-F15-001 |
+| M-F15-002 | Accept only six digits in the archives | TC-F15-002 |
+| M-F15-003 | Match IDs by prefix in the instant report | TC-F15-003 |
+
+All three mutations were detected and the source copy was restored byte for byte. [Driver](F15/run_id_mutations.R) and [run log](F15/id-range-mutations.log).

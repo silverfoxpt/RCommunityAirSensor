@@ -17,9 +17,8 @@ Loads previously saved PurpleAir sensor data from CSV archive files.
 Processes both daily and hourly data for the specified month.
 }
 \details{
-Searches for CSV files in the PurpleAir archive folder and loads data
-that contains valid time_stamp columns. Returns organized lists for
-both daily and hourly aggregation periods.
+Loads daily and hourly CSVs with a four- to six-digit sensor index in the
+filename and a \code{time_stamp} column. The returned lists are named by sensor index.
 }
 \examples{
 \dontrun{

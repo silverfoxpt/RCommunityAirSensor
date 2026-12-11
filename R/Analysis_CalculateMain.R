@@ -227,7 +227,7 @@ load_data_from_month_clarity <- function(start_date_of_month,
 #' 5. Loads monitor metadata for the PurpleAir sensors.
 #'
 #' **Data processing details:**
-#' - Datasource IDs are parsed from filenames using the embedded sensor identifier.
+#' - Datasource IDs are parsed from the four- to six-digit sensor indexes in filenames.
 #' - Files are kept only when a `time_stamp` column exists.
 #' - The returned lists are named by the parsed datasource ID.
 #' - The metadata table is filtered to the loaded device IDs before returning.
@@ -292,40 +292,10 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
     stop("PurpleAir export folder not found: ", purple_air_folder)
   }
 
-  file_names <- list.files(path = purple_air_folder, pattern = "\\.csv$", full.names = TRUE)
-  files <- tibble::as_tibble(data.frame(Filename = file_names))
-
+  files <- purpleair_archive_files(purple_air_folder)
   daily_files <- dplyr::filter(files, grepl("Daily", Filename))
-  daily_sensor_ids <- purrr::map_chr(
-    dplyr::pull(daily_files, Filename),
-    function(x) {
-      sensor_id <- stringr::str_extract(x, "(?<=_)\\d{6}(?=-)")
-      if (is.na(sensor_id)) {
-        ""
-      } else {
-        sensor_id
-      }
-    }
-  )
-  daily_data <- purrr::set_names(dplyr::pull(daily_files, Filename), daily_sensor_ids)
   daily_data <- purrr::map(
-    daily_data,
-    function(x) {
-      df <- read.csv(x)
-      if ("time_stamp" %in% names(df)) {
-        tibble::as_tibble(df) %>% dplyr::mutate(startOfPeriod = time_stamp)
-      } else {
-        NULL
-      }
-    }
-  )
-  daily_data <- purrr::compact(daily_data)
-  daily_data <- purrr::imap(
-    daily_data,
-    function(x, y) dplyr::mutate(x, datasourceId = y)
-  )
-  daily_data <- purrr::map(
-    daily_data,
+    read_purpleair_archive_data(daily_files),
     function(x) {
       dplyr::mutate(
         x,
@@ -336,36 +306,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
   )
 
   hourly_files <- dplyr::filter(files, grepl("Hourly", Filename))
-  hourly_sensor_ids <- purrr::map_chr(
-    dplyr::pull(hourly_files, Filename),
-    function(x) {
-      sensor_id <- stringr::str_extract(x, "(?<=_)\\d{6}(?=-)")
-      if (is.na(sensor_id)) {
-        ""
-      } else {
-        sensor_id
-      }
-    }
-  )
-  hourly_data <- purrr::set_names(dplyr::pull(hourly_files, Filename), hourly_sensor_ids)
   hourly_data <- purrr::map(
-    hourly_data,
-    function(x) {
-      df <- read.csv(x)
-      if ("time_stamp" %in% names(df)) {
-        tibble::as_tibble(df) %>% dplyr::mutate(startOfPeriod = time_stamp)
-      } else {
-        NULL
-      }
-    }
-  )
-  hourly_data <- purrr::compact(hourly_data)
-  hourly_data <- purrr::imap(
-    hourly_data,
-    function(x, y) dplyr::mutate(x, datasourceId = y)
-  )
-  hourly_data <- purrr::map(
-    hourly_data,
+    read_purpleair_archive_data(hourly_files),
     function(x) {
       dplyr::mutate(
         x,
@@ -376,7 +318,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
   )
 
   sites_info <- read_monitor_info_from_monitor_tracking(
-    "PurpleAir", listAvailableSensor = daily_sensor_ids, records_folder = records_folder
+    "PurpleAir", listAvailableSensor = daily_files$DeviceID, records_folder = records_folder
   ) %>%
     dplyr::filter(DeviceID %in% names(hourly_data)) %>%
     dplyr::filter(DeviceID %in% names(daily_data))

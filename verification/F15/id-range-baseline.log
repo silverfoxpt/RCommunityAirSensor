@@ -1,0 +1,421 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F15-id-range-198c545cad364036910de303a80feadd
+Filter: <all>
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Analysis_AveragingLabels: W.....W.....W.....W.W.......
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Analysis_ReferenceSeries: W......W.W.......W..WWW........W..WWW......
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Analysis_TableCutoff: ...WW.......WW....W..............WW......W......W..WWW....W.....
+Archive_Completeness: .....................
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+....[1] "Fetched report"
+.[1] "Fetched report"
+...[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+..[1] "Fetched report"
+...
+Clarity_Humidity: ....
+Clarity_Temperature: ..........
+Download_Clarity: W[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+............................................................
+Trying to retrieve history data for sensor ID: 225235
+Successfully retrieved history data for sensor ID: 225235
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 101281
+Successfully retrieved history data for sensor ID: 101281
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 150464
+Error: Error - history data retrieve empty: Sensor ID 150464
+Trying to retrieve history data for sensor ID: 225843
+Successfully retrieved history data for sensor ID: 225843
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225839
+Successfully retrieved history data for sensor ID: 225839
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225243
+Successfully retrieved history data for sensor ID: 225243
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225211
+Successfully retrieved history data for sensor ID: 225211
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 220159
+Successfully retrieved history data for sensor ID: 220159
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225235
+Successfully retrieved history data for sensor ID: 225235
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 101281
+Successfully retrieved history data for sensor ID: 101281
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 150464
+Error: Error - history data retrieve empty: Sensor ID 150464
+Trying to retrieve history data for sensor ID: 225843
+Successfully retrieved history data for sensor ID: 225843
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225839
+Successfully retrieved history data for sensor ID: 225839
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225243
+Successfully retrieved history data for sensor ID: 225243
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225211
+Successfully retrieved history data for sensor ID: 225211
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 220159
+Successfully retrieved history data for sensor ID: 220159
+Waiting for 2 seconds to respect API rate limits...
+Error: PurpleAir download for 2026-04-01 is incomplete. Failed requests: 150464 (daily), 150464 (hourly). No completion entry was written to PurpleAirLog.csv. Rerun to retry.
+Download_PurpleAir: .......................
+Download_PurpleAir_Failures: .........................................
+Helper_Email: .............
+System.Management.Automation.RemoteException
+Attaching package: 'dplyr'
+System.Management.Automation.RemoteException
+The following object is masked from 'package:testthat':
+System.Management.Automation.RemoteException
+    matches
+System.Management.Automation.RemoteException
+The following objects are masked from 'package:stats':
+System.Management.Automation.RemoteException
+    filter, lag
+System.Management.Automation.RemoteException
+The following objects are masked from 'package:base':
+System.Management.Automation.RemoteException
+    intersect, setdiff, setequal, union
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Attaching package: 'lubridate'
+System.Management.Automation.RemoteException
+The following objects are masked from 'package:base':
+System.Management.Automation.RemoteException
+    date, intersect, setdiff, union
+System.Management.Automation.RemoteException
+Helper_File: WWWW....................
+Helper_Time: ..................
+Qualtrics_DistributionHost: ...........
+Qualtrics_UnresolvedMonitor: ...........
+Qualtrics_WorkbookHeaders: ...
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8840af4548/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8826672706/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886bb2509c/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886761880/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8839aa5a78/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e8838a74a1c/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e884714581/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp6RHwnE\file4e886372253/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+Records_Folder: ............................................
+Report_CompletenessColors: ....
+Report_Timezone: WW......WW..WW..WW.........................................
+Setup_Environment: ...........................
+basics: .
+
+== Warnings ====================================================================
+1. TC-F12-001: the daily PM2.5 plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:33:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F12-002: the PM2.5 site plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:45:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:51:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:53:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F12-004: the day-of-week plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:60:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+6. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:22:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+7. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+8. TC-F13-018: an individual reference plot can take just the calibrated field ('test-Analysis_ReferenceSeries.R:39:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+9. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:87:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+10. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+11. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+12. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+13. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:87:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+14. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+15. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+16. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+17. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:24:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+18. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:26:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+19. TC-F13-003: hourly plot groups distinguish the table cutoff from the plot maximum ('test-Analysis_TableCutoff.R:43:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+20. TC-F13-003: hourly plot groups distinguish the table cutoff from the plot maximum ('test-Analysis_TableCutoff.R:44:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+21. TC-F13-003: hourly plot groups distinguish the table cutoff from the plot maximum ('test-Analysis_TableCutoff.R:53:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+22. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+23. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+24. TC-F13-007: the hour-of-day plot keeps statistics above the display maximum ('test-Analysis_TableCutoff.R:128:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+25. TC-F13-007: the hour-of-day plot keeps statistics above the display maximum ('test-Analysis_TableCutoff.R:139:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+26. TC-F13-008: the day-of-week plot retains out-of-range readings in its statistics ('test-Analysis_TableCutoff.R:146:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+27. TC-F13-008: the day-of-week plot retains out-of-range readings in its statistics ('test-Analysis_TableCutoff.R:149:3') - Removed 26 rows containing non-finite outside the scale range (`stat_boxplot()`).
+
+28. TC-F13-008: the day-of-week plot retains out-of-range readings in its statistics ('test-Analysis_TableCutoff.R:149:3') - Removed 26 rows containing non-finite outside the scale range (`stat_summary()`).
+
+29. TC-F13-009: paired boxplots use both full series and list each high reading once ('test-Analysis_TableCutoff.R:157:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+30. (code run outside of `test_that()`) ('test-Download_Clarity.R:1:1') - package 'httptest2' was built under R version 4.4.3
+
+31. (code run outside of `test_that()`) ('test-Helper_File.R:2:1') - package 'withr' was built under R version 4.4.3
+
+32. (code run outside of `test_that()`) ('test-Helper_File.R:3:1') - package 'dplyr' was built under R version 4.4.3
+
+33. (code run outside of `test_that()`) ('test-Helper_File.R:5:1') - package 'mockery' was built under R version 4.4.3
+
+34. (code run outside of `test_that()`) ('test-Helper_File.R:6:1') - package 'lubridate' was built under R version 4.4.3
+
+35. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:5:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+36. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:6:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+37. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:15:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+38. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:17:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+39. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+40. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+41. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+42. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit code: 0

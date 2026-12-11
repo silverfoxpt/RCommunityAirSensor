@@ -37,6 +37,9 @@ generate_descriptive_stats_table(
 ```
 
 ##  1.2 Statistics of calibrated daily PM2.5 levels
+
+PurpleAir's calibrated PM2.5 values use the ALT-CF3 estimate returned by its `pm2.5_alt` API field. [PurpleAir API documentation](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442) and [Wallace et al. (2021)](https://doi.org/10.1016/j.atmosenv.2021.118432).
+
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 generate_descriptive_stats_table(
   params$myData[["CombinedDay"]], 

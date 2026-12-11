@@ -29,7 +29,7 @@ Filters and processes data according to type-specific criteria.
 Reads from MonitorStatus sheet and applies type-specific filtering:
 \itemize{
 \item Clarity: CN prefix, device ID starts with "D", valid organization ID
-\item PurpleAir: PA prefix, numeric device ID, public data sharing
+\item PurpleAir: PA prefix, four- to six-digit sensor index, public data sharing
 \item Qualtrics: Non-empty rows, valid short codes, public sharing
 }
 }

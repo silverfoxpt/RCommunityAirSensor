@@ -1,0 +1,78 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F15-id-range-198c545cad364036910de303a80feadd 
+Filter: ^PurpleAir_IDRange$ 
+PurpleAir_IDRange: 12.34.5.6.7.89a
+
+== Failed ======================================================================
+-- 1. Failure ('test-PurpleAir_IDRange.R:41:3'): TC-F15-001: workbook accepts on
+read_workbook(root) (`actual`) not identical to `accepted` (`expected`).
+
+`actual`:   "10000" "100000" "999999" "1000000"
+`expected`: "1000"  "10000"  "100000" "999999" 
+
+-- 2. Failure ('test-PurpleAir_IDRange.R:45:3'): TC-F15-001: workbook accepts on
+read_workbook(numeric_root) (`actual`) not identical to `accepted` (`expected`).
+
+`actual`:   "10000" "100000" "999999" "1000000"
+`expected`: "1000"  "10000"  "100000" "999999" 
+
+-- 3. Failure ('test-PurpleAir_IDRange.R:62:3'): TC-F15-002: archive and analysi
+nrow(archive$HourlyLabel) (`actual`) not equal to length(accepted) (`expected`).
+
+  `actual`: 5
+`expected`: 4
+
+-- 4. Failure ('test-PurpleAir_IDRange.R:64:5'): TC-F15-002: archive and analysi
+names(by_id) (`actual`) and `accepted` (`expected`) don't have the same values.
+* Only in `actual`: "1000000"
+* Only in `expected`: "1000"
+
+
+-- 5. Failure ('test-PurpleAir_IDRange.R:64:5'): TC-F15-002: archive and analysi
+names(by_id) (`actual`) and `accepted` (`expected`) don't have the same values.
+* Only in `actual`: "1000000", "7777777"
+* Only in `expected`: "1000"
+
+
+-- 6. Failure ('test-PurpleAir_IDRange.R:64:5'): TC-F15-002: archive and analysi
+names(by_id) (`actual`) and `accepted` (`expected`) don't have the same values.
+* Only in `actual`: "1000000"
+* Only in `expected`: "1000"
+
+
+-- 7. Failure ('test-PurpleAir_IDRange.R:64:5'): TC-F15-002: archive and analysi
+names(by_id) (`actual`) and `accepted` (`expected`) don't have the same values.
+* Only in `actual`: "1000000", "7777777"
+* Only in `expected`: "1000"
+
+
+-- 8. Failure ('test-PurpleAir_IDRange.R:67:3'): TC-F15-002: archive and analysi
+analysis$PurpleAirInfo$DeviceID (`actual`) and `accepted` (`expected`) don't have the same values.
+* Only in `actual`: "1000000"
+* Only in `expected`: "1000"
+
+
+-- 9. Failure ('test-PurpleAir_IDRange.R:95:3'): TC-F15-003: the instant report 
+archive_checks$`Daily Label`[match(ids, archive_checks$sensor_index)] (`actual`) not identical to c("Non-exist", "Exist") (`expected`).
+
+`actual`:   NA          "Exist"
+`expected`: "Non-exist" "Exist"
+
+-- 10. Failure ('test-PurpleAir_IDRange.R:96:3'): TC-F15-003: the instant report
+archive_checks$`Hourly Label`[match(ids, archive_checks$sensor_index)] (`actual`) not identical to c("Non-exist", "Exist") (`expected`).
+
+`actual`:   NA          "Exist"
+`expected`: "Non-exist" "Exist"
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
