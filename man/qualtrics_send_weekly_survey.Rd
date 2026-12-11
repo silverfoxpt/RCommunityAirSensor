@@ -10,7 +10,8 @@ qualtrics_send_weekly_survey(
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
-  participants = NULL
+  participants = NULL,
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -25,6 +26,9 @@ qualtrics_send_weekly_survey(
 \item{message_id}{Qualtrics message/template ID to use for distribution. Defaults to \code{Sys.getenv("QUALTRICS_MESSAGE_ID")}.}
 
 \item{participants}{Optional participant data frame. If NULL, \code{get_weekly_personnel_list()} will be used.}
+
+\item{base_url}{HTTPS origin for mailing-list, contact and distribution requests.
+Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 Invisibly returns the \code{surveyId} of the distributed survey when sent, otherwise \code{NULL} if skipped.

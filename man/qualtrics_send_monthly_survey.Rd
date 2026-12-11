@@ -9,7 +9,8 @@ qualtrics_send_monthly_survey(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
-  message_id = Sys.getenv("QUALTRICS_MESSAGE_ID")
+  message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -22,6 +23,9 @@ qualtrics_send_monthly_survey(
 \item{library_id}{Qualtrics library ID containing the survey message. Defaults to \code{QUALTRICS_LIBRARY_ID} env var.}
 
 \item{message_id}{Qualtrics message ID to use for distribution. Defaults to \code{QUALTRICS_MESSAGE_ID} env var.}
+
+\item{base_url}{HTTPS origin for mailing-list, contact and distribution requests.
+Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 NULL (invisibly). Side effects: creates mailing lists and triggers Qualtrics distribution; writes to monthly log.

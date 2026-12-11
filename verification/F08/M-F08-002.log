@@ -1,0 +1,66 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F08-tests-d3b2fcba-7534-4050-9d97-33bfdc80370b 
+Filter: ^Qualtrics_DistributionHost$ 
+Qualtrics_DistributionHost: ..1.2.3...4
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_DistributionHost.R:50:3'): TC-F08-002: the mailin
+capture$requests (`actual`) not identical to paste0("POST https://ca1.qualtrics.com", f08_list_paths) (`expected`).
+
+actual vs expected
+- "POST https://usf.az1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
++ "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
+  "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists/LIST-test/contacts"
+
+-- 2. Failure ('test-Qualtrics_DistributionHost.R:91:3'): TC-F08-003: the weekly
+capture$requests (`actual`) not identical to paste0("POST https://ca1.qualtrics.com", expected_paths) (`expected`).
+
+actual vs expected
+- "POST https://usf.az1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
++ "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
+  "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists/LIST-test/contacts"
+  "POST https://ca1.qualtrics.com/API/v3/distributions"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f08_expect_send_hosts(qualtrics_send_weekly_survey) at test-Qualtrics_DistributionHost.R:91:3
+ 2.   \-testthat::expect_identical(...) at test-Qualtrics_DistributionHost.R:87:3
+
+-- 3. Failure ('test-Qualtrics_DistributionHost.R:95:3'): TC-F08-004: the monthl
+capture$requests (`actual`) not identical to paste0("POST https://ca1.qualtrics.com", expected_paths) (`expected`).
+
+actual vs expected
+- "POST https://usf.az1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
++ "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
+  "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists/LIST-test/contacts"
+  "POST https://ca1.qualtrics.com/API/v3/distributions"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f08_expect_send_hosts(qualtrics_send_monthly_survey) at test-Qualtrics_DistributionHost.R:95:3
+ 2.   \-testthat::expect_identical(...) at test-Qualtrics_DistributionHost.R:87:3
+
+-- 4. Failure ('test-Qualtrics_DistributionHost.R:99:3'): TC-F08-005: the weekly
+capture$requests (`actual`) not identical to paste0("POST https://ca1.qualtrics.com", expected_paths) (`expected`).
+
+actual vs expected
+- "POST https://usf.az1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
++ "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists"
+  "POST https://ca1.qualtrics.com/API/v3/directories/DIR-test/mailinglists/LIST-test/contacts"
+  "POST https://ca1.qualtrics.com/API/v3/distributions"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f08_expect_send_hosts(qualtrics_send_reminder_email, upload_root_folder = "unused-test-root") at test-Qualtrics_DistributionHost.R:99:3
+ 2.   \-testthat::expect_identical(...) at test-Qualtrics_DistributionHost.R:87:3
+
+== DONE ========================================================================
+No one is perfect!
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1

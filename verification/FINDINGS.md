@@ -2,13 +2,15 @@
 
 Date: 2026-12-10. Scope: repository investigation only. No finding below is an executed regression-test result. Direct source/document/schema disagreements are distinguished from suspected consequences and unresolved policy. Production code and existing tests were not changed. References use stable symbols plus baseline line numbers; source-map numbered findings and TD identifiers are local appendix references, while F identifiers below are the central register.
 
-Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics and F-16 private test configuration are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots remain open, as do F-08 through F-15 and F-17 through F-20.
+Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing and F-16 private test configuration are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots remain open, as do F-09 through F-15 and F-17 through F-20.
 
 ## Consequential implementation and interface discrepancies
 
 F-06 follow-up reproduced the Clarity helper's fallback and verified that the approved correction applies the humidity cutoff to the report's actual column. [F06/RESOLUTION.md](F06/RESOLUTION.md).
 
 F-07 follow-up established the approved first-file policy. Both helpers now print the Clarity polling guide, warn when a response has extra URLs, and raise contextual errors for failed reports, timeouts and download problems. [F07/RESOLUTION.md](F07/RESOLUTION.md).
+
+F-08 follow-up verified that the distribution helper and all three send workflows use the selected host, with USF as the default. The reminder's log lookup now filters response rows, which was necessary to exercise the routing through its public entry point. [F08/RESOLUTION.md](F08/RESOLUTION.md).
 
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |

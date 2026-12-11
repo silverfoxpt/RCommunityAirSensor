@@ -98,3 +98,14 @@ Both mutations triggered the expected assertion failures in an isolated source c
 | M-F07-003 | Omit the provider's failure reason | TC-F07-003 and TC-F07-007 |
 
 All three mutants were detected by targeted test expectations. The third mutation surfaces as a test error because `expect_error()` rethrows errors whose text fails to match the expected reason. The driver restored the helper after each mutation, and the restored source matches the tested workspace hash. [Driver](F07/run_mutations.R), [run log](F07/mutation-run.log) and [hashes](F07/FINAL_FILE_HASHES.csv).
+
+## F-08 Qualtrics routing
+
+| Mutation | Temporary defect | Detecting cases |
+| --- | --- | --- |
+| M-F08-001 | Restore the hardcoded USF distribution URL | TC-F08-001, TC-F08-003, TC-F08-004, TC-F08-005 |
+| M-F08-002 | Use the default host to create the mailing list | TC-F08-002, TC-F08-003, TC-F08-004, TC-F08-005 |
+| M-F08-003 | Use the default host to add contacts | TC-F08-002, TC-F08-003, TC-F08-004, TC-F08-005 |
+| M-F08-004 | Restore column indexing in the reminder log lookup | TC-F08-005 |
+
+All four mutations were detected with the HTTP boundary mocked. The driver restored the source after each run, and the full suite passed afterward. [Driver](F08/run_mutations.R), [run log](F08/mutation-run.log) and [hashes](F08/FINAL_FILE_HASHES.csv).

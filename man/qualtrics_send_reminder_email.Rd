@@ -12,7 +12,8 @@ qualtrics_send_reminder_email(
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_REMINDER_MESSAGE_ID"),
   mailing_list_prefix = "Reminder: Weekly mailing list - ",
-  email_subject_prefix = "Reminder: Weekly monitor health check survey - week of "
+  email_subject_prefix = "Reminder: Weekly monitor health check survey - week of ",
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -31,6 +32,9 @@ qualtrics_send_reminder_email(
 \item{mailing_list_prefix}{Character string used to name the reminder mailing list. Defaults to \code{"Reminder: Weekly mailing list - "}.}
 
 \item{email_subject_prefix}{Character string used as the reminder email subject prefix. Defaults to \code{"Reminder: Weekly monitor health check survey - week of "}.}
+
+\item{base_url}{HTTPS origin for mailing-list, contact and distribution requests.
+Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 NULL. Called for side effects: sends a reminder and writes the weekly log entry.

@@ -23,6 +23,8 @@
 #' @param directory_id Qualtrics directory ID where contacts are created. Defaults to `QUALTRICS_DIRECTORY_ID` env var.
 #' @param library_id Qualtrics library ID containing the survey message. Defaults to `QUALTRICS_LIBRARY_ID` env var.
 #' @param message_id Qualtrics message ID to use for distribution. Defaults to `QUALTRICS_MESSAGE_ID` env var.
+#' @param base_url HTTPS origin for mailing-list, contact and distribution requests.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #'
 #' @return NULL (invisibly). Side effects: creates mailing lists and triggers Qualtrics distribution; writes to monthly log.
 #'
@@ -54,7 +56,8 @@ qualtrics_send_monthly_survey <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
-  message_id = Sys.getenv("QUALTRICS_MESSAGE_ID")
+  message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   if (is.null(current_date) || length(current_date) != 1) {
     stop("`current_date` must be a single Date-like value")
@@ -100,7 +103,8 @@ qualtrics_send_monthly_survey <- function(
     qualtrics_api_key,
     directory_id,
     paste0("Monthly mailing list - ", start_of_current_month),
-    participants
+    participants,
+    base_url = base_url
   )
 
   # Distribute the survey
@@ -111,7 +115,8 @@ qualtrics_send_monthly_survey <- function(
     mailingId,
     "Monthly CAMN monitor Quality Assurance survey",
     surveyId,
-    isMultiple = TRUE
+    isMultiple = TRUE,
+    base_url = base_url
   )
 
   # Save to monthly log to prevent duplicate sends

@@ -78,3 +78,9 @@ The user approved continued use of the first URL on 2026-12-11, with a console n
 A failed report, exhausted polling, or unavailable file must raise an actionable error at retrieval. Include the report ID when available and the provider's reason when supplied. A failed monthly run must remain eligible for retry. [Discussion and provider evidence](F07/DISCUSSION.md).
 
 TC-F07-001 through TC-F07-007 verified this policy with synthetic report responses, controlled file fetches, and the monthly completion log. [F07/RESOLUTION.md](F07/RESOLUTION.md).
+
+## REQ-F08-001 Qualtrics host selection for sends
+
+On 2026-12-11 the user authorized using `base_url` in the distribution helper and forwarding the selected host through the weekly survey, monthly survey and reminder send workflows. Mailing-list creation, contact addition and distribution must use the same selected HTTPS base URL. The default is `https://usf.az1.qualtrics.com`. Append new optional parameters to preserve existing positional calls. [Discussion and Qualtrics reference](F08/DISCUSSION.md).
+
+TC-F08-001 through TC-F08-005 verified default and selected hosts at the actual HTTP request boundary. The reminder case also verified selection of the current week's response file. [F08/RESOLUTION.md](F08/RESOLUTION.md).

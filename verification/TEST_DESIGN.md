@@ -120,3 +120,17 @@ REQ-F07-001 takes the URL policy and console requirements from the user's decisi
 | TC-F07-007 | A failed monthly request raises the provider error and preserves the completion log so the next invocation can try again |
 
 The targeted suite passed seven cases and 26 assertions with the correction. It uses local mocks at the HTTP and sleep boundaries, with the retrieval helpers, poller and monthly workflow executed as production code. [F07/RESOLUTION.md](F07/RESOLUTION.md).
+
+## F-08 Qualtrics host routing
+
+REQ-F08-001 comes from the user's chosen host policy. The tests capture the actual requests at the HTTP boundary. Expected addresses use literal default and alternate hosts, endpoint paths, and synthetic IDs. The send workflows execute their real mailing-list, contact and distribution code with mock contact data and logs.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F08-001 | The distribution helper POSTs to the USF default or the explicitly supplied host |
+| TC-F08-002 | The mailing-list helper uses the default or supplied host for both list creation and contact addition |
+| TC-F08-003 | The weekly sender routes all three requests to the default or selected host |
+| TC-F08-004 | The monthly sender routes all three requests to the default or selected host |
+| TC-F08-005 | The reminder sender selects the current week's response file and routes all three requests to the default or selected host |
+
+The original code failed each case. The corrected code passed all five cases and 11 assertions. A later week's response row in the mock log distinguishes correct reminder filtering from use of the latest filename across all weeks. [F08/RESOLUTION.md](F08/RESOLUTION.md).

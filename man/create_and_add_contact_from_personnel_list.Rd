@@ -8,7 +8,8 @@ create_and_add_contact_from_personnel_list(
   qualtrics_api_key,
   directoryID,
   mailingListName,
-  participantList
+  participantList,
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -19,6 +20,9 @@ create_and_add_contact_from_personnel_list(
 \item{mailingListName}{Character. Name for the new mailing list.}
 
 \item{participantList}{A tibble/data.frame with at least columns \code{FirstName}, \code{LastName}, and \code{Email}.}
+
+\item{base_url}{HTTPS origin for mailing-list and contact requests. Defaults to
+\verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 The mailing list id returned by \code{create_mailing_list()}.

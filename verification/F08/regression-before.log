@@ -1,0 +1,205 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F08-tests-d3b2fcba-7534-4050-9d97-33bfdc80370b
+Filter: ^Qualtrics_DistributionHost$
+Qualtrics_DistributionHost: 1.2.3.4WW5
+
+== Warnings ====================================================================
+1. TC-F08-005: the weekly reminder sender uses one host for all requests ('test-Qualtrics_DistributionHost.R:99:3') - `drop` argument ignored for subsetting a tibble with `x[j]`, it has an effect only for `x[i, j]`.
+
+2. TC-F08-005: the weekly reminder sender uses one host for all requests ('test-Qualtrics_DistributionHost.R:99:3') - Unknown or uninitialised column: `SaveData`.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_DistributionHost.R:39:3'): TC-F08-001: distributi
+capture$requests (`actual`) not identical to paste0(...) (`expected`).
+
+actual vs expected
+  "POST https://usf.az1.qualtrics.com/API/v3/distributions"
+- "POST https://usf.az1.qualtrics.com/API/v3/distributions"
++ "POST https://ca1.qualtrics.com/API/v3/distributions"
+
+-- 2. Error ('test-Qualtrics_DistributionHost.R:48:3'): TC-F08-002: the mailing-
+Error in `create_and_add_contact_from_personnel_list("dummy-token", "DIR-test",
+    "Test", f08_participants(), base_url = "https://ca1.qualtrics.com")`: unused argument (base_url = "https://ca1.qualtrics.com")
+
+-- 3. Error ('test-Qualtrics_DistributionHost.R:91:3'): TC-F08-003: the weekly s
+Error in `(function (current_date = Sys.Date(), qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
+    directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"), library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
+    message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"), participants = NULL)
+{
+    if (is.null(qualtrics_api_key) || identical(qualtrics_api_key,
+        "")) {
+        stop("`qualtrics_api_key` must be provided via argument or QUALTRICS_API_KEY environment variable.")
+    }
+    if (is.null(directory_id) || identical(directory_id, "")) {
+        stop("`directory_id` must be provided via argument or QUALTRICS_DIRECTORY_ID environment variable.")
+    }
+    if (is.null(library_id) || identical(library_id, "")) {
+        stop("`library_id` must be provided via argument or QUALTRICS_LIBRARY_ID environment variable.")
+    }
+    if (is.null(message_id) || identical(message_id, "")) {
+        stop("`message_id` must be provided via argument or QUALTRICS_MESSAGE_ID environment variable.")
+    }
+    start_of_current_week <- lubridate::floor_date(current_date,
+        unit = "week")
+    logfile <- get_weekly_log()
+    if (check_not_exist_in_log(logfile, start_of_current_week,
+        "CreateSurvey")) {
+        return(invisible(NULL))
+    }
+    if (check_exist_in_log(logfile, start_of_current_week, "SendSurvey")) {
+        return(invisible(NULL))
+    }
+    surveyId <- get_first_save_data_from_weekly_log(logfile,
+        start_of_current_week, "CreateSurvey")
+    if (is.null(participants)) {
+        participants <- get_weekly_personnel_list()
+    }
+    mailingId <- create_and_add_contact_from_personnel_list(qualtrics_api_key,
+        directory_id, paste("Weekly mailing list - ", start_of_current_week,
+            sep = ""), participants)
+    distribute_qualtrics_survey(qualtrics_api_key, library_id,
+        message_id, mailingId, paste("Weekly monitor health check survey - week of ",
+            start_of_current_week, sep = ""), surveyId, isMultiple = TRUE)
+    write_to_weekly_log(start_of_current_week, "SendSurvey",
+        surveyId)
+    invisible(surveyId)
+})(current_date = structure(20513, class = "Date"), qualtrics_api_key = "dummy-token",
+    directory_id = "DIR-test", library_id = "LIB-test", message_id = "MSG-test",
+    base_url = "https://ca1.qualtrics.com")`: unused argument (base_url = "https://ca1.qualtrics.com")
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f08_expect_send_hosts(qualtrics_send_weekly_survey) at test-Qualtrics_DistributionHost.R:91:3
+ 2.   \-base::do.call(send, c(arguments, list(base_url = "https://ca1.qualtrics.com"))) at test-Qualtrics_DistributionHost.R:86:3
+
+-- 4. Error ('test-Qualtrics_DistributionHost.R:95:3'): TC-F08-004: the monthly
+Error in `(function (current_date = Sys.Date(), qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
+    directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"), library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
+    message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"))
+{
+    if (is.null(current_date) || length(current_date) != 1) {
+        stop("`current_date` must be a single Date-like value")
+    }
+    if (is.null(qualtrics_api_key) || qualtrics_api_key == "") {
+        stop("`qualtrics_api_key` is required (or set QUALTRICS_API_KEY environment variable)")
+    }
+    if (is.null(directory_id) || directory_id == "") {
+        stop("`directory_id` is required (or set QUALTRICS_DIRECTORY_ID environment variable)")
+    }
+    if (is.null(library_id) || library_id == "") {
+        stop("`library_id` is required (or set QUALTRICS_LIBRARY_ID environment variable)")
+    }
+    if (is.null(message_id) || message_id == "") {
+        stop("`message_id` is required (or set QUALTRICS_MESSAGE_ID environment variable)")
+    }
+    start_of_current_month <- lubridate::floor_date(as.Date(current_date),
+        unit = "month")
+    logfile <- get_monthly_log()
+    if (check_not_exist_in_log(logfile, start_of_current_month,
+        "CreateSurvey")) {
+        return(invisible(NULL))
+    }
+    if (check_exist_in_log(logfile, start_of_current_month, "SendSurvey")) {
+        return(invisible(NULL))
+    }
+    surveyId <- get_first_save_data_from_monthly_log(logfile,
+        start_of_current_month, "CreateSurvey")
+    participants <- get_main_personnel_list(role = "Analyst")
+    mailingId <- create_and_add_contact_from_personnel_list(qualtrics_api_key,
+        directory_id, paste0("Monthly mailing list - ", start_of_current_month),
+        participants)
+    distribute_qualtrics_survey(qualtrics_api_key, library_id,
+        message_id, mailingId, "Monthly CAMN monitor Quality Assurance survey",
+        surveyId, isMultiple = TRUE)
+    write_to_monthly_log(start_of_current_month, "SendSurvey",
+        surveyId)
+    invisible(NULL)
+})(current_date = structure(20513, class = "Date"), qualtrics_api_key = "dummy-token",
+    directory_id = "DIR-test", library_id = "LIB-test", message_id = "MSG-test",
+    base_url = "https://ca1.qualtrics.com")`: unused argument (base_url = "https://ca1.qualtrics.com")
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f08_expect_send_hosts(qualtrics_send_monthly_survey) at test-Qualtrics_DistributionHost.R:95:3
+ 2.   \-base::do.call(send, c(arguments, list(base_url = "https://ca1.qualtrics.com"))) at test-Qualtrics_DistributionHost.R:86:3
+
+-- 5. Error ('test-Qualtrics_DistributionHost.R:99:3'): TC-F08-005: the weekly r
+Error in `(function (current_date = Sys.Date(), upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+    qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"), directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
+    library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"), message_id = Sys.getenv("QUALTRICS_REMINDER_MESSAGE_ID"),
+    mailing_list_prefix = "Reminder: Weekly mailing list - ",
+    email_subject_prefix = "Reminder: Weekly monitor health check survey - week of ")
+{
+    if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
+        stop("upload_root_folder must be provided or set via the UPLOAD_ROOT_FOLDER environment variable.")
+    }
+    if (!check_folder_and_file_structure(upload_root_folder)) {
+        stop("upload_root_folder does not contain the required weekly Qualtrics folder and file structure.")
+    }
+    if (is.null(qualtrics_api_key) || !nzchar(qualtrics_api_key)) {
+        stop("qualtrics_api_key must be provided or set via the QUALTRICS_API_KEY environment variable.")
+    }
+    if (is.null(directory_id) || !nzchar(directory_id)) {
+        stop("directory_id must be provided or set via the QUALTRICS_DIRECTORY_ID environment variable.")
+    }
+    if (is.null(library_id) || !nzchar(library_id)) {
+        stop("library_id must be provided or set via the QUALTRICS_LIBRARY_ID environment variable.")
+    }
+    if (is.null(message_id) || !nzchar(message_id)) {
+        stop("message_id must be provided or set via the QUALTRICS_REMINDER_MESSAGE_ID environment variable.")
+    }
+    start_of_current_week <- lubridate::floor_date(current_date,
+        unit = "week")
+    logfile <- get_weekly_log(root_folder = upload_root_folder)
+    response_data <- logfile[logfile$OriginDate == start_of_current_week &
+        logfile$Action == "RetrieveResponse", drop = FALSE]
+    if (nrow(response_data) <= 0) {
+        return(invisible(NULL))
+    }
+    if (check_exist_in_log(logfile, start_of_current_week, "SendReminder")) {
+        return(invisible(NULL))
+    }
+    survey_id <- get_first_save_data_from_weekly_log(logfile,
+        start_of_current_week, "CreateSurvey")
+    if (is.null(survey_id) || !nzchar(survey_id)) {
+        stop("No survey id was found in the weekly log for the current week.")
+    }
+    response_file_name <- utils::tail(response_data$SaveData,
+        1)
+    if (is.null(response_file_name) || !nzchar(response_file_name)) {
+        stop("No response file name was found in the weekly log for the current week.")
+    }
+    unresponsive_personnel <- get_unresponsed_personnel_list(response_file_name,
+        root_folder = upload_root_folder)
+    if (nrow(unresponsive_personnel) <= 0) {
+        write_to_weekly_log(start_of_current_week, "SendReminder",
+            survey_id, root_folder = upload_root_folder)
+        return(invisible(NULL))
+    }
+    mailing_id <- create_and_add_contact_from_personnel_list(qualtrics_api_key,
+        directory_id, paste0(mailing_list_prefix, start_of_current_week),
+        unresponsive_personnel)
+    distribute_qualtrics_survey(qualtrics_api_key, library_id,
+        message_id, mailing_id, paste0(email_subject_prefix,
+            start_of_current_week), survey_id, isMultiple = TRUE)
+    write_to_weekly_log(start_of_current_week, "SendReminder",
+        survey_id, root_folder = upload_root_folder)
+    invisible(NULL)
+})(current_date = structure(20513, class = "Date"), qualtrics_api_key = "dummy-token",
+    directory_id = "DIR-test", library_id = "LIB-test", message_id = "MSG-test",
+    upload_root_folder = "unused-test-root")`: No response file name was found in the weekly log for the current week.
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f08_expect_send_hosts(qualtrics_send_reminder_email, upload_root_folder = "unused-test-root") at test-Qualtrics_DistributionHost.R:99:3
+ 2.   +-base::do.call(send, arguments) at test-Qualtrics_DistributionHost.R:83:3
+ 3.   \-CoAirSensor (local) `<fn>`(...)
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

@@ -26,6 +26,8 @@
 #' @param library_id Qualtrics library ID that contains the survey. Defaults to `Sys.getenv("QUALTRICS_LIBRARY_ID")`.
 #' @param message_id Qualtrics message/template ID to use for distribution. Defaults to `Sys.getenv("QUALTRICS_MESSAGE_ID")`.
 #' @param participants Optional participant data frame. If NULL, `get_weekly_personnel_list()` will be used.
+#' @param base_url HTTPS origin for mailing-list, contact and distribution requests.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #'
 #' @return Invisibly returns the `surveyId` of the distributed survey when sent, otherwise `NULL` if skipped.
 #'
@@ -67,7 +69,8 @@ qualtrics_send_weekly_survey <- function(
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
-  participants = NULL
+  participants = NULL,
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   # Basic validation of credentials
   if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "")) {
@@ -112,7 +115,8 @@ qualtrics_send_weekly_survey <- function(
     qualtrics_api_key,
     directory_id,
     paste("Weekly mailing list - ", start_of_current_week, sep = ""),
-    participants
+    participants,
+    base_url = base_url
   )
 
   distribute_qualtrics_survey(
@@ -122,7 +126,8 @@ qualtrics_send_weekly_survey <- function(
     mailingId,
     paste("Weekly monitor health check survey - week of ", start_of_current_week, sep = ""),
     surveyId,
-    isMultiple = TRUE
+    isMultiple = TRUE,
+    base_url = base_url
   )
 
   # Save to weekly log

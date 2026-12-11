@@ -162,3 +162,9 @@ After updating the field match, the three humidity regression cases passed with 
 On 2026-12-11 (America/New_York), the original historical retrieval behavior was reproduced with mocked responses. The user preserved the first-file policy and authorized the polling-guide note, warning for additional URLs, and clear retrieval errors. The existing suite passed at `cf59390` in a temporary copy of 242 tracked files. The new regressions reproduced missing diagnostics on the original source.
 
 The corrected helper passed seven cases and 26 assertions. The third mutation produced the intended diagnostic mismatch as a test error. The initial mutation driver only counted failure headings, so it was updated to count both error and failure headings for the target test file. All three mutations were detected on rerun, and the full suite passed after byte restoration. Roxygen regenerated the three changed help pages, which passed `tools::checkRd`. The five verified file hashes match the workspace. [Commands and evidence](F07/RESOLUTION.md).
+
+## F-08 Qualtrics send routing
+
+On 2026-12-11 (America/New_York), offline request capture confirmed the USF endpoint overrode the caller's host. The user approved forwarding `base_url` throughout the send workflow, with the USF default. The existing full suite passed in an isolated 243-file source copy at `b93c703`. The new cases exposed the routing discrepancies and a reminder log lookup that selected columns with a row predicate.
+
+The corrected code passed five cases and 11 assertions. All four mutations were detected, and the full suite passed after restoration. Five regenerated Rd files passed `tools::checkRd`. The eleven verified file hashes match the workspace. The tests captured requests locally using dummy credentials and synthetic contacts. [Commands and evidence](F08/RESOLUTION.md).

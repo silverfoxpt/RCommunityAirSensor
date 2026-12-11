@@ -18,7 +18,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-05: Clarity temperature units | Resolved within approved Clarity Celsius scope | Cutoff 60 degrees C; Celsius label; temperature axis follows data; 4 cases / 10 assertions and full suite pass; 4 mutants detected |
 | F-06: Clarity humidity spike threshold | Resolved within the approved field scope | Default and override verified, two isolated mutations detected, full suite passes. [F06/RESOLUTION.md](F06/RESOLUTION.md) |
 | F-07: Clarity historical report downloads | Resolved within the approved first-file policy | Both helpers print the guide, warn on extra URLs and raise contextual errors. [F07/RESOLUTION.md](F07/RESOLUTION.md) |
-| F-08 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-08: Qualtrics distribution host | Resolved within the send workflows | One host is used for mailing lists, contacts and distributions, with USF as the default. [F08/RESOLUTION.md](F08/RESOLUTION.md) |
+| F-09 through F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
@@ -116,3 +117,9 @@ The helper recognizes the exact column name case-insensitively. The new regressi
 Both Clarity historical retrieval helpers read the first URL. Clarity's request guide says to retrieve every file URL, while the polling guide describes one URL today and multiple files as a possibility. A mocked run showed the first-file behavior in both helpers, the `EmptyData` result rejected by the downstream row binder, and the generic error after poll exhaustion. [F07/DISCUSSION.md](F07/DISCUSSION.md).
 
 On 2026-12-11 the user confirmed that retrieving the first file is intended and asked for a polling-guide note, a warning for extra URLs, and clear retrieval errors. The implementation uses that policy for both helpers. A monthly regression confirmed that provider failure leaves the completion log intact and a later invocation can retry. [F07/RESOLUTION.md](F07/RESOLUTION.md).
+
+## F-08 Qualtrics distribution host
+
+The distribution helper used a literal USF URL even when supplied with another `base_url`. The offline example captured identical destination URLs with the default, a CA1 override, and a CA1 environment setting. The monthly and weekly senders and weekly reminder also used default hosts when creating lists, adding contacts and distributing surveys. [F08/DISCUSSION.md](F08/DISCUSSION.md).
+
+On 2026-12-11 the user approved using `base_url` in the helper and downstream calls, with USF as the default. The weekly survey, monthly survey and reminder senders now use the selected host for all three requests. The reminder's response lookup was corrected to select log rows for the current week, allowing that entry point to reach the send code. [F08/RESOLUTION.md](F08/RESOLUTION.md).

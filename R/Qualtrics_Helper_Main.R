@@ -263,7 +263,8 @@ publish_survey <- function(qualtrics_api_key, surveyID, base_url = "https://usf.
 #' @param from_name Sender display name (defaults to "Qualtrics").
 #' @param from_email Sender email address used in the header.
 #' @param reply_to_email Reply-to address used in the header.
-#' @param base_url Character string for Qualtrics base URL.
+#' @param base_url HTTPS origin for the Qualtrics datacenter, such as
+#'   `https://usf.az1.qualtrics.com` (the default).
 #'
 #' @return Parsed JSON response from the distribution request.
 #'
@@ -304,7 +305,7 @@ distribute_qualtrics_survey <- function(
     sendDate = strftime(Sys.time() + lubridate::minutes(2), "%Y-%m-%dT%H:%M:%SZ", tz="UTC") %>% as.character()
   ) 
   
-  req <- glue::glue("https://usf.az1.qualtrics.com/API/v3/distributions") %>%
+  req <- glue::glue("{base_url}/API/v3/distributions") %>%
     httr2::request() %>%
     httr2::req_headers("X-API-TOKEN" = qualtrics_api_key) %>%
     httr2::req_method("POST") %>%

@@ -459,6 +459,8 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList) {
 #' @param directoryID Character. Qualtrics directory ID where the mailing list will be created.
 #' @param mailingListName Character. Name for the new mailing list.
 #' @param participantList A tibble/data.frame with at least columns `FirstName`, `LastName`, and `Email`.
+#' @param base_url HTTPS origin for mailing-list and contact requests. Defaults to
+#'   `https://usf.az1.qualtrics.com`.
 #' @return The mailing list id returned by `create_mailing_list()`.
 #' @details The function performs a simple deduplication by `Email` before adding contacts.
 #' @export
@@ -470,13 +472,24 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-create_and_add_contact_from_personnel_list <- function(qualtrics_api_key, directoryID, mailingListName, participantList) {
+create_and_add_contact_from_personnel_list <- function(
+  qualtrics_api_key,
+  directoryID,
+  mailingListName,
+  participantList,
+  base_url = "https://usf.az1.qualtrics.com"
+) {
   participantList <- dplyr::distinct(tibble::as_tibble(participantList), Email, .keep_all = TRUE)
 
-  mailingId <- create_mailing_list(qualtrics_api_key, directoryID, mailingListName)
+  mailingId <- create_mailing_list(qualtrics_api_key, directoryID, mailingListName, base_url = base_url)
 
-  purrr::pwalk(.l = list(participantList$FirstName, participantList$LastName, participantList$Email),
-               .f = function(x, y, z) add_mailing_contact(qualtrics_api_key, directoryID, mailingId, x, y, z))
+  purrr::pwalk(
+    .l = list(participantList$FirstName, participantList$LastName, participantList$Email),
+    .f = function(first_name, last_name, email) {
+      add_mailing_contact(qualtrics_api_key, directoryID, mailingId, first_name, last_name, email,
+                          base_url = base_url)
+    }
+  )
 
   # Wait briefly for Qualtrics to process the batch add; callers may prefer
   # to replace with a polling loop that confirms completion.

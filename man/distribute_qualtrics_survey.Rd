@@ -39,7 +39,8 @@ distribute_qualtrics_survey(
 
 \item{reply_to_email}{Reply-to address used in the header.}
 
-\item{base_url}{Character string for Qualtrics base URL.}
+\item{base_url}{HTTPS origin for the Qualtrics datacenter, such as
+\verb{https://usf.az1.qualtrics.com} (the default).}
 }
 \value{
 Parsed JSON response from the distribution request.

@@ -35,6 +35,8 @@
 #' @param message_id Character string containing the reminder message ID. Defaults to `Sys.getenv("QUALTRICS_REMINDER_MESSAGE_ID")`.
 #' @param mailing_list_prefix Character string used to name the reminder mailing list. Defaults to `"Reminder: Weekly mailing list - "`.
 #' @param email_subject_prefix Character string used as the reminder email subject prefix. Defaults to `"Reminder: Weekly monitor health check survey - week of "`.
+#' @param base_url HTTPS origin for mailing-list, contact and distribution requests.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #'
 #' @return NULL. Called for side effects: sends a reminder and writes the weekly log entry.
 #'
@@ -75,7 +77,8 @@ qualtrics_send_reminder_email <- function(
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_REMINDER_MESSAGE_ID"),
   mailing_list_prefix = "Reminder: Weekly mailing list - ",
-  email_subject_prefix = "Reminder: Weekly monitor health check survey - week of "
+  email_subject_prefix = "Reminder: Weekly monitor health check survey - week of ",
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via the UPLOAD_ROOT_FOLDER environment variable.")
@@ -101,7 +104,7 @@ qualtrics_send_reminder_email <- function(
   logfile <- get_weekly_log(root_folder = upload_root_folder)
 
   response_data <- logfile[
-    logfile$OriginDate == start_of_current_week & logfile$Action == "RetrieveResponse",
+    logfile$OriginDate == start_of_current_week & logfile$Action == "RetrieveResponse", ,
     drop = FALSE
   ]
   if (nrow(response_data) <= 0) {
@@ -136,7 +139,8 @@ qualtrics_send_reminder_email <- function(
     qualtrics_api_key,
     directory_id,
     paste0(mailing_list_prefix, start_of_current_week),
-    unresponsive_personnel
+    unresponsive_personnel,
+    base_url = base_url
   )
 
   distribute_qualtrics_survey(
@@ -146,7 +150,8 @@ qualtrics_send_reminder_email <- function(
     mailing_id,
     paste0(email_subject_prefix, start_of_current_week),
     survey_id,
-    isMultiple = TRUE
+    isMultiple = TRUE,
+    base_url = base_url
   )
 
   write_to_weekly_log(start_of_current_week, "SendReminder", survey_id, root_folder = upload_root_folder)

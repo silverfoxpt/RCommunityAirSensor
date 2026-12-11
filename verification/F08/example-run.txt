@@ -1,0 +1,13 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+Default argument:
+POST https://usf.az1.qualtrics.com/API/v3/distributions
+Explicit base_url = https://ca1.qualtrics.com:
+POST https://usf.az1.qualtrics.com/API/v3/distributions
+QUALTRICS_BASE_URL = ca1.qualtrics.com, default argument:
+POST https://usf.az1.qualtrics.com/API/v3/distributions
+Rscript exit code: 0
