@@ -1,6 +1,6 @@
 # Mutation testing status
 
-Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved the F-01 and F-02 corrections. Targeted mutation experiments are recorded below; this is not a project-wide mutation score.
+Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved F-01 through F-03 corrections. Targeted mutation experiments are recorded below; this is not a project-wide mutation score.
 
 ## F-01: canonical-heading sensitivity
 
@@ -32,3 +32,16 @@ Requirement REQ-F02-001. Baseline `923b0f70f57385a9c7757b0becafd0ae2bf08dae` plu
 No mutant survived and neither is equivalent under the approved contract. Failures were table/NULL or missing-row mismatches, not runtime infrastructure or compilation errors. The all-six positive control detects the second mutation while intentionally passing against the original empty-return implementation. No further test improvement was needed for these two mutations; untested policies remain outside this claim.
 
 Exact mutated statements, line anchors, expected/actual tests and raw logs: [F02/MUTATIONS.csv](F02/MUTATIONS.csv), [M-F02-001.log](F02/M-F02-001.log), [M-F02-002.log](F02/M-F02-002.log). Restored isolated source subsequently built successfully. Only the approved one-line correction remains in shared production code.
+
+## F-03: incomplete-download and console sensitivity
+
+Requirement REQ-F03-001. Baseline `3a0a2a53fbd85b16967c54346440fc24315bd69f` plus approved changes. Four mutants were applied separately only in an isolated temporary package copy. Shared fixed source was unchanged; finally restored the copy and matching hashes were recorded before its successful build.
+
+| Mutation | Introduced defect in save_purpleAir_to_csv | Expected tests | Actual tests | Outcome |
+| --- | --- | --- | --- | --- |
+| M-F03-001 | Bypass incomplete-month gate | TC-F03-001/002/003/004 | TC-F03-001/002/003/004 | Detected by assertion failures, R exit 1 |
+| M-F03-002 | Discard daily failure IDs | TC-F03-001/003/004 | TC-F03-001/003/004 | Detected by assertion failures, R exit 1 |
+| M-F03-003 | Discard hourly failure IDs | TC-F03-002/003 | TC-F03-002/003 | Detected by assertion failures, R exit 1 |
+| M-F03-004 | Replace message with paste0: gate still works but error is not printed | TC-F03-001/002/003/004 | TC-F03-001/002/003/004 | Detected by missing-console assertions, R exit 1 |
+
+No survivor/equivalent mutation was observed in this set. These were behavioral assertions rather than namespace, compilation or infrastructure failures. The separate original-source F-03-A invalid-nrow errors are not counted as mutation kills. Details: [F03/MUTATIONS.csv](F03/MUTATIONS.csv), individual logs and [F03/RESTORATION_HASHES.txt](F03/RESTORATION_HASHES.txt). No additional test change was needed after these experiments; full scientific/project mutation coverage is not claimed.

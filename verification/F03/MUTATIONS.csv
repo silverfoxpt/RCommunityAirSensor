@@ -1,0 +1,5 @@
+﻿"MutationID","File","Line","Change","ExpectedTests","ActualTests","ExitCode","Detected","Log"
+"M-F03-001","R/Download_PurpleAir.R","173","if (FALSE) {","TC-F03-001;TC-F03-002;TC-F03-003;TC-F03-004","TC-F03-001;TC-F03-002;TC-F03-003;TC-F03-004","1","True","verification\F03\M-F03-001.log"
+"M-F03-002","R/Download_PurpleAir.R","139","failed_daily_sensors <- character()","TC-F03-001;TC-F03-003;TC-F03-004","TC-F03-001;TC-F03-003;TC-F03-004","1","True","verification\F03\M-F03-002.log"
+"M-F03-003","R/Download_PurpleAir.R","160","failed_hourly_sensors <- character()","TC-F03-002;TC-F03-003","TC-F03-002;TC-F03-003","1","True","verification\F03\M-F03-003.log"
+"M-F03-004","R/Download_PurpleAir.R","174","paste0(","TC-F03-001;TC-F03-002;TC-F03-003;TC-F03-004","TC-F03-001;TC-F03-002;TC-F03-003;TC-F03-004","1","True","verification\F03\M-F03-004.log"

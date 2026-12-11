@@ -1,6 +1,6 @@
 # Requirements evidence intake
 
-Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, the approved F-01 and F-02 requirements are recorded separately below. Other findings have not undergone formal independent requirements classification. The implementation is not treated as the authority.
+Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, the approved F-01 through F-03 requirements are recorded separately below. Other findings have not undergone formal independent requirements classification. The implementation is not treated as the authority.
 
 | Area | Evidence available | Open authority/interpretation |
 | --- | --- | --- |
@@ -34,3 +34,11 @@ Authority/confidence: **Verified requirement authority**, from the user's explic
 Implementation: `concentrate_unresolved_monitor_qualtrics()` and nested `add_unresolved_rows()` in `R/Qualtrics_Helper_Secondary.R:425-449`. Downstream importance: the monthly report writes the result to `UnresolvedMonitor.csv`. This decision does not establish duplicate handling, resolution-status filtering or monthly-report transaction policy.
 
 TC-F02-001 through TC-F02-005 map to this requirement in `tests/testthat/test-Qualtrics_UnresolvedMonitor.R`. The tests specify expected records independently; their outcomes and bounded verification scope are in [F02/RESOLUTION.md](F02/RESOLUTION.md). Live downstream CSV behavior has not been executed.
+
+## REQ-F03-001: incomplete PurpleAir downloads must not complete the month
+
+Authority/confidence: **Verified requirement authority** from the user's explicit 2026-12-10 decision: leave the month incomplete, do not record completion in logs, and print a console error. Any failed daily or hourly sensor request prevents a new month log entry. The error identifies the month and failed sensors/frequencies. Existing log content is unchanged on failure, permitting the same month to retry; a fully successful retry records completion once, and an already completed month retains documented skip behavior. Existing batch continuation and partial/error exports are preserved as an implementation choice minimizing unrelated changes.
+
+The existing getter raises errors for empty histories; those remain failures under its present contract. No new empty-history acceptance, incremental-retry, historical-log repair or zero-sensor policy is established. Related prerequisite F-03-A replaces invalid dplyr::nrow with base nrow in the existing log guard so prior log rows do not prevent the approved workflow from executing.
+
+Implementation: `save_purpleAir_to_csv()` in `R/Download_PurpleAir.R`; existing `get_single_sensor_data_custom()` / `save_aq_to_csv()` classify request errors and preserve exports. TC-F03-001 through TC-F03-005 cover failure/report/retry/success orchestration. TC-F03-006 updates the existing recorded-fixture completion expectation under the user's authority. See [F03/RESOLUTION.md](F03/RESOLUTION.md) for independent oracles and bounded execution evidence.

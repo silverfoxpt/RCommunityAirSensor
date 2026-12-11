@@ -12,8 +12,9 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | --- | --- | --- |
 | F-01: workbook header capitalization | Resolved for approved canonical-header interface | Five references corrected; three regressions pass; five heading mutations detected; isolated build passes; full suite retains F-16 blockers |
 | F-02: unresolved-monitor state erasure | Resolved for approved preservation rule | One-line correction; five regression cases / 11 assertions pass; two mutations detected; example retains the issue; isolated build passes |
-| F-03: partial PurpleAir downloads marked complete | Awaiting user decision | Explanation prepared below; no F-03 source change |
-| F-04 through F-20 | Not yet discussed | Open; see FINDINGS.md; F-16 errors reproduced before/after F-01 and F-02 |
+| F-03: partial PurpleAir downloads marked complete | Resolved for approved incomplete/no-completion-log/console-error rule | Five new cases pass; recorded fixture passes with synthetic setup; four mutations detected; build passes; prerequisite nrow defect fixed |
+| F-04: explicit folder arguments not propagated | Awaiting user decision | Explanation prepared below; no F-04 code changes |
+| F-05 through F-20 | Not yet discussed | Open; see FINDINGS.md; F-16 errors reproduced before/after F-01 through F-03 |
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.
 
@@ -54,8 +55,18 @@ Implementation: the empty-category branch returns `unresolvedList`. Five test bl
 
 ## F-03: failed PurpleAir downloads can suppress retries
 
-`save_purpleAir_to_csv()` converts individual history-request errors to NULL using `purrr::possibly` (`R/Download_PurpleAir.R:129-155`). `save_aq_to_csv()` writes an error-message CSV for NULL (`R/Download_HelperPurpleAir.R:264-267`). The entry point nevertheless appends `COMPLETED` (`R/Download_PurpleAir.R:164-172`), and a later invocation exits when any log entry exists for that month (`:110-112`). Thus an unsuccessful required request can leave the month recorded as processed and suppress normal retry.
+Before correction, `save_purpleAir_to_csv()` converted individual history-request errors to NULL using `purrr::possibly` (baseline `R/Download_PurpleAir.R:129-155`). `save_aq_to_csv()` wrote an error-message CSV for NULL (`R/Download_HelperPurpleAir.R:264-267`). The entry point nevertheless appended `COMPLETED` (baseline `:164-172`), and a later invocation exited when any log entry existed for that month (`:110-112`). This could suppress normal retry despite unsuccessful required requests.
 
-Proposed decision for discussion: failed API requests should prevent completion from being recorded, allowing a later retry. A genuinely successful empty-history response is a distinct case requiring a clear rule; a successful request does not imply that a sensor must have observations. Retry granularity, partial archive preservation and empty-response treatment must be established before the F-03 implementation is finalized.
+Approved rule: failed requests prevent completion from being recorded, allowing a later retry; print a contextual error to the console. Preserve existing batch continuation/partial exports and retry the whole month when rerun. A genuinely successful empty-history acceptance policy remains separate: the current helper raises errors for empty histories, and its classification is unchanged.
 
-User decision: **pending**. No F-03 implementation or live request has been performed.
+User decision (2026-12-10): "Yep, leaving the month incomplete, and dont record the month as completed in the logs. Print out an error message to the console."
+
+Implemented failure detection for daily and hourly requests, a contextual console summary, and return before completion append. Related F-03-A invalid `dplyr::nrow()` was reported and corrected to base nrow as a necessary prerequisite for prior-log/retry behavior. Five new cases / 41 assertions pass; the updated recorded fixture passes its two blocks / 23 assertions, retaining 16 exports and withholding completion. Four isolated mutations are detected and the build passes. The ordinary full suite retains two F-16 errors. Existing private config/namespace assumptions were accommodated only explicitly in temporary fixture execution, not fixed. Full evidence: [F03/RESOLUTION.md](F03/RESOLUTION.md). F-03 is **resolved within this approved scope**; no historical user log was modified.
+
+## F-04: explicit folder arguments do not consistently reach readers
+
+Downloads validate their supplied `records_folder`, but metadata helpers instead read `RECORDS_ROOT_FOLDER` from the environment. Instant reports handle records-root overrides but their archive loaders use `UPLOAD_ROOT_FOLDER` rather than the supplied output/archive root. Monthly Qualtrics concentration also uses helper-default roots. Baseline evidence and call-chain references are in FINDINGS.md / SOURCE_WORKFLOWS.md.
+
+Example: a caller supplies records folder B while the environment points to A. Validation can check B, yet the actual metadata read comes from A. This can mix datasets or fail even though the supplied folder is valid.
+
+Proposed rule: explicitly supplied folders govern downstream reads/writes; environment variables supply defaults only when arguments are omitted. User decision: **pending**. No F-04 correction has been made.

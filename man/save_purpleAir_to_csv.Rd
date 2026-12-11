@@ -60,9 +60,12 @@ root_folder/
 }
 \section{Error handling}{
 
-The function will stop with clear messages if required inputs are missing or if
-folder creation or API calls fail. The function will not re-run for a month
-already present in the log file.
+Stops with clear messages if required inputs are missing or file operations fail.
+Individual API request errors are reported while the remaining requests continue.
+If any request fails, prints an incomplete-month error identifying the failed
+sensors and frequencies, retains partial/error CSV exports, and does not append
+a completion log entry. Rerun the function to retry the incomplete month.
+A month already present in the completion log is not downloaded again.
 }
 
 \examples{

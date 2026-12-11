@@ -2,19 +2,19 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
-Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently requested individual decisions/fixes and approved F-01/F-02; those bounded implementation and verification phases are reported separately below. This is not a claim that all protocol steps are complete repository-wide.
+Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03; those bounded implementation and verification phases are reported separately below. This is not a claim that all protocol steps are complete repository-wide.
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Status: step 1 complete; F-01 canonical-header and F-02 accumulation-preservation corrections implemented and regression-verified. F-03 through F-20 remain open. Repository-wide scientific correctness is not established.
+Status: step 1 complete; F-01 canonical headers, F-02 accumulation preservation and F-03 incomplete-download/console behavior implemented and regression-verified. F-04 through F-20 remain open. Repository-wide scientific correctness is not established.
 
-Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records the user's decisions, bounded implementation/check results and any later "need confirmation" or "decide later" disposition. F-01 and F-02 are resolved within their approved scopes; F-03 is awaiting a decision. The investigation sections below preserve historical step-1 evidence; subsequent correction sections record later work.
+Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records the user's decisions, bounded implementation/check results and any later "need confirmation" or "decide later" disposition. F-01 through F-03 are resolved within their approved scopes; F-04 is awaiting a decision. The investigation sections below preserve historical step-1 evidence; subsequent correction sections record later work.
 
 ## Investigation outcome
 
 Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
 
-The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md), and [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md). [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups, including suspected production defects, specification conflicts and operational uncertainty; F-01 and F-02 were subsequently resolved as described below.
+The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md), and [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md). [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups; F-01 through F-03 were subsequently resolved within bounded scopes, including the related F-03-A log-guard prerequisite discovered during testing.
 
 Most consequential findings: incompatible Qualtrics workbook headers; possible unresolved-monitor state erasure; failed PurpleAir downloads still logging completion; inconsistent explicit folder propagation; conflicting 75% completeness and 95% trend boundaries; and Clarity degrees-C data screened/displayed using degrees-F conventions. Additional issues include a PM2.5 averaging-period label, private-config-dependent download tests and incomplete multi-file Clarity retrieval. None has been reproduced by a new test in this step; no production fix was made.
 
@@ -40,7 +40,7 @@ The controlling approved SOP/QAPP and scientific handling policies remain unreso
 
 During step 1, no production credentials were used to run workflows, no external state was modified, and no production source, existing tests, fixtures or configuration were edited. Initially untracked user inputs were preserved. Verification artifacts were the only additions in that phase.
 
-The six protocol deliverable files were initialized during step 1. REQUIREMENTS.md, TRACEABILITY.csv, TEST_DESIGN.md and MUTATION_REPORT.md now also contain scoped F-01/F-02 evidence. They do not claim complete requirements/test coverage or resolution of other scientific specifications.
+The six protocol deliverable files were initialized during step 1. REQUIREMENTS.md, TRACEABILITY.csv, TEST_DESIGN.md and MUTATION_REPORT.md now also contain scoped F-01 through F-03 evidence. They do not claim complete requirements/test coverage or resolution of other scientific specifications.
 
 ## F-01 approved correction and bounded verification
 
@@ -80,3 +80,22 @@ User decision: preserve the accumulated list when a category has no new issues. 
 | Independent review | No blocking correctness/readability/architecture/security/performance finding |
 
 Commands and evidence: [F02/RESOLUTION.md](F02/RESOLUTION.md), phase logs, mutation CSV and restoration hashes. Expected records are independent synthetic examples; only the upstream clock is stubbed. No private configuration, live survey, monthly report or production CSV write was involved. Full-suite errors, warning limitations and subset-build scope remain explicit. No full R CMD check, code/branch coverage percentage or repository-wide scientific verification is claimed. F-02 is resolved for the approved preservation behavior on this runtime; other findings require their own decisions.
+
+## F-03 approved incomplete-download and console behavior
+
+User instruction: failed requests leave the month incomplete, do not record completion, and print an error. Baseline `3a0a2a53fbd85b16967c54346440fc24315bd69f` includes committed F-02. The download entry point now retains daily/hourly failure IDs, preserves existing partial/error exports, prints month/sensor/frequency context, and returns before completion append. Related pre-existing F-03-A invalid dplyr::nrow was reproduced, reported and corrected to base nrow so prior-log/retry paths work.
+
+| Activity | Result |
+| --- | --- |
+| Existing baseline/full suite after change | Same two F-16 private-file errors; other nonblocked tests pass |
+| Original-source new tests | Five invalid-nrow runtime errors, separate from F-03 semantic failure |
+| After prerequisite correction, before completion fix | Ten reported behavioral assertion failures, reporting limit retained |
+| New failure/retry/success tests after fix | Five cases / 41 assertions pass |
+| Updated recorded fixture | Two blocks / 23 assertions pass; 16 exports retained, no completion row, contextual error printed |
+| Mutation experiments | All four mutants detected by expected assertions, including suppressed console output |
+| Documentation and build | Target Rd regenerated by roxygen; restored subset R CMD build exit 0 |
+| Independent code/test review | No blocking issue across five review axes |
+
+REQ-F03-001 maps to TC-F03-001 through TC-F03-006. The existing completed-despite-errors expectation was changed under explicit user authority, retaining its archive assertions. Unit tests mock external metadata/API/export boundaries, not the log/completion logic. Recorded integration uses strict offline HTTP fixtures with synthetic temporary DCF config for F-16 and explicit lubridate attachment for F-17; those findings remain open. Ordinary full-suite runs do not use those accommodations and remain blocked.
+
+[F03/RESOLUTION.md](F03/RESOLUTION.md) and raw logs preserve commands, original/semantic defect distinction, a corrected test-order flaw, mutation restoration hashes and limitations. No production credentials, live service or historical user log repair was used. Empty histories remain errors under the existing helper. Entire-month retry preserves current export behavior. No full R CMD check, coverage percentage or live recovery guarantee is claimed. F-03 is resolved only within the approved behavior on this runtime.

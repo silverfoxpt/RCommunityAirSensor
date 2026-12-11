@@ -36,9 +36,12 @@
 #' @return NULL (invisible). Called for side effects: creates CSV files and appends to a log.
 #'
 #' @section Error handling:
-#' The function will stop with clear messages if required inputs are missing or if
-#' folder creation or API calls fail. The function will not re-run for a month
-#' already present in the log file.
+#' Stops with clear messages if required inputs are missing or file operations fail.
+#' Individual API request errors are reported while the remaining requests continue.
+#' If any request fails, prints an incomplete-month error identifying the failed
+#' sensors and frequencies, retains partial/error CSV exports, and does not append
+#' a completion log entry. Rerun the function to retry the incomplete month.
+#' A month already present in the completion log is not downloaded again.
 #'
 #' @examples
 #' \dontrun{
@@ -108,7 +111,7 @@ save_purpleAir_to_csv <- function(current_date,
   }
 
   # if this month already processed, exit quietly
-  if (nrow(logfile) > 0 && dplyr::nrow(dplyr::filter(logfile, OriginDate == start_of_last_month)) > 0) {
+  if (nrow(logfile) > 0 && nrow(dplyr::filter(logfile, OriginDate == start_of_last_month)) > 0) {
     return(invisible(NULL))
   }
 
@@ -133,6 +136,7 @@ save_purpleAir_to_csv <- function(current_date,
                                        ending = end_timestamp,
                                        gap = "1440",
                                        api_key = api_key)
+  failed_daily_sensors <- sensor_ids[vapply(temp_list_sensors_data, is.null, logical(1))]
 
   newFolderName <- paste("PurpleAir.", as.character(start_of_last_month), ".", as.character(start_of_current_month), sep = "")
   folderPath <- file.path("CSV", "PurpleAir", newFolderName)
@@ -153,6 +157,7 @@ save_purpleAir_to_csv <- function(current_date,
                                        ending = end_timestamp,
                                        gap = "60",
                                        api_key = api_key)
+  failed_hourly_sensors <- sensor_ids[vapply(temp_list_sensors_data, is.null, logical(1))]
 
   # save hourly CSVs
   purrr::pwalk(.l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
@@ -160,6 +165,19 @@ save_purpleAir_to_csv <- function(current_date,
                average = "Hourly",
                foldername = file.path(root_folder, folderPath),
                current_date = current_date)
+
+  failed_requests <- c(
+    sprintf("%s (daily)", failed_daily_sensors),
+    sprintf("%s (hourly)", failed_hourly_sensors)
+  )
+  if (length(failed_requests) > 0L) {
+    message(
+      "Error: PurpleAir download for ", start_of_last_month,
+      " is incomplete. Failed requests: ", paste(failed_requests, collapse = ", "),
+      ". No completion entry was written to PurpleAirLog.csv. Rerun to retry."
+    )
+    return(invisible(NULL))
+  }
 
   # append to log to mark completion
   write.table(

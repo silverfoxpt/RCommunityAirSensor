@@ -99,7 +99,7 @@ testthat::test_that("Purple Air output files are created correctly", {
   )
 })
 
-testthat::test_that("Purple Air log file is created correctly", {
+testthat::test_that("TC-F03-006: failed recorded histories do not complete the month", {
   log_file <- file.path(
     temp_test_root_folder,
     "extdata",
@@ -112,11 +112,8 @@ testthat::test_that("Purple Air log file is created correctly", {
 
   log_data <- readr::read_csv(log_file, show_col_types = FALSE, name_repair = "unique_quiet")
 
-  expect_equal(
-    log_data,
-    tibble::tibble(
-      OriginDate = as.Date("2026-04-01"),
-      Complete = "COMPLETED"
-    )
-  )
+  # REQ-F03-001: sensor 150464's empty histories raise request errors.
+  # The user approved withholding completion when any request fails.
+  expect_named(log_data, c("OriginDate", "Complete"))
+  expect_equal(nrow(log_data), 0L)
 })
