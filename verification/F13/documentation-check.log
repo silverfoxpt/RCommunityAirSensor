@@ -1,0 +1,9 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+man/PrintGraphsTwoColumns.Rd passed checkRd
+man/generate_double_box_plot.Rd passed checkRd
+man/generate_descriptive_stats_table.Rd passed checkRd
+Rscript exit code: 0

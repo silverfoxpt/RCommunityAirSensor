@@ -284,12 +284,65 @@ GetAnnotateInfoForScatterplot <- function(type) {
   return(NULL)
 }
 
+analysis_table_cutoff <- 500
+
+analysis_cutoff_readings <- function(data, series_labels = NULL) {
+  values <- data$y_value
+  if (!is.numeric(values)) {
+    values <- suppressWarnings(as.double(as.character(values)))
+  }
+  above <- which(values > analysis_table_cutoff)
+  if (!length(above)) return(NULL)
+
+  timestamps <- data$startOfPeriod[above]
+  if (inherits(timestamps, "POSIXt")) {
+    timestamps <- format(timestamps, "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC")
+  }
+  data.frame(
+    timestamp = if (is.null(timestamps)) NA_character_ else as.character(timestamps),
+    device = if (is.null(data$datasourceId)) "" else as.character(data$datasourceId[above]),
+    series = if (is.null(series_labels)) "" else unname(series_labels[data$variable[above]]),
+    value = values[above]
+  )
+}
+
+add_analysis_cutoff_warning <- function(plot, readings, type) {
+  if (is.null(readings)) return(plot)
+
+  count <- nrow(readings)
+  warning_text <- sprintf("Warning: %d %s above %s.", count,
+                          if (count == 1L) "reading" else "readings", analysis_table_cutoff)
+  caption <- paste(c(plot$labels$caption, warning_text), collapse = "\n")
+  plot <- plot + ggplot2::labs(caption = caption)
+
+  escape_markdown <- function(value) {
+    value <- gsub("[\r\n]+", " ", value)
+    stringr::str_replace_all(value, "[\\[\\]\\\\`*_{}<>!|&$^~]", function(mark) paste0("\\", mark))
+  }
+  title <- plot$labels$title
+  title <- if (is.character(title)) paste0(" in ", escape_markdown(title)) else ""
+  unit <- if (type == "PM25") "$\\mu\\mathrm{g}/\\mathrm{m}^3$" else "ppb"
+  timestamp <- readings$timestamp
+  timestamp[is.na(timestamp) | !nzchar(timestamp)] <- "Timestamp unavailable"
+  device <- ifelse(!is.na(readings$device) & nzchar(readings$device),
+                   paste0(escape_markdown(readings$device), ", "), "")
+  series <- ifelse(!is.na(readings$series) & nzchar(readings$series),
+                   paste0(escape_markdown(readings$series), ", "), "")
+  entries <- paste0("- ", escape_markdown(timestamp), " - ", device, series, readings$value, " ", unit)
+  attr(plot, "analysis_cutoff_details") <- paste0(
+    "\n\n**Readings above ", analysis_table_cutoff, title, "**\n\n",
+    paste(entries, collapse = "\n"), "\n\n"
+  )
+  plot
+}
+
 ##' Print a list of ggplot objects two-per-row
 ##'
 #' Helper that prints a list of ggplot/patched plots two per row using
 #' `patchwork::plot_layout`. Accepts NULL placeholders in the list.
 #'
-#' @param myGraph A list of ggplot/patchwork objects.
+#' @param myGraph A list of ggplot/patchwork objects, or one ggplot to print at full width.
+#' @param show_cutoff_details Print any analytical cutoff readings beneath the graphs as Markdown.
 #' @return NULL (called for side effects - prints plots).
 #' @export
 #' @concept role:helper
@@ -300,7 +353,13 @@ GetAnnotateInfoForScatterplot <- function(type) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-PrintGraphsTwoColumns <- function(myGraph) {
+PrintGraphsTwoColumns <- function(myGraph, show_cutoff_details = FALSE) {
+  if (inherits(myGraph, "ggplot")) {
+    print(myGraph)
+    if (show_cutoff_details) cat(attr(myGraph, "analysis_cutoff_details"))
+    return(invisible(NULL))
+  }
+
   i <- 1  # Initialize the iterator
   while (i <= length(myGraph)) {
     graph1 <- myGraph[[i]]
@@ -312,11 +371,8 @@ PrintGraphsTwoColumns <- function(myGraph) {
       next
     }
 
-    # Combine plots based on which graphs are NULL
+    # Find the next pair, skipping NULL placeholders.
     if (!is.null(graph1) && !is.null(graph2)) {
-      combined_plot <- graph1 +
-        (graph2 + ggplot2::theme(axis.title.y = ggplot2::element_blank(), axis.text.y = ggplot2::element_blank())) +
-        patchwork::plot_layout(ncol = 2, nrow = 1)
       i <- i + 2
     } else if (!is.null(graph1)) {
       j <- i + 2
@@ -329,11 +385,7 @@ PrintGraphsTwoColumns <- function(myGraph) {
         j <- j + 1
       }
       if (foundGraph) {
-        combined_plot <- graph1 +
-          (myGraph[[j]] + ggplot2::theme(axis.title.y = ggplot2::element_blank(), axis.text.y = ggplot2::element_blank())) +
-          patchwork::plot_layout(ncol = 2, nrow = 1)
-      } else {
-        combined_plot <- graph1 + patchwork::plot_layout(ncol = 2, nrow = 1)
+        graph2 <- myGraph[[j]]
       }
       i <- j + 1
     } else {
@@ -341,7 +393,15 @@ PrintGraphsTwoColumns <- function(myGraph) {
       next
     }
 
-    print(combined_plot)
+    plots <- list(graph1)
+    if (!is.null(graph2)) {
+      plots[[2L]] <- graph2 + ggplot2::theme(axis.title.y = ggplot2::element_blank(),
+                                            axis.text.y = ggplot2::element_blank())
+    }
+    print(patchwork::wrap_plots(plots, ncol = 2, nrow = 1))
+    if (show_cutoff_details) {
+      cat(attr(graph1, "analysis_cutoff_details"), attr(graph2, "analysis_cutoff_details"), sep = "")
+    }
   }
 }
 
@@ -401,6 +461,7 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 #' @param dataInfo Monitor metadata table.
 #' @param renameLegend1 Legend label for first variable.
 #' @param renameLegend2 Legend label for second variable.
+#' @param type Optional pollutant (`"PM25"` or `"NO2"`) for the descriptive-table cutoff warning.
 #' @return A `ggplot` object.
 #' @export
 #' @concept role:helper
@@ -411,11 +472,12 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_double_box_plot <- function(datafiles, columnName1, columnName2, renameName, newLabel, dataInfo, renameLegend1, renameLegend2) {
+generate_double_box_plot <- function(datafiles, columnName1, columnName2, renameName, newLabel, dataInfo, renameLegend1, renameLegend2, type = NULL) {
+  timestamp_column <- if (is.null(type)) character() else "startOfPeriod"
   dataTb <- purrr::map_dfr(
     .x = datafiles,
     .f = function(x) {
-      x %>% dplyr::select(datasourceId, !!rlang::sym(columnName1), !!rlang::sym(columnName2))
+      x %>% dplyr::select(datasourceId, dplyr::any_of(timestamp_column), !!rlang::sym(columnName1), !!rlang::sym(columnName2))
     }
   )
 
@@ -446,12 +508,16 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
                    legend.key.height = grid::unit(0.35, 'cm')) +
     ggplot2::scale_fill_discrete(labels = variable_labels, na.translate = FALSE) +
     ggplot2::scale_x_discrete(labels = label_map)
+  if (!is.null(type)) {
+    series_labels <- setNames(variable_labels, c(columnName1, columnName2))
+    plot <- add_analysis_cutoff_warning(plot, analysis_cutoff_readings(dataTb, series_labels), type)
+  }
   return(plot)
 }
 
 ##' Generate descriptive statistics table
 ##'
-#' Produce a `flextable` summary table for a list of data sources.
+#' Produce a `flextable` summary table for a list of data sources using readings at or below 500.
 #'
 #' @param datafiles Named list of data frames.
 #' @param columnName Column name (string) to summarize.
@@ -471,17 +537,17 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
 generate_descriptive_stats_table <- function(datafiles, columnName, renameName, monitorInfo, title = "Sample Title - Please fill") {
   datafiles <- purrr::map(
     .x = datafiles,
-    .f = function(x) { return(dplyr::filter(x, !!rlang::sym(columnName) <= 500)) }
+    .f = function(x) { return(dplyr::filter(x, !!rlang::sym(columnName) <= !!analysis_table_cutoff)) }
   )
 
   result <- data.frame(
     names(datafiles),
     purrr::map_int(datafiles, function(x) nrow(x)),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% min()),
+    purrr::map_dbl(datafiles, function(x) if (nrow(x)) min(x[[columnName]]) else NA_real_),
     purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.25)),
     purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.50)),
     purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.75)),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% max())
+    purrr::map_dbl(datafiles, function(x) if (nrow(x)) max(x[[columnName]]) else NA_real_)
   ) %>%
     tibble::as_tibble() %>%
     dplyr::mutate(dplyr::across(dplyr::where(is.double), ~ round(., 2)))
@@ -498,19 +564,21 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
   light_blue_palette <- grDevices::colorRampPalette(c("#E4F6F8", "lightblue", "#4B92DB"))(100)
   light_yellow_palette <- grDevices::colorRampPalette(c("#fff2cc", "#ffe599", "#ffd966"))(100)
 
-  median_domain <- c(min(result$Median, na.rm = TRUE), max(result$Median, na.rm = TRUE))
-  minimum_domain <- c(min(result$Minimum[is.finite(result$Minimum)], na.rm = TRUE),
-                      max(result$Minimum[is.finite(result$Minimum)], na.rm = TRUE))
-  maximum_domain <- c(min(result$Maximum[is.finite(result$Maximum)], na.rm = TRUE),
-                      max(result$Maximum[is.finite(result$Maximum)], na.rm = TRUE))
+  color_column <- function(table, column, palette) {
+    values <- result[[column]]
+    finite_values <- values[is.finite(values)]
+    if (!length(finite_values)) return(table)
+    colors <- scales::col_numeric(palette, domain = range(finite_values))(values)
+    flextable::bg(table, j = column, bg = colors)
+  }
 
   tb <- flextable::flextable(result) %>%
     FitFlextableToPage() %>%
     flextable::width(j = "Type", width = 0.6) %>%
     flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
-    flextable::bg(j = "Median", bg = scales::col_numeric(light_blue_palette, domain = median_domain)(result$Median)) %>%
-    flextable::bg(j = "Minimum", bg = scales::col_numeric(light_yellow_palette, domain = minimum_domain)(result$Minimum)) %>%
-    flextable::bg(j = "Maximum", bg = scales::col_numeric(light_red_palette, domain = maximum_domain)(result$Maximum))
+    color_column("Median", light_blue_palette) %>%
+    color_column("Minimum", light_yellow_palette) %>%
+    color_column("Maximum", light_red_palette)
 
   tb
 }
@@ -550,14 +618,17 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
     tidyr::pivot_longer(cols = c(!!rlang::sym(columnName1), !!rlang::sym(columnName2)),
                         names_to = "variable",
                         values_to = "y_value") %>%
-    dplyr::mutate(y_value = as.double(y_value)) %>%
+    dplyr::mutate(y_value = as.double(y_value))
+
+  variable_labels <- setNames(c("Raw Values", "Calibrated Values"), c(columnName1, columnName2))
+  cutoff_readings <- analysis_cutoff_readings(data, variable_labels)
+
+  data <- data %>%
     dplyr::rowwise() %>%
     dplyr::mutate(startOfPeriod = as.POSIXct(startOfPeriod, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>%
                     format("%Y-%m-%d", tz = "Etc/GMT+5") %>%
                     as.Date()) %>%
     dplyr::ungroup()
-
-  variable_labels <- setNames(c("Raw Values", "Calibrated Values"), c(columnName1, columnName2))
 
   # Determine start and end dates: prefer explicit param, fall back to params$myData if present.
   if (is.null(start_date)) {
@@ -604,7 +675,7 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
                    legend.key.height = grid::unit(0.35, 'cm')) +
     ggplot2::scale_x_date(breaks = seq.Date(startDate, endDate, by = "5 days"), date_labels = "%m / %d")
 
-  return(plot)
+  add_analysis_cutoff_warning(plot, cutoff_readings, type)
 }
 
 ##' Generate diurnal (hourly) boxplots for a month
@@ -635,6 +706,7 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
   data <- data %>%
     dplyr::mutate(!!rlang::sym(columnName) := as.double(!!rlang::sym(columnName))) %>%
     dplyr::mutate(y_value = !!rlang::sym(columnName))
+  cutoff_readings <- analysis_cutoff_readings(data)
 
   # Convert the original data's startOfPeriod column to POSIXct with the same timezone
   data <- data %>%
@@ -665,7 +737,7 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
     ggplot2::scale_x_discrete(limits = lev, drop = FALSE, labels = lev)
 
-  return(plot)
+  add_analysis_cutoff_warning(plot, cutoff_readings, type)
 }
 
 ##' Generate weekly (day-of-week) boxplots for a month
@@ -696,7 +768,10 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
   lev = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
   data <- data %>%
     dplyr::mutate(!!rlang::sym(columnName) := as.double(!!rlang::sym(columnName))) %>%
-    dplyr::mutate(y_value = !!rlang::sym(columnName)) %>%
+    dplyr::mutate(y_value = !!rlang::sym(columnName))
+  cutoff_readings <- analysis_cutoff_readings(data)
+
+  data <- data %>%
     dplyr::rowwise() %>%
     dplyr::mutate(startOfPeriod = as.POSIXct(startOfPeriod, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>%
                     format("%Y-%m-%d", tz = "Etc/GMT+5") %>%
@@ -742,7 +817,7 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
     ggplot2::scale_x_discrete(labels = lev)
 
-  return(plot)
+  add_analysis_cutoff_warning(plot, cutoff_readings, type)
 }
 
 ##' Generate site-comparison scatterplot for a ShortCode group
@@ -784,6 +859,7 @@ generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, c
     if (unique(sitesData %>% dplyr::pull(datasourceId)) %>% length() <= 1) {
       return(NULL);
     }
+    cutoff_readings <- analysis_cutoff_readings(sitesData)
 
     sitesData <- sitesData %>%
       dplyr::mutate(Label = dplyr::if_else(grepl("^R", sourceId),
@@ -835,5 +911,5 @@ generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, c
       ggplot2::scale_color_discrete(na.translate = FALSE) +
       ggplot2::scale_x_date(breaks = seq.Date(startDate, endDate, by = "5 days"), date_labels = "%m / %d")
 
-    return(plot)
+    add_analysis_cutoff_warning(plot, cutoff_readings, type)
   }

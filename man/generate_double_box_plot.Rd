@@ -12,7 +12,8 @@ generate_double_box_plot(
   newLabel,
   dataInfo,
   renameLegend1,
-  renameLegend2
+  renameLegend2,
+  type = NULL
 )
 }
 \arguments{
@@ -31,6 +32,8 @@ generate_double_box_plot(
 \item{renameLegend1}{Legend label for first variable.}
 
 \item{renameLegend2}{Legend label for second variable.}
+
+\item{type}{Optional pollutant (\code{"PM25"} or \code{"NO2"}) for the descriptive-table cutoff warning.}
 }
 \value{
 A \code{ggplot} object.

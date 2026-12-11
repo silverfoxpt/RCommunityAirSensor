@@ -192,3 +192,7 @@ Compared DOCX contents between v3 and v4. Changes were confined to the header an
 EPA's NAAQS table establishes the 24-hour averaging period for the 35 µg/m³ PM2.5 reference. At `1039005`, the existing suite passed in a fresh copy of 246 tracked package and template paths. The user approved keeping the line across plot types, adding a reference-only caption, and correcting the NO2 template's two hourly labels.
 
 Five cases and 23 assertions passed against the corrected source. A narrow PDF test exposed a micro-symbol encoding issue in the plotmath annotation. Using the plotmath symbol produced the correct microgram text in the extracted PDF, alongside the reference-only caption. All five isolated mutations were detected, and the full suite passed after restoration. [Commands and evidence](F12/RESOLUTION.md).
+
+## F-13 Cutoff disclosure
+
+On 2026-12-11 (America/New_York), the pre-change suite passed on a tracked copy at `d737d26`. The F-13 regression suite exercised both templates, cutoff equality, original timestamps, grouped plot layouts and a table with every value above the cutoff. The corrected source passed six cases and detected three isolated mutations. The full suite passed after restoration. Both synthetic PDF reports rendered with TinyTeX outside the sandbox. The knitted reports contained all independently counted warning entries. [Commands and evidence](F13/RESOLUTION.md).

@@ -1,0 +1,135 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-before-b273a44b0e4e40849614db227bdc07d2
+Filter: ^Analysis_TableCutoff$
+Analysis_TableCutoff: ...WW1.2WW3456789WWaWWWWWWWWb
+
+== Warnings ====================================================================
+1. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:30:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:49:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:50:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+6. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+7. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to min; returning Inf
+
+8. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to max; returning -Inf
+
+9. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to min; returning Inf
+
+10. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to max; returning -Inf
+
+11. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to min; returning Inf
+
+12. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to max; returning -Inf
+
+13. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to min; returning Inf
+
+14. TC-F13-006: a table with no eligible readings can precede the warning figure ('test-Analysis_TableCutoff.R:112:3') - no non-missing arguments to max; returning -Inf
+
+== Failed ======================================================================
+-- 1. Failure ('test-Analysis_TableCutoff.R:37:3'): TC-F13-002: daily device and
+daily$labels$caption does not match "Warning: 2 readings above 500".
+Actual value: "35 <U+00B5>g/m<U+00B3> is the EPA 24-hour limit.\nShown for reference only."
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:37:3
+ 2.   \-testthat:::expect_match_(...)
+
+-- 2. Error ('test-Analysis_TableCutoff.R:40:3'): TC-F13-002: daily device and s
+Error in `expect_match(details, "2026-04-02T07:00:00Z.*Raw.*610")`: is.character(act$val) is not TRUE
+Backtrace:
+    x
+ 1. \-testthat::expect_match(details, "2026-04-02T07:00:00Z.*Raw.*610") at test-Analysis_TableCutoff.R:40:3
+ 2.   \-base::stopifnot(is.character(act$val))
+
+-- 3. Error ('test-Analysis_TableCutoff.R:54:5'): TC-F13-003: hourly plot groups
+Error in `expect_match(plot$labels$caption, "Warning: 1 reading above 500",
+    fixed = TRUE)`: is.character(act$val) is not TRUE
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:54:5
+ 2.   \-base::stopifnot(is.character(act$val))
+
+-- 4. Failure ('test-Analysis_TableCutoff.R:88:5'): TC-F13-004: both templates p
+`output` does not match "(?s)!\\[.*\\.png\\).*Readings above 500".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpE7YLHk\\\\file1c986e833ee5/unnamed-chunk-1-1\.png\)"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:88:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 5. Failure ('test-Analysis_TableCutoff.R:89:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T07:00:00Z.*Raw.*610".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpE7YLHk\\\\file1c986e833ee5/unnamed-chunk-1-1\.png\)"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T07:00:00Z.*Raw.*610") at test-Analysis_TableCutoff.R:89:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 6. Failure ('test-Analysis_TableCutoff.R:90:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T08:00:00Z.*Calibrated.*500.01".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpE7YLHk\\\\file1c986e833ee5/unnamed-chunk-1-1\.png\)"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T08:00:00Z.*Calibrated.*500.01") at test-Analysis_TableCutoff.R:90:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 7. Failure ('test-Analysis_TableCutoff.R:88:5'): TC-F13-004: both templates p
+`output` does not match "(?s)!\\[.*\\.png\\).*Readings above 500".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpE7YLHk\\\\file1c982f1d463a/unnamed-chunk-1-1\.png\)"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:88:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 8. Failure ('test-Analysis_TableCutoff.R:89:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T07:00:00Z.*Raw.*610".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpE7YLHk\\\\file1c982f1d463a/unnamed-chunk-1-1\.png\)"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T07:00:00Z.*Raw.*610") at test-Analysis_TableCutoff.R:89:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 9. Failure ('test-Analysis_TableCutoff.R:90:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T08:00:00Z.*Calibrated.*500.01".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpE7YLHk\\\\file1c982f1d463a/unnamed-chunk-1-1\.png\)"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T08:00:00Z.*Calibrated.*500.01") at test-Analysis_TableCutoff.R:90:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 10. Error ('test-Analysis_TableCutoff.R:104:3'): TC-F13-005: a two-column fig
+Error in `PrintGraphsTwoColumns(plots, show_cutoff_details = TRUE)`: unused argument (show_cutoff_details = TRUE)
+Backtrace:
+    x
+ 1. +-base::paste(...) at test-Analysis_TableCutoff.R:104:3
+ 2. \-utils::capture.output(PrintGraphsTwoColumns(plots, show_cutoff_details = TRUE))
+ 3.   \-base::withVisible(...elt(i))
+  ... and 1 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

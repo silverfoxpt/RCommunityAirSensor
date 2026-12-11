@@ -20,6 +20,8 @@ F-11 follow-up recovered the inclusive trend cutoff in the draft and reproduced 
 
 F-12 follow-up corrected and verified the PM2.5 24-hour reference annotation and caption across the affected plot types. The two NO2 template labels now identify their hourly inputs accurately. [F12/RESOLUTION.md](F12/RESOLUTION.md).
 
+F-13 follow-up retains the approved table cutoff and reports readings above 500 beneath the affected PM2.5 and NO2 plots. The plot-range, timezone and reference-series questions remain open. [F13/RESOLUTION.md](F13/RESOLUTION.md).
+
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |
 | F-01 | Canonical workbook/setup uses `Data Sharing Setting`, `Location Short Code`, `Short Code`, `Host Contact Person` (`R/setupFolderStructure.R:202,271-273`; bundled workbook). Qualtrics readers request differently capitalized names (`R/Helper_File.R:129`; `R/Qualtrics_Helper_Secondary.R:71,518,524`). Snapshots are copied without renaming (`R/Qualtrics_Monthly_UpdateTemplateSurvey.R:56`). | Survey selection/host association can fail against the supplied schema. Reconcile readers with the approved workbook contract. | Direct static schema mismatch; affected deployed workbook variants and runtime failures not checked. |

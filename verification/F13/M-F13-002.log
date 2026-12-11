@@ -1,0 +1,138 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-baseline-9da08d69387b4b2b98410d88e99373ea 
+Filter: ^Analysis_TableCutoff$ 
+Analysis_TableCutoff: ...WW..12.3.WW.4.5W...67.89WWIgnoring unknown labels:
+* colour : "Legend"
+WWIgnoring unknown labels:
+* colour : "Legend"
+WWWW.a.b..
+
+== Warnings ====================================================================
+1. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:30:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:49:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:50:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:59:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+6. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+7. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+8. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
+
+9. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_summary()`).
+
+10. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
+
+11. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_summary()`).
+
+12. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 3 rows containing missing values or values outside the scale range (`geom_hline()`).
+
+13. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing missing values or values outside the scale range (`geom_text()`).
+
+== Failed ======================================================================
+-- 1. Failure ('test-Analysis_TableCutoff.R:40:3'): TC-F13-002: daily device and
+`details` does not match "2026-04-02T07:00:00Z.*Raw.*610".
+Actual value: "\\n\\n\*\*Readings above 500 in Daily\*\*\\n\\n- Timestamp unavailable - TEST-A, Raw Values, 610 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n- Timestamp unavailable - TEST-A, Calibrated Values, 500\.01 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n\\n"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(details, "2026-04-02T07:00:00Z.*Raw.*610") at test-Analysis_TableCutoff.R:40:3
+ 2.   \-testthat:::expect_match_(...)
+
+-- 2. Failure ('test-Analysis_TableCutoff.R:41:3'): TC-F13-002: daily device and
+`details` does not match "2026-04-02T08:00:00Z.*Calibrated.*500.01".
+Actual value: "\\n\\n\*\*Readings above 500 in Daily\*\*\\n\\n- Timestamp unavailable - TEST-A, Raw Values, 610 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n- Timestamp unavailable - TEST-A, Calibrated Values, 500\.01 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n\\n"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(details, "2026-04-02T08:00:00Z.*Calibrated.*500.01") at test-Analysis_TableCutoff.R:41:3
+ 2.   \-testthat:::expect_match_(...)
+
+-- 3. Failure ('test-Analysis_TableCutoff.R:43:3'): TC-F13-002: daily device and
+attr\(site, "analysis_cutoff_details"\) does not match "2026-04-02T08:00:00Z.*TEST-A.*500.01".
+Actual value: "\\n\\n\*\*Readings above 500 in Site\*\*\\n\\n- Timestamp unavailable - TEST-A, 500\.01 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n\\n"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:43:3
+ 2.   \-testthat:::expect_match_(...)
+
+-- 4. Failure ('test-Analysis_TableCutoff.R:55:5'): TC-F13-003: hourly plot grou
+attr\(plot, "analysis_cutoff_details"\) does not match "2026-04-02T08:00:00Z.*500.01 ppb".
+Actual value: "\\n\\n\*\*Readings above 500 in Hourly\*\*\\n\\n- Timestamp unavailable - TEST-A, 500\.01 ppb\\n\\n"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:55:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 5. Failure ('test-Analysis_TableCutoff.R:55:5'): TC-F13-003: hourly plot grou
+attr\(plot, "analysis_cutoff_details"\) does not match "2026-04-02T08:00:00Z.*500.01 ppb".
+Actual value: "\\n\\n\*\*Readings above 500 in Weekly\*\*\\n\\n- Timestamp unavailable - TEST-A, 500\.01 ppb\\n\\n"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:55:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 6. Failure ('test-Analysis_TableCutoff.R:89:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T07:00:00Z.*Raw.*610".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpGeMkg4\\\\file5e80f15169/unnamed-chunk-1-1\.png\)\\n\\n\*\*Readings above 500\*\*\\n\\n- Timestamp unavailable - TEST-A, Raw, 610 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n- Timestamp unavailable - TEST-A, Calibrated, 500\.01 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T07:00:00Z.*Raw.*610") at test-Analysis_TableCutoff.R:89:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 7. Failure ('test-Analysis_TableCutoff.R:90:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T08:00:00Z.*Calibrated.*500.01".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpGeMkg4\\\\file5e80f15169/unnamed-chunk-1-1\.png\)\\n\\n\*\*Readings above 500\*\*\\n\\n- Timestamp unavailable - TEST-A, Raw, 610 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n- Timestamp unavailable - TEST-A, Calibrated, 500\.01 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T08:00:00Z.*Calibrated.*500.01") at test-Analysis_TableCutoff.R:90:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 8. Failure ('test-Analysis_TableCutoff.R:89:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T07:00:00Z.*Raw.*610".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpGeMkg4\\\\file5e803c492832/unnamed-chunk-1-1\.png\)\\n\\n\*\*Readings above 500\*\*\\n\\n- Timestamp unavailable - TEST-A, Raw, 610 ppb\\n- Timestamp unavailable - TEST-A, Calibrated, 500\.01 ppb"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T07:00:00Z.*Raw.*610") at test-Analysis_TableCutoff.R:89:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 9. Failure ('test-Analysis_TableCutoff.R:90:5'): TC-F13-004: both templates p
+`output` does not match "2026-04-02T08:00:00Z.*Calibrated.*500.01".
+Actual value: "\\n```\\n## Ignoring unknown labels:\\n## \* colour : "Legend"\\n```\\n\\n!\[plot of chunk unnamed-chunk-1\]\(C:\\\\Users\\\\ACCOUN~2\\\\AppData\\\\Local\\\\Temp\\\\RtmpGeMkg4\\\\file5e803c492832/unnamed-chunk-1-1\.png\)\\n\\n\*\*Readings above 500\*\*\\n\\n- Timestamp unavailable - TEST-A, Raw, 610 ppb\\n- Timestamp unavailable - TEST-A, Calibrated, 500\.01 ppb"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T08:00:00Z.*Calibrated.*500.01") at test-Analysis_TableCutoff.R:90:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 10. Failure ('test-Analysis_TableCutoff.R:106:3'): TC-F13-005: a two-column f
+`output` does not match "2026-04-02T08:00:00Z.*TEST-A.*500.01".
+Actual value: "\\n\\n\*\*Readings above 500 in Left plot\*\*\\n\\n- Timestamp unavailable - TEST-A, 500\.01 \$\\\\mu\\\\mathrm\{g\}/\\\\mathrm\{m\}\^3\$\\n\\n\\n\\n\*\*Readings above 500 in Right plot\*\*\\n\\n- Timestamp unavailable - TEST-B, 725 ppb\\n"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(output, "2026-04-02T08:00:00Z.*TEST-A.*500.01") at test-Analysis_TableCutoff.R:106:3
+ 2.   \-testthat:::expect_match_(...)
+  ... and 1 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

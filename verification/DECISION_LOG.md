@@ -23,7 +23,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-10: exactly 75% completeness | Resolved for both instant reports | Missing-only cells are yellow at 75% and red below it. [F10/RESOLUTION.md](F10/RESOLUTION.md) |
 | F-11: anomaly rules | Resolved in SOP v4 | Records the inclusive 95% trend cutoff, the flat-run duration, and the PM2.5 spike units. [F11/RESOLUTION.md](F11/RESOLUTION.md) |
 | F-12: averaging-period labels | Resolved within the approved plot scope | PM2.5 plots label the 24-hour reference, and the NO2 template arguments say hourly. [F12/RESOLUTION.md](F12/RESOLUTION.md) |
-| F-13 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-13: analytical reporting policies | Table cutoff disclosure approved. Plot range awaiting user decision. | [Resolution](F13/RESOLUTION.md) and [plot-range discussion](F13/DISCUSSION.md#plot-limits) |
+| F-14 through F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 

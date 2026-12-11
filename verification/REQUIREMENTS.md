@@ -110,3 +110,7 @@ The user approved documenting the inclusive 95% trend threshold, the existing fl
 The user approved keeping the 35 µg/m³ PM2.5 line on daily, site-comparison, hour-of-day and day-of-week plots. Label it as an EPA 24-hour reference and note that the 24-hour limit is shown for reference only. The NO2 raw and calibrated descriptive table calls use one-hour data and must supply hourly labels. [F12/DISCUSSION.md](F12/DISCUSSION.md) and [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table).
 
 TC-F12-001 through TC-F12-005 verified the plot and template behavior. A rendered sample verified placement of the reference text in an hourly plot. [F12/RESOLUTION.md](F12/RESOLUTION.md).
+
+## REQ-F13-001 Disclose readings above the descriptive-table cutoff
+
+The user approved retaining the inclusive table maximum of 500 and requested a warning below any affected graph with the value and time of every reading above 500. This applies to the PM2.5 and NO2 analytical reports. Use the supplied observation timestamps, which preserve their time even on plots grouped by date, hour of day, or day of week. Include device and series where applicable to distinguish measurements. The other analytical reporting policies in F-13 remain open. [Discussion](F13/DISCUSSION.md).

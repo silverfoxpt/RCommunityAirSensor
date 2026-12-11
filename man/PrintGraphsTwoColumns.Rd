@@ -4,10 +4,12 @@
 \alias{PrintGraphsTwoColumns}
 \title{Print a list of ggplot objects two-per-row}
 \usage{
-PrintGraphsTwoColumns(myGraph)
+PrintGraphsTwoColumns(myGraph, show_cutoff_details = FALSE)
 }
 \arguments{
-\item{myGraph}{A list of ggplot/patchwork objects.}
+\item{myGraph}{A list of ggplot/patchwork objects, or one ggplot to print at full width.}
+
+\item{show_cutoff_details}{Print any analytical cutoff readings beneath the graphs as Markdown.}
 }
 \value{
 NULL (called for side effects - prints plots).

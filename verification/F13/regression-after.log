@@ -1,0 +1,52 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-baseline-9da08d69387b4b2b98410d88e99373ea
+Filter: ^Analysis_TableCutoff$
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Analysis_TableCutoff: ...WW.......WW....W........WWWWWWWW......
+
+== Warnings ====================================================================
+1. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:30:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:49:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:50:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:59:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+6. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+7. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+8. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
+
+9. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_summary()`).
+
+10. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
+
+11. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_summary()`).
+
+12. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 3 rows containing missing values or values outside the scale range (`geom_hline()`).
+
+13. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing missing values or values outside the scale range (`geom_text()`).
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit code: 0

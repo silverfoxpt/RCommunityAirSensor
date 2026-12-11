@@ -28,6 +28,8 @@ SOP v4 records the approved F-11 inclusive trend cutoff, more-than-12-hour flat-
 
 The approved F-12 correction identifies the 35 µg/m³ PM2.5 line as a 24-hour reference and explains its reference-only use on each affected plot. The NO2 template arguments now agree with their hourly inputs. [F12/RESOLUTION.md](F12/RESOLUTION.md).
 
+The approved F-13 change keeps the 500 limit in the descriptive tables and adds a warning and timestamped readings below affected PM2.5 and NO2 plots. The plot-range, timezone and reference-series decisions remain open. [F13/RESOLUTION.md](F13/RESOLUTION.md).
+
 Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
 
 The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in the source/documentation/tests/interface appendices. [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups; F-01 through F-03 were resolved within bounded scopes, including related F-03-A. F-04A records paths are resolved; F-04B remains open.

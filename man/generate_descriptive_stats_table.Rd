@@ -27,7 +27,7 @@ generate_descriptive_stats_table(
 A \code{flextable} object.
 }
 \description{
-Produce a \code{flextable} summary table for a list of data sources.
+Produce a \code{flextable} summary table for a list of data sources using readings at or below 500.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

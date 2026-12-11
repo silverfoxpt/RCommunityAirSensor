@@ -1,0 +1,74 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-baseline-9da08d69387b4b2b98410d88e99373ea 
+Filter: ^Analysis_TableCutoff$ 
+Analysis_TableCutoff: ...WW1......WW....W23......WWIgnoring unknown labels:
+* colour : "Legend"
+WWIgnoring unknown labels:
+* colour : "Legend"
+WWWW......
+
+== Warnings ====================================================================
+1. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:30:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F13-002: daily device and site plots identify readings with their original times ('test-Analysis_TableCutoff.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:49:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:50:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-003: hourly plot groups disclose above-cutoff readings only ('test-Analysis_TableCutoff.R:59:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+6. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+7. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:97:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+8. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
+
+9. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_summary()`).
+
+10. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
+
+11. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing non-finite outside the scale range (`stat_summary()`).
+
+12. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 3 rows containing missing values or values outside the scale range (`geom_hline()`).
+
+13. TC-F13-005: a two-column figure prints the lists for both displayed graphs ('test-Analysis_TableCutoff.R:104:3') - Removed 1 row containing missing values or values outside the scale range (`geom_text()`).
+
+== Failed ======================================================================
+-- 1. Failure ('test-Analysis_TableCutoff.R:37:3'): TC-F13-002: daily device and
+daily$labels$caption does not match "Warning: 2 readings above 500".
+Actual value: "35 <U+00B5>g/m<U+00B3> is the EPA 24-hour limit.\nShown for reference only.\nWarning: 3 readings above 500."
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Analysis_TableCutoff.R:37:3
+ 2.   \-testthat:::expect_match_(...)
+
+-- 2. Failure ('test-Analysis_TableCutoff.R:60:3'): TC-F13-003: hourly plot grou
+at_or_below$labels$caption is not NULL
+
+`actual` is a character vector ('Warning: 1 reading above 500.')
+`expected` is NULL
+
+-- 3. Failure ('test-Analysis_TableCutoff.R:61:3'): TC-F13-003: hourly plot grou
+attr(at_or_below, "analysis_cutoff_details") is not NULL
+
+`actual` is a character vector ('\n\n**Readings above 500 in Hourly**\n\n- 2026-04-02T07:00:00Z - TEST-A, 500 ppb\n\n')
+`expected` is NULL
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

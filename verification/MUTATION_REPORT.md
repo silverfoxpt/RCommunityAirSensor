@@ -143,3 +143,13 @@ The tests detected all four temporary defects. The driver restored each modified
 | M-F12-005 | Restore the daily label on the calibrated NO2 table call | TC-F12-005 |
 
 All five mutations were detected. The driver restored each file byte for byte, and the full suite passed after restoration. [Driver](F12/run_mutations.R), [run log](F12/mutation-run.log) and [hashes](F12/FINAL_FILE_HASHES.csv).
+
+## F-13 Descriptive-table cutoff warning
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F13-001 | Warn for readings equal to 500 | TC-F13-003 |
+| M-F13-002 | Lose the input timestamps when collecting readings | TC-F13-002 |
+| M-F13-003 | Omit the detail list beneath a full-width figure | TC-F13-004 |
+
+The isolated driver restored the original helper bytes after each mutation. [Driver](F13/run_mutations.R) and [run log](F13/mutation-run.log).

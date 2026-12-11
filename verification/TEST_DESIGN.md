@@ -176,3 +176,16 @@ Build each PM2.5 plot from a small synthetic series. Independently check for the
 | TC-F12-005 | NO2 raw and calibrated descriptive calls supply hourly labels for their one-hour inputs |
 
 All five cases passed with the correction. The hour-of-day case also verifies that the PM2.5-specific caption is unset on an NO2 plot. [F12/RESOLUTION.md](F12/RESOLUTION.md).
+
+## F-13 Descriptive-table cutoff warning
+
+Use known values of 10, 500, 500.01, and 610 with distinct timestamps. The first two count in the table and the latter two must appear beneath the corresponding plot. Check the original timestamps, raw and calibrated labels, and device association. Verify both report templates and exercise the plot layouts that can group readings or graph pairs.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F13-001 | A reading of 500 contributes to the count and summary statistics |
+| TC-F13-002 | Daily device and site plots report each reading with its original timestamp and identity |
+| TC-F13-003 | Hourly plot groups list readings strictly above 500 and omit the warning when none qualify |
+| TC-F13-004 | Both template chunks place the paired boxplot warning list below the figure |
+| TC-F13-005 | Both plots in a two-column row are represented when a NULL placeholder is skipped |
+| TC-F13-006 | When every reading exceeds 500, the summary can be printed with count zero and blank statistics |

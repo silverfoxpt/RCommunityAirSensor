@@ -47,8 +47,8 @@ generate_descriptive_stats_table(
 ```
 
 ## 1.3. Boxplots of the cumulative distributions of daily PM2.5 levels
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=5, eval = params$debugTurnOn}
-generate_double_box_plot(
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=5, results = "asis", eval = params$debugTurnOn}
+plot <- generate_double_box_plot(
   datafiles = params$myData[["CombinedDay"]],
   columnName1 = "pm2_5ConcMass24HourMean.raw",
   columnName2 = "pm2_5ConcMass24HourMean.value",
@@ -56,12 +56,14 @@ generate_double_box_plot(
   newLabel = expression("Boxplots of PM"[2.5] * " Raw & Calibrated Concentrations"),
   dataInfo = params$myData[["CombinedInfo"]],
   renameLegend1 = "Raw",
-  renameLegend2 = "Calibrated"
+  renameLegend2 = "Calibrated",
+  type = "PM25"
 )
+PrintGraphsTwoColumns(plot, show_cutoff_details = TRUE)
 ```
 
 # 2. Average daily data trends - Raw & Calibrated PM2.5 - Grouped by **sites**
-```{r, echo = FALSE, warning  = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning  = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 uniqueSites <- unique(params$myData$Info$ShortCode)
 uniqueNames <- purrr::map(
   .x = uniqueSites,
@@ -91,12 +93,12 @@ trends_graph <- purrr::map2(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(trends_graph)
+PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 ```
 
 # 3. Average daily data trends - Raw & Calibrated PM2.5 - grouped by **sensors**
 ## 3.1. Reference & co-located sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayRefCo"]]),
@@ -115,11 +117,11 @@ trends_graph <- purrr::map(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(trends_graph)
+PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 ```
 
 ## 3.2. Park sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayPark"]]),
@@ -138,11 +140,11 @@ trends_graph <- purrr::map(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(trends_graph)
+PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 ```
 
 ## 3.3. Non-park sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayNonPark"]]),
@@ -161,12 +163,12 @@ trends_graph <- purrr::map(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(trends_graph)
+PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 ```
 
 # 4. Diurnal Cycles -  Calibrated PM2.5 Hourly Average
 ## 4.1. Reference & co-located sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn} 
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourRefCo"]]),
@@ -184,11 +186,11 @@ diurnal_graph <- purrr::map(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(diurnal_graph)
+PrintGraphsTwoColumns(diurnal_graph, show_cutoff_details = TRUE)
 ```
 
 ## 4.2. Park sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourPark"]]),
@@ -206,11 +208,11 @@ diurnal_graph <- purrr::map(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(diurnal_graph)
+PrintGraphsTwoColumns(diurnal_graph, show_cutoff_details = TRUE)
 ```
 
 ## 4.3. Non-park sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourNonPark"]]),
@@ -228,12 +230,12 @@ diurnal_graph <- purrr::map(
 )
 
 # Print the graphs
-PrintGraphsTwoColumns(diurnal_graph)
+PrintGraphsTwoColumns(diurnal_graph, show_cutoff_details = TRUE)
 ```
 
 # 5. Weekly Cycles -  Calibrated PM2.5 Hourly Average
 ## 5.1. Reference & co-located sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourRefCo"]]),
@@ -250,11 +252,11 @@ weekly_graph <- purrr::map(
   }
 )
 
-PrintGraphsTwoColumns(weekly_graph)
+PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 ```
 
 ## 5.2. Park sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourPark"]]),
@@ -271,11 +273,11 @@ weekly_graph <- purrr::map(
   }
 )
 
-PrintGraphsTwoColumns(weekly_graph)
+PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 ```
 
 ## 5.3. Non-park sites
-```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, eval = params$debugTurnOn}
+```{r, echo = FALSE, warning = FALSE, fig.width=10, fig.height=3, results = "asis", eval = params$debugTurnOn}
 # Generate the graphs
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourNonPark"]]),
@@ -292,6 +294,6 @@ weekly_graph <- purrr::map(
   }
 )
 
-PrintGraphsTwoColumns(weekly_graph)
+PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 ```
 
