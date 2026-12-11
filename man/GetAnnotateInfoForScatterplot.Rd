@@ -11,6 +11,8 @@ GetAnnotateInfoForScatterplot(type)
 }
 \value{
 A named list with \code{hourlyLabel}, \code{annualLabel}, \code{hourlyValue}, and \code{annualValue}.
+For PM2.5, the \code{hourlyLabel} and \code{hourlyValue} slots give the 24-hour
+reference, and \code{referenceNote} provides its plot caption.
 }
 \description{
 Return plotting annotation values (labels and numeric thresholds) for

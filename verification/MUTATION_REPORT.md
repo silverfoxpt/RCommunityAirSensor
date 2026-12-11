@@ -131,3 +131,15 @@ All four mutations were detected. The driver restored the original source after 
 | M-F10-004 | Allow another issue after a PurpleAir missing-timestamp summary to receive yellow | TC-F10-004 |
 
 The tests detected all four temporary defects. The driver restored each modified template byte for byte. The full suite passed after restoration. [Driver](F10/run_mutations.R), [run log](F10/mutation-run.log) and [hashes](F10/FINAL_FILE_HASHES.csv).
+
+## F-12 Averaging-period labels
+
+| Mutation | Temporary defect | Detecting cases |
+| --- | --- | --- |
+| M-F12-001 | Restore the hourly label for the PM2.5 line | TC-F12-001 through TC-F12-004 |
+| M-F12-002 | Remove the PM2.5 reference note | TC-F12-001 through TC-F12-004 |
+| M-F12-003 | Move the PM2.5 reference line to 36 | TC-F12-001 through TC-F12-004 |
+| M-F12-004 | Restore the daily label on the raw NO2 table call | TC-F12-005 |
+| M-F12-005 | Restore the daily label on the calibrated NO2 table call | TC-F12-005 |
+
+All five mutations were detected. The driver restored each file byte for byte, and the full suite passed after restoration. [Driver](F12/run_mutations.R), [run log](F12/mutation-run.log) and [hashes](F12/FINAL_FILE_HASHES.csv).

@@ -1,0 +1,57 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Warning message:
+Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+Ignoring unknown labels:
+* colour : "Legend"
+null device
+          1
+Rscript exit code: 0
+
+Text extracted from the 3.25-inch hourly PM2.5 plot:
+   Hourly PM2.5
+
+60
+
+40 EPA 24−hour reference (35 µg/m3)
+
+20
+     Annual standard (9 <U+00B5>g/m3)
+
+ 0
+
+             Time of Day (UTC−05:00)
+
+                         35 µg/m³ is the EPA 24−hour limit.
+                                    Shown for reference only.
+PM2.5
+
+         0
+            1
+               2
+                  3
+                    4
+                       5
+                          6
+                            7
+                               8
+                                  9
+                                     10
+                                       11
+                                          12
+                                             13
+                                               14
+                                                  15
+                                                     16
+                                                        17
+                                                          18
+                                                             19
+                                                                20
+                                                                  21
+                                                                     22
+                                                                        23
+

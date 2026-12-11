@@ -1,0 +1,34 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F12-tests-52a2d826-1679-4d2e-b74e-855210b2b235
+Filter: ^Analysis_AveragingLabels$
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Analysis_AveragingLabels: W.....W.....W.....W.W.......
+
+== Warnings ====================================================================
+1. TC-F12-001: the daily PM2.5 plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:33:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F12-002: the PM2.5 site plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:45:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:51:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:53:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F12-004: the day-of-week plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:60:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit code: 0

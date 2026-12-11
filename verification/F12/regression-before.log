@@ -1,0 +1,131 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F12-tests-52a2d826-1679-4d2e-b74e-855210b2b235
+Filter: ^Analysis_AveragingLabels$
+Ignoring unknown labels:
+* colour : "Legend"
+Ignoring unknown labels:
+* colour : "Legend"
+Analysis_AveragingLabels: W..123W..456W..789W.W..abc.d
+
+== Warnings ====================================================================
+1. TC-F12-001: the daily PM2.5 plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:33:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F12-002: the PM2.5 site plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:45:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:51:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:53:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F12-004: the day-of-week plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:60:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Analysis_AveragingLabels.R:35:3'): TC-F12-001: the daily PM
+`label` does not match "EPA 24-hour reference".
+Actual value: "list(list("Hourly standard (35 <U+00B5>g/m"^{    3} * ")"))"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:35:3
+ 2.   \-testthat::expect_match(label, "EPA 24-hour reference", fixed = TRUE) at test-Analysis_AveragingLabels.R:10:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 2. Failure ('test-Analysis_AveragingLabels.R:35:3'): TC-F12-001: the daily PM
+`caption` does not match "24-hour limit".
+Actual value: ""
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:35:3
+ 2.   \-testthat::expect_match(caption, "24-hour limit", fixed = TRUE) at test-Analysis_AveragingLabels.R:12:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 3. Failure ('test-Analysis_AveragingLabels.R:35:3'): TC-F12-001: the daily PM
+`caption` does not match "for reference only".
+Actual value: ""
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:35:3
+ 2.   \-testthat::expect_match(caption, "for reference only", fixed = TRUE) at test-Analysis_AveragingLabels.R:13:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 4. Failure ('test-Analysis_AveragingLabels.R:47:3'): TC-F12-002: the PM2.5 si
+`label` does not match "EPA 24-hour reference".
+Actual value: "list(list("Hourly standard (35 <U+00B5>g/m"^{    3} * ")"))"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:47:3
+ 2.   \-testthat::expect_match(label, "EPA 24-hour reference", fixed = TRUE) at test-Analysis_AveragingLabels.R:10:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 5. Failure ('test-Analysis_AveragingLabels.R:47:3'): TC-F12-002: the PM2.5 si
+`caption` does not match "24-hour limit".
+Actual value: ""
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:47:3
+ 2.   \-testthat::expect_match(caption, "24-hour limit", fixed = TRUE) at test-Analysis_AveragingLabels.R:12:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 6. Failure ('test-Analysis_AveragingLabels.R:47:3'): TC-F12-002: the PM2.5 si
+`caption` does not match "for reference only".
+Actual value: ""
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:47:3
+ 2.   \-testthat::expect_match(caption, "for reference only", fixed = TRUE) at test-Analysis_AveragingLabels.R:13:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 7. Failure ('test-Analysis_AveragingLabels.R:52:3'): TC-F12-003: the hour-of-
+`label` does not match "EPA 24-hour reference".
+Actual value: "list(list("Hourly standard (35 <U+00B5>g/m"^{    3} * ")"))"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:52:3
+ 2.   \-testthat::expect_match(label, "EPA 24-hour reference", fixed = TRUE) at test-Analysis_AveragingLabels.R:10:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 8. Failure ('test-Analysis_AveragingLabels.R:52:3'): TC-F12-003: the hour-of-
+`caption` does not match "24-hour limit".
+Actual value: ""
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:52:3
+ 2.   \-testthat::expect_match(caption, "24-hour limit", fixed = TRUE) at test-Analysis_AveragingLabels.R:12:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 9. Failure ('test-Analysis_AveragingLabels.R:52:3'): TC-F12-003: the hour-of-
+`caption` does not match "for reference only".
+Actual value: ""
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:52:3
+ 2.   \-testthat::expect_match(caption, "for reference only", fixed = TRUE) at test-Analysis_AveragingLabels.R:13:3
+ 3.     \-testthat:::expect_match_(...)
+
+-- 10. Failure ('test-Analysis_AveragingLabels.R:62:3'): TC-F12-004: the day-of-
+`label` does not match "EPA 24-hour reference".
+Actual value: "list(list("Hourly standard (35 <U+00B5>g/m"^{    3} * ")"))"
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f12_expect_pm25_reference(plot) at test-Analysis_AveragingLabels.R:62:3
+ 2.   \-testthat::expect_match(label, "EPA 24-hour reference", fixed = TRUE) at test-Analysis_AveragingLabels.R:10:3
+ 3.     \-testthat:::expect_match_(...)
+  ... and 3 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

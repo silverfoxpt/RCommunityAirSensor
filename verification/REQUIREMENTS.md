@@ -104,3 +104,9 @@ TC-F10-001 through TC-F10-004 verified the colors for both providers, including 
 ## REQ-F11-001 Document the approved anomaly rules
 
 The user approved documenting the inclusive 95% trend threshold, the existing flat-run duration of more than 12 elapsed hours, and the PM2.5 spike cutoff above 100 µg/m³. SOP revision 4 records these rules in both provider sections and includes a change record. [F11/RESOLUTION.md](F11/RESOLUTION.md).
+
+## REQ-F12-001 Correct analytical report averaging-period labels
+
+The user approved keeping the 35 µg/m³ PM2.5 line on daily, site-comparison, hour-of-day and day-of-week plots. Label it as an EPA 24-hour reference and note that the 24-hour limit is shown for reference only. The NO2 raw and calibrated descriptive table calls use one-hour data and must supply hourly labels. [F12/DISCUSSION.md](F12/DISCUSSION.md) and [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table).
+
+TC-F12-001 through TC-F12-005 verified the plot and template behavior. A rendered sample verified placement of the reference text in an hourly plot. [F12/RESOLUTION.md](F12/RESOLUTION.md).

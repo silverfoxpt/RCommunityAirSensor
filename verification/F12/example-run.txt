@@ -1,0 +1,30 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+Illustrative hour at 40 and 23 hours at 10 average to 11.25 over 24 hours.
+
+Daily PM2.5 plot annotations:
+y = 35 | list("Hourly standard (35 <U+00B5>g/m"^{    3} * ")")
+y = 9 | list("Annual standard (9 <U+00B5>g/m"^{    3} * ")")
+Warning message:
+The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+Hourly PM2.5 by hour of day plot annotations:
+Ignoring unknown labels:
+* colour : "Legend"
+y = 9 | list("Annual standard (9 <U+00B5>g/m"^{    3} * ")")
+y = 35 | list("Hourly standard (35 <U+00B5>g/m"^{    3} * ")")
+Warning message:
+Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+NO2 descriptive table calls:
+Metric: no2Conc1HourMean.raw | supplied label: NO2 Raw, Daily | counts: 3, 3
+Displayed column headers: Datasource | Site | Type | Count | Minimum | 25th Quantile | Median | 75th Quantile | Maximum
+Metric: no2Conc1HourMean.value | supplied label: NO2 Calibrated, Daily | counts: 3, 3
+Displayed column headers: Datasource | Site | Type | Count | Minimum | 25th Quantile | Median | 75th Quantile | Maximum
+Rscript exit code: 0

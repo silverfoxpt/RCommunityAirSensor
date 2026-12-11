@@ -8,7 +8,7 @@ Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as r
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Step 1 is complete. F-01 through F-03, F-04A records-folder behavior, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04B archive/upload/Qualtrics roots, F-12 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
+Step 1 is complete. F-01 through F-03, F-04A records-folder behavior, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04B archive/upload/Qualtrics roots, F-13 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
 
 The [decision log](DECISION_LOG.md) records the approved changes and their scope. F-04B awaits a decision. The investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers. The F-16, F-05 and F-06 results record subsequent passing suites.
 
@@ -25,6 +25,8 @@ The approved F-09 setup change confirms replacements, preserves other settings, 
 The approved F-10 correction gives missing-only cells a yellow background at exactly 75% completeness in both the recent and archived tables for Clarity and PurpleAir. Tests exercised the actual cell styles before PDF rendering. [F10/RESOLUTION.md](F10/RESOLUTION.md).
 
 SOP v4 records the approved F-11 inclusive trend cutoff, more-than-12-hour flat-run boundary and PM2.5 spike units. The programmatic checks verified the changed rule paragraphs, revision header and change record. [F11/RESOLUTION.md](F11/RESOLUTION.md).
+
+The approved F-12 correction identifies the 35 µg/m³ PM2.5 line as a 24-hour reference and explains its reference-only use on each affected plot. The NO2 template arguments now agree with their hourly inputs. [F12/RESOLUTION.md](F12/RESOLUTION.md).
 
 Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
 

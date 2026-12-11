@@ -162,3 +162,17 @@ The approved boundary comes from the SOP and the equality `540 / 720 = 0.75`. Ex
 | TC-F10-004 | PurpleAir mixed issues and malformed summaries are red |
 
 The original templates failed all four cases. The corrected templates passed all four cases and matched the independently derived colors in the synthetic 720-hour example. [F10/RESOLUTION.md](F10/RESOLUTION.md).
+
+## F-12 Analytical report averaging-period labels
+
+Build each PM2.5 plot from a small synthetic series. Independently check for the line at 35, the annotation identifying its 24-hour averaging period, and the caption that explains its reference use. Read the NO2 table calls from the source template to check the hourly input fields and matching labels.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F12-001 | Daily device plot shows the correctly labeled 35 reference and caption |
+| TC-F12-002 | Daily site comparison shows the same reference and caption |
+| TC-F12-003 | Hour-of-day plot keeps the 35 reference and explicitly labels the 24-hour period |
+| TC-F12-004 | Day-of-week plot keeps the same reference and caption |
+| TC-F12-005 | NO2 raw and calibrated descriptive calls supply hourly labels for their one-hour inputs |
+
+All five cases passed with the correction. The hour-of-day case also verifies that the PM2.5-specific caption is unset on an NO2 plot. [F12/RESOLUTION.md](F12/RESOLUTION.md).

@@ -30,7 +30,7 @@ flextable::set_flextable_defaults(
 generate_descriptive_stats_table(
   params$myData[["CombinedHourNoPPARef"]], 
   "no2Conc1HourMean.raw", 
-  "NO2 Raw, Daily", 
+  "NO2 Raw, Hourly",
   monitorInfo = params$myData[["CombinedInfoNoPPARef"]],
   title = "Cumulative distributions of raw NO2 levels"
 )
@@ -41,7 +41,7 @@ generate_descriptive_stats_table(
 generate_descriptive_stats_table(
   params$myData[["CombinedHourNoPPA"]], 
   "no2Conc1HourMean.value", 
-  "NO2 Calibrated, Daily", 
+  "NO2 Calibrated, Hourly",
   monitorInfo = params$myData[["CombinedInfoNoPPA"]],
   title = "Cumulative distributions of calibrated NO2 levels"
 )

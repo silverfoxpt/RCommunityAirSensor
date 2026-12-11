@@ -186,3 +186,9 @@ The existing suite passed in a temporary source copy of 245 tracked package and 
 UTF-8 extraction recovered the draft's inclusive trend threshold and microgram units. The original helpers executed the synthetic cases and confirmed the trend boundary, flat-run duration, and spike cutoff. The user approved those rules for a separate v4 SOP and requested a versioning instruction in `AGENT.md`.
 
 Compared DOCX contents between v3 and v4. Changes were confined to the header and eight body paragraphs. The superscript cubic-meter formatting was verified in both spike rules. Both versions opened using `officer::read_docx()` and produced the same metadata namespace warning. The v3 file retained its SHA-256 hash. [F11/RESOLUTION.md](F11/RESOLUTION.md).
+
+## F-12 Reference annotations and NO2 labels
+
+EPA's NAAQS table establishes the 24-hour averaging period for the 35 µg/m³ PM2.5 reference. At `1039005`, the existing suite passed in a fresh copy of 246 tracked package and template paths. The user approved keeping the line across plot types, adding a reference-only caption, and correcting the NO2 template's two hourly labels.
+
+Five cases and 23 assertions passed against the corrected source. A narrow PDF test exposed a micro-symbol encoding issue in the plotmath annotation. Using the plotmath symbol produced the correct microgram text in the extracted PDF, alongside the reference-only caption. All five isolated mutations were detected, and the full suite passed after restoration. [Commands and evidence](F12/RESOLUTION.md).

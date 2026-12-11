@@ -22,7 +22,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-09: setup environment file and SMTP sender | Resolved within approved setup behavior | Preserves existing settings, confirms replacements, and prompts for the sender. [F09/RESOLUTION.md](F09/RESOLUTION.md) |
 | F-10: exactly 75% completeness | Resolved for both instant reports | Missing-only cells are yellow at 75% and red below it. [F10/RESOLUTION.md](F10/RESOLUTION.md) |
 | F-11: anomaly rules | Resolved in SOP v4 | Records the inclusive 95% trend cutoff, the flat-run duration, and the PM2.5 spike units. [F11/RESOLUTION.md](F11/RESOLUTION.md) |
-| F-12 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-12: averaging-period labels | Resolved within the approved plot scope | PM2.5 plots label the 24-hour reference, and the NO2 template arguments say hourly. [F12/RESOLUTION.md](F12/RESOLUTION.md) |
+| F-13 through F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
@@ -144,3 +145,9 @@ The user approved the SOP boundary. Both templates now use yellow for missing-on
 The UTF-8 draft extraction confirmed that the paper says at least 95% of total readings, consistent with the current trend comparison. SOP v3 says more than 95%. The draft defines a flat-run threshold of strictly more than 12 hours, excludes humidity from that check, and specifies the PM2.5 threshold in µg/m³. Both helpers were exercised with synthetic data. [F11/DISCUSSION.md](F11/DISCUSSION.md).
 
 On 2026-12-11 the user approved recording the inclusive trend rule, 12-hour threshold and microgram units in SOP v4. The new version documents the existing automated checks for both providers and has a change record. `AGENT.md` records the SOP versioning procedure. [F11/RESOLUTION.md](F11/RESOLUTION.md).
+
+## F-12 Averaging-period labels
+
+EPA defines the 35 µg/m³ PM2.5 level using a 24-hour averaging period. The original daily and hourly PM2.5 plot examples attached “Hourly standard” to the 35 line. The original NO2 template labeled two one-hour fields as daily in an unused table argument. [F12/DISCUSSION.md](F12/DISCUSSION.md).
+
+The user approved correcting both labels and keeping the 35 line on all affected PM2.5 plots with a 24-hour reference-only note. The four plot builders now share that caption from the annotation helper. [F12/RESOLUTION.md](F12/RESOLUTION.md).

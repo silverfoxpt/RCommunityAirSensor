@@ -1,0 +1,44 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F12-tests-52a2d826-1679-4d2e-b74e-855210b2b235 
+Filter: ^Analysis_AveragingLabels$ 
+Analysis_AveragingLabels: W.....W.....WIgnoring unknown labels:
+* colour : "Legend"
+.....W.WIgnoring unknown labels:
+* colour : "Legend"
+......1
+
+== Warnings ====================================================================
+1. TC-F12-001: the daily PM2.5 plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:33:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F12-002: the PM2.5 site plot labels the 24-hour reference ('test-Analysis_AveragingLabels.R:45:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:51:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F12-003: the hour-of-day plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:53:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F12-004: the day-of-week plot keeps the reference and labels its period ('test-Analysis_AveragingLabels.R:60:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Analysis_AveragingLabels.R:76:3'): TC-F12-005: the NO2 anal
+vapply(calls, `[[`, character(1L), 4L) (`actual`) not identical to c("NO2 Raw, Hourly", "NO2 Calibrated, Hourly") (`expected`).
+
+`actual`:   "NO2 Raw, Hourly" "NO2 Calibrated, Daily" 
+`expected`: "NO2 Raw, Hourly" "NO2 Calibrated, Hourly"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1

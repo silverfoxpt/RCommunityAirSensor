@@ -252,6 +252,8 @@ CheckNotEmptyString <- function(x) {
 #'
 #' @param type Character: one of "PM25" or "NO2".
 #' @return A named list with `hourlyLabel`, `annualLabel`, `hourlyValue`, and `annualValue`.
+#'   For PM2.5, the `hourlyLabel` and `hourlyValue` slots give the 24-hour
+#'   reference, and `referenceNote` provides its plot caption.
 #' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
@@ -264,10 +266,11 @@ CheckNotEmptyString <- function(x) {
 GetAnnotateInfoForScatterplot <- function(type) {
   if (type == "PM25") {
     return(list(
-      hourlyLabel = expression("Hourly standard (35 \u00b5g/m"^{3}*")"),
+      hourlyLabel = expression("EPA 24-hour reference (35 " * mu * "g/m"^{3} * ")"),
       annualLabel = expression("Annual standard (9 \u00b5g/m"^{3}*")"),
       hourlyValue = 35.0,
-      annualValue = 9.0
+      annualValue = 9.0,
+      referenceNote = "35 \u00b5g/m\u00b3 is the EPA 24-hour limit.\nShown for reference only."
     ))
   } else if (type == "NO2") {
     return(list(
@@ -591,7 +594,8 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_point() +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = "Date", y = renameName, color = "Legend", title = newLabel) +
+    ggplot2::labs(x = "Date", y = renameName, color = "Legend", title = newLabel,
+                  caption = annotateInfo$referenceNote) +
     ggplot2::ylim(0, 60) +
     ggplot2::scale_color_discrete(labels = variable_labels, na.translate = FALSE) +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
@@ -654,7 +658,8 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = "Time of Day (UTC-05:00)", y = renameName, color = "Legend", title = newLabel) +
+    ggplot2::labs(x = "Time of Day (UTC-05:00)", y = renameName, color = "Legend", title = newLabel,
+                  caption = annotateInfo$referenceNote) +
     ggplot2::ylim(0, 60) +
     ggplot2::theme_classic() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
@@ -730,7 +735,8 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = "Day of Week", y = renameName, color = "Legend", title = newLabel) +
+    ggplot2::labs(x = "Day of Week", y = renameName, color = "Legend", title = newLabel,
+                  caption = annotateInfo$referenceNote) +
     ggplot2::ylim(0, 60) +
     ggplot2::theme_classic() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
@@ -818,7 +824,8 @@ generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, c
       ggplot2::annotate("text", x = min(sitesData$startOfPeriod, na.rm = TRUE), y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
                         vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
       ggplot2::geom_point() +
-      ggplot2::labs(x = "Date", y = renameName, color = "Legend", title = newLabel) +
+      ggplot2::labs(x = "Date", y = renameName, color = "Legend", title = newLabel,
+                    caption = annotateInfo$referenceNote) +
       ggplot2::ylim(0, 60) +
       ggplot2::theme_classic() +
       ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
