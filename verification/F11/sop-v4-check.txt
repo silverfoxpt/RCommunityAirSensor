@@ -1,0 +1,29 @@
+Changed DOCX parts: word/document.xml, word/header1.xml
+Paragraph 3. Revision 4 changes
+Paragraph 4. The trend threshold includes exactly 95% of all readings. The flat-run check uses more than 12 elapsed hours. PM2.5 spike units are µg/m³.
+Paragraph 40. Unusual spikes (for PM2.5, values greater than 100 µg/m3).
+Paragraph 41. Runs of repeated values, zeros, or missing values that span more than 12 elapsed hours. This automated check covers PM2.5 and temperature.
+Paragraph 43. A trend is flagged when changes in one direction account for at least 95% of all readings. Compare each reading with the preceding reading. The first reading and comparisons involving missing values contribute zero to the count.
+Paragraph 88. Unusual spikes (for PM2.5, values greater than 100 µg/m3).
+Paragraph 89. Runs of repeated values, zeros, or missing values that span more than 12 elapsed hours. This automated check covers PM2.5, NO2 and temperature.
+Paragraph 91. A trend is flagged when changes in one direction account for at least 95% of all readings. Compare each reading with the preceding reading. The first reading and comparisons involving missing values contribute zero to the count.
+Revision header: SOP: Monthly Air Sensor Data Check | Revision No.: 4 | Date: 12/11/26
+v3 SHA-256: EC5D99375110262FEFF02B568433A34A11E072ACF4FF18158C5164224DF5C793
+v4 SHA-256: 8D5EBF7F222FFE29C2F5FCD3614437B1BD84D2493D4C31C7172B0DFB904704F3
+
+Programmatic DOCX read with R 4.4.2:
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+[1] "F1c_SOP-MonthlyAirSensorDataCheck - v3 Full Automation .docx"
+[2] "134"
+[1] "F1c_SOP-MonthlyAirSensorDataCheck - v4 Full Automation.docx"
+[2] "134"
+Warning messages:
+1: In xml_find_all.xml_node(doc, "/cp:coreProperties/*") :
+  Undefined namespace prefix [1219]
+2: In xml_find_all.xml_node(doc, "/cp:coreProperties/*") :
+  Undefined namespace prefix [1219]
+Rscript exit code: 0

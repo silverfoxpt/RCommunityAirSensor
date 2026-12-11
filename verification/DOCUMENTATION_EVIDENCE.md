@@ -91,6 +91,8 @@ All implementation conclusions in this section arise from static source inspecti
 
 4. **Monotonic boundary conflicts.** SOP paragraphs 43/91 say more than 95%; `R/Report_HelperPurpleAir.R:211` and `R/Report_HelperClarity.R:210` use `>= trend_domination_threshold`, whose default is 0.95. The draft's extracted inequality glyph is unreliable. Neither the implementation nor the draft is assumed to supersede the SOP. The choice of denominator `n` versus `n-1` also needs approved rationale before independent expected values are designed.
 
+   The F-11 follow-up recovered the draft glyph with UTF-8 extraction. The draft gives `≥ 0.95` and uses total readings as the denominator, consistent with the current helpers. [F11/DISCUSSION.md](F11/DISCUSSION.md).
+
 5. **Duration scope is not consistent across prose.** SOP says longer than a few hours and instructs repeating the process for humidity. The draft makes the threshold greater than 12 h and excludes humidity; source uses those choices. This is an unresolved rule/authority difference, not evidence that the source is scientifically correct.
 
 6. **Analytical filtering is undocumented.** `R/Analysis_HelperFunction.R:471` filters every requested descriptive-statistic variable to values `<=500`; the public function documentation describes a summary table without this exclusion. No approved common 500 cutoff for PM2.5 and NO2 was found. The same file fixes plot limits at 0–60 (lines 381, 439, 595, 658, 734, 822). Their scientific rationale and potential effect on statistical layers need later investigation; unusual physical readings must not be assumed invalid.

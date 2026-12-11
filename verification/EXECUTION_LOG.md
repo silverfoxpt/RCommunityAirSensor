@@ -180,3 +180,9 @@ The corrected setup passed six cases and 27 assertions. Failed-save and concurre
 Read the local SOP paragraphs and exercised the original Clarity and PurpleAir template helpers at `3d694e4`. The original templates produced red backgrounds for a missing-only record with 540 of 720 hours present. The user approved the SOP's inclusive yellow boundary.
 
 The existing suite passed in a temporary source copy of 245 tracked package and template paths. Four new cases reproduced errors in the original templates, then passed after correction. Both recent and archived cells were yellow at 540 hours and red at 539 in the corrected 720-hour example. The tests detected four isolated mutations. The full suite passed after restoring the original bytes in the tested copy, with the source templates present. [Commands and evidence](F10/RESOLUTION.md).
+
+## F-11 SOP version 4
+
+UTF-8 extraction recovered the draft's inclusive trend threshold and microgram units. The original helpers executed the synthetic cases and confirmed the trend boundary, flat-run duration, and spike cutoff. The user approved those rules for a separate v4 SOP and requested a versioning instruction in `AGENT.md`.
+
+Compared DOCX contents between v3 and v4. Changes were confined to the header and eight body paragraphs. The superscript cubic-meter formatting was verified in both spike rules. Both versions opened using `officer::read_docx()` and produced the same metadata namespace warning. The v3 file retained its SHA-256 hash. [F11/RESOLUTION.md](F11/RESOLUTION.md).

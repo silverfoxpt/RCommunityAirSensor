@@ -100,3 +100,7 @@ TC-F09-001 through TC-F09-006 verified the setup policies using synthetic settin
 The user approved following the SOP in both instant-report templates. A missing-only summary is yellow when at least 75% complete and red below 75%. The corresponding cutoff is 25% missing, inclusive for yellow. A complete, issue-free summary is green. The missing-only rule applies to both recent checks and archived completeness. [SOP evidence and discussion](F10/DISCUSSION.md).
 
 TC-F10-001 through TC-F10-004 verified the colors for both providers, including a mixed-issue summary. [F10/RESOLUTION.md](F10/RESOLUTION.md).
+
+## REQ-F11-001 Document the approved anomaly rules
+
+The user approved documenting the inclusive 95% trend threshold, the existing flat-run duration of more than 12 elapsed hours, and the PM2.5 spike cutoff above 100 µg/m³. SOP revision 4 records these rules in both provider sections and includes a change record. [F11/RESOLUTION.md](F11/RESOLUTION.md).

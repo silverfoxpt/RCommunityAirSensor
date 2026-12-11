@@ -1,0 +1,23 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+
+Clarity
+Rising comparisons / readings: 19 / 20 | trend flagged: TRUE
+Rising comparisons / readings: 20 / 21 | trend flagged: TRUE
+Rising comparisons / readings: 18 / 20 | trend flagged: FALSE
+Constant run: 12 elapsed hours | PM2.5 flags: 0 | humidity flags: 0
+Constant run: 13 elapsed hours | PM2.5 flags: 1 | humidity flags: 0
+PM2.5 sample: 99, 100, 100.1 | spike values: 100.1
+
+PurpleAir
+Rising comparisons / readings: 19 / 20 | trend flagged: TRUE
+Rising comparisons / readings: 20 / 21 | trend flagged: TRUE
+Rising comparisons / readings: 18 / 20 | trend flagged: FALSE
+Constant run: 12 elapsed hours | PM2.5 flags: 0 | humidity flags: 0
+Constant run: 13 elapsed hours | PM2.5 flags: 1 | humidity flags: 0
+PM2.5 sample: 99, 100, 100.1 | spike values: 100.1
+Rscript exit code: 0

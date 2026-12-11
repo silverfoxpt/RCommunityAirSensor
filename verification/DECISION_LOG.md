@@ -21,7 +21,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-08: Qualtrics distribution host | Resolved within the send workflows | One host is used for mailing lists, contacts and distributions, with USF as the default. [F08/RESOLUTION.md](F08/RESOLUTION.md) |
 | F-09: setup environment file and SMTP sender | Resolved within approved setup behavior | Preserves existing settings, confirms replacements, and prompts for the sender. [F09/RESOLUTION.md](F09/RESOLUTION.md) |
 | F-10: exactly 75% completeness | Resolved for both instant reports | Missing-only cells are yellow at 75% and red below it. [F10/RESOLUTION.md](F10/RESOLUTION.md) |
-| F-11 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-11: anomaly rules | Resolved in SOP v4 | Records the inclusive 95% trend cutoff, the flat-run duration, and the PM2.5 spike units. [F11/RESOLUTION.md](F11/RESOLUTION.md) |
+| F-12 through F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
@@ -137,3 +138,9 @@ The user approved asking before replacing an existing value and leaving declined
 The SOP's yellow range includes an incomplete record with exactly 75% completeness when missing data is the only issue. The original Clarity and PurpleAir templates applied both yellow and red to 25% missing, with red applied last. A synthetic run of both templates' table styling confirmed red at equality in the recent and archived tables. [F10/DISCUSSION.md](F10/DISCUSSION.md).
 
 The user approved the SOP boundary. Both templates now use yellow for missing-only summaries at 75% completeness or above and red for missing-only summaries below 75%. Combined issue summaries, including missing timestamps followed by a duplicate-timestamp warning, are red. [F10/RESOLUTION.md](F10/RESOLUTION.md).
+
+## F-11 Anomaly rules
+
+The UTF-8 draft extraction confirmed that the paper says at least 95% of total readings, consistent with the current trend comparison. SOP v3 says more than 95%. The draft defines a flat-run threshold of strictly more than 12 hours, excludes humidity from that check, and specifies the PM2.5 threshold in µg/m³. Both helpers were exercised with synthetic data. [F11/DISCUSSION.md](F11/DISCUSSION.md).
+
+On 2026-12-11 the user approved recording the inclusive trend rule, 12-hour threshold and microgram units in SOP v4. The new version documents the existing automated checks for both providers and has a change record. `AGENT.md` records the SOP versioning procedure. [F11/RESOLUTION.md](F11/RESOLUTION.md).
