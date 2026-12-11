@@ -1,0 +1,61 @@
+# Verification report
+
+Investigation date: 2026-12-10 (America/New_York).
+
+Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently requested individual decisions/fixes and approved F-01; that bounded implementation and verification phase is reported separately below. This is not a claim that all protocol steps are complete repository-wide.
+
+Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
+
+Status: step 1 complete; F-01 canonical-header correction subsequently implemented and regression-verified. F-02 through F-20 remain open. Repository-wide scientific correctness is not established.
+
+Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records the user's decisions, bounded implementation/check results and any later "need confirmation" or "decide later" disposition. F-01 is resolved for the chosen canonical-heading contract; F-02 is awaiting a decision. The investigation sections below preserve historical step-1 evidence; the F-01 section records subsequent work.
+
+## Investigation outcome
+
+Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
+
+The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md), and [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md). [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups, including suspected production defects, specification conflicts and operational uncertainty; F-01 was subsequently resolved as described below.
+
+Most consequential findings: incompatible Qualtrics workbook headers; possible unresolved-monitor state erasure; failed PurpleAir downloads still logging completion; inconsistent explicit folder propagation; conflicting 75% completeness and 95% trend boundaries; and Clarity degrees-C data screened/displayed using degrees-F conventions. Additional issues include a PM2.5 averaging-period label, private-config-dependent download tests and incomplete multi-file Clarity retrieval. None has been reproduced by a new test in this step; no production fix was made.
+
+## Step-1 execution evidence (historical)
+
+[EXECUTION_LOG.md](EXECUTION_LOG.md) records commands, results and initial command failures. Read-only parsing of all 31 R files completed under R 4.4.2 with Rscript exit 0. All 42 declared R dependency entries (41 distinct packages) are installed locally. Startup emitted four locale warnings; R reports locale C. Runtime/package metadata, raw warnings and parse output are preserved alongside this report.
+
+| Verification activity | Status |
+| --- | --- |
+| Repository investigation | Complete within disclosed inspection/access limits |
+| Syntax parsing | 31 R files parsed, exit 0; no behavior evaluated |
+| Baseline existing tests | Not run; outside requested step 1 |
+| New tests and functional checks | None designed, implemented or run |
+| Requirement/test traceability | Schema initialized only; no approved requirements/test mappings established |
+| Requirement coverage / code coverage | Not measured |
+| Package/build/report/integration checks | Not run |
+| Mutation testing | Not performed |
+| Scientific correctness / clean-environment reproducibility | Not verified |
+
+## Uncertainty and remaining scope
+
+The controlling approved SOP/QAPP and scientific handling policies remain unresolved. Explicit decisions are needed on units/calibration meanings, timezone/DST and aggregation boundaries, completeness with duplicates/gaps/partial deployments, anomaly thresholds and equality boundaries, and partial-success/report-sent state semantics. Some PDF mathematical glyphs were lost during extraction; document graphics/comments/revisions were not visually reviewed. Generated docs and Rd pages were inventoried and inspected selectively, not all read line by line. Current provider documentation is not a pinned June-2026/fixture-era contract; some full REST schemas could not be retrieved. No external downstream application checkout or real operational output validation was available.
+
+During step 1, no production credentials were used to run workflows, no external state was modified, and no production source, existing tests, fixtures or configuration were edited. Initially untracked user inputs were preserved. Verification artifacts were the only additions in that phase.
+
+The six protocol deliverable files were initialized during step 1. REQUIREMENTS.md, TRACEABILITY.csv, TEST_DESIGN.md and MUTATION_REPORT.md now also contain the scoped F-01 evidence below. They do not claim complete requirements/test coverage or resolution of other scientific specifications.
+
+## F-01 approved correction and bounded verification
+
+Decision: use canonical workbook headings as displayed in the supplied workbook and setup/check functions. The user confirmed this on 2026-12-10. Five header references across three readers in two R files were corrected; no legacy aliases were added. Requirement REQ-F01-001 and three traceability rows map to TC-F01-001/002/003 in `tests/testthat/test-Qualtrics_WorkbookHeaders.R`.
+
+| Activity | Result |
+| --- | --- |
+| Existing suite baseline, before source/test edits | Two pre-existing private-file errors (F-16); nonblocked existing cases pass |
+| Independent new XLSX regressions before fix | All three reproduce missing-heading errors |
+| Same regressions after fix, run independently | Three pass, R exit 0 |
+| Full suite after fix | Same two F-16 file-level errors; new and nonblocked existing cases pass; full suite is not green |
+| Targeted mutation sensitivity | All five individual wrong-heading reversions detected by expected cases; no survivors in this bounded set |
+| Package build from restored isolated source subset | R CMD build exit 0, vignette/manual generation disabled |
+| Review / diff hygiene | Independent five-axis review finds no blocking issue; git diff --check passes |
+
+Evidence and exact commands: [F01/RESOLUTION.md](F01/RESOLUTION.md), [EXECUTION_LOG.md](EXECUTION_LOG.md), and raw logs under `F01/`. Tests used real synthetic local workbooks and an isolated tracked-source copy excluding ignored private configuration. Known operational/service environment variables were unset by the runner. No live API, survey, email, database, report generation or production workbook write occurred.
+
+The full-suite failures prevent downloader test blocks from running and remain separately tracked as F-16. Locale warnings and dependency-build-version warnings are recorded in the logs. The build covers the isolated source subset rather than full report/vignette assets. No full R CMD check, code/branch coverage percentage, live downstream application or older-R compatibility verification was performed. F-01 is resolved within the canonical-heading regression scope on this runtime; the package as a whole is not declared verified.

@@ -1,0 +1,6 @@
+﻿"MutationID","File","Line","IncorrectHeading","ExpectedTest","ActualTest","ExitCode","Detected","Log"
+"M-F01-001","R/Helper_File.R","129","Data sharing setting","TC-F01-001","TC-F01-001","1","True","verification\F01\M-F01-001.log"
+"M-F01-002","R/Qualtrics_Helper_Secondary.R","71","Host contact person","TC-F01-003","TC-F01-003","1","True","verification\F01\M-F01-002.log"
+"M-F01-003","R/Qualtrics_Helper_Secondary.R","71","Short code","TC-F01-003","TC-F01-003","1","True","verification\F01\M-F01-003.log"
+"M-F01-004","R/Qualtrics_Helper_Secondary.R","518","Location short code","TC-F01-002","TC-F01-002","1","True","verification\F01\M-F01-004.log"
+"M-F01-005","R/Qualtrics_Helper_Secondary.R","524","Data sharing setting","TC-F01-002","TC-F01-002","1","True","verification\F01\M-F01-005.log"

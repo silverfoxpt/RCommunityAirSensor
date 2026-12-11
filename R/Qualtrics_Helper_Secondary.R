@@ -68,7 +68,7 @@ get_weekly_personnel_list <- function(date = Sys.Date(), root_folder = Sys.geten
                           .name_repair = "unique_quiet")
 
   tib <- tibble::as_tibble(df)
-  tib <- dplyr::rename(tib, Name = `Host contact person`, Email = Email, SiteShortCode = `Short code`)
+  tib <- dplyr::rename(tib, Name = `Host Contact Person`, Email = Email, SiteShortCode = `Short Code`)
   tib <- dplyr::select(tib, Name, Email, SiteShortCode)
 
   # Split first/last name; keep simple behavior from original code
@@ -515,13 +515,13 @@ get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOA
   tib <- dplyr::rename(tib,
                        DeviceID = `API ID`,
                        OrgID = `Dashboard/API Organization ID`,
-                       ShortCode = `Location short code`,
+                       ShortCode = `Location Short Code`,
                        SiteName = `Deployed Site Location`)
 
   numCol <- ncol(tib)
   tib <- dplyr::filter(tib, rowSums(is.na(tib) | tib == "") < numCol)
   tib <- dplyr::filter(tib, nchar(ShortCode) >= 3)
-  tib <- dplyr::filter(tib, grepl("public", `Data sharing setting`))
+  tib <- dplyr::filter(tib, grepl("public", `Data Sharing Setting`))
   tib
 }
 

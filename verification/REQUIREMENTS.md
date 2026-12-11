@@ -1,0 +1,28 @@
+# Requirements evidence intake
+
+Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, the approved F-01 requirement is recorded separately below. Other findings have not undergone formal independent requirements classification. The implementation is not treated as the authority.
+
+| Area | Evidence available | Open authority/interpretation |
+| --- | --- | --- |
+| Monthly acquisition and archive integrity | SOP; draft; download/Rd interfaces; provider time/data contracts; recorded histories; filename/log consumers | Partial-success semantics, retry/deduplication, complete-vs-available sensor population, ID contracts and explicit-root precedence |
+| Metadata and host/sensor association | Setup/check schema; packaged workbook headers; reader ranges; survey joins | Incompatible capitalization; row limits; uniqueness/cardinality; snapshot compatibility |
+| Measurement meaning | Provider dictionaries; raw/value/ALT field mappings; report axes; SOP/draft thresholds | Clarity C versus report F, PM unit typo in SOP, calibration equivalence, humidity detection, physical extremes/negative values |
+| Temporal meaning | `Helper_Time`, provider contracts, archive naming, analytic timezone use, existing time tests | UTC versus fixed UTC-05 versus civil time/DST, daily alignment, inclusive/exclusive endpoint translation, irregular or duplicate timestamps |
+| Scientific QA flags/completeness | SOP paragraph references and draft equations in DOCUMENTATION_EVIDENCE.md; scientific helpers and executable template predicates | Exactly 75% completeness; >95 versus >=95 trend; denominator; repeated-run duration/continuity; humidity inclusion; partial deployment |
+| Analysis and reporting | Six templates, analytical helper docs and consumers, EPA averaging-period reference | Undocumented common 500 exclusion; fixed plot limits; raw-reference inclusion; PM/NO2 labeling; guide-line meaning; random sample reproducibility |
+| Survey state and reporting | Qualtrics interfaces, import/log schemas, unresolved-monitor carry-forward, report writes | Empty-category state erasure, response consolidation, sent-versus-rendered log action, transaction/retry behavior |
+| Environment and supported deployment | DESCRIPTION, build rules, namespace, setup helper, installed versions, local history | Approved minimum R, missing explicit dependency imports, private test-file dependency, repository-relative templates, absent lockfile/CI |
+
+Evidence locations: [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md), [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md). Discrepancies have stable finding IDs in [FINDINGS.md](FINDINGS.md).
+
+No controlling signed QAPP, approved SOP effective date/supersession, approved correction specification, or separate downstream application contract was found. The two human documents are currently untracked inputs; their hashes are recorded in DOCUMENTATION_EVIDENCE.md. Neither generated Rd pages nor existing passing-output assumptions can resolve these authority gaps. No questions were silently answered from current implementation behavior.
+
+## REQ-F01-001: canonical workbook headers
+
+Source and confidence: **Verified requirement authority** for this bounded interface decision, based on the user's explicit choice on 2026-12-10 in [DECISION_LOG.md](DECISION_LOG.md), corroborated by the supplied workbook and `setup_excel_file()` / `check_excel_file()`. This classification means the requirement has an authoritative source; behavior is verified only to the executed scope documented in the F-01 evidence.
+
+The three Qualtrics readers must accept the canonical headings `Data Sharing Setting`, `Location Short Code`, `Short Code`, and `Host Contact Person` where applicable, and return the documented normalized fields without losing device/site/contact association. The approved spelling is title case as shown. Legacy capitalization aliases are outside this decision.
+
+Implementation: `read_monitor_info_from_monitor_tracking(type = "Qualtrics")` in `R/Helper_File.R`; `get_monitor_sites()` and `get_weekly_personnel_list()` in `R/Qualtrics_Helper_Secondary.R`. Tests: TC-F01-001, TC-F01-002, TC-F01-003 in `tests/testthat/test-Qualtrics_WorkbookHeaders.R`.
+
+The synthetic examples retain existing documented public-site/valid-shortcode selection and normalized return fields. They do not independently approve broader sensor-selection policy or historical-workbook compatibility. Fixed range capacity and other findings remain separate.

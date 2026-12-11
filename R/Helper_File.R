@@ -126,7 +126,7 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
     sitesInfo <- readMonitorTracking %>%
       dplyr::filter(rowSums(is.na(.) | . == "") < numCol) %>%
       dplyr::filter(nchar(ShortCode) >= 3) %>%
-      dplyr::filter(grepl("public", `Data sharing setting`))
+      dplyr::filter(grepl("public", `Data Sharing Setting`))
   }
 
   # Apply additional sensor filtering if provided
