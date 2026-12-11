@@ -174,3 +174,9 @@ The corrected code passed five cases and 11 assertions. All four mutations were 
 At baseline `fcd621e`, a development-mode setup run replaced a synthetic environment file and prompted only for the SMTP API key. The existing suite passed in an isolated copy of 244 tracked files. The user chose confirmation for existing settings and sender collection with setup guidance.
 
 The corrected setup passed six cases and 27 assertions. Failed-save and concurrent-edit scenarios preserved the existing file. All four isolated mutations were detected, and the full suite passed after restoration. The regenerated setup help page passed `tools::checkRd`. All three verified file hashes match the workspace. [Commands and evidence](F09/RESOLUTION.md).
+
+## F-10 Exactly 75% completeness
+
+Read the local SOP paragraphs and exercised the original Clarity and PurpleAir template helpers at `3d694e4`. The original templates produced red backgrounds for a missing-only record with 540 of 720 hours present. The user approved the SOP's inclusive yellow boundary.
+
+The existing suite passed in a temporary source copy of 245 tracked package and template paths. Four new cases reproduced errors in the original templates, then passed after correction. Both recent and archived cells were yellow at 540 hours and red at 539 in the corrected 720-hour example. The tests detected four isolated mutations. The full suite passed after restoring the original bytes in the tested copy, with the source templates present. [Commands and evidence](F10/RESOLUTION.md).

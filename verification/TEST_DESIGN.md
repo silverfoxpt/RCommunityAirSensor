@@ -149,3 +149,16 @@ Use the interactive setup entry point in development mode with scripted answers 
 | TC-F09-006 | A change to the file during confirmation is preserved and setup asks the user to retry |
 
 The corrected code passed all six cases and 27 assertions. The edit-during-confirmation case covers both approval and rejection of a proposed replacement. [F09/RESOLUTION.md](F09/RESOLUTION.md).
+
+## F-10 Completeness table colors
+
+The approved boundary comes from the SOP and the equality `540 / 720 = 0.75`. Expect yellow for a missing-only summary with 179 or 180 hours missing and red for 181. Verify the actual background colors assigned by the template's `colorColumn()` function for recent and archived labels.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F10-001 | Clarity tables show green at 100%, yellow just above and at 75%, and red below |
+| TC-F10-002 | PurpleAir tables show the same cutoff |
+| TC-F10-003 | Clarity mixed issues and malformed summaries are red |
+| TC-F10-004 | PurpleAir mixed issues and malformed summaries are red |
+
+The original templates failed all four cases. The corrected templates passed all four cases and matched the independently derived colors in the synthetic 720-hour example. [F10/RESOLUTION.md](F10/RESOLUTION.md).

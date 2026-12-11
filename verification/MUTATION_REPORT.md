@@ -120,3 +120,14 @@ All four mutations were detected with the HTTP boundary mocked. The driver resto
 | M-F09-004 | Omit the check for edits during setup | TC-F09-006 |
 
 All four mutations were detected. The driver restored the original source after each attempt, and the full suite ran against the restored copy. [Driver](F09/run_mutations.R), [run log](F09/mutation-run.log) and [hashes](F09/FINAL_FILE_HASHES.csv).
+
+## F-10 Completeness table colors
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F10-001 | Exclude exactly 25% missing from yellow in Clarity | TC-F10-001 |
+| M-F10-002 | Exclude exactly 25% missing from yellow in PurpleAir | TC-F10-002 |
+| M-F10-003 | Allow another issue after a Clarity missing-timestamp summary to receive yellow | TC-F10-003 |
+| M-F10-004 | Allow another issue after a PurpleAir missing-timestamp summary to receive yellow | TC-F10-004 |
+
+The tests detected all four temporary defects. The driver restored each modified template byte for byte. The full suite passed after restoration. [Driver](F10/run_mutations.R), [run log](F10/mutation-run.log) and [hashes](F10/FINAL_FILE_HASHES.csv).

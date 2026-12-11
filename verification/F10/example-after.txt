@@ -1,0 +1,31 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+
+Clarity table backgrounds (720 expected hours)
+ present missing                     recent recent_color      archived
+     720       0                 No problem      #80EF80          Full
+     541     179 Timestamps missing: 24.86%      #FFEE8C Miss: 24.86 %
+     540     180 Timestamps missing: 25.00%      #FFEE8C Miss: 25.00 %
+     539     181 Timestamps missing: 25.14%      #FAA0A0 Miss: 25.14 %
+ archive_color
+       #80EF80
+       #FFEE8C
+       #FFEE8C
+       #FAA0A0
+
+PurpleAir table backgrounds (720 expected hours)
+ present missing                     recent recent_color      archived
+     720       0                 No problem      #80EF80          Full
+     541     179 Timestamps missing: 24.86%      #FFEE8C Miss: 24.86 %
+     540     180 Timestamps missing: 25.00%      #FFEE8C Miss: 25.00 %
+     539     181 Timestamps missing: 25.14%      #FAA0A0 Miss: 25.14 %
+ archive_color
+       #80EF80
+       #FFEE8C
+       #FFEE8C
+       #FAA0A0
+Rscript exit code: 0

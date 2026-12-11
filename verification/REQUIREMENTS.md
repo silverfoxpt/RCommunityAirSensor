@@ -94,3 +94,9 @@ The user requested confirmation before replacing a different existing value. Sav
 When SMTP is selected, prompt for the SMTP2GO API key and sender address, saving them as `SMTP_API` and `SMTP_SENDER` under the same confirmation rules. Explain key creation and sender verification before collecting them. [Discussion](F09/DISCUSSION.md), [API keys](https://support.smtp2go.com/hc/en-gb/articles/20733554340249-API-Keys) and [verified senders](https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails).
 
 TC-F09-001 through TC-F09-006 verified the setup policies using synthetic settings and prompts. [F09/RESOLUTION.md](F09/RESOLUTION.md).
+
+## REQ-F10-001 Highlight the 75% completeness boundary
+
+The user approved following the SOP in both instant-report templates. A missing-only summary is yellow when at least 75% complete and red below 75%. The corresponding cutoff is 25% missing, inclusive for yellow. A complete, issue-free summary is green. The missing-only rule applies to both recent checks and archived completeness. [SOP evidence and discussion](F10/DISCUSSION.md).
+
+TC-F10-001 through TC-F10-004 verified the colors for both providers, including a mixed-issue summary. [F10/RESOLUTION.md](F10/RESOLUTION.md).

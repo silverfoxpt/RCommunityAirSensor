@@ -1,0 +1,35 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F10-tests-3a3a29d9-d3cd-4619-94ef-47b37f2e5be0 
+Filter: ^Report_CompletenessColors$ 
+Report_CompletenessColors: 1...
+
+== Failed ======================================================================
+-- 1. Failure ('test-Report_CompletenessColors.R:49:3'): TC-F10-001: Clarity col
+`actual` (`actual`) not identical to cbind(expected, expected, deparse.level = 0) (`expected`).
+
+    actual    | expected     
+[1] "#80EF80" | "#80EF80" [1]
+[2] "#FFEE8C" | "#FFEE8C" [2]
+[3] "#FAA0A0" - "#FFEE8C" [3]
+[4] "#FAA0A0" | "#FAA0A0" [4]
+[5] "#80EF80" | "#80EF80" [5]
+[6] "#FFEE8C" | "#FFEE8C" [6]
+[7] "#FAA0A0" - "#FFEE8C" [7]
+[8] "#FAA0A0" | "#FAA0A0" [8]
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) f10_expect_boundary_colors("Clarity") at test-Report_CompletenessColors.R:49:3
+ 2.   \-testthat::expect_identical(...) at test-Report_CompletenessColors.R:34:3
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1

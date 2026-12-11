@@ -56,44 +56,19 @@ get_lineplot_info <- function(type) {
 
 
 check_yellow_highlight_condition <- function(value, missing_prefix = "Timestamps missing:", no_problem_text = "No problem") {
-  if (!is.character(value)) value <- as.character(value)  # Ensure it's a string
-  
-  # Check if it starts with the missing_prefix
-  if (!grepl(paste0("^", missing_prefix), value)) {
+  value <- as.character(value)
+  missing_only <- paste0("^", missing_prefix, " ([0-9]+(?:\\.[0-9]+)?)[[:blank:]]*%$")
+  if (identical(value, no_problem_text) || !grepl(missing_only, value)) {
     return(FALSE)
   }
-  
-  # Extract numeric percentage
-  percentage <- sub(paste0(".*", missing_prefix, " ([0-9]+(?:\\.[0-9]+)?).*%.*"), "\\1", value)
-  percentage <- as.numeric(percentage)
-  
-  # Check if percentage is less than or equal to 75
-  return(!is.na(percentage) && percentage <= 25)
+
+  percentage <- as.numeric(sub(missing_only, "\\1", value))
+  percentage <= 25
 }
 
 check_red_highlight_condition <- function(value, missing_prefix = "Timestamps missing:", no_problem_text = "No problem") {
-  if (!is.character(value)) value <- as.character(value)  # Ensure it's a string
-  
-  # If the value matches the no_problem_text, return FALSE
-  if (value == no_problem_text) return(FALSE)
-  
-  # If value does not contain the missing_prefix, return TRUE
-  if (!grepl(paste0("^", missing_prefix), value)) {
-    return(TRUE)
-  }
-  
-  # Extract numeric percentage
-  percentage <- sub(paste0(".*", missing_prefix, " ([0-9]+(?:\\.[0-9]+)?).*%.*"), "\\1", value)
-  
-  # If regex extraction fails (percentage is empty or unchanged), return TRUE
-  if (percentage == value) {
-    return(TRUE)
-  }
-  
-  percentage <- as.numeric(percentage)
-  
-  # If the extracted percentage is NA (conversion failed) or >= 75, return TRUE
-  return(is.na(percentage) || percentage >= 25)
+  !identical(as.character(value), no_problem_text) &&
+    !check_yellow_highlight_condition(value, missing_prefix, no_problem_text)
 }
 
 colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_problem_text = "No problem") {
@@ -106,7 +81,7 @@ colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_
     part = "body"
   )
   
-  # 2) Mark "Missing timestamp: X%" (X <= 75) cells yellow
+  # 2) Mark missing-only cells at least 75% complete yellow
   ft <- ft %>% flextable::bg(
     x = ft,
     j = colName,
@@ -116,7 +91,7 @@ colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_
     part = "body"
   )
   
-  # 3) Mark all remaining cells (not "No problem" and not matched above) red
+  # 3) Mark remaining cells red
   ft <- ft %>% flextable::bg(
     x = ft,
     j = colName,
