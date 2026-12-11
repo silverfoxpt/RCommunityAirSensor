@@ -424,7 +424,7 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList) {
 
   add_unresolved_rows <- function(df, column_name, reason) {
     df_filtered <- dplyr::filter(df, grepl("\\*", .data[[column_name]]))
-    if (nrow(df_filtered) == 0) return()
+    if (nrow(df_filtered) == 0) return(unresolvedList)
 
     new_rows <- data.frame(
       OriginDate = as.character(start_of_current_month),

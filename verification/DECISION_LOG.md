@@ -11,8 +11,9 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | Finding | Discussion / decision status | Implementation and evidence |
 | --- | --- | --- |
 | F-01: workbook header capitalization | Resolved for approved canonical-header interface | Five references corrected; three regressions pass; five heading mutations detected; isolated build passes; full suite retains F-16 blockers |
-| F-02: unresolved-monitor state erasure | Awaiting user decision | Explanation prepared below; no F-02 source changes |
-| F-03 through F-20 | Not yet discussed | Open; see FINDINGS.md; F-16 baseline failure reproduced during F-01 verification |
+| F-02: unresolved-monitor state erasure | Resolved for approved preservation rule | One-line correction; five regression cases / 11 assertions pass; two mutations detected; example retains the issue; isolated build passes |
+| F-03: partial PurpleAir downloads marked complete | Awaiting user decision | Explanation prepared below; no F-03 source change |
+| F-04 through F-20 | Not yet discussed | Open; see FINDINGS.md; F-16 errors reproduced before/after F-01 and F-02 |
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.
 
@@ -43,8 +44,18 @@ Final result: all five individual heading reversions were detected by the expect
 
 The consolidation helper is documented to append newly flagged issues to an existing unresolved-monitor list (`R/Qualtrics_Helper_Secondary.R`, `concentrate_unresolved_monitor_qualtrics`). It processes six categories: tracking, maintenance and data follow-up, separately for PurpleAir and Clarity.
 
-At line 427, a category with no flagged rows returns NULL. Lines 441-447 assign each category's return value back into the accumulated list. Thus an empty later category can replace prior unresolved issues with NULL; the monthly report subsequently writes the consolidated result to `UnresolvedMonitor.csv` (`R/Qualtrics_Monthly_GenerateReport.R:225-231`). This remains a static F-02 finding; no F-02 workflow/regression has been executed.
+Before correction, line 427 returned NULL for a category with no flagged rows. Lines 441-447 assigned each category's return value back into the accumulated list, so an empty later category could replace prior unresolved issues with NULL. The monthly report writes the consolidated result to `UnresolvedMonitor.csv` (`R/Qualtrics_Monthly_GenerateReport.R:225-231`). Initially identified statically, the in-memory symptom was reproduced before the decision: one tracking issue and no other issues returned NULL. See [F02/EXAMPLE.md](F02/EXAMPLE.md) and its original script/raw output. At that example stage no production fix or formal F-02 regression had been added. No monthly report or production CSV write has been executed for this finding.
 
-Proposed rule: a category with no new issues leaves the accumulated unresolved list unchanged. Categories containing issues append them, preserving records already carried forward. This does not settle duplicate-issue or resolution-status policy.
+Approved rule: a category with no new issues leaves the accumulated unresolved list unchanged. Categories containing issues append them, preserving records already carried forward. This does not settle duplicate-issue or resolution-status policy.
 
-User decision: **pending**. No F-02 correction is authorized by the F-01 heading decision, and none has been made.
+User decision (2026-12-10): "Ahh... okay, fix it to preserve the accumulated list". This separately authorizes the bounded F-02 correction and relevant verification.
+
+Implementation: the empty-category branch returns `unresolvedList`. Five test blocks / 11 assertions verify exact prior-record/schema preservation and append behavior through all six categories. The original example now returns its one tracking record. Both isolated mutations are detected by behavioral assertions; fixed source restoration is hash-confirmed. The isolated package build passes. The broader suite retains the same two F-16 private-file errors, so no full-suite success is claimed. Independent code/test review found no blocking issue. F-02 is **resolved within the approved accumulation-preservation scope**. Evidence: [F02/RESOLUTION.md](F02/RESOLUTION.md).
+
+## F-03: failed PurpleAir downloads can suppress retries
+
+`save_purpleAir_to_csv()` converts individual history-request errors to NULL using `purrr::possibly` (`R/Download_PurpleAir.R:129-155`). `save_aq_to_csv()` writes an error-message CSV for NULL (`R/Download_HelperPurpleAir.R:264-267`). The entry point nevertheless appends `COMPLETED` (`R/Download_PurpleAir.R:164-172`), and a later invocation exits when any log entry exists for that month (`:110-112`). Thus an unsuccessful required request can leave the month recorded as processed and suppress normal retry.
+
+Proposed decision for discussion: failed API requests should prevent completion from being recorded, allowing a later retry. A genuinely successful empty-history response is a distinct case requiring a clear rule; a successful request does not imply that a sensor must have observations. Retry granularity, partial archive preservation and empty-response treatment must be established before the F-03 implementation is finalized.
+
+User decision: **pending**. No F-03 implementation or live request has been performed.

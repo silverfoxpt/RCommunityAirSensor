@@ -1,6 +1,6 @@
 # Mutation testing status
 
-Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved the F-01 correction. Targeted mutation experiments for that correction are recorded below; this is not a project-wide mutation score.
+Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved the F-01 and F-02 corrections. Targeted mutation experiments are recorded below; this is not a project-wide mutation score.
 
 ## F-01: canonical-heading sensitivity
 
@@ -19,3 +19,16 @@ All mutations were performed separately in an isolated temporary package copy. B
 No survivor or behaviorally equivalent mutation was observed in these five targeted experiments. No test improvement was required for these heading reversions. This does not establish sensitivity to other scientific, state-management, or interface defects.
 
 Evidence: [F01/MUTATIONS.csv](F01/MUTATIONS.csv), individual logs under `F01/`, and [F01/RESOLUTION.md](F01/RESOLUTION.md). Unmutated canonical regressions passed before the mutation experiments. Restored source then built successfully; no production mutation remains in the shared workspace.
+
+## F-02: accumulation-preservation sensitivity
+
+Requirement REQ-F02-001. Baseline `923b0f70f57385a9c7757b0becafd0ae2bf08dae` plus approved F-02 fix/tests. Mutants were introduced separately only in a temporary source copy; each run used the F-02 test file. Shared fixed-source hashes stayed unchanged and isolated source was restored in `finally`, with matching hashes in [F02/RESTORATION_HASHES.txt](F02/RESTORATION_HASHES.txt).
+
+| Mutation | Function / introduced defect | Expected detecting tests | Actual detecting tests | Outcome |
+| --- | --- | --- | --- | --- |
+| M-F02-001 | `add_unresolved_rows`, line 427: replace `return(unresolvedList)` with original `return()` | TC-F02-001/002/003/005 | TC-F02-001/002/003/005 | Detected by assertion failures, R exit 1 |
+| M-F02-002 | Same helper, line 437: return only new_rows instead of appending them to accumulated rows | TC-F02-003/004 | TC-F02-003/004 | Detected by assertion failures, R exit 1 |
+
+No mutant survived and neither is equivalent under the approved contract. Failures were table/NULL or missing-row mismatches, not runtime infrastructure or compilation errors. The all-six positive control detects the second mutation while intentionally passing against the original empty-return implementation. No further test improvement was needed for these two mutations; untested policies remain outside this claim.
+
+Exact mutated statements, line anchors, expected/actual tests and raw logs: [F02/MUTATIONS.csv](F02/MUTATIONS.csv), [M-F02-001.log](F02/M-F02-001.log), [M-F02-002.log](F02/M-F02-002.log). Restored isolated source subsequently built successfully. Only the approved one-line correction remains in shared production code.

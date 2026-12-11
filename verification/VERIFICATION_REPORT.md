@@ -2,19 +2,19 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
-Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently requested individual decisions/fixes and approved F-01; that bounded implementation and verification phase is reported separately below. This is not a claim that all protocol steps are complete repository-wide.
+Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently requested individual decisions/fixes and approved F-01/F-02; those bounded implementation and verification phases are reported separately below. This is not a claim that all protocol steps are complete repository-wide.
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Status: step 1 complete; F-01 canonical-header correction subsequently implemented and regression-verified. F-02 through F-20 remain open. Repository-wide scientific correctness is not established.
+Status: step 1 complete; F-01 canonical-header and F-02 accumulation-preservation corrections implemented and regression-verified. F-03 through F-20 remain open. Repository-wide scientific correctness is not established.
 
-Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records the user's decisions, bounded implementation/check results and any later "need confirmation" or "decide later" disposition. F-01 is resolved for the chosen canonical-heading contract; F-02 is awaiting a decision. The investigation sections below preserve historical step-1 evidence; the F-01 section records subsequent work.
+Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records the user's decisions, bounded implementation/check results and any later "need confirmation" or "decide later" disposition. F-01 and F-02 are resolved within their approved scopes; F-03 is awaiting a decision. The investigation sections below preserve historical step-1 evidence; subsequent correction sections record later work.
 
 ## Investigation outcome
 
 Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
 
-The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md), and [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md). [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups, including suspected production defects, specification conflicts and operational uncertainty; F-01 was subsequently resolved as described below.
+The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md), and [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md). [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups, including suspected production defects, specification conflicts and operational uncertainty; F-01 and F-02 were subsequently resolved as described below.
 
 Most consequential findings: incompatible Qualtrics workbook headers; possible unresolved-monitor state erasure; failed PurpleAir downloads still logging completion; inconsistent explicit folder propagation; conflicting 75% completeness and 95% trend boundaries; and Clarity degrees-C data screened/displayed using degrees-F conventions. Additional issues include a PM2.5 averaging-period label, private-config-dependent download tests and incomplete multi-file Clarity retrieval. None has been reproduced by a new test in this step; no production fix was made.
 
@@ -40,7 +40,7 @@ The controlling approved SOP/QAPP and scientific handling policies remain unreso
 
 During step 1, no production credentials were used to run workflows, no external state was modified, and no production source, existing tests, fixtures or configuration were edited. Initially untracked user inputs were preserved. Verification artifacts were the only additions in that phase.
 
-The six protocol deliverable files were initialized during step 1. REQUIREMENTS.md, TRACEABILITY.csv, TEST_DESIGN.md and MUTATION_REPORT.md now also contain the scoped F-01 evidence below. They do not claim complete requirements/test coverage or resolution of other scientific specifications.
+The six protocol deliverable files were initialized during step 1. REQUIREMENTS.md, TRACEABILITY.csv, TEST_DESIGN.md and MUTATION_REPORT.md now also contain scoped F-01/F-02 evidence. They do not claim complete requirements/test coverage or resolution of other scientific specifications.
 
 ## F-01 approved correction and bounded verification
 
@@ -59,3 +59,24 @@ Decision: use canonical workbook headings as displayed in the supplied workbook 
 Evidence and exact commands: [F01/RESOLUTION.md](F01/RESOLUTION.md), [EXECUTION_LOG.md](EXECUTION_LOG.md), and raw logs under `F01/`. Tests used real synthetic local workbooks and an isolated tracked-source copy excluding ignored private configuration. Known operational/service environment variables were unset by the runner. No live API, survey, email, database, report generation or production workbook write occurred.
 
 The full-suite failures prevent downloader test blocks from running and remain separately tracked as F-16. Locale warnings and dependency-build-version warnings are recorded in the logs. The build covers the isolated source subset rather than full report/vignette assets. No full R CMD check, code/branch coverage percentage, live downstream application or older-R compatibility verification was performed. F-01 is resolved within the canonical-heading regression scope on this runtime; the package as a whole is not declared verified.
+
+## F-02 example before the decision
+
+The user requested a minimal example of F-02. The unmodified consolidation function returned NULL for one synthetic PurpleAir tracking issue, with no other flagged categories and an empty incoming list. This reproduced the in-memory symptom described by F-02. See [F02/EXAMPLE.md](F02/EXAMPLE.md) for exact input, command, original output and limitations. No production fix or formal regression was added until the user subsequently approved preservation.
+
+## F-02 approved preservation correction
+
+User decision: preserve the accumulated list when a category has no new issues. Baseline `923b0f70f57385a9c7757b0becafd0ae2bf08dae` includes the committed F-01 correction. The one-line F-02 fix makes the empty branch return `unresolvedList`; nonempty append behavior is retained. REQ-F02-001 maps to TC-F02-001 through TC-F02-005, five blocks / 11 assertions in `tests/testthat/test-Qualtrics_UnresolvedMonitor.R`.
+
+| Activity | Result |
+| --- | --- |
+| Existing suite before F-02 | Same two F-16 private-file errors; other existing cases pass |
+| Independent regressions before correction | Ten behavioral assertion failures; all-six append positive control passes |
+| Independent regressions after correction | All five cases / 11 assertions pass, R exit 0 |
+| Original minimal example rerun | One tracking issue retained, `is.null(result)` FALSE |
+| Broader suite after correction | Same two F-16 errors; F-01/F-02 and nonblocked existing tests pass |
+| Isolated mutation experiments | Both original-empty-return and replace-instead-of-append mutants detected by expected assertions |
+| Restored isolated source build | R CMD build exit 0; vignettes/manual disabled |
+| Independent review | No blocking correctness/readability/architecture/security/performance finding |
+
+Commands and evidence: [F02/RESOLUTION.md](F02/RESOLUTION.md), phase logs, mutation CSV and restoration hashes. Expected records are independent synthetic examples; only the upstream clock is stubbed. No private configuration, live survey, monthly report or production CSV write was involved. Full-suite errors, warning limitations and subset-build scope remain explicit. No full R CMD check, code/branch coverage percentage or repository-wide scientific verification is claimed. F-02 is resolved for the approved preservation behavior on this runtime; other findings require their own decisions.

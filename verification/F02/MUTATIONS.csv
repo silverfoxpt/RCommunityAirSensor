@@ -1,0 +1,3 @@
+﻿"MutationID","File","Line","Change","ExpectedTests","ActualTests","ExitCode","Detected","Log"
+"M-F02-001","R/Qualtrics_Helper_Secondary.R","427","if (nrow(df_filtered) == 0) return()","TC-F02-001;TC-F02-002;TC-F02-003;TC-F02-005","TC-F02-001;TC-F02-002;TC-F02-003;TC-F02-005","1","True","verification\F02\M-F02-001.log"
+"M-F02-002","R/Qualtrics_Helper_Secondary.R","437","unresolvedList <- tibble::as_tibble(new_rows)","TC-F02-003;TC-F02-004","TC-F02-003;TC-F02-004","1","True","verification\F02\M-F02-002.log"

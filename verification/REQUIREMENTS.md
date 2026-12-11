@@ -1,6 +1,6 @@
 # Requirements evidence intake
 
-Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, the approved F-01 requirement is recorded separately below. Other findings have not undergone formal independent requirements classification. The implementation is not treated as the authority.
+Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, the approved F-01 and F-02 requirements are recorded separately below. Other findings have not undergone formal independent requirements classification. The implementation is not treated as the authority.
 
 | Area | Evidence available | Open authority/interpretation |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that
 
 Evidence locations: [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md), [DOCUMENTATION_EVIDENCE.md](DOCUMENTATION_EVIDENCE.md), [EXTERNAL_INTERFACES.md](EXTERNAL_INTERFACES.md), [SOURCE_WORKFLOWS.md](SOURCE_WORKFLOWS.md), [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md). Discrepancies have stable finding IDs in [FINDINGS.md](FINDINGS.md).
 
-No controlling signed QAPP, approved SOP effective date/supersession, approved correction specification, or separate downstream application contract was found. The two human documents are currently untracked inputs; their hashes are recorded in DOCUMENTATION_EVIDENCE.md. Neither generated Rd pages nor existing passing-output assumptions can resolve these authority gaps. No questions were silently answered from current implementation behavior.
+No controlling signed QAPP, approved SOP effective date/supersession, approved correction specification, or separate downstream application contract was found. The two human documents were untracked at the initial investigation; their hashes are recorded in DOCUMENTATION_EVIDENCE.md. Neither generated Rd pages nor existing passing-output assumptions can resolve these authority gaps. No questions were silently answered from current implementation behavior.
 
 ## REQ-F01-001: canonical workbook headers
 
@@ -26,3 +26,11 @@ The three Qualtrics readers must accept the canonical headings `Data Sharing Set
 Implementation: `read_monitor_info_from_monitor_tracking(type = "Qualtrics")` in `R/Helper_File.R`; `get_monitor_sites()` and `get_weekly_personnel_list()` in `R/Qualtrics_Helper_Secondary.R`. Tests: TC-F01-001, TC-F01-002, TC-F01-003 in `tests/testthat/test-Qualtrics_WorkbookHeaders.R`.
 
 The synthetic examples retain existing documented public-site/valid-shortcode selection and normalized return fields. They do not independently approve broader sensor-selection policy or historical-workbook compatibility. Fixed range capacity and other findings remain separate.
+
+## REQ-F02-001: preserve accumulated unresolved records
+
+Authority/confidence: **Verified requirement authority**, from the user's explicit 2026-12-10 instruction to preserve the accumulated list, corroborated by the documented append contract. An empty category must leave the accumulated unresolved table unchanged, including its rows, fields and schema. A nonempty category continues to append its newly flagged records without dropping carried-forward or earlier-category records.
+
+Implementation: `concentrate_unresolved_monitor_qualtrics()` and nested `add_unresolved_rows()` in `R/Qualtrics_Helper_Secondary.R:425-449`. Downstream importance: the monthly report writes the result to `UnresolvedMonitor.csv`. This decision does not establish duplicate handling, resolution-status filtering or monthly-report transaction policy.
+
+TC-F02-001 through TC-F02-005 map to this requirement in `tests/testthat/test-Qualtrics_UnresolvedMonitor.R`. The tests specify expected records independently; their outcomes and bounded verification scope are in [F02/RESOLUTION.md](F02/RESOLUTION.md). Live downstream CSV behavior has not been executed.
