@@ -11,10 +11,6 @@ file.copy(from = test_data_path,
           recursive = TRUE,
           copy.mode = TRUE)
 
-# get env
-env_path <- system.file("extdata", ".RExtEnvTest", package = "CoAirSensor")
-envs <- read.dcf(env_path)
-
 expect_purpleAir_output_files <- function(folder, expected_n, filename_prefix) {
   expected_columns <- c(
     "time_stamp",

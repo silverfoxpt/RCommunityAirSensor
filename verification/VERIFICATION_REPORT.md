@@ -2,13 +2,13 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
-Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03 and F-04A records-folder propagation; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
+Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Status: step 1 complete; F-01 through F-03 and F-04A records-folder behavior implemented and regression-verified within stated scopes. F-04 is partially resolved: F-04B archive/upload/Qualtrics roots and F-05 through F-20 remain open. Repository-wide scientific correctness is not established.
+Status: step 1 complete; F-01 through F-03, F-04A records-folder behavior and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04 is partially resolved: F-04B archive/upload/Qualtrics roots, F-05 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
 
-Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records decisions and bounded results. F-01 through F-03 and F-04A are resolved within approved scopes; F-04B awaits a decision. Investigation sections preserve historical step-1 evidence; subsequent sections record later work.
+Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records decisions and bounded results. F-01 through F-03, F-04A and F-16 are resolved within approved scopes; F-04B awaits a decision. Investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers; the latest F-16 section records the now-passing suite.
 
 ## Investigation outcome
 
@@ -122,3 +122,11 @@ The user approved adding downstream records_folder arguments with Sys.getenv("RE
 REQ-F04-001 maps to TC-F04-001 through TC-F04-008. [F04/RESOLUTION.md](F04/RESOLUTION.md), raw logs, mutation CSV and restoration hashes preserve methods/commands. Real A/B workbooks distinguish IDs/reference/co-location, real minimal archives exercise analysis metadata, and service/PDF boundaries are isolated. F-17's lubridate attachment is explicit; F-16 is accommodated only by temporary synthetic DCF config for recorded integration. Ordinary full-suite runs remain blocked. No live services, actual credentials/private config, production data write, full R CMD check or coverage percentage is claimed.
 
 Report tests stop at the first metadata read; late reads are inspected but not executed, and PDFs are untested. Environment non-mutation is an inferred implementation invariant, not a new scientific policy. F-04A records-folder behavior is resolved within the approved scope. F-04B archive/upload/Qualtrics snapshot paths still use UPLOAD_ROOT_FOLDER inconsistently and await their own decision; no correction or verification of those paths is claimed.
+
+## F-16 approved unused-configuration removal
+
+Baseline `c023449204858105c76921b87f0d1d3101826376`; the user approved removing unused private-file reads. Both downloader test files now omit the env_path/envs assignments and associated comments. No production code, fixtures, credentials, assertions or dependencies changed.
+
+The ordinary full-suite baseline in a fresh tracked-only source copy has exactly two read.dcf setup errors (exit 1). After deletion the same command passes the full suite (exit 0), including both recorded download workflows, without a private/synthetic DCF or an additional runner attachment of lubridate. Existing test/package setup still applies. Locale and dependency-build-version warnings remain. Independent review found no blocker. REQ-F16-001 maps to execution IDs TC-F16-001/002 for the existing fixture tests; no new test was added.
+
+[F16/RESOLUTION.md](F16/RESOLUTION.md) records the command, raw logs, hashes and limits. F-16 is resolved for this setup behavior. F-17 remains an open namespace/runtime finding despite this passing run. No full R CMD check, new package build, coverage measurement, live-service operation or broader scientific verification was performed for this test-only deletion.

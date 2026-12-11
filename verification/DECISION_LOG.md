@@ -79,3 +79,11 @@ Approved F-04A scope: add records_folder to metadata/reference readers and propa
 Implemented in seven R files and seven regenerated Rd pages. Three old mock signatures accept forwarded arguments; assertions/expectations remain unchanged. Eight new cases / 44 assertions pass, covering explicit/default folders, nested reference/co-location, positional filtering, downloads, analyses, report first reads and environment state. Both recorded download workflows pass with explicit synthetic F-16/F-17 accommodations; the ordinary full suite retains its two F-16 errors. Eight isolated routing/state mutants are detected, source restoration is hash-confirmed and the subset build passes. The original example now selects B's 555002. [F04/RESOLUTION.md](F04/RESOLUTION.md) records scope and evidence. F-04A is **resolved within the approved records-folder behavior**; full PDF paths and late report reads remain unexecuted.
 
 The separate archive/upload-folder/Qualtrics snapshot part of F-04 uses UPLOAD_ROOT_FOLDER and remains F-04B, awaiting a decision. It is not changed under the records_folder instruction.
+
+## F-16: unused private-file reads in download tests
+
+After the user asked about the connected F-16 errors, investigation confirmed that both tests assigned env_path/envs but never used their values. The ignored `.RExtEnvTest` was unavailable in a clean tracked copy, causing two read.dcf setup errors before workflow assertions ran. The tests already supply dummy keys and offline HTTP fixtures.
+
+User decision (2026-12-10): "Yup, if its unused, just remove it."
+
+Removed only the unused reads, their comments and blank lines from both tests. Full-suite baseline: two setup errors, exit 1. After removal: all suite tests pass, exit 0, with existing warnings and the ignored file absent. No new configuration, test or dependency was added. [F16/RESOLUTION.md](F16/RESOLUTION.md) preserves evidence. Status: **resolved within the test-setup scope**. F-17 remains separately open; F-04B is still awaiting a decision.

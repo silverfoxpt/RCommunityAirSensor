@@ -71,3 +71,9 @@ The environment points to A while explicit calls select B. Default calls must se
 | TC-F04-008 | Clarity download forwards B into reference splitting | Later reference selection loses the records argument |
 
 The original copy reports ten missing-argument/routing/state failures (default reporting cap retained). Corrected code passes eight cases / 44 assertions. Three old Helper_File mock signatures were mechanically adapted to accept forwarded arguments; expected outputs/assertions were unchanged. Both recorded download workflows also pass under explicit synthetic F-16/F-17 accommodations. F-17 is separately disclosed: these real analysis/date checks explicitly attach lubridate. No live requests, PDF rendering or production data is used. Late report reads are verified by inspection only; upload/archive/Qualtrics root behavior is F-04B, not tested or changed here.
+
+## F-16 setup regression verification
+
+REQ-F16-001 follows the user's approval to remove unused private-file reads. Oracle: both existing offline downloader test files must load and execute their unchanged assertions without the ignored `.RExtEnvTest`. TC-F16-001/002 identify those existing workflow executions. No new test, fixture or dependency is needed for this deletion.
+
+The same full-suite command in a tracked-only copy fails at both unused reads before the change and passes after it. The private file remains absent. No synthetic DCF or extra lubridate attachment is supplied by the runner; existing test/package setup still applies. [F16/RESOLUTION.md](F16/RESOLUTION.md) links both logs. This establishes removal of the setup dependency; it does not independently validate scientific expectations in every existing test or resolve F-17.

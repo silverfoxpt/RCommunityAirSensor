@@ -62,3 +62,7 @@ Requirement REQ-F04-001. Original source baseline dcc6e167de084e291c2ec392bc58cb
 | M-F04-008 | PurpleAir download drops validated metadata folder | TC-F04-004 | Detected by behavioral assertions |
 
 All eight mutants exit 1 with expected core-test assertions; no survivor/equivalent mutant observed. Exact lines/statements and all **reported** detecting cases are in [F04/MUTATIONS.csv](F04/MUTATIONS.csv); reporting may stop at testthat's default ten-failure limit, so no exhaustive detecting-test set is inferred from a capped log. These are mismatched metadata/state assertions rather than compilation or infrastructure failures. No test change was required after mutation experiments. Late report reads/PDFs and F-04B upload/Qualtrics paths were not mutated or executed; they are outside this sensitivity claim. Restored isolated source subsequently built successfully.
+
+## F-16 setup sensitivity
+
+No new production mutation was introduced for the eight-line test-setup deletion. The before/after full-suite experiment provides direct sensitivity evidence: the original unused private reads produce two file-level setup errors with the ignored DCF absent; deleting them lets the unchanged fixture assertions execute and the suite pass. [F16/baseline-suite.log](F16/baseline-suite.log) and [F16/after-suite.log](F16/after-suite.log) retain the results. These are configuration failures in the baseline, not behavioral mutation kills or a scientific mutation score.

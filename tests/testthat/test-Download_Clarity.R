@@ -11,10 +11,6 @@ file.copy(from = test_data_path,
           recursive = TRUE,
           copy.mode = TRUE)
 
-# get env
-env_path <- system.file("extdata", ".RExtEnvTest", package = "CoAirSensor")
-envs <- read.dcf(env_path)
-
 # mock function for fetching csv file
 mock_fetch_csv <- function(url, reportId) {
   expect_type(url, "character")

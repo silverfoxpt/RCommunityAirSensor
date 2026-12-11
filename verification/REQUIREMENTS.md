@@ -1,6 +1,6 @@
 # Requirements evidence intake
 
-Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, approved F-01 through F-03 and F-04A records-folder requirements are recorded below. F-04B archive/upload-root behavior and other findings remain unresolved. The implementation is not treated as the authority.
+Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, approved F-01 through F-03, F-04A records-folder and F-16 test-setup requirements are recorded below. F-04B archive/upload-root behavior and other findings remain unresolved. The implementation is not treated as the authority.
 
 | Area | Evidence available | Open authority/interpretation |
 | --- | --- | --- |
@@ -50,3 +50,9 @@ Authority/confidence: **Verified requirement authority**, from the user's 2026-1
 Derived implementation invariant (inferred, not an additional user policy): argument routing is local and should not mutate process environment state. Removing reports' former temporary Sys.setenv/on.exit mechanism makes that property observable during metadata reads. Exact sensor/reference/co-location expectations follow the existing documented interfaces and hand-specified input associations; no new scientific classification policy is introduced.
 
 TC-F04-001 through TC-F04-008 map to this requirement in `tests/testthat/test-Records_Folder.R`. Real synthetic A/B workbooks deliberately differ in monitor IDs, reference IDs and shortcodes. Explicit NULL/empty-folder fallback is not newly specified; the user selected omitted-argument defaults. F-04B archive/upload/Qualtrics snapshot paths use UPLOAD_ROOT_FOLDER and remain outside this decision. Late report metadata calls are statically inspected; full PDF/report execution remains unverified.
+
+## REQ-F16-001: download tests must not read unused private configuration
+
+Authority/confidence: **Verified requirement authority** from the user's 2026-12-10 approval to remove the private-file reads if unused. Both downloader test files assigned env_path/envs without consuming them. Their unused `.RExtEnvTest` reads must be removed while preserving existing dummy credentials, offline fixtures and assertions.
+
+TC-F16-001 and TC-F16-002 identify execution of the existing Clarity and PurpleAir fixture tests without that ignored file. They are execution-evidence IDs, not new tests. The full suite previously stopped at both reads; after their removal it passes with existing warnings. [F16/RESOLUTION.md](F16/RESOLUTION.md) records this bounded setup verification. Scientific validity and the separate F-17 dependency concerns are outside this decision.
