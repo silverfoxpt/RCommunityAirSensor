@@ -1,0 +1,29 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F06-tests-dc87c6d4-4f01-4ee9-8ebb-fb90e5ac491e
+Filter: ^Clarity_Humidity$
+Clarity_Humidity: 12..
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_Humidity.R:16:3'): TC-F06-001: Clarity raw internal
+f06_clarity_spikes(readings) (`actual`) not identical to c(101.1, 102) (`expected`).
+
+  `actual`: 100.5 101 101.1 102
+`expected`:           101.1 102
+
+-- 2. Failure ('test-Clarity_Humidity.R:21:3'): TC-F06-002: Clarity raw internal
+f06_clarity_spikes(readings, humidity_threshold = 102) (`actual`) not identical to 102.1 (`expected`).
+
+  `actual`: 100.5 101.5 102 102.1
+`expected`:                 102.1
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

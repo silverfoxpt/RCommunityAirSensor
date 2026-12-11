@@ -146,3 +146,13 @@ Four individual isolated mutations (140 cutoff, inclusive comparison, Fahrenheit
 An independent tests-first five-axis review found no blocking code/test issue. It caught an erroneous F-09 reference in the new plot-limit discussion/requirement wording; that reference was removed because F-09 concerns setup/configuration, not this plot. [F05/RESOLUTION.md](F05/RESOLUTION.md) records exact commands, logs, scope and limits. F-05 is resolved within the approved Clarity Celsius behavior; full PDF generation, new package build, full R CMD check and coverage measurement were not performed. F-17/F-18 and F-04B remain separate open items.
 
 Final checks: git diff --check exits 0 with existing LF/CRLF notices only; all relative verification Markdown links resolve. TRACEABILITY.csv parses to 3/5/6/8/2/4 mappings for F-01/F-02/F-03/F-04A/F-16/F-05. Recomputed all four workspace/source-copy SHA-256 values match the recorded verified hashes, and private DCF remains absent. Independent final evidence/status review found no material inconsistency. No production/test file changed after the passing runs and recorded hashes.
+
+## End-of-day handoff
+
+The user requested stopping for the day and saving context for a new session. Confirmed HEAD 14153816daedbca2f228c15d69652997ccec3035 (Fix F05) and a clean worktree before handoff edits. Created [SESSION_HANDOFF.md](SESSION_HANDOFF.md) with approved decisions, exact evidence locations, current green-suite limits, the unresolved F-04B branch, expected next F-06 discussion, safe R/Git commands and environment pitfalls. Added a link from the verification report. No finding implementation, service operation or new test run was performed for this documentation-only handoff. No commit was made by the agent.
+
+## F-06 field recognition and verification
+
+On 2026-12-11 (America/New_York), a synthetic example reproduced the threshold mismatch in the helper and extracted report summary. The user approved recognizing the actual Clarity humidity field. On baseline `1415381`, the full suite passed in a temporary copy of 241 tracked package and template paths. New tests against that copy reproduced two assertion failures for the default and explicit humidity thresholds.
+
+After updating the field match, the three humidity regression cases passed with four assertions, and the sample report summary changed from four outliers to two. Both isolated mutations produced the expected failures. The full suite passed after restoring the helper. The tested helper and test file match workspace SHA-256 hashes. The runs used R 4.4.2 and recorded the existing locale and dependency-version warnings. [Commands and evidence](F06/RESOLUTION.md).

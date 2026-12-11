@@ -2,15 +2,19 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
+The [session handoff](SESSION_HANDOFF.md) records the state as of the F-05 pause. The F-06 decision and later verification are recorded below.
+
 Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Status: step 1 complete; F-01 through F-03, F-04A records-folder behavior, F-05 Clarity Celsius and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04 is partially resolved: F-04B archive/upload/Qualtrics roots, F-06 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
+Step 1 is complete. F-01 through F-03, F-04A records-folder behavior, F-05 Clarity Celsius, F-06 Clarity humidity and F-16 test setup are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04B archive/upload/Qualtrics roots, F-07 through F-15 and F-17 through F-20 remain open. Repository-wide scientific correctness is not established.
 
-Follow-up phase: [DECISION_LOG.md](DECISION_LOG.md) records decisions and bounded results. F-01 through F-03, F-04A, F-05 and F-16 are resolved within approved scopes; F-04B awaits a decision. Investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers; the F-16 and F-05 sections record subsequent passing suites.
+The [decision log](DECISION_LOG.md) records the approved changes and their scope. F-04B awaits a decision. The investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers. The F-16, F-05 and F-06 results record subsequent passing suites.
 
 ## Investigation outcome
+
+The approved F-06 correction classifies Clarity's raw internal humidity field so it uses the documented strict threshold of 101% or a supplied override. Three regressions and the full suite passed. The synthetic example exercised the helper and report summary function. Full report rendering was outside the check's scope. [F06/RESOLUTION.md](F06/RESOLUTION.md).
 
 Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
 

@@ -16,7 +16,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-04A: records-folder propagation | Resolved within approved records scope | Seven source files updated; 8 cases / 44 assertions pass; 8 mutants detected; both recorded workflows and build pass |
 | F-04B: archive/upload-folder propagation | Awaiting user decision | Separate UPLOAD_ROOT_FOLDER/Qualtrics snapshot paths; no code changes in this branch |
 | F-05: Clarity temperature units | Resolved within approved Clarity Celsius scope | Cutoff 60 degrees C; Celsius label; temperature axis follows data; 4 cases / 10 assertions and full suite pass; 4 mutants detected |
-| F-06 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-06: Clarity humidity spike threshold | Resolved within the approved field scope | Default and override verified, two isolated mutations detected, full suite passes. [F06/RESOLUTION.md](F06/RESOLUTION.md) |
+| F-07 through F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
@@ -100,3 +101,11 @@ Status: **awaiting user decision** on the intended cutoff and reporting units. N
 User decision: "Ah... okey. Keep everything in Celsius for consistency". This selects the offered Clarity Celsius alternative with the equivalent 60 degrees C cutoff, explicit Celsius threshold documentation and Celsius labels. Data-driven limits will preserve temperature readings without inventing a numeric Celsius display cutoff. This is the discussed Clarity scope; no conversion of PurpleAir input/archive contracts is inferred. Status: **approved; verification pending**. The prior discussion paragraph records the earlier pending state.
 
 Implemented the default/unit contract, Celsius label and temperature limits derived from data. One Rd page regenerated; existing expectations and provider/archive values unchanged. Four new cases / ten assertions pass, all four targeted mutations are detected, restored-source hashes match and the full suite passes with existing warnings. [F05/RESOLUTION.md](F05/RESOLUTION.md) records commands, evidence and limits. Current status: **resolved within the approved Clarity Celsius scope**. No full report/PDF, installed-layout asset fix or broader scientific correctness is claimed.
+
+## F-06 Clarity humidity spike threshold
+
+The Clarity report's `relHumidInternal1HourMean.raw` field used the generic cutoff of 100 because the helper searched the field name for `humidity`. The documented humidity default is 101% RH, and the helper flags values strictly above the applicable threshold. A synthetic execution confirmed the additional outliers and showed that the Clarity field also bypassed an explicit humidity threshold. [F06/DISCUSSION.md](F06/DISCUSSION.md).
+
+User decision (2026-12-11): "Yep, apply the fix to the helper to recognize that col as Humidity". This approves recognizing the report's `relHumidInternal1HourMean.raw` field so the helper uses its humidity threshold.
+
+The helper recognizes the exact column name case-insensitively. The new regressions cover the default and explicit cutoffs and existing behavior for other humidity names and unclassified fields. Three cases and four assertions pass. Both isolated mutations were detected, and the full suite passes. [F06/RESOLUTION.md](F06/RESOLUTION.md).

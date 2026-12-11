@@ -1,0 +1,20 @@
+Rscript.exe : During startup - Warning messages:
+At line:5 char:1
++ & 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe' --vanilla verification ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+Input (% RH): 100, 100.5, 101, 101.1, 102
+Default (documented humidity cutoff 101%):
+relHumidInternal1HourMean.raw | 100.5, 101, 101.1, 102 | Outliers: 4
+humidity | 101.1, 102 | Outliers: 2
+Explicit humidity_threshold = 102:
+relHumidInternal1HourMean.raw | 100.5, 101, 101.1, 102 | Outliers: 4
+humidity |  | No problem
+Rscript exit code: 0

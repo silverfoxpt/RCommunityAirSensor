@@ -79,3 +79,12 @@ Four isolated defects were introduced individually and restored byte-for-byte by
 | M-F05-004 | Restore temperature limits 0 to 135 | TC-F05-004 |
 
 [F05/MUTATIONS.csv](F05/MUTATIONS.csv) records exact statements and per-mutant logs. These are assertion failures, not setup/compilation failures; no reporting cap was reached. [F05/RESTORATION_HASHES.csv](F05/RESTORATION_HASHES.csv) confirms corrected shared helper/template hashes match restored copies; the subsequent full suite passes. No shared-source mutation or scientific mutation score is claimed. Full PDF generation, other plot ranges and separate provider unit contracts were not mutated.
+
+## F-06 Clarity humidity screening
+
+| Mutation | Temporary defect | Detecting cases |
+| --- | --- | --- |
+| M-F06-001 | Flag readings equal to the threshold as well as those above it | TC-F06-001, TC-F06-002 and TC-F06-003 |
+| M-F06-002 | Use 101 for all recognized humidity fields even when an override is supplied | TC-F06-002 |
+
+Both mutations triggered the expected assertion failures in an isolated source copy. The driver restored the helper byte for byte after each mutation. The final source hashes match the workspace and the full suite passed after restoration. [Driver](F06/run_mutations.R), [run log](F06/mutation-run.log) and [hashes](F06/FINAL_FILE_HASHES.csv).

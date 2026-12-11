@@ -92,3 +92,15 @@ REQ-F05-001 comes from the user's choice of Celsius after the explicit 60 degree
 Template verification extracts only required actual function definitions and the temperature-plot assignment from the R Markdown source. It builds ggplot data without rendering a PDF or evaluating service/table chunks. The source copy includes tracked data-raw templates. The template-only test explicitly skips if that repository asset is absent in an installed-package layout; helper cases still execute. No new library attachment masks separate F-17 concerns. Expected plot values and spike rows are hand-specified. Planned isolated mutations restore 140, change > to >=, restore the Fahrenheit label and reintroduce fixed temperature limits.
 
 Execution: the original source produces exactly four behavioral failures (two default-temperature cases, label and clipped values). Corrected source passes all four cases / ten assertions without skips. All four planned isolated mutations are detected by their expected cases, and the restored full suite passes. [F05/RESOLUTION.md](F05/RESOLUTION.md) records exact scope, commands and raw evidence. Pollutant controls preserve existing interfaces; they do not independently approve those scientific thresholds. No full PDF or live service is exercised.
+
+## F-06 Clarity humidity regression design
+
+REQ-F06-001 applies the documented 101% default and strict comparison to the report's exact humidity field, as approved by the user. The expected spikes below are specified directly from the cutoff and synthetic readings.
+
+| Case | Oracle | Defect detected |
+| --- | --- | --- |
+| TC-F06-001 | From 99, 100, 100.5, 101, 101.1, 102 and NA, the 101% default flags 101.1 and 102 | Fallback to 100, inclusive cutoff, missing value flagged |
+| TC-F06-002 | With a 102% override, only 102.1 qualifies among 100.5, 101.5, 102 and 102.1 | Override bypassed or comparison made inclusive |
+| TC-F06-003 | From 100, 100.5, 101 and 101.1, existing `Humidity` naming flags 101.1, and an unclassified column flags 100.5, 101 and 101.1 | Regression in existing recognition or generic fallback |
+
+The default and override cases failed on the original source with the expected additional spikes. All three cases and four assertions passed with the correction. [F06/RESOLUTION.md](F06/RESOLUTION.md).

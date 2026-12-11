@@ -101,7 +101,7 @@ test_sensor_malfunction_result_report_clarity <- function(
   pm25 <- grepl("pm2_5", valueName, ignore.case = TRUE)
   no2 <- grepl("no2", valueName, ignore.case = TRUE)
   temperature <- grepl("temperature", valueName, ignore.case = TRUE)
-  humidity <- grepl("humidity", valueName, ignore.case = TRUE)
+  humidity <- grepl("humidity|^relHumidInternal1HourMean[.]raw$", valueName, ignore.case = TRUE)
   
   # Decide which threshold applies based on the sensor type
   spike_threshold <- dplyr::case_when(

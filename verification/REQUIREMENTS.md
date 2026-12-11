@@ -64,3 +64,9 @@ Authority/confidence: **Verified requirement authority** from the user's 2026-12
 Temperature plot limits are derived from the supplied data, rather than assigning an arbitrary numeric Celsius limit. This is an implementation choice supporting the approved display-unit correction and avoiding censorship of negative or high values. Other series' plot limits remain outside this change. The decision concerns the Clarity path discussed in F-05; PurpleAir's provider-specific unit contract is not changed.
 
 TC-F05-001 through TC-F05-004 exercise the default Celsius boundary, explicit Celsius threshold, existing other-variable thresholds and the actual temperature template plot. Four cases / ten assertions pass, all four targeted mutations are detected and the full suite passes with existing warnings. Original discussion remains in [F05/DISCUSSION.md](F05/DISCUSSION.md); execution and limits are in [F05/RESOLUTION.md](F05/RESOLUTION.md). Verification status: resolved within the approved Clarity Celsius scope; full report/PDF generation remains untested.
+
+## REQ-F06-001 Clarity hourly raw internal humidity screening
+
+On 2026-12-11 the user approved treating `relHumidInternal1HourMean.raw` as humidity in the Clarity helper. The helper's documented humidity default and the project draft specify 101% relative humidity. A reading qualifies as a spike only when it exceeds the applicable cutoff. An explicit `humidity_threshold` supplies that cutoff for the Clarity field under the existing helper contract. [Decision and source evidence](F06/DISCUSSION.md).
+
+The default and override were verified through TC-F06-001 and TC-F06-002. TC-F06-003 checks the existing thresholds for conventional humidity names and unclassified fields. [F06/RESOLUTION.md](F06/RESOLUTION.md).
