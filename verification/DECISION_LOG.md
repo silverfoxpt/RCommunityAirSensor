@@ -13,7 +13,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-01: workbook header capitalization | Resolved for approved canonical-header interface | Five references corrected; three regressions pass; five heading mutations detected; isolated build passes; full suite retains F-16 blockers |
 | F-02: unresolved-monitor state erasure | Resolved for approved preservation rule | One-line correction; five regression cases / 11 assertions pass; two mutations detected; example retains the issue; isolated build passes |
 | F-03: partial PurpleAir downloads marked complete | Resolved for approved incomplete/no-completion-log/console-error rule | Five new cases pass; recorded fixture passes with synthetic setup; four mutations detected; build passes; prerequisite nrow defect fixed |
-| F-04: explicit folder arguments not propagated | Awaiting user decision | Explanation prepared below; no F-04 code changes |
+| F-04A: records-folder propagation | Resolved within approved records scope | Seven source files updated; 8 cases / 44 assertions pass; 8 mutants detected; both recorded workflows and build pass |
+| F-04B: archive/upload-folder propagation | Awaiting user decision | Separate UPLOAD_ROOT_FOLDER/Qualtrics snapshot paths; no code changes in this branch |
 | F-05 through F-20 | Not yet discussed | Open; see FINDINGS.md; F-16 errors reproduced before/after F-01 through F-03 |
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.
@@ -69,4 +70,12 @@ Downloads validate their supplied `records_folder`, but metadata helpers instead
 
 Example: a caller supplies records folder B while the environment points to A. Validation can check B, yet the actual metadata read comes from A. This can mix datasets or fail even though the supplied folder is valid.
 
-Proposed rule: explicitly supplied folders govern downstream reads/writes; environment variables supply defaults only when arguments are omitted. User decision: **pending**. No F-04 correction has been made.
+At the user's request, this was executed with two synthetic workbooks: A contains 555001, B contains 555002. With RECORDS_ROOT_FOLDER=A and explicit records_folder=B, the real workbook validation passes for B but the real metadata reader selects 555001. A local boundary wrapper stops before any API/sensor export. [F04/EXAMPLE.md](F04/EXAMPLE.md) records script, command and output. This confirms the records-folder branch; no F-04 fix or formal regression was added, and other root-propagation paths were not executed.
+
+User decision (2026-12-10): "Ah... okey, right, add records_folder argument for downstream functions, and make it default to RECORDS_ROOT_FOLDER when the argument isnt used".
+
+Approved F-04A scope: add records_folder to metadata/reference readers and propagate it through records-workbook call chains. The default is Sys.getenv("RECORDS_ROOT_FOLDER") when the argument is omitted. New parameters are appended to preserve existing positional calls. Existing report entry points retain their records_root_folder public name and pass its value explicitly. Reports no longer need temporary global environment changes for metadata.
+
+Implemented in seven R files and seven regenerated Rd pages. Three old mock signatures accept forwarded arguments; assertions/expectations remain unchanged. Eight new cases / 44 assertions pass, covering explicit/default folders, nested reference/co-location, positional filtering, downloads, analyses, report first reads and environment state. Both recorded download workflows pass with explicit synthetic F-16/F-17 accommodations; the ordinary full suite retains its two F-16 errors. Eight isolated routing/state mutants are detected, source restoration is hash-confirmed and the subset build passes. The original example now selects B's 555002. [F04/RESOLUTION.md](F04/RESOLUTION.md) records scope and evidence. F-04A is **resolved within the approved records-folder behavior**; full PDF paths and late report reads remain unexecuted.
+
+The separate archive/upload-folder/Qualtrics snapshot part of F-04 uses UPLOAD_ROOT_FOLDER and remains F-04B, awaiting a decision. It is not changed under the records_folder instruction.

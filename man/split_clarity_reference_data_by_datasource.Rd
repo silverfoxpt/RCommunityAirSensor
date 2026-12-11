@@ -4,10 +4,16 @@
 \alias{split_clarity_reference_data_by_datasource}
 \title{Split Clarity reference station data by datasource}
 \usage{
-split_clarity_reference_data_by_datasource(data)
+split_clarity_reference_data_by_datasource(
+  data,
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
+)
 }
 \arguments{
 \item{data}{Data frame containing combined Clarity data with sensor and reference stations}
+
+\item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
+\code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
 Named list of data frames, split by reference station datasource ID

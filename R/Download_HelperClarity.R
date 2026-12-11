@@ -309,6 +309,8 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
 #' Only includes reference stations that start with "R" and are in the tracking file.
 #'
 #' @param data Data frame containing combined Clarity data with sensor and reference stations
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
 #' @return Named list of data frames, split by reference station datasource ID
 #'
@@ -323,8 +325,9 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
 #' }
 #'
 #' @export
-split_clarity_reference_data_by_datasource <- function(data) {
-  referenceSiteInfo <- read_reference_info_from_monitor_tracking()
+split_clarity_reference_data_by_datasource <- function(data,
+                                                      records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+  referenceSiteInfo <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
   filteredData <- data %>%
     dplyr::filter(grepl("^R", sourceId)) %>% # Only take reference sites
     dplyr::filter(datasourceId %in% (referenceSiteInfo %>% dplyr::pull("DatasourceID")))

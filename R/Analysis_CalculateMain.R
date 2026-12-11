@@ -35,6 +35,8 @@
 #' @param start_date_of_month Date or date-like value used to determine the target month.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
 #' @return A named list containing `Day`, `Hour`, `DayReference`, `HourReference`,
 #'   `Info`, `ReferenceInfo`, and `Date`.
@@ -61,7 +63,8 @@
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 load_data_from_month_clarity <- function(start_date_of_month,
-                                         upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
+                                         upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+                                         records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
@@ -193,8 +196,10 @@ load_data_from_month_clarity <- function(start_date_of_month,
     }
   )
 
-  sites_info <- read_monitor_info_from_monitor_tracking("Clarity", listAvailableSensor = daily_sensor_ids)
-  reference_info <- read_reference_info_from_monitor_tracking()
+  sites_info <- read_monitor_info_from_monitor_tracking(
+    "Clarity", listAvailableSensor = daily_sensor_ids, records_folder = records_folder
+  )
+  reference_info <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
 
   list(
     Day = daily_data,
@@ -240,6 +245,8 @@ load_data_from_month_clarity <- function(start_date_of_month,
 #' @param start_date_of_month Date or date-like value used to determine the target month.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
 #' @return A named list containing `PurpleAirDay`, `PurpleAirHour`, and `PurpleAirInfo`.
 #'
@@ -265,7 +272,8 @@ load_data_from_month_clarity <- function(start_date_of_month,
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 load_data_from_month_purpleAir <- function(start_date_of_month,
-                                           upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
+                                           upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
@@ -367,7 +375,9 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
     }
   )
 
-  sites_info <- read_monitor_info_from_monitor_tracking("PurpleAir", listAvailableSensor = daily_sensor_ids) %>%
+  sites_info <- read_monitor_info_from_monitor_tracking(
+    "PurpleAir", listAvailableSensor = daily_sensor_ids, records_folder = records_folder
+  ) %>%
     dplyr::filter(DeviceID %in% names(hourly_data)) %>%
     dplyr::filter(DeviceID %in% names(daily_data))
 
@@ -414,6 +424,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #' @param pm25_template_path Character string specifying the PM2.5 R Markdown template path.
 #' @param no2_template_path Character string specifying the NO2 R Markdown template path.
 #' @param debug_turn_on Logical value passed to the report templates.
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
 #' @return A named list containing the combined analysis data and the render output paths.
 #'
@@ -444,7 +456,8 @@ render_monthly_analysis_reports <- function(start_date_of_month,
                                            upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                            pm25_template_path = file.path("data-raw", "Analysis_TemplatePM2_5.Rmd"),
                                            no2_template_path = file.path("data-raw", "Analysis_TemplateNO2.Rmd"),
-                                           debug_turn_on = TRUE) {
+                                           debug_turn_on = TRUE,
+                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
@@ -457,11 +470,13 @@ render_monthly_analysis_reports <- function(start_date_of_month,
 
   clarity_data <- load_data_from_month_clarity(
     start_date_of_month = start_date_of_month,
-    upload_root_folder = upload_root_folder
+    upload_root_folder = upload_root_folder,
+    records_folder = records_folder
   )
   purple_air_data <- load_data_from_month_purpleAir(
     start_date_of_month = start_date_of_month,
-    upload_root_folder = upload_root_folder
+    upload_root_folder = upload_root_folder,
+    records_folder = records_folder
   )
 
   combined_data <- duplicate_data(c(clarity_data, purple_air_data))

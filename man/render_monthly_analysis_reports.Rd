@@ -9,7 +9,8 @@ render_monthly_analysis_reports(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   pm25_template_path = file.path("data-raw", "Analysis_TemplatePM2_5.Rmd"),
   no2_template_path = file.path("data-raw", "Analysis_TemplateNO2.Rmd"),
-  debug_turn_on = TRUE
+  debug_turn_on = TRUE,
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -23,6 +24,9 @@ Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 \item{no2_template_path}{Character string specifying the NO2 R Markdown template path.}
 
 \item{debug_turn_on}{Logical value passed to the report templates.}
+
+\item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
+\code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
 A named list containing the combined analysis data and the render output paths.

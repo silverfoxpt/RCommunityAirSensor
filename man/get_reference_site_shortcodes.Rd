@@ -4,7 +4,13 @@
 \alias{get_reference_site_shortcodes}
 \title{Get Reference Site Short Codes}
 \usage{
-get_reference_site_shortcodes()
+get_reference_site_shortcodes(
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
+)
+}
+\arguments{
+\item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
+\code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
 Character vector of short codes from all reference sites

@@ -1,8 +1,8 @@
 # Test design status
 
-Initial step-1 status: no tests were designed or implemented during repository investigation. The user subsequently approved F-01 canonical headers, F-02 accumulation preservation and F-03 incomplete-download behavior; their scoped regression designs follow.
+Initial step-1 status: no tests were designed or implemented during repository investigation. The user subsequently approved F-01 canonical headers, F-02 accumulation preservation, F-03 incomplete-download behavior and F-04A records-folder propagation; scoped regression designs follow.
 
-Existing tests and their limitations are inventoried in [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md). Candidate rules, contradictions, and missing authority are recorded in [REQUIREMENTS.md](REQUIREMENTS.md) and [FINDINGS.md](FINDINGS.md). Only approved F-01 through F-03 requirements receive test/traceability entries here; other findings remain unresolved.
+Existing tests and their limitations are inventoried in [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md). Candidate rules, contradictions, and missing authority are recorded in [REQUIREMENTS.md](REQUIREMENTS.md) and [FINDINGS.md](FINDINGS.md). Only approved requirements receive test/traceability entries here; F-04B archive/upload roots and other findings remain unresolved.
 
 ## REQ-F01-001: independent header/association regressions
 
@@ -52,3 +52,22 @@ The request stub throws only for named sensor:frequency pairs and records every 
 | TC-F03-006 | Existing recorded fixture still writes 16 CSVs and error files, but completion log has zero rows | Old completed-despite-request-errors expectation or broken archive behavior |
 
 The existing fixture expectation changed deliberately under explicit user authority; file/name/schema checks were retained. Offline integration uses synthetic temporary config for F-16 and explicitly attached lubridate for F-17, both documented limitations. The untouched full suite remains blocked by F-16. Five new unit cases pass 41 assertions; two recorded-fixture blocks pass 23 assertions. Four isolated mutations check gating, both frequency paths and console reporting. Live services, successful-empty-response policy, zero-sensor policy, historical log cleanup and performance are outside this decision.
+
+## REQ-F04-001: A/B records-folder routing oracles
+
+Hand-specified real XLSX fixtures have canonical headers at row 2 and all three sheets. A has Clarity D_A, PurpleAir 555001, reference R_A/REF-A; B has D_B, 555002, reference R_B/REF-B. Monitor shortcodes match only their own workbook's reference code, so B selection with Co-located subtype detects both the main workbook path and nested reference path. Expected IDs/codes are literal or enumerated independently of production setup. Output folder scaffolding uses existing setup only for arrangement; it does not generate the expected metadata.
+
+The environment points to A while explicit calls select B. Default calls must select A. The old second positional sensor-filter argument is exercised. Download/report metadata wrappers execute the real reader and then stop at an exact sentinel before service calls. Report tests capture the environment inside that read, since an after-only check would miss temporary mutation. Analysis loaders read tiny real synthetic archive CSVs; renderer tests stub loader/render boundaries and verify both folder arguments. Clarity's download-to-reference-splitter link has its own routing test with a synthetic API response and a sentinel before exports.
+
+| Test | Independent pass condition | Detectable defect |
+| --- | --- | --- |
+| TC-F04-001 | All three monitor branches choose B; co-location matches B; omitted folder chooses A; positional filter retained | Main/nested path ignores override or positional compatibility breaks |
+| TC-F04-002 | Reference reader and shortcode helper choose B explicitly and A by default | Reference folder or nested shortcode forwarding lost |
+| TC-F04-003 | Reference splitter keeps R_B explicitly, R_A by default | Splitter uses environment instead of selected workbook |
+| TC-F04-004 | Both download entry points select B after real validation | Validated folder not forwarded to metadata |
+| TC-F04-005 | Both real monthly loaders return B metadata/reference identities | Analysis drops records argument or mixes references |
+| TC-F04-006 | Analysis renderer forwards B to both loaders, A when omitted | Renderer loses override/default |
+| TC-F04-007 | Both reports select B while environment remains A during/after metadata read | Report ignores argument or mutates global environment |
+| TC-F04-008 | Clarity download forwards B into reference splitting | Later reference selection loses the records argument |
+
+The original copy reports ten missing-argument/routing/state failures (default reporting cap retained). Corrected code passes eight cases / 44 assertions. Three old Helper_File mock signatures were mechanically adapted to accept forwarded arguments; expected outputs/assertions were unchanged. Both recorded download workflows also pass under explicit synthetic F-16/F-17 accommodations. F-17 is separately disclosed: these real analysis/date checks explicitly attach lubridate. No live requests, PDF rendering or production data is used. Late report reads are verified by inspection only; upload/archive/Qualtrics root behavior is F-04B, not tested or changed here.

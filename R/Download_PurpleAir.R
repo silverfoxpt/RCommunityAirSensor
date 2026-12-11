@@ -118,7 +118,7 @@ save_purpleAir_to_csv <- function(current_date,
   # API key and monitor tracking info
   api_key <- purpleair_api_key
 
-  sitesInfo <- read_monitor_info_from_monitor_tracking("PurpleAir")
+  sitesInfo <- read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = records_folder)
 
   sensor_ids <- sitesInfo[["DeviceID"]]
   sensor_owners <- sitesInfo[["Owner"]]

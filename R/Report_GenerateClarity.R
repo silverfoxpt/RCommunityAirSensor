@@ -94,19 +94,6 @@ generate_clarity_instant_report <- function(
     stop("CAMNMonitorTracking.xlsx is missing or has an invalid structure under records_root_folder.")
   }
 
-  old_records_root <- Sys.getenv("RECORDS_ROOT_FOLDER", unset = NA_character_)
-  on.exit(
-    {
-      if (is.na(old_records_root)) {
-        Sys.unsetenv("RECORDS_ROOT_FOLDER")
-      } else {
-        Sys.setenv(RECORDS_ROOT_FOLDER = old_records_root)
-      }
-    },
-    add = TRUE
-  )
-  Sys.setenv(RECORDS_ROOT_FOLDER = records_root_folder)
-
   report_date <- lubridate::as_date(current_date)
   current_time_utc <- lubridate::now(tzone = "UTC")
 
@@ -118,7 +105,7 @@ generate_clarity_instant_report <- function(
   start_time_ISO <- calc_time$start
   end_time_ISO <- calc_time$end
 
-  sites_info <- read_monitor_info_from_monitor_tracking("Clarity")
+  sites_info <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_root_folder)
 
   device_id <- sites_info[["DeviceID"]]
   node_id <- sites_info[["Hardware ID"]]
@@ -318,7 +305,9 @@ generate_clarity_instant_report <- function(
       `Humid. Value` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "relHumidInternal1HourMean.value", data_to_check_completeness, count_this_month))
     )
 
-  monitor_info_clarity <- read_monitor_info_from_monitor_tracking("Clarity") %>%
+  monitor_info_clarity <- read_monitor_info_from_monitor_tracking(
+    "Clarity", records_folder = records_root_folder
+  ) %>%
     dplyr::select(DeviceID, ShortCode)
 
   processed_report <- list(

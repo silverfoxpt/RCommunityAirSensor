@@ -1,0 +1,10 @@
+﻿"MutationID","File","Line","Change","ExpectedCoreTest","ReportedDetectingTests","ExitCode","Detected","Log"
+"M-F04-001","R/Helper_File.R","79","path = file.path(Sys.getenv(""RECORDS_ROOT_FOLDER""), ""CAMNMonitorTracking.xlsx""),","TC-F04-001","TC-F04-001;TC-F04-004","1","True","verification\F04\M-F04-001.log"
+"M-F04-002","R/Helper_File.R","215","path = file.path(Sys.getenv(""RECORDS_ROOT_FOLDER""), ""CAMNMonitorTracking.xlsx""),","TC-F04-002","TC-F04-001;TC-F04-002;TC-F04-003;TC-F04-004;TC-F04-005","1","True","verification\F04\M-F04-002.log"
+"M-F04-003","R/Helper_File.R","172","reference_data <- read_reference_info_from_monitor_tracking()","TC-F04-002","TC-F04-001;TC-F04-002;TC-F04-004;TC-F04-005","1","True","verification\F04\M-F04-003.log"
+"M-F04-004","R/Download_HelperClarity.R","330","referenceSiteInfo <- read_reference_info_from_monitor_tracking()","TC-F04-003","TC-F04-003","1","True","verification\F04\M-F04-004.log"
+"M-F04-005","R/Download_Clarity.R","209","clarity_data","TC-F04-008","TC-F04-008","1","True","verification\F04\M-F04-005.log"
+"M-F04-006","R/Analysis_CalculateMain.R","474","records_folder = Sys.getenv(""RECORDS_ROOT_FOLDER"")","TC-F04-006","TC-F04-006","1","True","verification\F04\M-F04-006.log"
+"M-F04-007","R/Report_GenerateClarity.R","97","Sys.setenv(RECORDS_ROOT_FOLDER = records_root_folder)
+  report_date <- lubridate::as_date(current_date)","TC-F04-007","TC-F04-007","1","True","verification\F04\M-F04-007.log"
+"M-F04-008","R/Download_PurpleAir.R","121","sitesInfo <- read_monitor_info_from_monitor_tracking(""PurpleAir"")","TC-F04-004","TC-F04-004","1","True","verification\F04\M-F04-008.log"

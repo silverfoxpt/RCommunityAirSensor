@@ -1,6 +1,6 @@
 # Mutation testing status
 
-Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved F-01 through F-03 corrections. Targeted mutation experiments are recorded below; this is not a project-wide mutation score.
+Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved F-01 through F-03 and F-04A records-folder corrections. Targeted experiments are recorded below; this is not a project-wide mutation score.
 
 ## F-01: canonical-heading sensitivity
 
@@ -45,3 +45,20 @@ Requirement REQ-F03-001. Baseline `3a0a2a53fbd85b16967c54346440fc24315bd69f` plu
 | M-F03-004 | Replace message with paste0: gate still works but error is not printed | TC-F03-001/002/003/004 | TC-F03-001/002/003/004 | Detected by missing-console assertions, R exit 1 |
 
 No survivor/equivalent mutation was observed in this set. These were behavioral assertions rather than namespace, compilation or infrastructure failures. The separate original-source F-03-A invalid-nrow errors are not counted as mutation kills. Details: [F03/MUTATIONS.csv](F03/MUTATIONS.csv), individual logs and [F03/RESTORATION_HASHES.txt](F03/RESTORATION_HASHES.txt). No additional test change was needed after these experiments; full scientific/project mutation coverage is not claimed.
+
+## F-04A: selected records-folder routing
+
+Requirement REQ-F04-001. Original source baseline dcc6e167de084e291c2ec392bc58cb00ceb3cf01; experiments use the approved records fix/new tests in an isolated temporary copy. Each mutation starts from restored fixed sources; finally restores all seven R files. Shared-source hashes stayed unchanged and restored hashes match [F04/RESTORATION_HASHES.csv](F04/RESTORATION_HASHES.csv).
+
+| Mutation | Introduced routing/state defect | Required detecting core test | Outcome |
+| --- | --- | --- | --- |
+| M-F04-001 | Monitor workbook path reads environment instead of argument | TC-F04-001 | Detected by behavioral assertions |
+| M-F04-002 | Reference workbook path reads environment instead of argument | TC-F04-002 | Detected by behavioral assertions |
+| M-F04-003 | Shortcode helper drops folder when calling reference reader | TC-F04-002 | Detected by behavioral assertions |
+| M-F04-004 | Clarity reference splitter drops folder | TC-F04-003 | Detected by behavioral assertions |
+| M-F04-005 | Clarity download drops folder at reference-split boundary | TC-F04-008 | Detected by behavioral assertions |
+| M-F04-006 | Analysis renderer replaces explicit folder with environment value | TC-F04-006 | Detected by behavioral assertions |
+| M-F04-007 | Clarity report reintroduces global environment mutation | TC-F04-007 | Detected by inside-read/after-read environment assertions |
+| M-F04-008 | PurpleAir download drops validated metadata folder | TC-F04-004 | Detected by behavioral assertions |
+
+All eight mutants exit 1 with expected core-test assertions; no survivor/equivalent mutant observed. Exact lines/statements and all **reported** detecting cases are in [F04/MUTATIONS.csv](F04/MUTATIONS.csv); reporting may stop at testthat's default ten-failure limit, so no exhaustive detecting-test set is inferred from a capped log. These are mismatched metadata/state assertions rather than compilation or infrastructure failures. No test change was required after mutation experiments. Late report reads/PDFs and F-04B upload/Qualtrics paths were not mutated or executed; they are outside this sensitivity claim. Restored isolated source subsequently built successfully.

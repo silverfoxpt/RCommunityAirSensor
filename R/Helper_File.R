@@ -45,6 +45,8 @@ create_new_folder <- function(folderPath, root_path = NULL) {
 #'
 #' @param type Character string specifying sensor type ("Clarity", "PurpleAir", "Qualtrics")
 #' @param listAvailableSensor Character vector to filter sensors (optional)
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
 #' @return Tibble containing filtered monitor information with standardized columns
 #'
@@ -69,11 +71,12 @@ create_new_folder <- function(folderPath, root_path = NULL) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = NULL) {
+read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = NULL,
+                                                   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read monitor tracking data from Excel file and standardize column names
   readMonitorTracking <-
     readxl::read_xlsx(
-      path = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
+      path = file.path(records_folder, "CAMNMonitorTracking.xlsx"),
       sheet = "MonitorStatus",
       range = "A2:K100",
       .name_repair = "unique_quiet"
@@ -87,7 +90,7 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
   # Filter and process data based on sensor type
   if (type == "Clarity") {
     # Get reference site short codes for co-located identification
-    reference_shortcodes <- get_reference_site_shortcodes()
+    reference_shortcodes <- get_reference_site_shortcodes(records_folder = records_folder)
 
     # Filter for Clarity sensors: CN prefix, device ID starts with D, valid org ID
     sitesInfo <- readMonitorTracking %>%
@@ -105,7 +108,7 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
   }
   else if (type == "PurpleAir") {
     # Get reference site short codes for co-located identification
-    reference_shortcodes <- get_reference_site_shortcodes()
+    reference_shortcodes <- get_reference_site_shortcodes(records_folder = records_folder)
 
     # Filter for PurpleAir sensors: PA prefix, numeric device ID, public data sharing
     sitesInfo <- readMonitorTracking %>%
@@ -141,6 +144,9 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
 #' Extracts short codes from reference sites for identifying co-located sensors.
 #' Used to dynamically determine which sensors are co-located with reference stations.
 #'
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#'
 #' @return Character vector of short codes from all reference sites
 #'
 #' @details
@@ -161,9 +167,9 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-get_reference_site_shortcodes <- function() {
+get_reference_site_shortcodes <- function(records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read reference site data to get current short codes
-  reference_data <- read_reference_info_from_monitor_tracking()
+  reference_data <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
 
   # Extract unique short codes and remove any empty/NA values
   shortcodes <- reference_data %>%
@@ -178,6 +184,9 @@ get_reference_site_shortcodes <- function() {
 #'
 #' Extracts reference station information from CAMNMonitorTracking.xlsx.
 #' Processes ReferenceSiteData sheet for air quality reference stations.
+#'
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
 #' @return Tibble containing reference site information with standardized columns
 #'
@@ -199,11 +208,11 @@ get_reference_site_shortcodes <- function() {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-read_reference_info_from_monitor_tracking <- function() {
+read_reference_info_from_monitor_tracking <- function(records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read reference site data from Excel and standardize column names
   readReferenceTracking <-
     readxl::read_xlsx(
-      path = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
+      path = file.path(records_folder, "CAMNMonitorTracking.xlsx"),
       sheet = "ReferenceSiteData",
       range = "A2:E100",
       .name_repair = "unique_quiet"

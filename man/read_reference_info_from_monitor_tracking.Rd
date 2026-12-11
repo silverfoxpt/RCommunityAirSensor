@@ -4,7 +4,13 @@
 \alias{read_reference_info_from_monitor_tracking}
 \title{Read Reference Site Information from Tracking File}
 \usage{
-read_reference_info_from_monitor_tracking()
+read_reference_info_from_monitor_tracking(
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
+)
+}
+\arguments{
+\item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
+\code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
 Tibble containing reference site information with standardized columns

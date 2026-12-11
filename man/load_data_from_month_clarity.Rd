@@ -6,7 +6,8 @@
 \usage{
 load_data_from_month_clarity(
   start_date_of_month,
-  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -14,6 +15,9 @@ load_data_from_month_clarity(
 
 \item{upload_root_folder}{Character string specifying the root upload folder.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
+
+\item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
+\code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
 A named list containing \code{Day}, \code{Hour}, \code{DayReference}, \code{HourReference},

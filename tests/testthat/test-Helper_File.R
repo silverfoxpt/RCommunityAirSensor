@@ -43,7 +43,7 @@ test_that("get_reference_site_shortcodes returns unique non-empty short codes", 
   # Stub the upstream read function to control the reference data
   fake_ref <- tibble(ShortCode = c("A", "B", "A", NA, ""))
   # Because get_reference_site_shortcodes calls read_reference_info_from_monitor_tracking
-  stub(get_reference_site_shortcodes, 'read_reference_info_from_monitor_tracking', function() fake_ref)
+  stub(get_reference_site_shortcodes, 'read_reference_info_from_monitor_tracking', function(...) fake_ref)
 
   res <- get_reference_site_shortcodes()
   expect_type(res, "character")
@@ -62,7 +62,7 @@ test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir
   )
 
   stub(read_monitor_info_from_monitor_tracking, 'readxl::read_xlsx', function(...) fake)
-  stub(read_monitor_info_from_monitor_tracking, 'get_reference_site_shortcodes', function() c("REF1"))
+  stub(read_monitor_info_from_monitor_tracking, 'get_reference_site_shortcodes', function(...) c("REF1"))
 
   clarity <- read_monitor_info_from_monitor_tracking("Clarity")
   expect_s3_class(clarity, "tbl_df")
@@ -79,7 +79,7 @@ test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir
     `Data Sharing Setting` = c("public")
   )
   stub(read_monitor_info_from_monitor_tracking, 'readxl::read_xlsx', function(...) fake_pa)
-  stub(read_monitor_info_from_monitor_tracking, 'get_reference_site_shortcodes', function() c("REF1"))
+  stub(read_monitor_info_from_monitor_tracking, 'get_reference_site_shortcodes', function(...) c("REF1"))
 
   pa <- read_monitor_info_from_monitor_tracking("PurpleAir")
   expect_s3_class(pa, "tbl_df")

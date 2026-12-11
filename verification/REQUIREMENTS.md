@@ -1,6 +1,6 @@
 # Requirements evidence intake
 
-Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, the approved F-01 through F-03 requirements are recorded separately below. Other findings have not undergone formal independent requirements classification. The implementation is not treated as the authority.
+Initial scope: step 1 only, 2026-12-10. The discovery index below preserves that investigation. Following the user's request for individual decisions and fixes, approved F-01 through F-03 and F-04A records-folder requirements are recorded below. F-04B archive/upload-root behavior and other findings remain unresolved. The implementation is not treated as the authority.
 
 | Area | Evidence available | Open authority/interpretation |
 | --- | --- | --- |
@@ -42,3 +42,11 @@ Authority/confidence: **Verified requirement authority** from the user's explici
 The existing getter raises errors for empty histories; those remain failures under its present contract. No new empty-history acceptance, incremental-retry, historical-log repair or zero-sensor policy is established. Related prerequisite F-03-A replaces invalid dplyr::nrow with base nrow in the existing log guard so prior log rows do not prevent the approved workflow from executing.
 
 Implementation: `save_purpleAir_to_csv()` in `R/Download_PurpleAir.R`; existing `get_single_sensor_data_custom()` / `save_aq_to_csv()` classify request errors and preserve exports. TC-F03-001 through TC-F03-005 cover failure/report/retry/success orchestration. TC-F03-006 updates the existing recorded-fixture completion expectation under the user's authority. See [F03/RESOLUTION.md](F03/RESOLUTION.md) for independent oracles and bounded execution evidence.
+
+## REQ-F04-001: explicit records-folder propagation and environment default
+
+Authority/confidence: **Verified requirement authority**, from the user's 2026-12-10 instruction to add downstream records_folder arguments and default to RECORDS_ROOT_FOLDER when omitted. The selected records workbook folder must propagate through monitor/reference readers, reference shortcode/co-location lookups, Clarity reference splitting, downloads, monthly analysis loaders/rendering, and instant-report metadata reads. Explicit B takes precedence over environment A; omission uses Sys.getenv("RECORDS_ROOT_FOLDER"). New arguments are appended so existing positional parameters keep their meaning. Existing reports retain their public records_root_folder name and forward it as records_folder.
+
+Derived implementation invariant (inferred, not an additional user policy): argument routing is local and should not mutate process environment state. Removing reports' former temporary Sys.setenv/on.exit mechanism makes that property observable during metadata reads. Exact sensor/reference/co-location expectations follow the existing documented interfaces and hand-specified input associations; no new scientific classification policy is introduced.
+
+TC-F04-001 through TC-F04-008 map to this requirement in `tests/testthat/test-Records_Folder.R`. Real synthetic A/B workbooks deliberately differ in monitor IDs, reference IDs and shortcodes. Explicit NULL/empty-folder fallback is not newly specified; the user selected omitted-argument defaults. F-04B archive/upload/Qualtrics snapshot paths use UPLOAD_ROOT_FOLDER and remain outside this decision. Late report metadata calls are statically inspected; full PDF/report execution remains unverified.

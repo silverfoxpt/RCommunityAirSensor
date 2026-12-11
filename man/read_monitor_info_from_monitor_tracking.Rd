@@ -4,12 +4,19 @@
 \alias{read_monitor_info_from_monitor_tracking}
 \title{Read Monitor Information from Tracking File}
 \usage{
-read_monitor_info_from_monitor_tracking(type, listAvailableSensor = NULL)
+read_monitor_info_from_monitor_tracking(
+  type,
+  listAvailableSensor = NULL,
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
+)
 }
 \arguments{
 \item{type}{Character string specifying sensor type ("Clarity", "PurpleAir", "Qualtrics")}
 
 \item{listAvailableSensor}{Character vector to filter sensors (optional)}
+
+\item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
+\code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
 Tibble containing filtered monitor information with standardized columns

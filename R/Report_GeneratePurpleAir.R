@@ -96,19 +96,6 @@ generate_purple_air_instant_report <- function(
     stop("CAMNMonitorTracking.xlsx is missing or has an invalid structure under records_root_folder.")
   }
 
-  old_records_root <- Sys.getenv("RECORDS_ROOT_FOLDER", unset = NA_character_)
-  on.exit(
-    {
-      if (is.na(old_records_root)) {
-        Sys.unsetenv("RECORDS_ROOT_FOLDER")
-      } else {
-        Sys.setenv(RECORDS_ROOT_FOLDER = old_records_root)
-      }
-    },
-    add = TRUE
-  )
-  Sys.setenv(RECORDS_ROOT_FOLDER = records_root_folder)
-
   report_date <- lubridate::as_date(current_date)
   current_time_utc <- current_date
   current_time_unix <- as.numeric(current_time_utc)
@@ -127,7 +114,7 @@ generate_purple_air_instant_report <- function(
   start_timestamp <- calc_time_pa$start
   end_timestamp <- calc_time_pa$end
 
-  sites_info <- read_monitor_info_from_monitor_tracking("PurpleAir")
+  sites_info <- read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = records_root_folder)
   sensor_ids <- sites_info[["DeviceID"]]
   sensor_owners <- sites_info[["Owner"]]
   sensor_shortcode <- sites_info[["ShortCode"]]
@@ -291,7 +278,9 @@ generate_purple_air_instant_report <- function(
       `Humidity` = purrr::map_chr(sensor_index, ~ check_missing_data_report_purpleAir(.x, "humidity", data_to_check_completeness, count_this_month))
     )
 
-  monitor_info_purple_air <- read_monitor_info_from_monitor_tracking("PurpleAir") %>%
+  monitor_info_purple_air <- read_monitor_info_from_monitor_tracking(
+    "PurpleAir", records_folder = records_root_folder
+  ) %>%
     dplyr::select(DeviceID, ShortCode) %>%
     dplyr::rename(sensor_index = DeviceID)
 

@@ -163,7 +163,7 @@ save_clarity_to_csv <- function(current_date,
   }
 
   # Get DeviceID from CAMNMonitorTracking.xlsx file - synced to Box
-  sitesInfo <- read_monitor_info_from_monitor_tracking("Clarity")
+  sitesInfo <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_folder)
 
   # Extract information
   deviceId <- sitesInfo[['DeviceID']]
@@ -205,7 +205,9 @@ save_clarity_to_csv <- function(current_date,
       dplyr::ungroup()
 
     # Get reference sites
-    clarity_reference_data <- split_clarity_reference_data_by_datasource(clarity_data) %>%
+    clarity_reference_data <- split_clarity_reference_data_by_datasource(
+      clarity_data, records_folder = records_folder
+    ) %>%
       purrr::list_flatten()
     clarity_reference_data <- clarity_reference_data[!duplicated(names(clarity_reference_data))]
 
