@@ -109,3 +109,14 @@ All three mutants were detected by targeted test expectations. The third mutatio
 | M-F08-004 | Restore column indexing in the reminder log lookup | TC-F08-005 |
 
 All four mutations were detected with the HTTP boundary mocked. The driver restored the source after each run, and the full suite passed afterward. [Driver](F08/run_mutations.R), [run log](F08/mutation-run.log) and [hashes](F08/FINAL_FILE_HASHES.csv).
+
+## F-09 Setup configuration
+
+| Mutation | Temporary defect | Detecting cases |
+| --- | --- | --- |
+| M-F09-001 | Apply replacements even when the user declines | TC-F09-001 |
+| M-F09-002 | Drop the sender address from the settings to save | TC-F09-001 and TC-F09-004 |
+| M-F09-003 | Offer generated defaults for already configured keys | TC-F09-003 |
+| M-F09-004 | Omit the check for edits during setup | TC-F09-006 |
+
+All four mutations were detected. The driver restored the original source after each attempt, and the full suite ran against the restored copy. [Driver](F09/run_mutations.R), [run log](F09/mutation-run.log) and [hashes](F09/FINAL_FILE_HASHES.csv).

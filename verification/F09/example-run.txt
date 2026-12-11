@@ -1,0 +1,22 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+Synthetic configuration before setup:
+# Existing configuration
+CUSTOM_SETTING=keep-me
+CLARITYAPI=old-example-key
+SMTP_SENDER=reports@example.test
+UPLOAD_ROOT_FOLDER=old-output
+RECORDS_ROOT_FOLDER=old-records
+
+SMTP prompts:
+Are you using Purple Air sensors? (y/n): Are you using Clarity sensors? (y/n): Do you want to use Qualtrics for QA processing? (y/n): Are you using SMTP for sending emails? (y/n): Enter your SMTP API key:
+
+Synthetic configuration after setup:
+SMTP_API=new-example-smtp-key
+UPLOAD_ROOT_FOLDER=new-output
+RECORDS_ROOT_FOLDER=new-records
+Rscript exit code: 0

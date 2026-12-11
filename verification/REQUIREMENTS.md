@@ -84,3 +84,13 @@ TC-F07-001 through TC-F07-007 verified this policy with synthetic report respons
 On 2026-12-11 the user authorized using `base_url` in the distribution helper and forwarding the selected host through the weekly survey, monthly survey and reminder send workflows. Mailing-list creation, contact addition and distribution must use the same selected HTTPS base URL. The default is `https://usf.az1.qualtrics.com`. Append new optional parameters to preserve existing positional calls. [Discussion and Qualtrics reference](F08/DISCUSSION.md).
 
 TC-F08-001 through TC-F08-005 verified default and selected hosts at the actual HTTP request boundary. The reminder case also verified selection of the current week's response file. [F08/RESOLUTION.md](F08/RESOLUTION.md).
+
+## REQ-F09-001 Preserve existing setup configuration
+
+The user requested confirmation before replacing a different existing value. Save new keys and confirmed changes. Keep declined or unselected settings, existing values for generated defaults, comments and unrelated lines. Confirm by key name so credential values stay out of the replacement prompts. Provision folders only for the accepted paths from the current run.
+
+## REQ-F09-002 Collect SMTP sender settings
+
+When SMTP is selected, prompt for the SMTP2GO API key and sender address, saving them as `SMTP_API` and `SMTP_SENDER` under the same confirmation rules. Explain key creation and sender verification before collecting them. [Discussion](F09/DISCUSSION.md), [API keys](https://support.smtp2go.com/hc/en-gb/articles/20733554340249-API-Keys) and [verified senders](https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails).
+
+TC-F09-001 through TC-F09-006 verified the setup policies using synthetic settings and prompts. [F09/RESOLUTION.md](F09/RESOLUTION.md).

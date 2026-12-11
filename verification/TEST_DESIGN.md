@@ -134,3 +134,18 @@ REQ-F08-001 comes from the user's chosen host policy. The tests capture the actu
 | TC-F08-005 | The reminder sender selects the current week's response file and routes all three requests to the default or selected host |
 
 The original code failed each case. The corrected code passed all five cases and 11 assertions. A later week's response row in the mock log distinguishes correct reminder filtering from use of the latest filename across all weeks. [F08/RESOLUTION.md](F08/RESOLUTION.md).
+
+## F-09 Setup configuration and sender
+
+Use the interactive setup entry point in development mode with scripted answers and a synthetic file. Mock folder and workbook creation and check which paths reach them. Compare the stored lines directly with the original and the explicitly accepted edits.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F09-001 | A mix of accepted and declined replacements preserves other settings and provisions only an accepted path |
+| TC-F09-002 | Identical settings keep their formatting and do not prompt for replacement |
+| TC-F09-003 | Generated defaults fill absent keys and preserve custom values |
+| TC-F09-004 | A fresh SMTP setup prompts for the sender and explains API key creation and sender verification |
+| TC-F09-005 | A failed replace leaves the original file intact and stops folder provisioning |
+| TC-F09-006 | A change to the file during confirmation is preserved and setup asks the user to retry |
+
+The corrected code passed all six cases and 27 assertions. The edit-during-confirmation case covers both approval and rejection of a proposed replacement. [F09/RESOLUTION.md](F09/RESOLUTION.md).

@@ -168,3 +168,9 @@ The corrected helper passed seven cases and 26 assertions. The third mutation pr
 On 2026-12-11 (America/New_York), offline request capture confirmed the USF endpoint overrode the caller's host. The user approved forwarding `base_url` throughout the send workflow, with the USF default. The existing full suite passed in an isolated 243-file source copy at `b93c703`. The new cases exposed the routing discrepancies and a reminder log lookup that selected columns with a row predicate.
 
 The corrected code passed five cases and 11 assertions. All four mutations were detected, and the full suite passed after restoration. Five regenerated Rd files passed `tools::checkRd`. The eleven verified file hashes match the workspace. The tests captured requests locally using dummy credentials and synthetic contacts. [Commands and evidence](F08/RESOLUTION.md).
+
+## F-09 Preserve settings and collect the SMTP sender
+
+At baseline `fcd621e`, a development-mode setup run replaced a synthetic environment file and prompted only for the SMTP API key. The existing suite passed in an isolated copy of 244 tracked files. The user chose confirmation for existing settings and sender collection with setup guidance.
+
+The corrected setup passed six cases and 27 assertions. Failed-save and concurrent-edit scenarios preserved the existing file. All four isolated mutations were detected, and the full suite passed after restoration. The regenerated setup help page passed `tools::checkRd`. All three verified file hashes match the workspace. [Commands and evidence](F09/RESOLUTION.md).

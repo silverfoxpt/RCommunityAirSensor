@@ -1,0 +1,45 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F09-tests-453df91c-7d17-44e5-99f9-07825c873af3 
+Filter: ^Setup_Environment$ 
+Setup_Environment: .....................123..4
+
+== Failed ======================================================================
+-- 1. Failure ('test-Setup_Environment.R:117:5'): TC-F09-006: an edit during con
+result$lines (`actual`) not identical to `external_edit` (`expected`).
+
+    actual                            | expected                               
+                                      - "UPLOAD_ROOT_FOLDER=old-output"     [1]
+                                      - "RECORDS_ROOT_FOLDER=old-records"   [2]
+[2] "RECORDS_ROOT_FOLDER=old-records" - "CUSTOM_SETTING=added-during-setup" [3]
+
+-- 2. Failure ('test-Setup_Environment.R:118:5'): TC-F09-006: an edit during con
+c(result$uploads, result$records) has length 1, not length 0.
+
+-- 3. Failure ('test-Setup_Environment.R:119:5'): TC-F09-006: an edit during con
+paste(result$output, collapse = "\n") does not match "changed during setup".
+Actual value: "================================================================================\n           RCommunityAirSensor Package Setup Helper\n================================================================================\n\nWARNING: TESTING MODE ENABLED \nThis process will save all environment variables to .RTestEnviron instead\nof the normal .Renviron file. This should be used for package development ONLY!\n\nWelcome to the setup process for the RCommunityAirSensor package.\nYou can restart setup to review or add settings.\nSetup asks for confirmation before replacing an existing setting.\n\n\n================================================================================\n                          Environment Variables Setup\n================================================================================\n\n--- API Keys and Service Configuration ---\n\n\n--- Folder Structure Configuration ---\nWARNING: The following environment variables will dictate where:\n   - The tracking Excel sheet for monitors will be created\n   - Root location for logs and download files will be stored\n\n\n================================================================================\n                        Saving Environment Variables\n================================================================================\n\nEnvironment configuration saved to: .RTestEnviron \n\n================================================================================\n                        Creating Folder Structures\n================================================================================\n\nCreating folder structure in UPLOAD_ROOT_FOLDER...\n[OK] Folder structure created successfully in: new-output \nKept the existing RECORDS_ROOT_FOLDER setting.\n\n================================================================================\n                            Setup Complete!\n================================================================================\n\nIMPORTANT: Please restart R to load the environment variables properly.\n   You can do this by restarting your R session or RStudio.\n\nYou can now start using the RCommunityAirSensor package!"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Setup_Environment.R:119:5
+ 2.   \-testthat:::expect_match_(...)
+
+-- 4. Failure ('test-Setup_Environment.R:119:5'): TC-F09-006: an edit during con
+paste(result$output, collapse = "\n") does not match "changed during setup".
+Actual value: "================================================================================\n           RCommunityAirSensor Package Setup Helper\n================================================================================\n\nWARNING: TESTING MODE ENABLED \nThis process will save all environment variables to .RTestEnviron instead\nof the normal .Renviron file. This should be used for package development ONLY!\n\nWelcome to the setup process for the RCommunityAirSensor package.\nYou can restart setup to review or add settings.\nSetup asks for confirmation before replacing an existing setting.\n\n\n================================================================================\n                          Environment Variables Setup\n================================================================================\n\n--- API Keys and Service Configuration ---\n\n\n--- Folder Structure Configuration ---\nWARNING: The following environment variables will dictate where:\n   - The tracking Excel sheet for monitors will be created\n   - Root location for logs and download files will be stored\n\n\n================================================================================\n                        Saving Environment Variables\n================================================================================\n\nEnvironment configuration saved to: .RTestEnviron \n\n================================================================================\n                        Creating Folder Structures\n================================================================================\n\nKept the existing UPLOAD_ROOT_FOLDER setting.\nKept the existing RECORDS_ROOT_FOLDER setting.\n\n================================================================================\n                            Setup Complete!\n================================================================================\n\nIMPORTANT: Please restart R to load the environment variables properly.\n   You can do this by restarting your R session or RStudio.\n\nYou can now start using the RCommunityAirSensor package!"
+Backtrace:
+    x
+ 1. \-testthat::expect_match(...) at test-Setup_Environment.R:119:5
+ 2.   \-testthat:::expect_match_(...)
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1

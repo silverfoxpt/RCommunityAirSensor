@@ -42,11 +42,75 @@ ask_yes_no <- function(prompt) {
   }
 }
 
+save_setup_environment <- function(env_file, values, defaults) {
+  env_file <- normalizePath(env_file, mustWork = FALSE)
+  has_original <- file.exists(env_file)
+  original <- if (has_original) readLines(env_file, warn = FALSE) else character()
+  updated <- original
+
+  assignments <- grepl("^[[:blank:]]*[[:alnum:]_]+[[:blank:]]*=", original)
+  keys <- rep("", length(original))
+  keys[assignments] <- trimws(sub("=.*$", "", original[assignments]))
+  normalize_key <- if (.Platform$OS.type == "windows") toupper else identity
+  keys <- normalize_key(keys)
+  defaults <- defaults[!normalize_key(names(defaults)) %in% c(keys, normalize_key(names(values)))]
+  values <- c(values, defaults)
+
+  accepted <- character()
+  for (name in names(values)) {
+    matches <- which(keys == normalize_key(name))
+    line <- paste0(name, "=", values[[name]])
+    if (length(matches) == 0L) {
+      updated <- c(updated, line)
+    } else {
+      # R uses the last assignment when a name appears more than once.
+      index <- matches[[length(matches)]]
+      old_value <- trimws(sub("^[^=]*=", "", original[[index]]))
+      if (!identical(old_value, values[[name]])) {
+        if (!ask_yes_no(paste("Replace the existing", name, "setting with the new value?"))) next
+        updated[[index]] <- line
+      }
+    }
+    accepted <- c(accepted, name)
+  }
+
+  changed <- !identical(updated, original)
+  if (changed) {
+    staged <- tempfile(".setup-environment-", tmpdir = dirname(env_file))
+    on.exit(unlink(staged), add = TRUE)
+    mode <- if (has_original) file.info(env_file)$mode else "0600"
+    if (!file.create(staged) || !Sys.chmod(staged, mode, use_umask = FALSE)) {
+      stop("Could not prepare a temporary environment file.", call. = FALSE)
+    }
+    writeLines(updated, staged)
+  }
+  if (file.exists(env_file) != has_original ||
+      (has_original && !identical(readLines(env_file, warn = FALSE), original))) {
+    stop("The environment file changed during setup. Restart setup to review the latest settings.",
+         call. = FALSE)
+  }
+  if (changed && !file.rename(staged, env_file)) {
+    stop("Could not replace the environment file.", call. = FALSE)
+  }
+  accepted
+}
+
 #' Setup Helper Function
 #'
 #' Interactive setup function that walks users through the complete setup process
 #' for the RCommunityAirSensor package. Sets up environment variables, creates
 #' necessary folder structures, and initializes tracking files.
+#'
+#' @details On a rerun, setup adds missing settings and asks before replacing an
+#'   existing value. Skipped settings and existing defaults are preserved.
+#'   Folder and workbook setup use the paths accepted during the run.
+#'
+#'   For SMTP, create a key with email sending enabled under **Sending > API Keys**
+#'   in SMTP2GO and verify your sender domain or email under
+#'   **Sending > Verified Senders**. Enter the key and sender address when prompted.
+#'   See the SMTP2GO guides for
+#'   [API keys](https://support.smtp2go.com/hc/en-gb/articles/20733554340249-API-Keys)
+#'   and [verified senders](https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails).
 #'
 #' @param testing Logical. If TRUE, saves environment variables to .RTestEnviron
 #'   instead of .Renviron. Should only be used for package development. Default: FALSE.
@@ -70,8 +134,8 @@ setup_helper <- function(testing = FALSE) {
   }
 
   cat("Welcome to the setup process for the RCommunityAirSensor package.\n")
-  cat("This setup is required but can be escaped and restarted without harm.\n")
-  cat("Any already created files/sheets will be kept the same.\n\n")
+  cat("You can restart setup to review or add settings.\n")
+  cat("Setup asks for confirmation before replacing an existing setting.\n\n")
 
   if (!ask_yes_no("Do you want to continue with the setup?")) {
     cat("Setup cancelled. You can restart this process anytime.\n")
@@ -84,6 +148,7 @@ setup_helper <- function(testing = FALSE) {
 
   # Storage for environment variables
   env_vars <- character()
+  defaults <- character()
 
   # === Standalone Environment Variables ===
   cat("--- API Keys and Service Configuration ---\n\n")
@@ -91,13 +156,13 @@ setup_helper <- function(testing = FALSE) {
   # Purple Air API
   if (ask_yes_no("Are you using Purple Air sensors?")) {
     purple_api <- validate_input("Enter your Purple Air API key: ", allow_empty = FALSE)
-    env_vars <- c(env_vars, paste0("PURPLEAPI=", purple_api))
+    env_vars <- c(env_vars, PURPLEAPI = purple_api)
   }
 
   # Clarity API
   if (ask_yes_no("Are you using Clarity sensors?")) {
     clarity_api <- validate_input("Enter your Clarity API key: ", allow_empty = FALSE)
-    env_vars <- c(env_vars, paste0("CLARITYAPI=", clarity_api))
+    env_vars <- c(env_vars, CLARITYAPI = clarity_api)
   }
 
   # Qualtrics Configuration
@@ -108,10 +173,10 @@ setup_helper <- function(testing = FALSE) {
     cat("Default Qualtrics Base URL is 'usf.az1.qualtrics.com'\n")
     if (ask_yes_no("Do you want to use a different base URL?")) {
       base_url <- validate_input("Enter your Qualtrics base URL: ", allow_empty = FALSE)
+      env_vars <- c(env_vars, QUALTRICS_BASE_URL = base_url)
     } else {
-      base_url <- "usf.az1.qualtrics.com"
+      defaults <- c(defaults, QUALTRICS_BASE_URL = "usf.az1.qualtrics.com")
     }
-    env_vars <- c(env_vars, paste0("QUALTRICS_BASE_URL=", base_url))
 
     # Required Qualtrics variables
     qualtrics_api <- validate_input("Enter your Qualtrics API key: ", allow_empty = FALSE)
@@ -122,42 +187,44 @@ setup_helper <- function(testing = FALSE) {
     directory_id <- validate_input("Enter your Qualtrics Directory ID: ", allow_empty = FALSE)
 
     env_vars <- c(env_vars,
-                  paste0("QUALTRICS_API_KEY=", qualtrics_api),
-                  paste0("QUALTRICS_LIBRARY_ID=", library_id),
-                  paste0("QUALTRICS_MESSAGE_ID=", message_id),
-                  paste0("QUALTRICS_REMINDER_MESSAGE_ID=", reminder_message_id),
-                  paste0("QUALTRICS_MAILINGLIST_ID=", mailing_list_id),
-                  paste0("QUALTRICS_DIRECTORY_ID=", directory_id))
+                  QUALTRICS_API_KEY = qualtrics_api,
+                  QUALTRICS_LIBRARY_ID = library_id,
+                  QUALTRICS_MESSAGE_ID = message_id,
+                  QUALTRICS_REMINDER_MESSAGE_ID = reminder_message_id,
+                  QUALTRICS_MAILINGLIST_ID = mailing_list_id,
+                  QUALTRICS_DIRECTORY_ID = directory_id)
 
     # Optional Qualtrics templates
     if (ask_yes_no("Do you want to use the Qualtrics Weekly QA Template?")) {
       weekly_template <- validate_input("Enter your Qualtrics Weekly Template ID: ", allow_empty = FALSE)
-      env_vars <- c(env_vars, paste0("QUALTRICS_WEEKLY_TEMPLATE_ID=", weekly_template))
+      env_vars <- c(env_vars, QUALTRICS_WEEKLY_TEMPLATE_ID = weekly_template)
     }
 
     if (ask_yes_no("Do you want to use the Qualtrics Monthly QA Template?")) {
       monthly_template <- validate_input("Enter your Qualtrics Monthly Template ID: ", allow_empty = FALSE)
-      env_vars <- c(env_vars, paste0("QUALTRICS_MONTHLY_TEMPLATE_ID=", monthly_template))
+      env_vars <- c(env_vars, QUALTRICS_MONTHLY_TEMPLATE_ID = monthly_template)
     }
 
     # Add default Qualtrics Template Question IDs
-    cat("\nAdding default Qualtrics Template Question IDs...\n")
-    default_qualtrics_vars <- c(
-      "WEEKLY_QUALTRICS_TEMPLATE_PA_Q1_ID=QID20",
-      "WEEKLY_QUALTRICS_TEMPLATE_PA_Q2_ID=QID31",
-      "WEEKLY_QUALTRICS_TEMPLATE_PA_Q3_ID=QID24",
-      "WEEKLY_QUALTRICS_TEMPLATE_CL_Q1_ID=QID6",
-      "WEEKLY_QUALTRICS_TEMPLATE_CL_Q2_ID=QID10",
-      "WEEKLY_QUALTRICS_TEMPLATE_CL_Q3_ID=QID11"
+    cat("\nUsing default Qualtrics template question IDs for missing settings.\n")
+    defaults <- c(
+      defaults,
+      WEEKLY_QUALTRICS_TEMPLATE_PA_Q1_ID = "QID20",
+      WEEKLY_QUALTRICS_TEMPLATE_PA_Q2_ID = "QID31",
+      WEEKLY_QUALTRICS_TEMPLATE_PA_Q3_ID = "QID24",
+      WEEKLY_QUALTRICS_TEMPLATE_CL_Q1_ID = "QID6",
+      WEEKLY_QUALTRICS_TEMPLATE_CL_Q2_ID = "QID10",
+      WEEKLY_QUALTRICS_TEMPLATE_CL_Q3_ID = "QID11"
     )
-    env_vars <- c(env_vars, default_qualtrics_vars)
-    cat("Default question IDs added.\n")
   }
 
   # SMTP API
   if (ask_yes_no("Are you using SMTP for sending emails?")) {
+    cat("Before emailing reports, create an SMTP2GO key with email sending enabled in Sending > API Keys.\n")
+    cat("In Sending > Verified Senders, verify your sender domain or individual sender email address.\n")
     smtp_api <- validate_input("Enter your SMTP API key: ", allow_empty = FALSE)
-    env_vars <- c(env_vars, paste0("SMTP_API=", smtp_api))
+    smtp_sender <- validate_input("Enter your SMTP sender email address: ", allow_empty = FALSE)
+    env_vars <- c(env_vars, SMTP_API = smtp_api, SMTP_SENDER = smtp_sender)
   }
 
   # === File Creation Environment Variables ===
@@ -170,8 +237,8 @@ setup_helper <- function(testing = FALSE) {
   records_root <- validate_input("Enter the RECORDS_ROOT_FOLDER path: ", allow_empty = FALSE)
 
   env_vars <- c(env_vars,
-                paste0("UPLOAD_ROOT_FOLDER=", upload_root),
-                paste0("RECORDS_ROOT_FOLDER=", records_root))
+                UPLOAD_ROOT_FOLDER = upload_root,
+                RECORDS_ROOT_FOLDER = records_root)
 
   # === Save Environment Variables ===
   cat("\n================================================================================\n")
@@ -185,14 +252,15 @@ setup_helper <- function(testing = FALSE) {
     env_file <- file.path(Sys.getenv("HOME"), ".Renviron")  # Home directory for production
   }
 
-  tryCatch({
-    # Write to environment file
-    writeLines(env_vars, env_file)
-    cat("Environment variables saved to:", env_file, "\n")
-  }, error = function(e) {
-    cat("Error saving environment variables:", e$message, "\n")
-    return(invisible(NULL))
-  })
+  accepted <- tryCatch(
+    save_setup_environment(env_file, env_vars, defaults),
+    error = function(e) {
+      cat("Error saving environment variables:", conditionMessage(e), "\n")
+      NULL
+    }
+  )
+  if (is.null(accepted)) return(invisible(NULL))
+  cat("Environment configuration saved to:", env_file, "\n")
 
   # === Create Folder Structures ===
   cat("\n================================================================================\n")
@@ -200,33 +268,35 @@ setup_helper <- function(testing = FALSE) {
   cat("================================================================================\n\n")
 
   # Create folder structure for UPLOAD_ROOT_FOLDER
-  cat("Creating folder structure in UPLOAD_ROOT_FOLDER...\n")
-  tryCatch({
-    setup_folder_and_file_structure(upload_root)
-    cat("[OK] Folder structure created successfully in:", upload_root, "\n")
-  }, error = function(e) {
-    cat("[ERROR] Error creating folder structure:", e$message, "\n")
-  })
+  if ("UPLOAD_ROOT_FOLDER" %in% accepted) {
+    cat("Creating folder structure in UPLOAD_ROOT_FOLDER...\n")
+    tryCatch({
+      setup_folder_and_file_structure(upload_root)
+      cat("[OK] Folder structure created successfully in:", upload_root, "\n")
+    }, error = function(e) {
+      cat("[ERROR] Error creating folder structure:", e$message, "\n")
+    })
+  } else {
+    cat("Kept the existing UPLOAD_ROOT_FOLDER setting.\n")
+  }
 
   # Create Excel file in RECORDS_ROOT_FOLDER
-  cat("\nCreating Excel tracking file in RECORDS_ROOT_FOLDER...\n")
-  tryCatch({
-    setup_excel_file(records_root)
-    cat("[OK] Excel tracking file created successfully in:", records_root, "\n")
-  }, error = function(e) {
-    cat("[ERROR] Error creating Excel file:", e$message, "\n")
-  })
+  if ("RECORDS_ROOT_FOLDER" %in% accepted) {
+    cat("\nCreating Excel tracking file in RECORDS_ROOT_FOLDER...\n")
+    tryCatch({
+      setup_excel_file(records_root)
+      cat("[OK] Excel tracking file created successfully in:", records_root, "\n")
+    }, error = function(e) {
+      cat("[ERROR] Error creating Excel file:", e$message, "\n")
+    })
+  } else {
+    cat("Kept the existing RECORDS_ROOT_FOLDER setting.\n")
+  }
 
   # === Setup Complete ===
   cat("\n================================================================================\n")
   cat("                            Setup Complete!\n")
   cat("================================================================================\n\n")
-
-  cat("Setup process completed successfully!\n\n")
-  cat("Summary of what was created:\n")
-  cat("   - Environment variables saved to:", env_file, "\n")
-  cat("   - Folder structure created in:", upload_root, "\n")
-  cat("   - Excel tracking file created in:", records_root, "\n\n")
 
   cat("IMPORTANT: Please restart R to load the environment variables properly.\n")
   cat("   You can do this by restarting your R session or RStudio.\n\n")

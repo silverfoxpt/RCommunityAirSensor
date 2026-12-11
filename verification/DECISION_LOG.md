@@ -19,7 +19,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-06: Clarity humidity spike threshold | Resolved within the approved field scope | Default and override verified, two isolated mutations detected, full suite passes. [F06/RESOLUTION.md](F06/RESOLUTION.md) |
 | F-07: Clarity historical report downloads | Resolved within the approved first-file policy | Both helpers print the guide, warn on extra URLs and raise contextual errors. [F07/RESOLUTION.md](F07/RESOLUTION.md) |
 | F-08: Qualtrics distribution host | Resolved within the send workflows | One host is used for mailing lists, contacts and distributions, with USF as the default. [F08/RESOLUTION.md](F08/RESOLUTION.md) |
-| F-09 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-09: setup environment file and SMTP sender | Resolved within approved setup behavior | Preserves existing settings, confirms replacements, and prompts for the sender. [F09/RESOLUTION.md](F09/RESOLUTION.md) |
+| F-10 through F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
@@ -123,3 +124,9 @@ On 2026-12-11 the user confirmed that retrieving the first file is intended and 
 The distribution helper used a literal USF URL even when supplied with another `base_url`. The offline example captured identical destination URLs with the default, a CA1 override, and a CA1 environment setting. The monthly and weekly senders and weekly reminder also used default hosts when creating lists, adding contacts and distributing surveys. [F08/DISCUSSION.md](F08/DISCUSSION.md).
 
 On 2026-12-11 the user approved using `base_url` in the helper and downstream calls, with USF as the default. The weekly survey, monthly survey and reminder senders now use the selected host for all three requests. The reminder's response lookup was corrected to select log rows for the current week, allowing that entry point to reach the send code. [F08/RESOLUTION.md](F08/RESOLUTION.md).
+
+## F-09 Setup configuration preservation and SMTP sender
+
+A temporary rerun of the setup helper replaced the synthetic environment file with the current run's options, removing skipped or unrelated settings including the SMTP sender address. The SMTP section prompted only for the API key. Email-enabled reports can use a sender supplied as an argument or obtained from `SMTP_SENDER`. [F09/DISCUSSION.md](F09/DISCUSSION.md).
+
+The user approved asking before replacing an existing value and leaving declined and unrelated settings alone. Setup now also collects the SMTP sender address and explains how to create an SMTP2GO API key and verify a sender. Replacement prompts identify keys. Generated defaults fill missing keys, and only accepted folder paths are provisioned. [F09/RESOLUTION.md](F09/RESOLUTION.md).

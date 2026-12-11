@@ -18,6 +18,18 @@ Interactive setup function that walks users through the complete setup process
 for the RCommunityAirSensor package. Sets up environment variables, creates
 necessary folder structures, and initializes tracking files.
 }
+\details{
+On a rerun, setup adds missing settings and asks before replacing an
+existing value. Skipped settings and existing defaults are preserved.
+Folder and workbook setup use the paths accepted during the run.
+
+For SMTP, create a key with email sending enabled under \strong{Sending > API Keys}
+in SMTP2GO and verify your sender domain or email under
+\strong{Sending > Verified Senders}. Enter the key and sender address when prompted.
+See the SMTP2GO guides for
+\href{https://support.smtp2go.com/hc/en-gb/articles/20733554340249-API-Keys}{API keys}
+and \href{https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails}{verified senders}.
+}
 \examples{
 \dontrun{
 setup_helper()

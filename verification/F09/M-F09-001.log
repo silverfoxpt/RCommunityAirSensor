@@ -1,0 +1,39 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F09-tests-453df91c-7d17-44e5-99f9-07825c873af3 
+Filter: ^Setup_Environment$ 
+Setup_Environment: 1.2........................
+
+== Failed ======================================================================
+-- 1. Failure ('test-Setup_Environment.R:63:3'): TC-F09-001: setup saves only ap
+result$lines (`actual`) not identical to `expected` (`expected`).
+
+actual[2:9] vs expected[2:9]
+  ""
+  "CUSTOM_PATH=\"${F09_OTHER}/settings\""
+  "CLARITYAPI=old-example-value"
+- "SMTP_API=new-example-key"
++ "SMTP_API=old-example-key"
+  "  SMTP_SENDER = old@example.test"
+  "SMTP_SENDER=new@example.test"
+- "UPLOAD_ROOT_FOLDER=new-output"
++ "UPLOAD_ROOT_FOLDER=old-output"
+  "RECORDS_ROOT_FOLDER=new-records"
+
+-- 2. Failure ('test-Setup_Environment.R:69:3'): TC-F09-001: setup saves only ap
+result$uploads (`actual`) not identical to character() (`expected`).
+
+`actual`:   "new-output"
+`expected`:             
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+
+Rscript exit code: 1
