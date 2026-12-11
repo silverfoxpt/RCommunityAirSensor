@@ -24,7 +24,8 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-11: anomaly rules | Resolved in SOP v4 | Records the inclusive 95% trend cutoff, the flat-run duration, and the PM2.5 spike units. [F11/RESOLUTION.md](F11/RESOLUTION.md) |
 | F-12: averaging-period labels | Resolved within the approved plot scope | PM2.5 plots label the 24-hour reference, and the NO2 template arguments say hourly. [F12/RESOLUTION.md](F12/RESOLUTION.md) |
 | F-13: analytical reporting policies | Resolved for the approved cutoff, plot range, report timezone and reference monitor policies. | [Resolution](F13/RESOLUTION.md) |
-| F-14 through F-15 | Not yet discussed | Open; see FINDINGS.md |
+| F-14: completeness and hourly observations | Archived completeness corrected. The duplicate case is a synthetic regression. Other hourly policies remain open. | [Resolution](F14/RESOLUTION.md) and [discussion](F14/DISCUSSION.md) |
+| F-15 | Not yet discussed | Open; see FINDINGS.md |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
 | F-17 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 

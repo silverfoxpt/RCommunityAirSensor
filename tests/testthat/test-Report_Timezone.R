@@ -176,7 +176,7 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
       mockery::stub(workflow, "split_clarity_data_by_datasource", function(data, ...) list(list(data)))
       mockery::stub(workflow, "load_clarity_data_from_archive", function(month) {
         requested$archive_month <- month
-        list(Hourly = setNames(list(clarity_data), fake_id))
+        list(Hourly = setNames(list(clarity_data[c(1L, 1L, 2L), ]), fake_id))
       })
     } else {
       mockery::stub(workflow, "get_multi_sensors_status", function(...) {
@@ -188,7 +188,7 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
       })
       mockery::stub(workflow, "load_purple_air_data_from_archive", function(month) {
         requested$archive_month <- month
-        list(Hourly = setNames(list(purple_data), fake_id))
+        list(Hourly = setNames(list(purple_data[c(1L, 1L, 2L), ]), fake_id))
       })
     }
     clock <- as.POSIXct("2026-04-01 04:30:00", tz = "UTC")
@@ -202,6 +202,12 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
     expect_identical(requested$params$timezone, "America/New_York", info = platform)
     graphs <- requested$params$myData[[if (is_clarity) "GraphCheck" else "GraphTest"]]
     expect_match(graphs[["PM2.5 Graph"]], "Timestamps missing: 99.73%", fixed = TRUE)
+
+    # TC-F14-005: Only the first archive timestamp covers an hour in March UTC.
+    # Its synthetic duplicate and the April row leave 743 of 744 expected hours missing.
+    archived <- requested$params$myData[[if (is_clarity) "CompleteCheck" else "CompleteTest"]]
+    expect_identical(archived[[if (is_clarity) "Time" else "Timestamp"]], "Miss: 99.87 %", info = platform)
+    expect_identical(archived[["PM25 Raw"]], "Miss: 99.87 %", info = platform)
 
     report_env <- new.env()
     report_env$params <- requested$params

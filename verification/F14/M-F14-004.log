@@ -1,0 +1,22 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F14-archive-594cb9d704804fe895e965f5d0bf9ef0 
+Filter: ^Archive_Completeness$ 
+Archive_Completeness: ...........1.........
+
+== Failed ======================================================================
+-- 1. Failure ('test-Archive_Completeness.R:35:3'): TC-F14-003: any nonmissing v
+unname(f14_completeness(times, "pm25", c(NA, 20, 21, 22, NA))) (`actual`) not identical to rep("Miss: 25.00 %", 2L) (`expected`).
+
+`actual`:   "Full"          "Full"         
+`expected`: "Miss: 25.00 %" "Miss: 25.00 %"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

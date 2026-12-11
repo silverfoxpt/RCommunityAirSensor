@@ -1,0 +1,116 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F14-archive-594cb9d704804fe895e965f5d0bf9ef0
+Filter: ^(Archive_Completeness|Report_Timezone)$
+Archive_Completeness: 123..4...5.
+Report_Timezone: WW......WW..WW..WW...........................67.......89...
+
+== Warnings ====================================================================
+1. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:5:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+2. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:6:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+3. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:15:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+4. TC-F13-010: the default is fixed UTC-05 and Eastern applies DST before grouping ('test-Report_Timezone.R:17:3') - Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+i Please use `linewidth` instead.
+
+5. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+6. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+7. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+8. TC-F13-011: both daily plot types use the selected date ('test-Report_Timezone.R:31:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+== Failed ======================================================================
+-- 1. Error ('test-Archive_Completeness.R:17:5'): TC-F14-001: synthetic edge cas
+Error in `check_missing_data_report_clarity("TEST", fields[1L], list(TEST = records),
+    4L, start_time = start)`: unused argument (start_time = start)
+Backtrace:
+    x
+ 1. +-testthat::expect_identical(...) at test-Archive_Completeness.R:17:5
+ 2. | \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3. |   \-rlang::eval_bare(expr, quo_get_env(quo))
+ 4. +-base::unname(f14_completeness(duplicated_hour, field))
+ 5. \-CoAirSensor (local) f14_completeness(duplicated_hour, field)
+
+-- 2. Error ('test-Archive_Completeness.R:27:5'): TC-F14-002: archive completene
+Error in `check_missing_data_report_clarity("TEST", fields[1L], list(TEST = records),
+    4L, start_time = start)`: unused argument (start_time = start)
+Backtrace:
+    x
+ 1. +-testthat::expect_identical(...) at test-Archive_Completeness.R:27:5
+ 2. | \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3. |   \-rlang::eval_bare(expr, quo_get_env(quo))
+ 4. +-base::unname(f14_completeness(outside_grid, field))
+ 5. \-CoAirSensor (local) f14_completeness(outside_grid, field)
+
+-- 3. Error ('test-Archive_Completeness.R:34:3'): TC-F14-003: any nonmissing val
+Error in `check_missing_data_report_clarity("TEST", fields[1L], list(TEST = records),
+    4L, start_time = start)`: unused argument (start_time = start)
+Backtrace:
+    x
+ 1. +-testthat::expect_identical(...) at test-Archive_Completeness.R:34:3
+ 2. | \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3. |   \-rlang::eval_bare(expr, quo_get_env(quo))
+ 4. +-base::unname(...)
+ 5. \-CoAirSensor (local) f14_completeness(times, "pm25", c(NA, 20, 21, 22, 0))
+
+-- 4. Failure ('test-Archive_Completeness.R:45:5'): TC-F14-004: an absent source
+check("TEST", "pm25", list(TEST = records_with_no_time), 4L) (`actual`) not identical to "Null" (`expected`).
+
+`actual`:   "Miss: 75.00 %"
+`expected`: "Null"
+
+-- 5. Failure ('test-Archive_Completeness.R:45:5'): TC-F14-004: an absent source
+check("TEST", "pm25", list(TEST = records_with_no_time), 4L) (`actual`) not identical to "Null" (`expected`).
+
+`actual`:   "Miss: 75.00 %"
+`expected`: "Null"
+
+-- 6. Failure ('test-Report_Timezone.R:209:5'): TC-F13-016: both instant entry p
+archived[[if (is_clarity) "Time" else "Timestamp"]] (`actual`) not identical to "Miss: 99.87 %" (`expected`).
+
+`actual`:   "Miss: 99.60 %"
+`expected`: "Miss: 99.87 %"
+Clarity
+
+-- 7. Failure ('test-Report_Timezone.R:210:5'): TC-F13-016: both instant entry p
+archived[["PM25 Raw"]] (`actual`) not identical to "Miss: 99.87 %" (`expected`).
+
+`actual`:   "Miss: 99.60 %"
+`expected`: "Miss: 99.87 %"
+Clarity
+
+-- 8. Failure ('test-Report_Timezone.R:209:5'): TC-F13-016: both instant entry p
+archived[[if (is_clarity) "Time" else "Timestamp"]] (`actual`) not identical to "Miss: 99.87 %" (`expected`).
+
+`actual`:   "Miss: 99.60 %"
+`expected`: "Miss: 99.87 %"
+PurpleAir
+
+-- 9. Failure ('test-Report_Timezone.R:210:5'): TC-F13-016: both instant entry p
+archived[["PM25 Raw"]] (`actual`) not identical to "Miss: 99.87 %" (`expected`).
+
+`actual`:   "Miss: 99.60 %"
+`expected`: "Miss: 99.87 %"
+PurpleAir
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

@@ -208,3 +208,7 @@ The baseline included the previously approved plot changes in the worktree. Seve
 ## F-13 Calibrated-only reference monitors
 
 The baseline passed at `639761c`. Four reference-series cases passed on the corrected source, and three isolated mutations were detected and restored. Both analytical reports knitted with synthetic reference data containing a missing raw field and a seeded unexpected raw value. The introduction note appeared in both reports. The full suite and the two generated help checks passed. [Evidence](F13/RESOLUTION.md#report-reference-monitors-as-calibrated).
+
+## F-14 Archived completeness
+
+The baseline passed on a tracked copy at `8f29371`. Both instant report workflows initially reported 99.60% missing for a synthetic UTC March archive with one observed hour, a duplicate, and a row from April. The corrected workflows report 99.87% missing. The duplicate edge case and other archive regressions passed, all four isolated mutations were detected, and the full suite passed after restoration. [Evidence](F14/RESOLUTION.md).

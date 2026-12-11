@@ -22,6 +22,8 @@ F-12 follow-up corrected and verified the PM2.5 24-hour reference annotation and
 
 F-13 follow-up retains the table cutoff at 500, calculates plot statistics before applying the 0–60 display range, and lists readings above 60 beneath the affected PM2.5 and NO2 plots. The analysis and both instant reports accept `timezone` with fixed UTC−05 as the default. Reference monitors contribute to calibrated results only. [F13/RESOLUTION.md](F13/RESOLUTION.md).
 
+F-14 follow-up corrected false `Full` archive results from duplicate and out-of-month rows. Both instant reports count distinct expected UTC hours by field, with a synthetic duplicate regression. The recent Clarity check detects a missing final monthly hour using the F-13 end boundary. [F14/RESOLUTION.md](F14/RESOLUTION.md) and [F14/DISCUSSION.md](F14/DISCUSSION.md).
+
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |
 | F-01 | Canonical workbook/setup uses `Data Sharing Setting`, `Location Short Code`, `Short Code`, `Host Contact Person` (`R/setupFolderStructure.R:202,271-273`; bundled workbook). Qualtrics readers request differently capitalized names (`R/Helper_File.R:129`; `R/Qualtrics_Helper_Secondary.R:71,518,524`). Snapshots are copied without renaming (`R/Qualtrics_Monthly_UpdateTemplateSurvey.R:56`). | Survey selection/host association can fail against the supplied schema. Reconcile readers with the approved workbook contract. | Direct static schema mismatch; affected deployed workbook variants and runtime failures not checked. |

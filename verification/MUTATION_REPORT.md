@@ -184,3 +184,14 @@ The isolated source copy was restored byte for byte. [Driver](F13/run_mutations.
 | M-F13-013 | Apply legend labels by position instead of series name | TC-F13-017 |
 
 The isolated source copy was restored byte for byte. [Driver](F13/run_mutations.R) and [run log](F13/reference-mutations.log).
+
+## F-14 Archived completeness
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F14-001 | Count repeated rows multiple times | TC-F14-001 |
+| M-F14-002 | Include timestamps at or after the exclusive end | TC-F14-002 |
+| M-F14-003 | Admit timestamps off the UTC hourly grid | TC-F14-002 |
+| M-F14-004 | Cover an hour even when all values for the field are missing | TC-F14-003 |
+
+All four mutations were detected and the isolated helper was restored byte for byte. [Driver](F14/run_archive_mutations.R) and [run log](F14/archive-mutations.log).

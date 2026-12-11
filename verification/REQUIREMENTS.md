@@ -126,3 +126,7 @@ The user approved fixed UTC-05:00 as the default for the analysis and both insta
 ## REQ-F13-004 Report reference measurements only in the calibrated series
 
 The user confirmed that reference monitors provide calibrated comparison measurements. The PM2.5 and NO2 reports must exclude reference readings from raw descriptive tables, raw plot series, and their cutoff warning lists. Reference measurements must display when the raw input column is absent or unexpectedly populated. Explain the distinction in the note at the top of Descriptive Statistics. [Discussion](F13/DISCUSSION.md#reference-monitors-in-raw-boxplots).
+
+## REQ-F14-001 Count each expected archive hour once per field
+
+The user approved correcting archived completeness and recording the duplicate scenario as an edge case. For each sensor and field, count each expected UTC hour in the archive month when at least one row at that timestamp has a nonmissing value. Exclude repeated observations, invalid or off-grid timestamps, and times outside the archive month from the coverage count. Keep the existing result categories and compare coverage with the UTC archive month. [Discussion](F14/DISCUSSION.md#archived-completeness-counts-rows).

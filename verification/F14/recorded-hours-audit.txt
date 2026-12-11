@@ -1,0 +1,19 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R version 4.4.2 (2024-10-31 ucrt)
+Recorded April 2026 historical responses, counting repeats within each response:
+  provider frequency responses  rows repeat_rows outside_april off_hour_grid
+   Clarity       day         2   904           0             0             0
+ PurpleAir       day         8   194           0             0             0
+   Clarity      hour         2 21686           0             0             0
+ PurpleAir      hour         8  4631           0             0             0
+
+Clarity rows as combined across report files of the same frequency:
+ordinary sensors | day | rows: 666 | repeated rows: 0
+ordinary sensors | hour | rows: 15996 | repeated rows: 0
+reference sites | day | rows: 238 | repeated rows: 119
+reference sites | hour | rows: 5690 | repeated rows: 2845
+Rscript exit code: 0

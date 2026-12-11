@@ -226,3 +226,15 @@ Use ordinary sensor readings of 10–20, a reference monitor with spurious raw v
 | TC-F13-018 | A daily reference plot accepts a calibrated field by itself and identifies the series in the legend |
 | TC-F13-019 | Both templates place the note above the statistics and exclude references from raw tables, paired plots, and daily device trends |
 | TC-F13-020 | A reference-only analysis can print its raw table with zero rows |
+
+## F-14 Archived completeness edge cases
+
+Use four expected hours ending April 30 at 23:00 UTC. With three covered hours, independent arithmetic gives 25% missing regardless of extra rows. A position with one missing value and one zero measurement is covered for that field. Repository April 2026 recordings show zero repeated hours for ordinary sensors, so the duplicate scenario is a synthetic regression case. The workflow check uses a duplicated March timestamp and an April timestamp. Only one of 744 UTC March hours is covered, producing 99.87% missing. [Recorded provider audit](F14/recorded-hours-audit.txt).
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F14-001 | Duplicate rows, including equivalent timestamps with different offsets, cover one hour |
+| TC-F14-002 | Hours outside the archive window and invalid or off-grid timestamps are excluded |
+| TC-F14-003 | Each field covers an hour if any row there has a nonmissing measurement |
+| TC-F14-004 | Absent fields return `Null`, and present fields in an empty table report 100% missing |
+| TC-F14-005 | Both instant report entry points give the correct archived percentage for the UTC month and render their templates |

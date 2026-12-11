@@ -293,18 +293,21 @@ generate_clarity_instant_report <- function(
 
   # The CSV downloads use UTC calendar-month intervals for archive checks.
   count_this_month <- get_last_month_hours(date_str = report_date)
-  data_to_check_completeness <- archived_clarity$Hourly
+  archive_field_completeness <- function(id, field) {
+    check_missing_data_report_clarity(id, field, archived_clarity$Hourly, count_this_month,
+                                      start_time = start_of_last_month)
+  }
   complete_test <- tibble::tibble(sensor_index = device_id) %>%
     dplyr::mutate(
-      `Time` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "startOfPeriod", data_to_check_completeness, count_this_month)),
-      `PM25 Raw` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "pm2_5ConcMass1HourMean.raw", data_to_check_completeness, count_this_month)),
-      `PM25 Value` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "pm2_5ConcMass1HourMean.value", data_to_check_completeness, count_this_month)),
-      `NO2 Raw` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "no2Conc1HourMean.raw", data_to_check_completeness, count_this_month)),
-      `NO2 Value` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "no2Conc1HourMean.value", data_to_check_completeness, count_this_month)),
-      `Temp Raw` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "temperatureInternal1HourMean.raw", data_to_check_completeness, count_this_month)),
-      `Temp Value` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "temperatureInternal1HourMean.value", data_to_check_completeness, count_this_month)),
-      `Humid. Raw` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "relHumidInternal1HourMean.raw", data_to_check_completeness, count_this_month)),
-      `Humid. Value` = purrr::map_chr(sensor_index, ~ check_missing_data_report_clarity(.x, "relHumidInternal1HourMean.value", data_to_check_completeness, count_this_month))
+      `Time` = purrr::map_chr(sensor_index, archive_field_completeness, "startOfPeriod"),
+      `PM25 Raw` = purrr::map_chr(sensor_index, archive_field_completeness, "pm2_5ConcMass1HourMean.raw"),
+      `PM25 Value` = purrr::map_chr(sensor_index, archive_field_completeness, "pm2_5ConcMass1HourMean.value"),
+      `NO2 Raw` = purrr::map_chr(sensor_index, archive_field_completeness, "no2Conc1HourMean.raw"),
+      `NO2 Value` = purrr::map_chr(sensor_index, archive_field_completeness, "no2Conc1HourMean.value"),
+      `Temp Raw` = purrr::map_chr(sensor_index, archive_field_completeness, "temperatureInternal1HourMean.raw"),
+      `Temp Value` = purrr::map_chr(sensor_index, archive_field_completeness, "temperatureInternal1HourMean.value"),
+      `Humid. Raw` = purrr::map_chr(sensor_index, archive_field_completeness, "relHumidInternal1HourMean.raw"),
+      `Humid. Value` = purrr::map_chr(sensor_index, archive_field_completeness, "relHumidInternal1HourMean.value")
     )
 
   monitor_info_clarity <- read_monitor_info_from_monitor_tracking(

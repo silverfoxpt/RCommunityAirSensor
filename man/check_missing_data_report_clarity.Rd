@@ -8,7 +8,8 @@ check_missing_data_report_clarity(
   sensor_index,
   field_name,
   hourly_data,
-  countThisMonth
+  countThisMonth,
+  start_time = NULL
 )
 }
 \arguments{
@@ -19,16 +20,19 @@ check_missing_data_report_clarity(
 \item{hourly_data}{List of data frames containing sensor measurements.}
 
 \item{countThisMonth}{Integer count of expected measurements for the month.}
+
+\item{start_time}{First expected UTC hour of the archive window, as a date or
+timestamp. Supply this to exclude hours outside the window. If omitted,
+distinct UTC hours are counted across the input.}
 }
 \value{
 Character string indicating completeness status:
 \item{"Full"}{All expected measurements present.}
-\item{"Null"}{Data or field not found.}
+\item{"Null"}{Sensor data, measurement field or timestamp column missing.}
 \item{"Miss: X.XX \%"}{Percentage of missing data.}
 }
 \description{
-Evaluates the completeness of a sensor data field by comparing expected and
-actual row counts and missing data percentages.
+Counts distinct UTC hours with a nonmissing value for the specified field.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

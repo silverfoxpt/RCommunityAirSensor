@@ -269,14 +269,17 @@ generate_purple_air_instant_report <- function(
 
   # The CSV downloads use UTC calendar-month intervals for archive checks.
   count_this_month <- get_last_month_hours(date_str = report_date)
-  data_to_check_completeness <- archived$Hourly
+  archive_field_completeness <- function(id, field) {
+    check_missing_data_report_purpleAir(id, field, archived$Hourly, count_this_month,
+                                        start_time = start_of_last_month)
+  }
   complete_test <- tibble::tibble(sensor_index = sensor_ids) %>%
     dplyr::mutate(
-      `Timestamp` = purrr::map_chr(sensor_index, ~ check_missing_data_report_purpleAir(.x, "time_stamp", data_to_check_completeness, count_this_month)),
-      `PM25 Raw` = purrr::map_chr(sensor_index, ~ check_missing_data_report_purpleAir(.x, "pm2.5_atm", data_to_check_completeness, count_this_month)),
-      `PM25 Value` = purrr::map_chr(sensor_index, ~ check_missing_data_report_purpleAir(.x, "pm2.5_alt", data_to_check_completeness, count_this_month)),
-      `Temperature` = purrr::map_chr(sensor_index, ~ check_missing_data_report_purpleAir(.x, "temperature", data_to_check_completeness, count_this_month)),
-      `Humidity` = purrr::map_chr(sensor_index, ~ check_missing_data_report_purpleAir(.x, "humidity", data_to_check_completeness, count_this_month))
+      `Timestamp` = purrr::map_chr(sensor_index, archive_field_completeness, "time_stamp"),
+      `PM25 Raw` = purrr::map_chr(sensor_index, archive_field_completeness, "pm2.5_atm"),
+      `PM25 Value` = purrr::map_chr(sensor_index, archive_field_completeness, "pm2.5_alt"),
+      `Temperature` = purrr::map_chr(sensor_index, archive_field_completeness, "temperature"),
+      `Humidity` = purrr::map_chr(sensor_index, archive_field_completeness, "humidity")
     )
 
   monitor_info_purple_air <- read_monitor_info_from_monitor_tracking(

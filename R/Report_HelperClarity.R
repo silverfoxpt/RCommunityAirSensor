@@ -265,17 +265,19 @@ test_full_headers_report_clarity <- function(data, headers, debug = F) {
 
 #' Check Data Completeness for a Sensor Field
 #'
-#' Evaluates the completeness of a sensor data field by comparing expected and
-#' actual row counts and missing data percentages.
+#' Counts distinct UTC hours with a nonmissing value for the specified field.
 #'
 #' @param sensor_index Integer index of the sensor in the hourly data list.
 #' @param field_name Character string naming the field to check.
 #' @param hourly_data List of data frames containing sensor measurements.
 #' @param countThisMonth Integer count of expected measurements for the month.
+#' @param start_time First expected UTC hour of the archive window, as a date or
+#'   timestamp. Supply this to exclude hours outside the window. If omitted,
+#'   distinct UTC hours are counted across the input.
 #'
 #' @return Character string indicating completeness status:
 #'   \item{"Full"}{All expected measurements present.}
-#'   \item{"Null"}{Data or field not found.}
+#'   \item{"Null"}{Sensor data, measurement field or timestamp column missing.}
 #'   \item{"Miss: X.XX %"}{Percentage of missing data.}
 #'
 #' @export
@@ -287,20 +289,6 @@ test_full_headers_report_clarity <- function(data, headers, debug = F) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-check_missing_data_report_clarity <- function(sensor_index, field_name, hourly_data, countThisMonth) {
-  if (is.null(hourly_data) || is.null(hourly_data[[sensor_index]]) || is.null(hourly_data[[sensor_index]][[field_name]])) {
-    return("Null")
-  }
-  
-  missing_count <- sum(is.na(hourly_data[[sensor_index]][[field_name]]))
-  total_rows <- nrow(hourly_data[[sensor_index]])
-  
-  if (total_rows - missing_count == countThisMonth) {
-    return("Full")
-  }
-  
-  missing_pct <- ((countThisMonth - total_rows + missing_count) / countThisMonth * 100) %>%
-    formatC(digits = 2, format = "f")
-  
-  return(paste0("Miss: ", missing_pct, " %"))
+check_missing_data_report_clarity <- function(sensor_index, field_name, hourly_data, countThisMonth, start_time = NULL) {
+  check_archive_field_completeness(hourly_data[[sensor_index]], field_name, "startOfPeriod", countThisMonth, start_time)
 }

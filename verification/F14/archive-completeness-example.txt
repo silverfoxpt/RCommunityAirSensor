@@ -1,0 +1,29 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R version 4.4.2 (2024-10-31 ucrt)
+Expected April hours: 2026-04-30T20:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T22:00:00Z, 2026-04-30T23:00:00Z
+
+One duplicate replacing a missing hour
+Archive rows: 2026-04-30T20:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T23:00:00Z
+Clarity time / PM2.5: Full / Full
+PurpleAir time / PM2.5: Full / Full
+Distinct expected hours present: 3 of 4
+
+One row from May replacing a missing hour
+Archive rows: 2026-04-30T20:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T23:00:00Z, 2026-05-01T00:00:00Z
+Clarity time / PM2.5: Full / Full
+PurpleAir time / PM2.5: Full / Full
+Distinct expected hours present: 3 of 4
+
+Two duplicate rows and one missing hour
+Archive rows: 2026-04-30T20:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T21:00:00Z, 2026-04-30T23:00:00Z
+Clarity time / PM2.5: Miss: -25.00 % / Miss: -25.00 %
+PurpleAir time / PM2.5: Miss: -25.00 % / Miss: -25.00 %
+Distinct expected hours present: 3 of 4
+
+Clarity recent-data check with 23:00 missing and midnight as the exclusive end:
+[1] "2026-04-30 23:00:00 UTC"
+Rscript exit code: 0
