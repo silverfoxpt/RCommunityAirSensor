@@ -122,3 +122,7 @@ The user approved keeping the upper plot limit at 60 and including positive read
 ## REQ-F13-003 Choose a report timezone and convert before grouping
 
 The user approved fixed UTC-05:00 as the default for the analysis and both instant report entry points. An explicit `timezone` selects an IANA timezone. The report converts timestamps to that clock before assigning days, weekdays, or hours. Instant report queries use the local previous month through the exclusive start of the next month, expressed in UTC for the providers. The displayed axes, last-seen times, archived samples and plot warning entries use the selected timezone. The archived input files use the original UTC download calendar. [Clarity report request](https://api-docs.clarity.io/v2/measurements/report-request.html) and [PurpleAir history requests](https://community.purpleair.com/t/loop-api-calls-for-historical-data/4623).
+
+## REQ-F13-004 Report reference measurements only in the calibrated series
+
+The user confirmed that reference monitors provide calibrated comparison measurements. The PM2.5 and NO2 reports must exclude reference readings from raw descriptive tables, raw plot series, and their cutoff warning lists. Reference measurements must display when the raw input column is absent or unexpectedly populated. Explain the distinction in the note at the top of Descriptive Statistics. [Discussion](F13/DISCUSSION.md#reference-monitors-in-raw-boxplots).

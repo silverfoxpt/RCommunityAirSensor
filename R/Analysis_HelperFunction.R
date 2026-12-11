@@ -469,12 +469,13 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 ##' Generate paired boxplots
 ##'
 #' Create a double-boxplot for two variables across multiple data sources.
+#' Reference monitors contribute only the second series.
 #' @param datafiles Named list of data frames.
-#' @param columnName1 First column name (string).
+#' @param columnName1 First column name (string). Reference monitors may omit this column.
 #' @param columnName2 Second column name (string).
 #' @param renameName Y-axis label.
 #' @param newLabel Plot title.
-#' @param dataInfo Monitor metadata table.
+#' @param dataInfo Monitor metadata with `DeviceID`, `ShortCode` and `Type`.
 #' @param renameLegend1 Legend label for first variable.
 #' @param renameLegend2 Legend label for second variable.
 #' @param type Optional pollutant (`"PM25"` or `"NO2"`) for the warnings below the figure.
@@ -492,9 +493,13 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 generate_double_box_plot <- function(datafiles, columnName1, columnName2, renameName, newLabel, dataInfo, renameLegend1, renameLegend2, type = NULL,
                                      timezone = "Etc/GMT+5") {
   timestamp_column <- if (is.null(type)) character() else "startOfPeriod"
+  reference_ids <- dataInfo$DeviceID[dataInfo$Type %in% "Reference"]
   dataTb <- purrr::map_dfr(
     .x = datafiles,
     .f = function(x) {
+      if (all(x$datasourceId %in% reference_ids)) {
+        x[[columnName1]] <- rep(NA, nrow(x))
+      }
       x %>% dplyr::select(datasourceId, dplyr::any_of(timestamp_column), !!rlang::sym(columnName1), !!rlang::sym(columnName2))
     }
   )
@@ -504,14 +509,15 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     cols = c(!!rlang::sym(columnName1), !!rlang::sym(columnName2)),
     names_to = "variable",
     values_to = "y_value"
-  )
+  ) %>%
+    dplyr::filter(variable != .env$columnName1 | !(datasourceId %in% .env$reference_ids))
 
   dataInfo <- dataInfo %>%
     dplyr::mutate(BoxLabel = paste(DeviceID, "\n", ShortCode, sep = ""),
                   BoxLabel = ifelse(Type == "Reference", paste0(BoxLabel, " (ref)"), BoxLabel))
 
   label_map <- setNames(dataInfo$BoxLabel, dataInfo$DeviceID)
-  variable_labels <- c(renameLegend1, renameLegend2)
+  variable_labels <- setNames(c(renameLegend1, renameLegend2), c(columnName1, columnName2))
 
   dataTb$datasourceId <- factor(dataTb$datasourceId, levels = unique(dataTb$datasourceId))
 
@@ -528,8 +534,7 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     ggplot2::scale_x_discrete(labels = label_map)
   if (!is.null(type)) {
     timezone <- normalize_report_timezone(timezone)
-    series_labels <- setNames(variable_labels, c(columnName1, columnName2))
-    plot <- add_analysis_cutoff_warning(plot, analysis_out_of_range_readings(dataTb, timezone, series_labels), type)
+    plot <- add_analysis_cutoff_warning(plot, analysis_out_of_range_readings(dataTb, timezone, variable_labels), type)
   }
   return(plot)
 }
@@ -560,7 +565,7 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
   )
 
   result <- data.frame(
-    names(datafiles),
+    as.character(names(datafiles)),
     purrr::map_int(datafiles, function(x) nrow(x)),
     purrr::map_dbl(datafiles, function(x) if (nrow(x)) min(x[[columnName]]) else NA_real_),
     purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.25)),
@@ -605,15 +610,15 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
 # Trend graphs functions ####
 ##' Generate combined scatterplot for a month
 ##'
-#' Create a time-series scatterplot combining two columns (typically raw
-#' and calibrated values) across a one-month range. The function will
+#' Create a time-series scatterplot of calibrated values and optional raw
+#' values across a one-month range. The function will
 #' normalize the `startOfPeriod` column, expand the x-axis to include the
 #' entire month (based on `start_date`), and annotate with pollutant
 #' standards based on `type`.
 #'
 #' @param data A data.frame or tibble containing a `startOfPeriod` column and the
-#'   measured variables named by `columnName1` and `columnName2`.
-#' @param columnName1 String name of the first column (e.g. raw values).
+#'   measured variables named by `columnName2` and, when supplied, `columnName1`.
+#' @param columnName1 String name of the raw column, or `NULL` for a calibrated-only plot.
 #' @param columnName2 String name of the second column (e.g. calibrated values).
 #' @param renameName Y-axis label string.
 #' @param newLabel Plot title string.
@@ -634,15 +639,15 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
 generate_scatter_plot_data <- function(data, columnName1, columnName2, renameName, newLabel, type = "PM25", start_date = NULL,
                                        timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
+  series <- c("Raw Values" = columnName1, "Calibrated Values" = columnName2)
+  columns <- unname(series)
+  variable_labels <- setNames(names(series), columns)
   data <- data %>%
-    dplyr::mutate(!!rlang::sym(columnName1) := as.double(!!rlang::sym(columnName1))) %>%
-    dplyr::mutate(!!rlang::sym(columnName2) := as.double(!!rlang::sym(columnName2))) %>%
-    tidyr::pivot_longer(cols = c(!!rlang::sym(columnName1), !!rlang::sym(columnName2)),
+    dplyr::mutate(dplyr::across(dplyr::all_of(columns), as.double)) %>%
+    tidyr::pivot_longer(cols = dplyr::all_of(columns),
                         names_to = "variable",
-                        values_to = "y_value") %>%
-    dplyr::mutate(y_value = as.double(y_value))
+                        values_to = "y_value")
 
-  variable_labels <- setNames(c("Raw Values", "Calibrated Values"), c(columnName1, columnName2))
   cutoff_readings <- analysis_out_of_range_readings(data, timezone, variable_labels)
 
   data <- dplyr::mutate(data, startOfPeriod = as.Date(report_time(startOfPeriod, .env$timezone), tz = .env$timezone))

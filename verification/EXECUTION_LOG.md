@@ -204,3 +204,7 @@ The pre-change suite passed on a tracked copy at `147e8dc`. The corrected source
 ## F-13 Report timezone
 
 The baseline included the previously approved plot changes in the worktree. Seven timezone cases passed in the corrected source. Both analysis templates and both instant templates knitted with synthetic inputs. The instant entry point tests captured provider UTC bounds for the local March reporting month and verified the differently timed status and archive entries. Three isolated mutations were detected and restored. [Commands and evidence](F13/RESOLUTION.md#choose-the-report-timezone).
+
+## F-13 Calibrated-only reference monitors
+
+The baseline passed at `639761c`. Four reference-series cases passed on the corrected source, and three isolated mutations were detected and restored. Both analytical reports knitted with synthetic reference data containing a missing raw field and a seeded unexpected raw value. The introduction note appeared in both reports. The full suite and the two generated help checks passed. [Evidence](F13/RESOLUTION.md#report-reference-monitors-as-calibrated).

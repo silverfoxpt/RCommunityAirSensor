@@ -28,10 +28,27 @@ daily <- list(
   `TEST-B` = data.frame(datasourceId = "TEST-B", startOfPeriod = timestamps[1:2],
                         pm2_5ConcMass24HourMean.raw = c(10, 15), pm2_5ConcMass24HourMean.value = c(12, 16))
 )
-report_data <- list(CombinedDayNoRef = daily, CombinedDay = daily,
-                    CombinedInfoNoRef = monitor_info, CombinedInfo = monitor_info,
-                    CombinedHourNoPPARef = hourly, CombinedHourNoPPA = hourly,
-                    CombinedInfoNoPPARef = monitor_info, CombinedInfoNoPPA = monitor_info,
+refs <- data.frame(DeviceID = c("REF-A", "REF-B"), ShortCode = "TEST", Type = "Reference",
+                   Subtype = "Reference", SiteName = c("Reference A", "Reference B"))
+report_info <- dplyr::bind_rows(monitor_info, refs)
+reference_days <- list(
+  `REF-A` = data.frame(datasourceId = "REF-A", startOfPeriod = timestamps[1:2],
+                       pm2_5ConcMass24HourMean.raw = 990, pm2_5ConcMass24HourMean.value = 24,
+                       no2Conc24HourMean.raw = 990, no2Conc24HourMean.value = 26),
+  `REF-B` = data.frame(datasourceId = "REF-B", startOfPeriod = timestamps[1:2],
+                       pm2_5ConcMass24HourMean.value = 20, no2Conc24HourMean.value = 22)
+)
+reference_hours <- list(
+  `REF-A` = data.frame(datasourceId = "REF-A", startOfPeriod = timestamps, no2Conc1HourMean.raw = 990,
+                       no2Conc1HourMean.value = 23),
+  `REF-B` = data.frame(datasourceId = "REF-B", startOfPeriod = timestamps, no2Conc1HourMean.value = 21)
+)
+report_data <- list(CombinedDayNoRef = daily, CombinedDay = c(daily, reference_days),
+                    CombinedInfoNoRef = monitor_info, CombinedInfo = report_info,
+                    CombinedHourNoPPARef = hourly, CombinedHourNoPPA = c(hourly, reference_hours),
+                    CombinedInfoNoPPARef = monitor_info, CombinedInfoNoPPA = report_info,
+                    CombinedDayRefCo = reference_days, CombinedInfoRefCo = refs,
+                    CombinedDayRefCoNoPA = reference_days, CombinedInfoRefCoNoPA = refs,
                     CombinedHourNonPark = hourly, CombinedInfoNonPark = monitor_info,
                     CombinedHourNonParkNoPA = hourly, CombinedInfoNonParkNoPA = monitor_info)
 
@@ -59,6 +76,8 @@ for (pollutant in c("PM2_5", "NO2")) {
   stopifnot(any(grepl(last_local_timestamp, markdown_entries, fixed = TRUE)))
   stopifnot(any(grepl("Readings above 60", lines, fixed = TRUE)),
             any(grepl("Readings above 500", lines, fixed = TRUE)))
+  stopifnot(any(grepl("Reference monitors contribute only to calibrated tables and plot series", lines, fixed = TRUE)),
+            !any(grepl("Raw, 990", markdown_entries, fixed = TRUE)))
   cat(pollutant, "render:", basename(output), "| Markdown entries:", length(markdown_entries), "\n")
   if (verify_pdf_text && !knit_only) {
     pages <- pdftools::pdf_text(output)

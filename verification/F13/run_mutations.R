@@ -1,11 +1,18 @@
 # Run against the temporary package source copy from the repository root.
-# Pass --timezone for report clock changes or --plot-range for the earlier display limit.
+# Pass --reference-series, --timezone, or --plot-range to select the relevant cases.
 arguments <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(arguments) %in% 1:2, dir.exists(arguments[[1L]]))
 source_copy <- normalizePath(arguments[[1L]], winslash = "/")
 runner <- normalizePath("verification/F01/run_tests.R", winslash = "/")
 timezone_cases <- identical(arguments[2L], "--timezone")
-test_filter <- if (timezone_cases) "^Report_Timezone$" else "^Analysis_TableCutoff$"
+reference_cases <- identical(arguments[2L], "--reference-series")
+test_filter <- if (reference_cases) {
+  "^Analysis_ReferenceSeries$"
+} else if (timezone_cases) {
+  "^Report_Timezone$"
+} else {
+  "^Analysis_TableCutoff$"
+}
 
 run_mutation <- function(id, from, to, expected_case, file = "R/Analysis_HelperFunction.R") {
   path <- file.path(source_copy, file)
@@ -27,7 +34,14 @@ run_mutation <- function(id, from, to, expected_case, file = "R/Analysis_HelperF
   stopifnot(identical(readBin(path, "raw", n = file.info(path)$size), original_bytes))
 }
 
-if (timezone_cases) {
+if (reference_cases) {
+  run_mutation("M-F13-011", "dplyr::filter(variable != .env$columnName1 | !(datasourceId %in% .env$reference_ids))",
+               "dplyr::filter(TRUE)", "TC-F13-017")
+  run_mutation("M-F13-012", 'is_reference <- "Reference" %in% site$Type',
+               "is_reference <- FALSE", "TC-F13-019", "data-raw/Analysis_TemplateNO2.Rmd")
+  run_mutation("M-F13-013", "variable_labels <- setNames(c(renameLegend1, renameLegend2), c(columnName1, columnName2))",
+               "variable_labels <- c(renameLegend1, renameLegend2)", "TC-F13-017")
+} else if (timezone_cases) {
   run_mutation("M-F13-008", "hourTime = factor(lubridate::hour(startOfPeriod)",
                "hourTime = factor(lubridate::hour(lubridate::with_tz(startOfPeriod, 'UTC'))", "TC-F13-010")
   run_mutation("M-F13-009", "params$timezone <- timezone", "invisible(NULL)", "TC-F13-013", "R/Helper_Time.R")

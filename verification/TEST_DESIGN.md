@@ -215,3 +215,14 @@ On July 13 at 04:30 UTC, fixed UTC-05 yields Sunday at 23:30 and Eastern dayligh
 | TC-F13-014 | Both instant templates plot the original instants in the chosen timezone and label the datetime axis accordingly |
 | TC-F13-015 | UTC strings, explicit offsets, epochs and missing values preserve the intended timestamps |
 | TC-F13-016 | Both instant entry points use the local month at the provider boundary and knit actual report templates with the selected timezone |
+
+## F-13 Calibrated-only reference monitors
+
+Use ordinary sensor readings of 10–20, a reference monitor with spurious raw values of 880 and 881, and a second reference monitor that has no raw column. Give the second reference monitor a calibrated value over 60. Check plotted series, legends, and cutoff notes, as well as raw and calibrated descriptive tables in both source templates. An empty raw input list represents a report with calibrated reference data only.
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F13-017 | Paired plots retain both series for ordinary sensors and only the calibrated series and warnings for reference monitors |
+| TC-F13-018 | A daily reference plot accepts a calibrated field by itself and identifies the series in the legend |
+| TC-F13-019 | Both templates place the note above the statistics and exclude references from raw tables, paired plots, and daily device trends |
+| TC-F13-020 | A reference-only analysis can print its raw table with zero rows |

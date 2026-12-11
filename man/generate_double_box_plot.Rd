@@ -20,7 +20,7 @@ generate_double_box_plot(
 \arguments{
 \item{datafiles}{Named list of data frames.}
 
-\item{columnName1}{First column name (string).}
+\item{columnName1}{First column name (string). Reference monitors may omit this column.}
 
 \item{columnName2}{Second column name (string).}
 
@@ -28,7 +28,7 @@ generate_double_box_plot(
 
 \item{newLabel}{Plot title.}
 
-\item{dataInfo}{Monitor metadata table.}
+\item{dataInfo}{Monitor metadata with \code{DeviceID}, \code{ShortCode} and \code{Type}.}
 
 \item{renameLegend1}{Legend label for first variable.}
 
@@ -43,6 +43,7 @@ A \code{ggplot} object.
 }
 \description{
 Create a double-boxplot for two variables across multiple data sources.
+Reference monitors contribute only the second series.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

@@ -19,7 +19,7 @@ header-includes:
 
 * The colors *Yellow*, *Blue*, and *Red* in the below tables represent the **gradient** of the respective columns, *Minimum*, *Median*, and *Maximum*.
 
-* Reference sites' values are always considered **calibrated**. Hence, reference sites **will not appear** on any raw-type graphs & charts.
+* Reference monitors contribute only to calibrated tables and plot series. Raw results use sensor monitors.
 
 ## 1.1 Statistics of raw daily PM2.5 levels
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
@@ -106,13 +106,13 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayRefCo"]]),
   .f = function(x) {
-    plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCo"]][[x]] , 
-                                   "pm2_5ConcMass24HourMean.raw", 
+    site <- params$myData[["CombinedInfoRefCo"]] %>% dplyr::filter(DeviceID == .env$x)
+    raw_column <- if ("Reference" %in% site$Type) NULL else "pm2_5ConcMass24HourMean.raw"
+    plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCo"]][[x]],
+                                   raw_column,
                                    "pm2_5ConcMass24HourMean.value",
                                    expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", params$myData[["CombinedInfoRefCo"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
-                                         , sep = ""),
+                                   paste(x, " - ", site$SiteName, sep = ""),
                                    start_date = params$start_date,
                                    timezone = params$timezone
     )

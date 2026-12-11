@@ -1,0 +1,79 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-reference-beac461e710e4209bba8b832b5246e89 
+Filter: ^Analysis_ReferenceSeries$ 
+Analysis_ReferenceSeries: W...Ignoring unknown labels:
+* colour : "Legend"
+...WIgnoring unknown labels:
+* colour : "Legend"
+.W.......W..WWW........W..WW1..
+
+== Warnings ====================================================================
+1. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:22:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+3. TC-F13-018: an individual reference plot can take just the calibrated field ('test-Analysis_ReferenceSeries.R:39:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+4. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:87:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+5. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+6. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+7. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+8. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:87:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+9. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+10. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+== Failed ======================================================================
+-- 1. Error ('test-Analysis_ReferenceSeries.R:91:5'): TC-F13-019: both templates
+<purrr_error_indexed/rlang_error/error/condition>
+Error in `purrr::map(.x = names(params$myData[["CombinedDayRefCoNoPA"]]), 
+    .f = function(x) {
+        site <- params$myData[["CombinedInfoRefCoNoPA"]] %>% 
+            dplyr::filter(DeviceID == .env$x)
+        is_reference <- FALSE
+        raw_column <- if (is_reference) 
+            NULL
+        else "no2Conc24HourMean.raw"
+        suffix <- if (is_reference) 
+            " - Reference"
+        else ""
+        plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCoNoPA"]][[x]], 
+            raw_column, "no2Conc24HourMean.value", expression("NO"[2] * 
+                " Concentrations (ppb)"), paste(x, " - ", site$SiteName, 
+                suffix, sep = ""), type = "NO2", start_date = params$start_date, 
+            timezone = params$timezone)
+        return(plot)
+    })`: i In index: 3.
+Caused by error in `dplyr::mutate()`:
+i In argument: `dplyr::across(dplyr::all_of(columns), as.double)`.
+Caused by error in `across()`:
+i In argument: `dplyr::all_of(columns)`.
+Caused by error in `dplyr::all_of()`:
+! Can't subset elements that don't exist.
+x Element `no2Conc24HourMean.raw` doesn't exist.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

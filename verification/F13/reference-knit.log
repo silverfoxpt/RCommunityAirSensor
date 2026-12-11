@@ -1,0 +1,9 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Report files: C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\Temp\RCommunityAirSensor-F13-ref-render-7a9721bd7f974eb8a8ee8a2c9e000354\f13-rendered-reports-1d5c3c0157dc
+PM2_5 render: Analysis_TemplatePM2_5.knit.md | Markdown entries: 134
+NO2 render: Analysis_TemplateNO2.knit.md | Markdown entries: 325
+Rscript exit code: 0

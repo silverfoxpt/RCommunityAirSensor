@@ -68,3 +68,17 @@ render_monthly_analysis_reports(as.Date("2026-07-01"), timezone = "America/New_Y
 generate_clarity_instant_report(timezone = "America/New_York")
 generate_purple_air_instant_report(timezone = "America/New_York")
 ```
+
+## Report reference monitors as calibrated
+
+The user confirmed that the PM2.5 and NO2 reports should use reference monitors for calibrated comparison measurements only. Both reports now explain the policy at the top of Descriptive Statistics. Paired boxplots and individual daily trends omit the reference raw series and its out-of-range warnings. A reference input may lack a raw field or contain a value in that field. A report with only reference measurements can generate an empty raw table.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Existing suite at `639761c` | Passed with recorded warnings | [Baseline](reference-baseline.log) |
+| New cases against the original source | Detected errors from missing raw fields and the empty raw table | [Before](reference-before.log) |
+| Four targeted cases | Passed for reference fields, calibrated legends, both templates and the empty table | [Targeted suite](reference-regression.log) |
+| Both complete analysis templates knitted | The note was present, the seeded raw reference values were absent from both warning lists, and all expected genuine entries were present | [Report check](reference-knit.log) |
+| Three temporary mutations | Detected and restored | [Mutation results](reference-mutations.log) |
+| Regenerated plot help | Both topics passed `checkRd()` | [Help check](reference-check-rd.log) |
+| Full suite after restoration | Passed with recorded warnings | [Full suite](reference-suite.log) |

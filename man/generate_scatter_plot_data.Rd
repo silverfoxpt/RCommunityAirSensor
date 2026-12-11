@@ -17,9 +17,9 @@ generate_scatter_plot_data(
 }
 \arguments{
 \item{data}{A data.frame or tibble containing a \code{startOfPeriod} column and the
-measured variables named by \code{columnName1} and \code{columnName2}.}
+measured variables named by \code{columnName2} and, when supplied, \code{columnName1}.}
 
-\item{columnName1}{String name of the first column (e.g. raw values).}
+\item{columnName1}{String name of the raw column, or \code{NULL} for a calibrated-only plot.}
 
 \item{columnName2}{String name of the second column (e.g. calibrated values).}
 
@@ -38,8 +38,8 @@ start (defaults to \code{params$myData$Date} when available).}
 A \code{ggplot} object showing daily points for the month.
 }
 \description{
-Create a time-series scatterplot combining two columns (typically raw
-and calibrated values) across a one-month range. The function will
+Create a time-series scatterplot of calibrated values and optional raw
+values across a one-month range. The function will
 normalize the \code{startOfPeriod} column, expand the x-axis to include the
 entire month (based on \code{start_date}), and annotate with pollutant
 standards based on \code{type}.

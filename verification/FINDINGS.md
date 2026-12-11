@@ -2,7 +2,7 @@
 
 Date: 2026-12-10. Scope: repository investigation only. No finding below is an executed regression-test result. Direct source/document/schema disagreements are distinguished from suspected consequences and unresolved policy. Production code and existing tests were not changed. References use stable symbols plus baseline line numbers; source-map numbered findings and TD identifiers are local appendix references, while F identifiers below are the central register.
 
-Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels and F-16 private test configuration are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots remain open, as do F-13 through F-15 and F-17 through F-20.
+Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels, F-13 reporting policies and F-16 private test configuration are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots remain open, as do F-14, F-15 and F-17 through F-20.
 
 ## Consequential implementation and interface discrepancies
 
@@ -20,7 +20,7 @@ F-11 follow-up recovered the inclusive trend cutoff in the draft and reproduced 
 
 F-12 follow-up corrected and verified the PM2.5 24-hour reference annotation and caption across the affected plot types. The two NO2 template labels now identify their hourly inputs accurately. [F12/RESOLUTION.md](F12/RESOLUTION.md).
 
-F-13 follow-up retains the table cutoff at 500, calculates plot statistics before applying the 0–60 display range, and lists readings above 60 beneath the affected PM2.5 and NO2 plots. The analysis and both instant reports accept `timezone` with fixed UTC−05 as the default. Reference-series enforcement remains open. [F13/RESOLUTION.md](F13/RESOLUTION.md).
+F-13 follow-up retains the table cutoff at 500, calculates plot statistics before applying the 0–60 display range, and lists readings above 60 beneath the affected PM2.5 and NO2 plots. The analysis and both instant reports accept `timezone` with fixed UTC−05 as the default. Reference monitors contribute to calibrated results only. [F13/RESOLUTION.md](F13/RESOLUTION.md).
 
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |

@@ -1,0 +1,93 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-reference-beac461e710e4209bba8b832b5246e89
+Filter: ^Analysis_ReferenceSeries$
+Analysis_ReferenceSeries: 12345
+
+== Failed ======================================================================
+-- 1. Error ('test-Analysis_ReferenceSeries.R:22:3'): TC-F13-017: paired boxplot
+<purrr_error_indexed/rlang_error/error/condition>
+Error in `map(.x, .f, ...)`: i In index: 3.
+i With name: REF_B.
+Caused by error in `dplyr::select()`:
+! Can't select columns that don't exist.
+x Column `raw` doesn't exist.
+
+-- 2. Error ('test-Analysis_ReferenceSeries.R:39:3'): TC-F13-018: an individual
+Error in `rlang::sym(columnName1)`: Can't convert `NULL` to a symbol.
+Backtrace:
+     x
+  1. +-CoAirSensor::generate_scatter_plot_data(...) at test-Analysis_ReferenceSeries.R:39:3
+  2. | \-... %>% dplyr::mutate(y_value = as.double(y_value)) at RCommunityAirSensor-F13-reference-beac461e710e4209bba8b832b5246e89/R/Analysis_HelperFunction.R:637:3
+  3. +-dplyr::mutate(., y_value = as.double(y_value))
+  4. +-tidyr::pivot_longer(...)
+  5. +-dplyr::mutate(., `:=`(!!rlang::sym(columnName2), as.double(!!rlang::sym(columnName2))))
+  6. +-dplyr::mutate(., `:=`(!!rlang::sym(columnName1), as.double(!!rlang::sym(columnName1))))
+  7. +-dplyr:::mutate.data.frame(...)
+  8. | +-dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+  9. | | \-base::force(dots)
+ 10. | \-dplyr:::dplyr_quosures(...)
+ 11. |   \-rlang::quos(..., .ignore_empty = "all")
+ 12. \-rlang::sym(columnName1)
+ 13.   \-rlang:::abort_coercion(x, "a symbol")
+ 14.     \-rlang::abort(msg, call = call)
+
+-- 3. Failure ('test-Analysis_ReferenceSeries.R:54:5'): TC-F13-019: both templat
+`note` has length 0, not length 1.
+
+-- 4. Error ('test-Analysis_ReferenceSeries.R:55:5'): TC-F13-019: both templates
+Error in `expect_compare("<", act, exp)`: Result of comparison must be a single logical value
+Backtrace:
+    x
+ 1. \-testthat::expect_lt(note, grep("^## 1\\.1", lines)[1L]) at test-Analysis_ReferenceSeries.R:55:5
+ 2.   \-testthat:::expect_compare("<", act, exp)
+ 3.     \-rlang::abort("Result of comparison must be a single logical value")
+
+-- 5. Error ('test-Analysis_ReferenceSeries.R:105:3'): TC-F13-020: reports with
+<dplyr_error_join_incompatible_type/dplyr_error_join/dplyr_error/rlang_error/error/condition>
+Error in `dplyr::full_join(result, monitorInfo, by = c(Datasource = "DeviceID"))`: Can't join `x$Datasource` with `y$DeviceID` due to incompatible types.
+i `x$Datasource` is a <integer>.
+i `y$DeviceID` is a <character>.
+Backtrace:
+     x
+  1. +-CoAirSensor::generate_descriptive_stats_table(...) at test-Analysis_ReferenceSeries.R:105:3
+  2. | +-... %>% dplyr::relocate(Type, .after = Site) at RCommunityAirSensor-F13-reference-beac461e710e4209bba8b832b5246e89/R/Analysis_HelperFunction.R:577:3
+  3. | +-dplyr::full_join(result, monitorInfo, by = c(Datasource = "DeviceID"))
+  4. | \-dplyr:::full_join.data.frame(result, monitorInfo, by = c(Datasource = "DeviceID"))
+  5. |   \-dplyr:::join_mutate(...)
+  6. |     \-dplyr:::join_cast_common(x_key, y_key, vars, error_call = error_call)
+  7. |       \-dplyr:::join_ptype_common(x, y, vars, error_call = error_call)
+  8. |         +-rlang::try_fetch(...)
+  9. |         | \-base::withCallingHandlers(...)
+ 10. |         \-vctrs::vec_ptype2(x, y, x_arg = "", y_arg = "", call = error_call)
+ 11. +-dplyr::relocate(., Type, .after = Site)
+ 12. +-dplyr::relocate(., Site, .after = Datasource)
+ 13. +-dplyr::rename(., Site = ShortCode)
+ 14. +-vctrs (local) `<fn>`() at vctrs/R/type2.R:50:3
+ 15. | \-vctrs::vec_default_ptype2(...)
+ 16. |   +-base::withRestarts(...) at vctrs/R/type2.R:178:3
+ 17. |   | \-base (local) withOneRestart(expr, restarts[[1L]])
+ 18. |   |   \-base (local) doWithOneRestart(return(expr), restart)
+ 19. |   \-vctrs::stop_incompatible_type(...) at vctrs/R/type2.R:178:3
+ 20. |     \-vctrs:::stop_incompatible(...) at vctrs/R/conditions.R:146:3
+ 21. |       \-vctrs:::stop_vctrs(...) at vctrs/R/conditions.R:95:3
+ 22. |         \-rlang::abort(message, class = c(class, "vctrs_error"), ..., call = call) at vctrs/R/conditions.R:65:3
+ 23. |           \-rlang:::signal_abort(cnd, .file)
+ 24. |             \-base::signalCondition(cnd)
+ 25. \-rlang (local) `<fn>`(`<vctrs__2>`)
+ 26.   \-handlers[[1L]](cnd)
+ 27.     \-dplyr:::rethrow_error_join_incompatible_type(cnd, vars, error_call)
+ 28.       \-dplyr:::stop_join(...)
+ 29.         \-dplyr:::stop_dplyr(...)
+ 30.           \-rlang::abort(...)
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1

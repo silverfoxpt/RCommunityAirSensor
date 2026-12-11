@@ -20,7 +20,7 @@ header-includes:
 
 * The colors *Yellow*, *Blue*, and *Red* in the below tables represent the **gradient** of the respective columns, *Minimum*, *Median*, and *Maximum*.
 
-* Reference sites' values are always considered **calibrated**. Hence, reference sites **will not appear** on any raw-type graphs & charts.
+* Reference monitors contribute only to calibrated tables and plot series. Raw results use sensor monitors.
 
 ## 1.1 Statistics of raw hourly NO2 levels
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
@@ -107,17 +107,16 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayRefCoNoPA"]]),
   .f = function(x) {
-    sub <- params$myData[["CombinedInfoRefCoNoPA"]] %>% dplyr::filter(DeviceID == !!x) %>% dplyr::pull(Subtype)
-    if (sub != "Reference") { sub <- "" }
-    else { sub <- " - Reference"}
-    
-    plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCoNoPA"]][[x]] , 
-                                   "no2Conc24HourMean.raw", 
+    site <- params$myData[["CombinedInfoRefCoNoPA"]] %>% dplyr::filter(DeviceID == .env$x)
+    is_reference <- "Reference" %in% site$Type
+    raw_column <- if (is_reference) NULL else "no2Conc24HourMean.raw"
+    suffix <- if (is_reference) " - Reference" else ""
+
+    plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCoNoPA"]][[x]],
+                                   raw_column,
                                    "no2Conc24HourMean.value",
                                    expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", params$myData[["CombinedInfoRefCoNoPA"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
-                                         ,sub , sep = ""),
+                                   paste(x, " - ", site$SiteName, suffix, sep = ""),
                                    type = "NO2",
                                    start_date = params$start_date,
                                    timezone = params$timezone

@@ -174,3 +174,13 @@ The run used a temporary copy and restored the original helper bytes after each 
 | M-F13-010 | Construct the PurpleAir instant query from UTC calendar month boundaries | TC-F13-016 |
 
 The isolated source copy was restored byte for byte. [Driver](F13/run_mutations.R) and [run log](F13/timezone-mutations.log).
+
+## F-13 Calibrated-only reference monitors
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F13-011 | Leave placeholder rows in the raw series for reference monitors | TC-F13-017 |
+| M-F13-012 | Request the raw field for individual NO2 reference trends | TC-F13-019 |
+| M-F13-013 | Apply legend labels by position instead of series name | TC-F13-017 |
+
+The isolated source copy was restored byte for byte. [Driver](F13/run_mutations.R) and [run log](F13/reference-mutations.log).

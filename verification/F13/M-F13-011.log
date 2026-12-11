@@ -1,0 +1,88 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F13-reference-beac461e710e4209bba8b832b5246e89 
+Filter: ^Analysis_ReferenceSeries$ 
+Analysis_ReferenceSeries: W123Ignoring unknown labels:
+* colour : "Legend"
+W...WIgnoring unknown labels:
+* colour : "Legend"
+W.W.......W4.WWW........W5.WWW......
+
+== Warnings ====================================================================
+1. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:22:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+2. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:27:3') - Removed 4 rows containing non-finite outside the scale range (`stat_boxplot()`).
+
+3. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:32:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+4. TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values ('test-Analysis_ReferenceSeries.R:34:3') - Removed 4 rows containing non-finite outside the scale range (`stat_boxplot()`).
+
+5. TC-F13-018: an individual reference plot can take just the calibrated field ('test-Analysis_ReferenceSeries.R:39:3') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+6. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:87:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+7. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+8. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+9. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+10. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:87:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+11. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+12. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+13. TC-F13-019: both templates keep references out of raw statistics and plots ('test-Analysis_ReferenceSeries.R:91:5') - The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+i Please use the `linewidth` argument instead.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Analysis_ReferenceSeries.R:24:3'): TC-F13-017: paired boxpl
+plot$data$y_value[plot$data$variable == "raw"] (`actual`) not identical to c(10, 20) (`expected`).
+
+  `actual`: 10 20 NA NA NA NA
+`expected`: 10 20            
+
+-- 2. Failure ('test-Analysis_ReferenceSeries.R:25:3'): TC-F13-017: paired boxpl
+plot$data$y_value[plot$data$datasourceId == "REF_A"] (`actual`) not identical to c(31, 33) (`expected`).
+
+  `actual`: NA 31 NA 33
+`expected`:    31    33
+
+-- 3. Failure ('test-Analysis_ReferenceSeries.R:26:3'): TC-F13-017: paired boxpl
+plot$data$y_value[plot$data$datasourceId == "REF_B"] (`actual`) not identical to c(72, 22) (`expected`).
+
+  `actual`: NA 72 NA 22
+`expected`:    72    22
+
+-- 4. Failure ('test-Analysis_ReferenceSeries.R:88:5'): TC-F13-019: both templat
+as.character(report$plot$data$datasourceId[grepl("[.]raw$", report$plot$data$variable)]) (`actual`) not identical to rep("SENSOR", 2L) (`expected`).
+
+`actual`:   "SENSOR" "SENSOR" "REF_A" "REF_A" "REF_B" "REF_B"
+`expected`: "SENSOR" "SENSOR"                                
+
+-- 5. Failure ('test-Analysis_ReferenceSeries.R:88:5'): TC-F13-019: both templat
+as.character(report$plot$data$datasourceId[grepl("[.]raw$", report$plot$data$variable)]) (`actual`) not identical to rep("SENSOR", 2L) (`expected`).
+
+`actual`:   "SENSOR" "SENSOR" "REF_A" "REF_A" "REF_B" "REF_B"
+`expected`: "SENSOR" "SENSOR"                                
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
