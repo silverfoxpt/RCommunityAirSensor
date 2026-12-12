@@ -18,6 +18,7 @@
 #' **Data processing details:**
 #' - Retrieves unique organization IDs from monitor tracking data
 #' - Downloads data for each aggregation period (daily and hourly by default)
+#' - Warns about returned datasource IDs absent from the tracking workbook and skips their rows
 #' - Formats timestamps using \code{format_timestamp()}
 #' - Separates sensor data from reference station data
 #' - Splits data by individual sensor/datasource IDs
@@ -164,6 +165,11 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
 
   # Get DeviceID from CAMNMonitorTracking.xlsx file - synced to Box
   sitesInfo <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_folder)
+  workbook <- file.path(records_folder, "CAMNMonitorTracking.xlsx")
+  monitor_ids <- read_tracking_sheet(workbook, "MonitorStatus", last_column = 11L)[["API ID"]]
+  reference_ids <- read_reference_info_from_monitor_tracking(records_folder = records_folder)[["DatasourceID"]]
+  listed_ids <- c(monitor_ids, reference_ids)
+  listed_ids <- listed_ids[!is.na(listed_ids) & nzchar(listed_ids)]
 
   # Extract information
   deviceId <- sitesInfo[['DeviceID']]
@@ -198,7 +204,17 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
       .x = uniqueOrgID,
       .f = function(x, y) clarity_get_organization_data(x, clarity_api_key, period, start_time_ISO, end_time_ISO)
     ) %>%
-      dplyr::bind_rows() %>%
+      dplyr::bind_rows()
+
+    is_listed <- clarity_data$datasourceId %in% listed_ids
+    unlisted <- unique(clarity_data$datasourceId[!is_listed])
+    if (length(unlisted)) {
+      unlisted[is.na(unlisted) | !nzchar(unlisted)] <- "<missing ID>"
+      warning("Skipping unlisted Clarity datasource IDs for ", period_name, " data: ",
+              paste(unique(unlisted), collapse = ", "), call. = FALSE)
+    }
+
+    clarity_data <- clarity_data[is_listed, , drop = FALSE] %>%
       dplyr::rowwise() %>%
       dplyr::mutate(startOfPeriod = format_timestamp(startOfPeriod)) %>%
       dplyr::mutate(endOfPeriod = format_timestamp(endOfPeriod)) %>%

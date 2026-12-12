@@ -117,6 +117,8 @@ test_that("TC-F07-007: a failed monthly run preserves its completion log and can
     read_monitor_info_from_monitor_tracking = function(...) {
       data.frame(DeviceID = "SENSOR-A", Owner = "Owner", ShortCode = "A", OrgID = "ORG-A")
     },
+    read_tracking_sheet = function(...) data.frame(`API ID` = "SENSOR-A", check.names = FALSE),
+    read_reference_info_from_monitor_tracking = function(...) data.frame(DatasourceID = character()),
     .package = "CoAirSensor"
   )
   polls <- 0L

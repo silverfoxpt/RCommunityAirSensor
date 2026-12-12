@@ -49,9 +49,20 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
     },
     .package = "CoAirSensor"
   )
-  httptest2::with_mock_api(
-    save_clarity_to_csv(as.Date("2026-05-02"), root, root, "REDACTED_CLARITY_SAMPLE_KEY")
+  warnings <- character()
+  withCallingHandlers(
+    httptest2::with_mock_api(
+      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "REDACTED_CLARITY_SAMPLE_KEY")
+    ),
+    warning = function(condition) {
+      warnings <<- c(warnings, conditionMessage(condition))
+      invokeRestart("muffleWarning")
+    }
   )
+  expect_identical(warnings, c(
+    "Skipping unlisted Clarity datasource IDs for Daily data: DJMZR0558, DSBZR5076",
+    "Skipping unlisted Clarity datasource IDs for Hourly data: DJMZR0558, DSBZR5076"
+  ))
 
   expect_setequal(names(reports), c("JB3PMDEN8U", "JBA76DTATM", "JBUT7VYDXJ", "JBWVGQEQZA"))
   # The tracked workbook defines the devices selected for this replay.
@@ -90,4 +101,57 @@ test_that("ISSUE-12: Clarity requests the exclusive next-month UTC boundary", {
     # Clarity v2 includes startTime and excludes endTime.
     expect_identical(request_body$endTime, "2024-03-01T00:00:00Z")
   }
+})
+
+test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay out of the archive", {
+  root <- withr::local_tempdir()
+  suppressMessages(setup_folder_and_file_structure(root))
+  workbook <- openxlsx::createWorkbook()
+  for (sheet in c("MonitorStatus", "ReferenceSiteData", "SitesAndHosts")) {
+    openxlsx::addWorksheet(workbook, sheet)
+  }
+  monitors <- data.frame(
+    Label = c("CN-active", "CN-inactive"), Type = "Clarity", `Hardware ID` = "NODE",
+    `API ID` = c("D_TRACKED", "D_INACTIVE"),
+    `Dashboard/API Organization ID` = c("ORG001", ""),
+    `Location Short Code` = "SITE", `Deployed Site Location` = "Synthetic site",
+    `Data Sharing Setting` = "public", Owner = "Owner", check.names = FALSE
+  )
+  references <- data.frame(
+    `Datasource ID` = "D_REFERENCE", `Site Name` = "Reference", `Short Code` = "REF",
+    `Collect PM2.5` = TRUE, `Collect NO2` = TRUE, check.names = FALSE
+  )
+  hosts <- data.frame(
+    `Long Name of Location` = "Synthetic site", `Dashboard/Map Location Name` = "Site",
+    `Short Code` = "SITE", `Host Contact Person` = "Test Host", `Host Title` = "Host",
+    Email = "host@example.test", Cellphone = "000-000-0000", check.names = FALSE
+  )
+  openxlsx::writeData(workbook, "MonitorStatus", monitors, startRow = 2)
+  openxlsx::writeData(workbook, "ReferenceSiteData", references, startRow = 2)
+  openxlsx::writeData(workbook, "SitesAndHosts", hosts, startRow = 2)
+  openxlsx::saveWorkbook(workbook, file.path(root, "CAMNMonitorTracking.xlsx"))
+
+  local_mocked_bindings(
+    clarity_get_organization_data = function(...) data.frame(
+      datasourceId = c("D_TRACKED", "D_INACTIVE", "D_UNKNOWN", "D_UNKNOWN", "D_UNLISTED_REF"),
+      sourceId = c("NODE-1", "NODE-2", "NODE-3", "NODE-3", "R-OUTSIDE"),
+      startOfPeriod = "2026-04-01T00:00:00Z", endOfPeriod = "2026-04-01T01:00:00Z",
+      pm25 = c(12, 24, 36, 48, 60)
+    ),
+    .package = "CoAirSensor"
+  )
+
+  expect_warning(
+    save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic", "hour"),
+    "Skipping unlisted Clarity datasource IDs for Hourly data: D_UNKNOWN, D_UNLISTED_REF",
+    fixed = TRUE
+  )
+  month <- "Clarity.2026-04-01.2026-04-30"
+  files <- list.files(file.path(root, "CSV", "Clarity", month), full.names = TRUE)
+  expect_identical(basename(files), "20260401-20260430_CN_D_TRACKED-Owner_SITE_Hourly.csv")
+  expect_equal(utils::read.csv(files)[c("datasourceId", "pm25")],
+               data.frame(datasourceId = "D_TRACKED", pm25 = 12))
+  expect_length(list.files(file.path(root, "CSV", "Clarity-Reference", month)), 0L)
+  expect_equal(utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv")),
+               data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED"))
 })

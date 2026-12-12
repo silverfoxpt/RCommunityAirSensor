@@ -54,6 +54,7 @@ to CSV files. It includes duplicate detection to prevent re-processing of data.
 \itemize{
 \item Retrieves unique organization IDs from monitor tracking data
 \item Downloads data for each aggregation period (daily and hourly by default)
+\item Warns about returned datasource IDs absent from the tracking workbook and skips their rows
 \item Formats timestamps using \code{format_timestamp()}
 \item Separates sensor data from reference station data
 \item Splits data by individual sensor/datasource IDs

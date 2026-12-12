@@ -178,3 +178,7 @@ Use the selected upload root for each workflow's local logs, roster and question
 ## REQ-F14-002 Split prolonged runs across unobserved hours
 
 On an hourly series, a gap exceeding one elapsed hour starts a new run even when the readings on either side match. The default flat-run threshold is strictly more than 12 elapsed hours. Calendar-month completeness includes every expected hour in the archive window. [User decision](DECISION_LOG.md#approved-f-20-f-04b-and-f-14-decisions).
+
+## REQ-CLARITY-TRACKING-001 Warn and skip unlisted Clarity datasources
+
+The user approved warning when a returned sensor is absent from the tracking workbook and excluding its data from the archive. The selected workbook supplies recognized monitor and reference IDs. The monthly download can archive valid tracked sensor readings when zero tracked references match. [Decision and verification](CLARITY_TRACKING/RESULTS.md)

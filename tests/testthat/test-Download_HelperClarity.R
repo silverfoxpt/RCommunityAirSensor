@@ -12,13 +12,14 @@ test_that("ISSUE-12: Clarity writers use the previous leap February on March 31"
   ))
 })
 
-test_that("ISSUE-12: Clarity reference splitting handles an unmatched tracked station", {
+test_that("TC-CLARITY-TRACKING-002: Clarity reference splitting returns an empty list for no matches", {
   local_mocked_bindings(
     read_reference_info_from_monitor_tracking = function(...) data.frame(DatasourceID = "R_TEST"),
     .package = "CoAirSensor"
   )
   measurements <- data.frame(sourceId = "D_TEST", datasourceId = "D_TEST")
 
-  # The helper documents a no-match result. The workflow disposition is open.
-  expect_no_error(split_clarity_reference_data_by_datasource(measurements, withr::local_tempdir()))
+  result <- split_clarity_reference_data_by_datasource(measurements, withr::local_tempdir())
+  expect_type(result, "list")
+  expect_length(result, 0L)
 })

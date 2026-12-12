@@ -360,12 +360,12 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
 #' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
 #'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
-#' @return Named list of data frames, split by reference station datasource ID
+#' @return Named list of data frames, split by reference station datasource ID.
+#'   The list is empty when no tracked reference station has rows.
 #'
 #' @details
 #' - Filters for sourceId starting with "R" (reference stations)
 #' - Cross-references with monitor tracking file for valid reference stations
-#' - Returns error frame if no reference data found
 #'
 #' @examples
 #' \dontrun{
@@ -379,10 +379,6 @@ split_clarity_reference_data_by_datasource <- function(data,
   filteredData <- data %>%
     dplyr::filter(grepl("^R", sourceId)) %>% # Only take reference sites
     dplyr::filter(datasourceId %in% (referenceSiteInfo %>% dplyr::pull("DatasourceID")))
-
-  if (nrow(filteredData) == 0) {
-    filteredData <- data.frame("Error: No data found!")
-  }
 
   return(split(filteredData, filteredData$datasourceId))
 }

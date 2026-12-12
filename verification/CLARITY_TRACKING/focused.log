@@ -1,0 +1,289 @@
+﻿Rscript.exe : During startup - Warning messages:
+At line:7 char:1
++ & $r --vanilla verification/F01/run_tests.R $clarityCopy '^(Download_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/CoAirSensor-clarity-c1f5083e9ea140eb9be49ed47283ea33 
+Filter: ^(Download_(Clarity|HelperClarity)|Records_Folder)$ 
+Download_Clarity: [1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+W[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+W...............................................................................................................1...2.....
+Download_HelperClarity: 3..
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc7d0b5497/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc187778d0/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc37a35f58/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5e8d494/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc4e3b1c57/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc56b01f3b/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc9c84ce7/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Exports/ClarityLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Exports/PurpleAirLog.csv
+Columns: OriginDate, Complete
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Exports/QualtricsMonthlyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Exports/QualtricsUpdateLog.csv
+Columns: OriginDate, Action
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Exports/QualtricsWeeklyLog.csv
+Columns: OriginDate, Action, SaveData
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Imports/MainPersonnel.csv
+Columns: FirstName, LastName, Email, Role
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Imports/MonthlyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Imports/WeeklyUpdateQuestion.csv
+Columns: QuestionID, SensorType, QuestionTag, QuestionColumnName, NotNormalAnswer
+CSV file created successfully: 
+C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpWGNiTb\file6cfc5f26b0/output/CSV/Imports/UnresolvedMonitor.csv
+Columns: OriginDate, DeviceID, SiteName, Reason, Resolved
+Records_Folder: W............................................
+
+== Warnings ====================================================================
+1. ISSUE-09: Clarity replay preserves sensor and reference rows and completes the month ('test-Download_Clarity.R:52:3') - Skipping unlisted Clarity datasource IDs for Daily data: DJMZR0558, DSBZR5076
+
+2. ISSUE-09: Clarity replay preserves sensor and reference rows and completes the month ('test-Download_Clarity.R:52:3') - Skipping unlisted Clarity datasource IDs for Hourly data: DJMZR0558, DSBZR5076
+
+3. (code run outside of `test_that()`) ('test-Records_Folder.R:4:1') - package 'lubridate' was built under R version 4.4.3
+
+== Failed ======================================================================
+-- 1. Failure ('test-Download_Clarity.R:91:5'): ISSUE-12: Clarity requests the e
+request_body$endTime (`actual`) not identical to "2024-03-01T00:00:00Z" (`expected`).
+
+`actual`:   "2024-02-29T23:59:59Z"
+`expected`: "2024-03-01T00:00:00Z"
+
+-- 2. Failure ('test-Download_Clarity.R:91:5'): ISSUE-12: Clarity requests the e
+request_body$endTime (`actual`) not identical to "2024-03-01T00:00:00Z" (`expected`).
+
+`actual`:   "2024-02-29T23:59:59Z"
+`expected`: "2024-03-01T00:00:00Z"
+
+-- 3. Failure ('test-Download_HelperClarity.R:9:3'): ISSUE-12: Clarity writers u
+sort(list.files(root)) (`actual`) not identical to c("20240201-20240229_CN_D_TEST-Owner_SITE_Hourly.csv", "240201-240229_R_TEST_Hourly.csv") (`expected`).
+
+actual vs expected
+- "NA-20240229_CN_D_TEST-Owner_SITE_Hourly.csv"
++ "20240201-20240229_CN_D_TEST-Owner_SITE_Hourly.csv"
+- "NA-240229_R_TEST_Hourly.csv"
++ "240201-240229_R_TEST_Hourly.csv"
+
+== DONE ========================================================================
+No one gets it right on their first try
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

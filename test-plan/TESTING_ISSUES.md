@@ -24,6 +24,8 @@ The expected behavior and affected call paths below provide the basis for later 
 
 **Regression and decision.** UT-006 covers the documented no-match split under `REQ-UT-004`. The missing reference ID behavior and monthly archive/completion policy need decisions under `REQ-UT-018` and `REQ-IT-005`. [Helper case](UNIT_TEST_PLAN.md#ut-006-clarity-splitting-and-export) · [Integration policy](INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies)
 
+**Resolved for the monthly no-match path.** The user approved warning and skipping unlisted datasources. When no tracked reference matches, the workflow can save the tracked sensor data without a reference CSV. The direct writer's behavior for a missing reference identifier remains an open helper contract. [Decision and regression results](../verification/CLARITY_TRACKING/RESULTS.md)
+
 ### ISSUE-04 Clarity uses the last second as an exclusive request end
 
 **High impact. Source and fixture discrepancy.** The Clarity v2 historical report contract includes the start and excludes the end. The full April 2026 window therefore ends at `2026-05-01T00:00:00Z`. The four recorded POST fixtures use `2026-04-30T23:59:59.000Z`, matching the downloader's default month-boundary call. The effect of the one-second difference on returned aggregation bins remains untested. [Downloader](../R/Download_Clarity.R#L161-L163) · [Recorded request](../tests/testthat/fixtures/clarity-data-api.clarity.io/v2/report-requests-b5cc7c-POST.json) · [Clarity request contract](https://api-docs.clarity.io/v2/measurements/report-request.html#common-parameters)

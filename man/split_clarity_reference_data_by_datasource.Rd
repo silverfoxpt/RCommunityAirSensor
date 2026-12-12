@@ -16,7 +16,8 @@ split_clarity_reference_data_by_datasource(
 \code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
 }
 \value{
-Named list of data frames, split by reference station datasource ID
+Named list of data frames, split by reference station datasource ID.
+The list is empty when no tracked reference station has rows.
 }
 \description{
 Filters and separates reference station data from combined Clarity dataset.
@@ -26,7 +27,6 @@ Only includes reference stations that start with "R" and are in the tracking fil
 \itemize{
 \item Filters for sourceId starting with "R" (reference stations)
 \item Cross-references with monitor tracking file for valid reference stations
-\item Returns error frame if no reference data found
 }
 }
 \examples{

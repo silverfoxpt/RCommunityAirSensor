@@ -198,3 +198,7 @@ The workbook regressions use real scratch Excel files and temporary logs. Qualtr
 ## Test suite fixes at 3eb42ed
 
 The original suite passed. Corrected assertions, case-local configuration and stronger download replays passed their checks. Five added or strengthened regression cases on the unchanged production source reported six assertions for incorrect timestamp localization, month-end filenames, the exclusive Clarity request boundary and unmatched reference handling. Three isolated mutations were detected. [Results and execution logs](TEST_SUITE/RESULTS.md)
+
+## Clarity unlisted datasource handling
+
+The approved Clarity change warns about unlisted datasource IDs and excludes their rows from archives. Two offline regressions verified the archive and completion outcome with zero reference matches and the reference helper's empty result. The full suite retains the five assertions for the three other production findings. [Scope and execution evidence](CLARITY_TRACKING/RESULTS.md)
