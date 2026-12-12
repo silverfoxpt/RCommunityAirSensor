@@ -142,3 +142,7 @@ Place a note at the start of the calibrated daily PM2.5 statistics section ident
 ## REQ-F17-001 Resolve package functions independently of session startup order
 
 The user approved fixing the Qualtrics month calculation and checking for similar dependency lookups across the package. Package functions and report code must resolve these dependencies in a fresh R session. The existing month offsets, CSV formats and report results still apply. [Discussion](F17/DISCUSSION.md) and [Writing R Extensions](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Package-Dependencies).
+
+## REQ-F17-002 Require R 4.4.2 or later
+
+Declare R 4.4.2 as the package minimum in `DESCRIPTION`. Verify declared package and R version constraints on that release. Record the decision in a separate text note in `human_doc` for future manuscript updates. [Decision note](<../human_doc/CoAirSensor minimum R version.txt>).

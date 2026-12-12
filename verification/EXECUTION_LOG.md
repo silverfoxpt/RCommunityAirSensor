@@ -222,3 +222,5 @@ The ALT-CF3 note appeared immediately below the calibrated daily PM2.5 statistic
 ## F-17 Dependency lookup
 
 The full suite passed at `2bd7967`. Separate clean-session probes reproduced the missing numeric month method, CSV writer and report formula function. After correction the Qualtrics helper reached the intercepted POST, all three archive filenames matched April 2026, both instant-report templates applied the expected colors, and the monthly and analytical reports knitted. The final static audit, full suite, installation and build passed. [Evidence and reproduction commands](F17/RESOLUTION.md).
+
+The R 4.4.2 minimum was declared after the user approved it. The dependency scan found zero missing packages and zero conflicts, and installation and the full test suite passed on the minimum version. The decision is recorded in a separate text note and the draft PDF matched its tracked copy. [Minimum R verification](F17/RESOLUTION.md#declare-r-442-as-the-package-minimum).

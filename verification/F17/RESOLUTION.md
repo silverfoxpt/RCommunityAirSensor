@@ -11,7 +11,7 @@ The Qualtrics distribution helper and three archive writers use `lubridate::peri
 | Full test suite | Passed at baseline `2bd7967` and with the final changes, with existing warnings. | [Baseline](baseline-suite.log) and [corrected](after-suite.log) |
 | Package installation and build | Both completed from the tracked-only scratch source with the corrections overlaid. | [Install](install.log) and [build](build.log) |
 
-The baseline checks reproduced the missing month method, CSV writer and formula bindings. The corrected report checks exercised rendering through the knitted output. The minimum supported R version remains open, with execution evidence on R 4.4.2.
+The baseline checks reproduced the missing month method, CSV writer and formula bindings. The corrected report checks exercised rendering through the knitted output on R 4.4.2.
 
 The first scratch copy included the ignored private test configuration. Both temporary copies were removed and their absence verified. The source installation, build and final tests used a fresh copy made from tracked files.
 
@@ -28,3 +28,9 @@ $rscript = 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe'
 & $rscript --vanilla verification/F17/audit_dependencies.R . $f17Library
 & $rscript --vanilla verification/F01/run_tests.R $f17Source
 ```
+
+## Declare R 4.4.2 as the package minimum
+
+On December 11, 2026, the user selected R 4.4.2 as the package baseline. `DESCRIPTION` declares `R (>= 4.4.2)`. The separate text note records the decision for the manuscript. The manuscript PDF matched its tracked copy after verification. [Decision note](<../../human_doc/CoAirSensor minimum R version.txt>).
+
+TC-F17-006 compared the declared R requirements and package version constraints with the installed versions. The scan checked 748 dependency declarations across 138 runtime dependencies and 13 additional test and development dependencies on R 4.4.2. It found zero missing packages and zero version conflicts. The package installed from a tracked-only source copy and the full test suite passed on the approved baseline with existing warnings. [Audit script](check_dependency_versions.R), [audit output](dependency-versions-4.4.2.log), [installation](minimum-r-install.log), and [full suite](minimum-r-suite.log).

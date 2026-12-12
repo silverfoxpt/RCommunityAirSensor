@@ -27,7 +27,7 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-14: completeness and hourly observations | Archived completeness corrected. The duplicate case is a synthetic regression. Other hourly policies remain open. | [Resolution](F14/RESOLUTION.md) and [discussion](F14/DISCUSSION.md) |
 | F-15: PurpleAir identifiers and analysis fields | The 4–6 digit ID rule and the Calibrated label with an ALT-CF3 source note are approved and implemented. | [Resolution](F15/RESOLUTION.md) and [discussion](F15/DISCUSSION.md) |
 | F-16: unused private test configuration | Resolved within test-setup scope | Both unused reads removed; full suite passes without private DCF, with existing warnings |
-| F-17: dependency lookup and minimum R version | Dependency lookup corrected and verified. The minimum R version remains open. | [Resolution](F17/RESOLUTION.md) and [discussion](F17/DISCUSSION.md) |
+| F-17: dependency lookup and minimum R version | Dependency lookup corrected and verified. R 4.4.2 is the approved package minimum. | [Resolution](F17/RESOLUTION.md) and [decision note](<../human_doc/CoAirSensor minimum R version.txt>) |
 | F-18 through F-20 | Not yet discussed | Open; see FINDINGS.md |
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.

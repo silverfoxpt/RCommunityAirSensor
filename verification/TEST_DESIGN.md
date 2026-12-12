@@ -260,3 +260,4 @@ TC-F15-004 uses the existing synthetic analysis report check. In Pandoc output f
 | TC-F17-003 | With `stats` and `utils` unattached, CSV creation and survey choice naming succeed and readings of 10, 20 and 30 yield quartiles of 15, 20 and 25 |
 | TC-F17-004 | Both instant templates apply the expected colors to the synthetic completeness values, and report knitting includes the expected monthly and analytical content |
 | TC-F17-005 | The dependency audit finds no unresolved function lookup or missing dependency declaration or export in package functions and report and vignette R chunks |
+| TC-F17-006 | R 4.4.2 satisfies the package's declared floor and all declared R and package version constraints in the installed runtime and test dependency graph |
