@@ -1,0 +1,10 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Default runs produced 2 report files and made 0 email calls.
+Weekly actions: RetrieveResponse, SendReport
+Monthly actions: RetrieveResponse, SendReport
+Rerunning both periods with send_email enabled reached neither report rendering nor sending.
+Rscript exit code: 0

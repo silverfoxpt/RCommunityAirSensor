@@ -30,7 +30,7 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 | F-17: dependency lookup and minimum R version | Dependency lookup corrected and verified. R 4.4.2 is the approved package minimum. | [Resolution](F17/RESOLUTION.md) and [decision note](<../human_doc/CoAirSensor minimum R version.txt>) |
 | F-18: installed-package assets and documentation | The template changes are verified. Documentation and comments are deferred until testing is complete. | [Template resolution](F18/RESOLUTION.md) and [README discussion](F18/DISCUSSION.md#installation-and-first-run-documentation) |
 | F-19: SMTP2GO requests and responses | Flat recipient arrays and HTTP 200 processing failure handling are implemented and verified. | [Resolution](F19/RESOLUTION.md) and [discussion](F19/DISCUSSION.md) |
-| F-20 | Not yet discussed | Open; see FINDINGS.md |
+| F-20: report workflow behavior | The send log now requires confirmed SMTP2GO acceptance. Other workflow findings remain open. | [Send log resolution](F20/RESOLUTION.md) and [discussion](F20/DISCUSSION.md) |
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.
 

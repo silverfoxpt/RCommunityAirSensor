@@ -215,11 +215,9 @@ qualtrics_generate_weekly_report <- function(
     output_file = pdfFilePath
   )
 
-  personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"))
-
   if (send_email) {
     personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"))
-    send_email_smtp2go_attachment(
+    submission <- send_email_smtp2go_attachment(
       api_key = smtp_api,
       sender = smtp_sender,
       recipient = personnelInfo %>% dplyr::pull("Email"),
@@ -227,11 +225,11 @@ qualtrics_generate_weekly_report <- function(
       text_body = "Please review the report for this week Health Check process.\nSent by automation system.",
       attachment_path = c(pdfFilePath)
     )
+    require_smtp2go_acceptance(submission)
+    write_to_weekly_log(
+      start_of_current_week,
+      "SendReport",
+      paste("Qualtrics Weekly Sensor Health Report - week of ", start_of_current_week, ".pdf", sep = "")
+    )
   }
-
-  write_to_weekly_log(
-    start_of_current_week,
-    "SendReport",
-    paste("Qualtrics Weekly Sensor Health Report - week of ", start_of_current_week, ".pdf", sep = "")
-  )
 }

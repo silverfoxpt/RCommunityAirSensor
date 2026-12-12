@@ -277,3 +277,11 @@ TC-F15-004 uses the existing synthetic analysis report check. In Pandoc output f
 TC-F19-001 exercises both exported email helpers and inspects the JSON produced by the real httr2 serializer before network I/O. The expected `to` values are flat arrays for one address, two addresses and a named address vector. The named-vector case checks that R names do not become keys in the JSON. [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
 
 TC-F19-002 injects HTTP 200 responses for full acceptance, a partial rejection, a positive count with no failure details, and failure details with no count. The helper must preserve the accepted response and raise an error with available counts and details for the other cases. TC-F19-003 runs both Qualtrics report entry points against scratch logs. Complete and partial rejections must leave the logs at `RetrieveResponse`. Full acceptance must append `SendReport`. [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
+
+## F-20 Report send logs
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F20-001 | Both report defaults produce PDFs without attempting email or appending `SendReport`. With email enabled, a confirmed submission appends the action. |
+| TC-F20-002 | Both report workflows raise errors for a rejected submission, a zero success count and a response with no success count. Neither log gains a send entry. |
+| TC-F20-003 | Real data collectors pass the send guard after PDF-only generation and stop once a later email has been accepted and logged. |

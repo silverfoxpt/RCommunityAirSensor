@@ -1,0 +1,61 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F20-send-log-24d08ccce3de47f18cf8adf11129093a/fixed
+Filter: ^Qualtrics_ReportSendLog$
+Qualtrics_ReportSendLog: .........12.3.456.7.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_ReportSendLog.R:90:5'): TC-F20-002: failed or unc
+`report(send_email = TRUE)` did not throw the expected error.
+
+-- 2. Failure ('test-Qualtrics_ReportSendLog.R:91:5'): TC-F20-002: failed or unc
+fixture$actions() (`actual`) not identical to `before` (`expected`).
+
+`actual$weekly`:   "RetrieveResponse" "SendReport"
+`expected$weekly`: "RetrieveResponse"
+
+-- 3. Failure ('test-Qualtrics_ReportSendLog.R:95:5'): TC-F20-002: failed or unc
+fixture$actions() (`actual`) not identical to `before` (`expected`).
+
+`actual$weekly`:   "RetrieveResponse" "SendReport"
+`expected$weekly`: "RetrieveResponse"
+
+-- 4. Failure ('test-Qualtrics_ReportSendLog.R:87:5'): TC-F20-002: failed or unc
+fixture$actions() (`actual`) not identical to `before` (`expected`).
+
+`actual$weekly`:   "RetrieveResponse" "SendReport"
+`expected$weekly`: "RetrieveResponse"
+
+-- 5. Failure ('test-Qualtrics_ReportSendLog.R:90:5'): TC-F20-002: failed or unc
+`report(send_email = TRUE)` did not throw the expected error.
+
+-- 6. Failure ('test-Qualtrics_ReportSendLog.R:91:5'): TC-F20-002: failed or unc
+fixture$actions() (`actual`) not identical to `before` (`expected`).
+
+`actual$weekly`:   "RetrieveResponse" "SendReport"
+`expected$weekly`: "RetrieveResponse"
+
+`actual$monthly`:   "RetrieveResponse" "SendReport"
+`expected$monthly`: "RetrieveResponse"
+
+-- 7. Failure ('test-Qualtrics_ReportSendLog.R:95:5'): TC-F20-002: failed or unc
+fixture$actions() (`actual`) not identical to `before` (`expected`).
+
+`actual$weekly`:   "RetrieveResponse" "SendReport"
+`expected$weekly`: "RetrieveResponse"
+
+`actual$monthly`:   "RetrieveResponse" "SendReport"
+`expected$monthly`: "RetrieveResponse"
+
+== DONE ========================================================================
+Keep trying!
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1
+M-F20-001 detected by TC-F20-002. Restored the original source bytes.

@@ -230,3 +230,11 @@ The JSON assertions detected the change, and the scratch source was restored byt
 | M-F19-003 | Check the failed count alone and ignore failure details | TC-F19-002 |
 
 The regression detected both mutations. The scratch source was restored byte for byte. [Count mutation](F19/M-F19-002.log) and [details mutation](F19/M-F19-003.log).
+
+## F-20 Confirmed email submission
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F20-001 | Accept an SMTP2GO response with a zero success count | TC-F20-002 |
+
+The regression detected the erroneous acceptance and the resulting log writes. The scratch source was restored byte for byte. [Run log](F20/send-log-mutation.log).

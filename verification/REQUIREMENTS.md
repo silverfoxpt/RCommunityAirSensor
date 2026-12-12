@@ -158,3 +158,7 @@ Both SMTP2GO email helpers must send `to` as a flat array of address strings for
 ## REQ-F19-002 Detect SMTP2GO processing failures in HTTP 200 responses
 
 When SMTP2GO supplies a positive failed count or failure details, raise an error with the available submission counts and details. The weekly and monthly Qualtrics report workflows must stop before writing a successful send entry for such a response. Preserve the parsed response of a successful submission and document the error condition. [User decision](F19/DISCUSSION.md#api-processing-failures) and [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
+
+## REQ-F20-001 Log accepted report email submissions only
+
+Record `SendReport` for a weekly or monthly report only after the email provider confirms acceptance. Keep PDF-only reports eligible for a later send. Raise an error for failed or unconfirmed sends before writing the action. [User decision](F20/DISCUSSION.md#pdf-only-runs-record-sendreport).

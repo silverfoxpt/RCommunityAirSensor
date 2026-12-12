@@ -234,3 +234,7 @@ The installed baseline reported all six template paths missing outside the check
 Offline requests reproduced the scalar attachment recipient and nested plain-email recipients. With normalization at the shared request boundary, both helpers sent flat arrays. The new regression passed for one recipient, two recipients, and a named vector. It detected the isolated mutation, and the full suite passed after restoration. [Evidence](F19/RESOLUTION.md).
 
 The HTTP 200 probe reproduced `SendReport` entries on partial and complete SMTP2GO rejection. After correction, both workflows raised errors with the accepted and failed counts and preserved the scratch logs. The full-acceptance control still logged the send. The focused and full suites, both help topics, and the build passed. [Response verification](F19/RESOLUTION.md#handle-processing-failures-in-http-200-responses).
+
+## F-20 Report send logs
+
+The original weekly and monthly reports added `SendReport` after a PDF-only run and skipped later email calls for those periods. The corrected workflows require confirmed acceptance before logging. The two regressions covered PDF-only, accepted, rejected, and unconfirmed runs. The offline rerun test confirmed that PDF-only runs preserve eligibility and accepted sends retain duplicate prevention. The full suite and package build passed after restoration of the isolated mutation. [Evidence](F20/RESOLUTION.md).

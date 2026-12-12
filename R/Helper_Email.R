@@ -61,6 +61,14 @@
   response
 }
 
+require_smtp2go_acceptance <- function(response) {
+  data <- if (is.list(response)) response[["data"]] else NULL
+  succeeded <- if (is.list(data)) data[["succeeded"]] else NULL
+  if (!is.numeric(succeeded) || !isTRUE(is.finite(succeeded) & succeeded > 0L)) {
+    stop("SMTP2GO did not confirm email acceptance.", call. = FALSE)
+  }
+}
+
 #' Send Email via SMTP2GO API
 #'
 #' Sends a plain text email using the SMTP2GO API service.

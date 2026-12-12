@@ -234,7 +234,7 @@ qualtrics_generate_monthly_report <- function(
   # Send email to Maintainer and Admin
   if (send_email) {
     personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"))
-    send_email_smtp2go_attachment(
+    submission <- send_email_smtp2go_attachment(
       api_key = smtp_api,
       sender = smtp_sender,
       recipient = personnelInfo %>% dplyr::pull("Email"),
@@ -242,14 +242,13 @@ qualtrics_generate_monthly_report <- function(
       text_body = "Please review the report for this month Data Quality Assurance process.\nSent by automation system.",
       attachment_path = c(pdfFilePath)
     )
+    require_smtp2go_acceptance(submission)
+    write_to_monthly_log(
+      start_of_current_month,
+      "SendReport",
+      paste0("Qualtrics Monthly Data Assurance Report - month of ", start_of_current_month, ".pdf")
+    )
   }
-
-  # record that the report was sent
-  write_to_monthly_log(
-    start_of_current_month,
-    "SendReport",
-    paste0("Qualtrics Monthly Data Assurance Report - month of ", start_of_current_month, ".pdf")
-  )
 
   return(invisible(NULL))
 }
