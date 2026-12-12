@@ -150,3 +150,7 @@ Declare R 4.4.2 as the package minimum in `DESCRIPTION`. Verify declared package
 ## REQ-F18-001 Bundle report templates and support setup overrides
 
 Install all six default templates with the package. Let users select a custom template folder during setup and apply matching files for omitted template arguments. Existing explicit template paths take priority. Stage bundled templates for rendering in a writable directory. [Discussion](F18/DISCUSSION.md).
+
+## REQ-F19-001 Send recipients as a flat JSON array
+
+Both SMTP2GO email helpers must send `to` as a flat array of address strings for one or more recipients. Record the provider's request contract in a code comment beside the normalization. [User decision](F19/DISCUSSION.md) and [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).

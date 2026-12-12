@@ -271,3 +271,7 @@ TC-F15-004 uses the existing synthetic analysis report check. In Pandoc output f
 | TC-F18-003 | The renderer stages bundled inputs and writes output outside the library. Custom inputs retain their own location. |
 | TC-F18-004 | Explicit paths bypass default lookup and reach both analysis renders. |
 | TC-F18-005 | A scratch installation supplies all six templates. The analysis smoke test renders in a separate working directory and routes a custom override correctly. |
+
+## F-19 SMTP2GO recipient arrays
+
+TC-F19-001 exercises both exported email helpers and inspects the JSON produced by the real httr2 serializer before network I/O. The expected `to` values are flat arrays for one address, two addresses and a named address vector. The named-vector case checks that R names do not become keys in the JSON. [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).

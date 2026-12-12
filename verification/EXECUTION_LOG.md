@@ -228,3 +228,7 @@ The R 4.4.2 minimum was declared after the user approved it. The dependency scan
 ## F-18 Report template packaging
 
 The installed baseline reported all six template paths missing outside the checkout. Four regressions passed after the fix, and a mutation restoring bundled-only lookup failed the override test. The built package included all six templates. The installed analysis smoke test rendered to HTML outside the library and also exercised a configured PM2.5 override. The six generated help topics and the full suite passed. [Evidence](F18/RESOLUTION.md).
+
+## F-19 SMTP2GO recipients
+
+Offline requests reproduced the scalar attachment recipient and nested plain-email recipients. With normalization at the shared request boundary, both helpers sent flat arrays. The new regression passed for one recipient, two recipients, and a named vector. It detected the isolated mutation, and the full suite passed after restoration. [Evidence](F19/RESOLUTION.md).

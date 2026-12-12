@@ -1,0 +1,63 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F19-7b6fbea48d2045138d8c345a98a5ef8c/source
+Filter: ^Helper_Email$
+Helper_Email: ........12.3.......
+
+== Failed ======================================================================
+-- 1. Failure ('test-Helper_Email.R:128:9'): TC-F19-001: both SMTP2GO helpers se
+`attached` (`actual`) not identical to case$expected (`expected`).
+
+`actual` is a character vector ('one@example.test')
+`expected` is a list
+Backtrace:
+    x
+ 1. +-CoAirSensor (local) with_mocked_send_email_helper(...) at test-Helper_Email.R:109:3
+ 2. | \-base::force(code) at test-Helper_Email.R:93:3
+ 3. \-testthat::expect_identical(attached, case$expected) at test-Helper_Email.R:128:9
+
+-- 2. Failure ('test-Helper_Email.R:127:9'): TC-F19-001: both SMTP2GO helpers se
+`plain` (`actual`) not identical to case$expected (`expected`).
+
+`actual` is length 1
+`expected` is length 2
+
+`actual[[1]]` is a list
+`expected[[1]]` is a character vector ('one@example.test')
+
+`actual[[2]]` is absent
+`expected[[2]]` is a character vector ('two@example.test')
+Backtrace:
+    x
+ 1. +-CoAirSensor (local) with_mocked_send_email_helper(...) at test-Helper_Email.R:109:3
+ 2. | \-base::force(code) at test-Helper_Email.R:93:3
+ 3. \-testthat::expect_identical(plain, case$expected) at test-Helper_Email.R:127:9
+
+-- 3. Failure ('test-Helper_Email.R:127:9'): TC-F19-001: both SMTP2GO helpers se
+`plain` (`actual`) not identical to case$expected (`expected`).
+
+`actual` is length 1
+`expected` is length 2
+
+`actual[[1]]` is a list
+`expected[[1]]` is a character vector ('one@example.test')
+
+`actual[[2]]` is absent
+`expected[[2]]` is a character vector ('two@example.test')
+Backtrace:
+    x
+ 1. +-CoAirSensor (local) with_mocked_send_email_helper(...) at test-Helper_Email.R:109:3
+ 2. | \-base::force(code) at test-Helper_Email.R:93:3
+ 3. \-testthat::expect_identical(plain, case$expected) at test-Helper_Email.R:127:9
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1
+M-F19-001 detected by TC-F19-001. The original scratch source bytes were restored.

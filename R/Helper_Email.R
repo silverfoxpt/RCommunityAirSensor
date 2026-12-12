@@ -24,6 +24,13 @@
                                         resp_body_json_fun = httr2::resp_body_json) {
   url <- "https://api.smtp2go.com/v3/email/send"
 
+  # SMTP2GO requires a flat array of strings in `to`, even for a single recipient.
+  # https://developers.smtp2go.com/reference/send-standard-email
+  recipients <- payload[["to"]]
+  if (!is.null(recipients)) {
+    payload$to <- unname(as.list(unlist(recipients)))
+  }
+
   req <- request_fun(url) %>%
     req_method_fun("POST") %>%
     req_headers_fun(

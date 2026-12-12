@@ -213,3 +213,11 @@ All three mutations were detected and the source copy was restored byte for byte
 | M-F18-001 | Reject matching files from the configured template folder | TC-F18-001 |
 
 The override assertion detected the change, and the scratch source was restored byte for byte. [Run log](F18/template-mutation.log).
+
+## F-19 SMTP2GO recipient arrays
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F19-001 | Skip normalization for the supplied recipients | TC-F19-001 |
+
+The JSON assertions detected the change, and the scratch source was restored byte for byte. [Run log](F19/recipient-mutation.log).

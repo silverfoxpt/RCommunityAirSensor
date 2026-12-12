@@ -9,7 +9,7 @@ SMTP2GO requires the `to` property to be a flat array of address strings. The tw
 | Plain email | Flat array | Nested array |
 | Email with attachment | JSON string | Flat array |
 
-Weekly and monthly Qualtrics reports use the attachment helper. The JSON for a report with a single recipient therefore falls outside SMTP2GO's documented request format. The proposed fix is to serialize each address as one element of a flat array in both helpers. [Plain helper](../../R/Helper_Email.R#L73), [attachment helper](../../R/Helper_Email.R#L121), [weekly report](../../R/Qualtrics_Weekly_GenerateReport.R#L222), and [monthly report](../../R/Qualtrics_Monthly_GenerateReport.R#L237).
+Weekly and monthly Qualtrics reports use the attachment helper. The original JSON for a report with a single recipient fell outside SMTP2GO's documented request format. The user approved serializing recipients as a flat array in both helpers and asked for a comment linking to the SMTP2GO documentation. The shared request helper now applies that rule before serialization. [Shared request helper](../../R/Helper_Email.R#L27), [weekly report](../../R/Qualtrics_Weekly_GenerateReport.R#L222), and [monthly report](../../R/Qualtrics_Monthly_GenerateReport.R#L237).
 
 ## API processing failures
 

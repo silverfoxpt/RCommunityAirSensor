@@ -93,6 +93,44 @@ with_mocked_send_email_helper <- function(mock, code) {
   force(code)
 }
 
+test_that("TC-F19-001: both SMTP2GO helpers send a flat array of recipient strings", {
+  attachment <- tempfile(fileext = ".txt")
+  writeLines("Synthetic attachment", attachment)
+  withr::defer(unlink(attachment))
+  build_request <- .send_email_smtp2go_request
+  first <- "one@example.test"
+  second <- "two@example.test"
+  cases <- list(
+    list(input = first, expected = list(first)),
+    list(input = c(first, second), expected = list(first, second)),
+    list(input = c(first = first, second = second), expected = list(first, second))
+  )
+
+  with_mocked_send_email_helper(
+    function(payload, api_key) {
+      build_request(
+        payload, api_key,
+        req_perform_fun = function(req) {
+          wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
+          json <- grep("^\\{", wire, value = TRUE)
+          jsonlite::fromJSON(json, simplifyVector = FALSE)$to
+        },
+        resp_body_json_fun = identity
+      )
+    },
+    {
+      for (case in cases) {
+        plain <- send_email_smtp2go("dummy", "sender@example.test", case$input, "Test", "Synthetic")
+        attached <- send_email_smtp2go_attachment(
+          "dummy", "sender@example.test", case$input, "Test", "Synthetic", attachment
+        )
+        expect_identical(plain, case$expected)
+        expect_identical(attached, case$expected)
+      }
+    }
+  )
+})
+
 test_that("send_email_smtp2go forwards plain email payload to the helper", {
   captured <- new.env(parent = emptyenv())
 
