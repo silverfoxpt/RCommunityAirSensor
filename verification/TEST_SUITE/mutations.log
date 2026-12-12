@@ -1,0 +1,140 @@
+﻿Rscript.exe : During startup - Warning messages:
+At line:23 char:3
++   & $r --vanilla verification/F01/run_tests.R $mutationCopy '^(Helper ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/CoAirSensor-mutations-897e7606b1c449889405014a12439e0b 
+Filter: ^(Helper_(File|Email)|Download_PurpleAir)$ 
+Trying to retrieve history data for sensor ID: 225235
+Successfully retrieved history data for sensor ID: 225235
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 101281
+Successfully retrieved history data for sensor ID: 101281
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 150464
+Error: Error - history data retrieve empty: Sensor ID 150464
+Trying to retrieve history data for sensor ID: 225843
+Successfully retrieved history data for sensor ID: 225843
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225839
+Successfully retrieved history data for sensor ID: 225839
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225243
+Successfully retrieved history data for sensor ID: 225243
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225211
+Successfully retrieved history data for sensor ID: 225211
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 220159
+Successfully retrieved history data for sensor ID: 220159
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225235
+Successfully retrieved history data for sensor ID: 225235
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 101281
+Successfully retrieved history data for sensor ID: 101281
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 150464
+Error: Error - history data retrieve empty: Sensor ID 150464
+Trying to retrieve history data for sensor ID: 225843
+Successfully retrieved history data for sensor ID: 225843
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225839
+Successfully retrieved history data for sensor ID: 225839
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225243
+Successfully retrieved history data for sensor ID: 225243
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225211
+Successfully retrieved history data for sensor ID: 225211
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 220159
+Successfully retrieved history data for sensor ID: 220159
+Waiting for 2 seconds to respect API rate limits...
+Error: PurpleAir download for 2026-04-01 is incomplete. Failed requests: 150464 (daily), 150464 (hourly). No 
+completion entry was written to PurpleAirLog.csv. Rerun to retry.
+Download_PurpleAir: ...1.................................................
+Helper_Email: ....................2..
+
+Attaching package: 'dplyr'
+
+The following object is masked from 'package:testthat':
+
+    matches
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: 'lubridate'
+
+The following objects are masked from 'package:base':
+
+    date, intersect, setdiff, union
+
+Helper_File: WWWW.....3...............
+
+== Warnings ====================================================================
+1. (code run outside of `test_that()`) ('test-Helper_File.R:2:1') - package 'withr' was built under R version 4.4.3
+
+2. (code run outside of `test_that()`) ('test-Helper_File.R:3:1') - package 'dplyr' was built under R version 4.4.3
+
+3. (code run outside of `test_that()`) ('test-Helper_File.R:5:1') - package 'mockery' was built under R version 4.4.3
+
+4. (code run outside of `test_that()`) ('test-Helper_File.R:6:1') - package 'lubridate' was built under R version 4.4.3
+
+== Failed ======================================================================
+-- 1. Failure ('test-Download_PurpleAir.R:43:5'): TC-F03-006: PurpleAir replay p
+`actual` (`actual`) not equal to `expected` (`expected`).
+
+actual vs expected
+                  pm2.5_alt
+- actual[1, ]           3.3
++ expected[1, ]         2.3
+  actual[2, ]           2.3
+  actual[3, ]           2.2
+  actual[4, ]           2.5
+
+  `actual$pm2.5_alt[1:4]`: 3.3 2.3 2.2 2.5
+`expected$pm2.5_alt[1:4]`: 2.3 2.3 2.2 2.5
+20260401-20260430_PA_101281-USF_MNR2_Hourly_PM25-atm-alt-T-H.csv
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) expect_purpleair_replay_csv(folder, id, 60L, "Hourly") at test-Download_PurpleAir.R:43:5
+ 2.   \-testthat::expect_equal(actual, expected, info = filename) at test-Download_PurpleAir.R:27:3
+
+-- 2. Failure ('test-Helper_Email.R:216:7'): ISSUE-08: attachment payload preser
+captured$payload (`actual`) not equal to list(...) (`expected`).
+
+`actual$attachments[[1]]$fileblob`:   "eHl6"
+`expected$attachments[[1]]$fileblob`: "YWJj"
+Backtrace:
+    x
+ 1. +-CoAirSensor (local) with_mocked_send_email_helper(...) at test-Helper_Email.R:200:3
+ 2. | \-base::force(code) at test-Helper_Email.R:120:3
+ 3. \-testthat::expect_equal(...) at test-Helper_Email.R:216:7
+
+-- 3. Failure ('test-Helper_File.R:48:3'): ISSUE-06: reference shortcodes contai
+sort(res) (`actual`) not identical to c("A", "B") (`expected`).
+
+`actual`:   "A" "A"
+`expected`: "A" "B"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+Restored and matched SHA-256 for all 3 isolated source files.

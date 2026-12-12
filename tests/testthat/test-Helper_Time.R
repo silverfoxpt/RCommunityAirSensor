@@ -44,11 +44,10 @@ test_that("format_timestamp returns UTC timestamps with a Z suffix", {
   expect_equal(result, "2025-01-15T12:00:00Z")
 })
 
-test_that("format_timestamp formats non-UTC timestamps with a colon in the offset", {
+test_that("ISSUE-11: format_timestamp preserves the UTC instant in New York", {
   result <- format_timestamp("2025-01-15T12:00:00Z", tz = "America/New_York")
 
-  expect_match(result, "^2025-01-15T[0-9]{2}:[0-9]{2}:[0-9]{2}-[0-9]{2}:[0-9]{2}$")
-  expect_false(grepl("Z$", result))
+  expect_identical(result, "2025-01-15T07:00:00-05:00")
 })
 
 test_that("convert_to_time parses timestamps into POSIXct objects", {

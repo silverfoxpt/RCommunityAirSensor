@@ -194,3 +194,7 @@ The baseline at `dd2bd86` passed the existing suite under R 4.4.2. The new regre
 The suite command was `Rscript.exe --vanilla verification/F01/run_tests.R <isolated-source-copy>`. The focused run included the new cases along with records-folder, Qualtrics header and distribution, and dated workflow tests. Four isolated mutations exposed the expected failures, and each scratch file was restored with a matching SHA-256 hash. Eleven help topics passed `tools::checkRd()`. `R CMD build --no-build-vignettes --no-manual` and a scratch installation passed. A clean session loaded that installation and inspected the six public upload-root signatures. [Mutation log](review-fixes-mutations.log), [documentation log](review-fixes-documentation.log), and [build and install log](review-fixes-build.log).
 
 The workbook regressions use real scratch Excel files and temporary logs. Qualtrics calls were intercepted locally. Suite logs record existing locale, dependency, plotting, and question-parsing warnings.
+
+## Test suite fixes at 3eb42ed
+
+The original suite passed. Corrected assertions, case-local configuration and stronger download replays passed their checks. Five added or strengthened regression cases on the unchanged production source reported six assertions for incorrect timestamp localization, month-end filenames, the exclusive Clarity request boundary and unmatched reference handling. Three isolated mutations were detected. [Results and execution logs](TEST_SUITE/RESULTS.md)

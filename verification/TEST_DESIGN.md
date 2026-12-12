@@ -307,3 +307,7 @@ TC-F19-002 injects HTTP 200 responses for full acceptance, a partial rejection, 
 | TC-F04-011 | The monthly updater copies the records workbook into the explicit root, builds its survey matrix from that copy, loads the explicit root's shortlist and unresolved records, and records the update there. |
 | TC-F14-006 | Two identical values, zeros, or recorded missing values 13 hours apart leave 12 unobserved hours and form no long run. Check both providers. |
 | TC-F14-007 | Fourteen consecutive hourly readings span 13 elapsed hours. Two such groups separated by an unobserved hour produce two runs. A group spanning exactly 12 hours produces zero flags. A consecutive group of explicitly missing values follows the same threshold. |
+
+## Current suite corrections
+
+The scoped tests use exact ID sets, a fixed UTC clock, literal attachment bytes and provider fixture values keyed by device and frequency. Calendar arithmetic and the Clarity provider contract supply the month-end and request-boundary oracles. The documented reference helper outcome supplies the no-match assertion. [Case mapping and results](TEST_SUITE/RESULTS.md)

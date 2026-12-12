@@ -38,19 +38,17 @@ test_that("read_reference_info_from_monitor_tracking parses and normalizes Excel
   expect_true(all(res$Type == "Reference"))
 })
 
-test_that("get_reference_site_shortcodes returns unique non-empty short codes", {
+test_that("ISSUE-06: reference shortcodes contain each eligible code once", {
   # Stub the upstream read function to control the reference data
   fake_ref <- tibble(ShortCode = c("A", "B", "A", NA, ""))
   # Because get_reference_site_shortcodes calls read_reference_info_from_monitor_tracking
   stub(get_reference_site_shortcodes, 'read_reference_info_from_monitor_tracking', function(...) fake_ref)
 
   res <- get_reference_site_shortcodes()
-  expect_type(res, "character")
-  expect_true(all(res %in% c("A", "B")))
-  expect_length(res, 2)
+  expect_identical(sort(res), c("A", "B"))
 })
 
-test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir branches", {
+test_that("ISSUE-06: monitor metadata selects and classifies the exact devices", {
   # Prepare a fake MonitorStatus sheet
   fake <- tibble(
     Label = c("CN-1", "PA-1"),
@@ -65,8 +63,9 @@ test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir
 
   clarity <- read_monitor_info_from_monitor_tracking("Clarity")
   expect_s3_class(clarity, "tbl_df")
-  expect_true(all(clarity$Type == "Clarity"))
-  expect_true(all(clarity$Subtype %in% c("Co-located", "Park", "Non-park")))
+  expect_identical(clarity$DeviceID, "D100")
+  expect_identical(clarity$Type, "Clarity")
+  expect_identical(clarity$Subtype, "Co-located")
 
   # For PurpleAir branch, prepare different fake sheet (re-stub)
   fake_pa <- tibble(
@@ -82,7 +81,9 @@ test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir
 
   pa <- read_monitor_info_from_monitor_tracking("PurpleAir")
   expect_s3_class(pa, "tbl_df")
-  expect_true(all(pa$Type == "PurpleAir"))
+  expect_identical(pa$DeviceID, "123456")
+  expect_identical(pa$Type, "PurpleAir")
+  expect_identical(pa$Subtype, "Co-located")
 })
 
 test_that("load_purple_air_data_from_archive reads daily and hourly CSVs and extracts IDs", {

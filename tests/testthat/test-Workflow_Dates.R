@@ -101,19 +101,21 @@ test_that("TC-F20-005: Qualtrics reports check earlier periods before rendering"
 })
 
 test_that("TC-F20-006: offline download logs select the preceding month and prevent duplicate calls", {
+  # ISSUE-07: all cases select a distinct period under a fixed UTC clock.
+  now <- as.POSIXct("2026-05-02 12:00:00", tz = "UTC")
+  local_mocked_bindings(Sys.time = function() now, .package = "base")
+  withr::local_envvar(c(CLARITYAPI = "", PURPLEAPI = ""))
   root <- withr::local_tempdir()
   dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
-  today_utc <- as.Date(Sys.time(), tz = "UTC")
-  previous_month <- format(as.Date(format(today_utc, "%Y-%m-01")) - 1L, "%Y-%m-01")
   for (platform in c("Clarity", "PurpleAir")) {
     log_path <- file.path(root, "CSV", "Exports", paste0(platform, "Log.csv"))
-    utils::write.csv(data.frame(OriginDate = c(previous_month, "2026-02-01", "2026-03-01"),
+    utils::write.csv(data.frame(OriginDate = c("2026-04-01", "2026-02-01", "2026-03-01"),
                                 Complete = c("COMPLETED", "COMPLETED", "FAILED")), log_path, row.names = FALSE)
     download <- if (platform == "Clarity") save_clarity_to_csv else save_purpleAir_to_csv
     expect_null(download(root_folder = root))
     expect_null(download(as.Date("2026-03-18"), root))
     expect_error(download(as.Date("2026-04-18"), root), "API")
-    expect_error(download(today_utc + 1, root), "future date")
+    expect_error(download(as.Date("2026-05-03"), root), "future date")
   }
 })
 

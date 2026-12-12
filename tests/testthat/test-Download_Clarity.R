@@ -1,142 +1,93 @@
-library(httptest2)
+expect_clarity_replay_archives <- function(root, report_data, ids, reference = FALSE) {
+  archive <- if (reference) "Clarity-Reference" else "Clarity"
+  folder <- file.path(root, "CSV", archive, "Clarity.2026-04-01.2026-04-30")
+  prefix <- if (reference) "260401-260430_" else "20260401-20260430_CN_"
+  counts <- vapply(c("day", "hour"), function(period) {
+    frequency <- if (period == "day") "Daily" else "Hourly"
+    path_pattern <- paste0("^", prefix, ".*_", frequency, "\\.csv$")
+    files <- list.files(folder, pattern = path_pattern, full.names = TRUE)
+    id_pattern <- paste0("^", prefix, "([[:alnum:]]+)[_-].*$")
+    file_ids <- sub(id_pattern, "\\1", basename(files))
+    expect_identical(sort(file_ids), sort(ids))
 
-#----------------------------------- Setup -----
-# set temp directory
-temp_test_root_folder <- withr::local_tempdir()
-
-# copy extdata file into the temp folder to not muddle the original extdata
-test_data_path <- system.file("extdata", package = "CoAirSensor")
-file.copy(from = test_data_path,
-          to = temp_test_root_folder,
-          recursive = TRUE,
-          copy.mode = TRUE)
-
-# mock function for fetching csv file
-mock_fetch_csv <- function(url, reportId) {
-  expect_type(url, "character")
-  expect_true(length(url) == 1)
-
-  sensor_data <- readr::read_csv(
-    testthat::test_path(
-      file.path(
-        "fixtures", "amazons3", "historical",
-        reportId,
-        paste0(reportId, ".csv")
-      )
-    ),
-    show_col_types = FALSE,
-    name_repair = "unique_quiet"
-  )
-  return(sensor_data)
-}
-
-expect_clarity_output_files <- function(folder, expected_n, filename_prefix) {
-  expected_columns <- c(
-    "datasourceId",
-    "sourceId",
-    "sourceType",
-    "outputFrequency",
-    "startOfPeriod",
-    "endOfPeriod"
-  )
-
-  output_folder <- file.path(
-    folder,
-    "Clarity.2026-04-01.2026-04-30"
-  )
-
-  expect_true(dir.exists(output_folder))
-
-  output_files <- list.files(
-    output_folder,
-    pattern = "\\.csv$",
-    full.names = TRUE
-  )
-
-  expect_length(output_files, expected_n)
-
-  output_filenames <- basename(output_files)
-
-  expect_true(all(startsWith(output_filenames, filename_prefix)))
-
-  expect_true(all(
-    grepl("(Daily|Hourly)\\.csv$", output_filenames)
-  ))
-
-  purrr::walk(output_files, function(file) {
-    data <- readr::read_csv(file, show_col_types = FALSE, name_repair = "unique_quiet")
-
-    expect_true(all(expected_columns %in% names(data)))
-  })
-}
-
-#----------------------------------- Testing ----
-httptest2::.mockPaths(testthat::test_path("fixtures"))
-
-withr::local_envvar(c(
-  UPLOAD_ROOT_FOLDER = file.path(temp_test_root_folder, "extdata"),
-  RECORDS_ROOT_FOLDER = file.path(temp_test_root_folder, "extdata"),
-  CLARITYAPI = "REDACTED_CLARITY_SAMPLE_KEY"
-))
-
-local_mocked_bindings(
-  clarity_fetch_csv_from_url_through_httr2 = mock_fetch_csv,
-  .package = "CoAirSensor"
-)
-
-httptest2::with_mock_api({
-  current_date <- as.Date("2026-05-02")
-  save_clarity_to_csv(current_date)
-})
-
-testthat::test_that("Clarity output files are created correctly", {
-  clarity_folder <- file.path(
-    temp_test_root_folder,
-    "extdata",
-    "CSV",
-    "Clarity"
-  )
-
-  expect_clarity_output_files(
-    folder = clarity_folder,
-    expected_n = 46,
-    filename_prefix = "20260401"
-  )
-})
-
-testthat::test_that("Clarity reference output files are created correctly", {
-  reference_folder <- file.path(
-    temp_test_root_folder,
-    "extdata",
-    "CSV",
-    "Clarity-Reference"
-  )
-
-  expect_clarity_output_files(
-    folder = reference_folder,
-    expected_n = 4,
-    filename_prefix = "260401"
-  )
-})
-
-testthat::test_that("Clarity log file is created correctly", {
-  log_file <- file.path(
-    temp_test_root_folder,
-    "extdata",
-    "CSV",
-    "Exports",
-    "ClarityLog.csv"
-  )
-
-  expect_true(file.exists(log_file))
-
-  log_data <- readr::read_csv(log_file, show_col_types = FALSE, name_repair = "unique_quiet")
-
-  expect_equal(
-    log_data,
-    tibble::tibble(
-      OriginDate = as.Date("2026-04-01"),
-      Complete = "COMPLETED"
+    metric <- if (period == "day") "pm2_5ConcMass24HourMean" else "pm2_5ConcMass1HourMean"
+    measurements <- paste0(metric, c(".raw", ".value"))
+    fields <- c(
+      "datasourceId", "sourceId", "sourceType", "outputFrequency",
+      "startOfPeriod", "endOfPeriod", measurements
     )
+    # CSV columns containing only missing measurements still represent numbers.
+    column_types <- do.call(readr::cols, stats::setNames(rep(list(readr::col_double()), 2L), measurements))
+    inputs <- Filter(function(report) report$outputFrequency[[1L]] == period, report_data)
+    input <- dplyr::bind_rows(lapply(inputs, function(report) report[, fields]))
+    input[measurements] <- lapply(input[measurements], as.double)
+    for (i in seq_along(files)) {
+      actual <- readr::read_csv(files[[i]], col_types = column_types, show_col_types = FALSE)
+      expected <- input[input$datasourceId == file_ids[[i]], ]
+      expect_gt(nrow(expected), 0L)
+      expect_equal(actual[, fields], expected, info = basename(files[[i]]))
+    }
+    length(files)
+  }, integer(1))
+  expect_length(list.files(folder, pattern = "\\.csv$"), sum(counts))
+}
+
+test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and completes the month", {
+  root <- download_replay_root(withr::local_tempdir())
+  withr::local_options(httptest2.mock.paths = testthat::test_path("fixtures"))
+  reports <- list()
+  local_mocked_bindings(
+    clarity_fetch_csv_from_url_through_httr2 = function(url, reportId) {
+      expect_type(url, "character")
+      expect_length(url, 1L)
+      report <- readr::read_csv(
+        testthat::test_path("fixtures", "amazons3", "historical", reportId, paste0(reportId, ".csv")),
+        show_col_types = FALSE, name_repair = "unique_quiet"
+      )
+      reports[[reportId]] <<- report
+      report
+    },
+    .package = "CoAirSensor"
   )
+  httptest2::with_mock_api(
+    save_clarity_to_csv(as.Date("2026-05-02"), root, root, "REDACTED_CLARITY_SAMPLE_KEY")
+  )
+
+  expect_setequal(names(reports), c("JB3PMDEN8U", "JBA76DTATM", "JBUT7VYDXJ", "JBWVGQEQZA"))
+  # The tracked workbook defines the devices selected for this replay.
+  sensor_ids <- c(
+    "DBBZF7614", "DCPBW0873", "DDVSM6797", "DFHCH1094", "DHFAN0350", "DIIFF8249",
+    "DIXNS3805", "DJKLH2034", "DJKZB2341", "DPBRS7478", "DPBUF7716", "DRHEW5865",
+    "DRQPE4506", "DRSHV5775", "DVBLZ3967", "DVLVC4264", "DWIHP2270", "DWMFT9519",
+    "DXWDI9782", "DXWZH5118", "DYKLN2140", "DZBYA9467", "DZYFJ6640"
+  )
+  expect_clarity_replay_archives(root, reports, sensor_ids)
+  expect_clarity_replay_archives(root, reports, c("DAYCD0657", "DQVRH5452"), reference = TRUE)
+  expect_equal(
+    utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv")),
+    data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED")
+  )
+})
+
+test_that("ISSUE-12: Clarity requests the exclusive next-month UTC boundary", {
+  root <- download_replay_root(withr::local_tempdir())
+  request_body <- NULL
+  local_mocked_bindings(
+    req_perform = function(req, ...) {
+      request_body <<- req$body$data
+      stop("Stopped at the synthetic HTTP boundary")
+    },
+    .package = "httr2"
+  )
+
+  for (period in c("day", "hour")) {
+    expect_error(
+      save_clarity_to_csv(as.Date("2024-03-02"), root, root, "synthetic", period),
+      "Stopped at the synthetic HTTP boundary"
+    )
+    expect_identical(request_body$outputFrequency, period)
+    expect_identical(request_body$startTime, "2024-02-01T00:00:00Z")
+    # Clarity v2 includes startTime and excludes endTime.
+    expect_identical(request_body$endTime, "2024-03-01T00:00:00Z")
+  }
 })

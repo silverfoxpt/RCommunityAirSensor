@@ -255,3 +255,13 @@ The isolated mutation was detected, and the restored source matched the producti
 | M-F14-005 | Ignore the elapsed gap when grouping equal readings | TC-F14-006 and TC-F14-007 |
 
 All four mutations were detected. Each scratch file was restored to the production file's SHA-256 hash. [Run log](review-fixes-mutations.log).
+
+## Test suite assertion fixes
+
+| Mutation | Temporary change | Detecting case |
+| --- | --- | --- |
+| M-TS-006 | Repeat the first shortcode in place of a distinct second code. | ISSUE-06 |
+| M-TS-008 | Replace the encoded attachment bytes with `eHl6`. | ISSUE-08 |
+| M-TS-009 | Increase the first hourly `pm2.5_alt` value for sensor `101281` by one before writing. | TC-F03-006 replay |
+
+Each mutation caused its intended assertion to fail. The run reported three failures, and SHA-256 checks confirmed restoration of all three scratch files. [Mutation evidence](TEST_SUITE/mutations.log)

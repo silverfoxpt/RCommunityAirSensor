@@ -191,11 +191,11 @@ test_that("send_email_smtp2go forwards plain email payload to the helper", {
   )
 })
 
-test_that("send_email_smtp2go_attachment forwards attachment payload to the helper", {
+test_that("ISSUE-08: attachment payload preserves the expected encoding and MIME type", {
   captured <- new.env(parent = emptyenv())
   # Create a real attachment path so the helper can base64-encode it.
-  attachment_path <- tempfile(fileext = ".txt")
-  writeLines("Attachment body", attachment_path)
+  attachment_path <- file.path(withr::local_tempdir(), "report.txt")
+  writeBin(charToRaw("abc"), attachment_path)
 
   with_mocked_send_email_helper(
     function(payload, api_key, ...) {
@@ -222,9 +222,9 @@ test_that("send_email_smtp2go_attachment forwards attachment payload to the help
           text_body = "Please find the report attached",
           attachments = list(
             list(
-              filename = basename(attachment_path),
-              fileblob = base64enc::base64encode(attachment_path),
-              mimetype = mime::guess_type(attachment_path)
+              filename = "report.txt",
+              fileblob = "YWJj",
+              mimetype = "text/plain"
             )
           )
         )
