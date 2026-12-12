@@ -9,7 +9,7 @@ generate_clarity_instant_report(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_root_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   clarity_api_key = Sys.getenv("CLARITYAPI"),
-  template_path = file.path("data-raw", "Report_ClarityTemplate.Rmd"),
+  template_path = default_report_template("Report_ClarityTemplate.Rmd"),
   output_file = NULL,
   debug_turn_on = TRUE,
   status_threshold_seconds = 600,
@@ -26,7 +26,9 @@ generate_clarity_instant_report(
 
 \item{clarity_api_key}{Character string containing the Clarity API key. Defaults to the \code{CLARITYAPI} environment variable.}
 
-\item{template_path}{Character string specifying the R Markdown template used to render the report.}
+\item{template_path}{Path to the R Markdown template. Defaults to the matching
+file in \code{REPORT_TEMPLATE_FOLDER} if configured and present, or the bundled
+Clarity instant-report template otherwise.}
 
 \item{output_file}{Character string specifying the final PDF path. Defaults to a dated file under \code{upload_root_folder}.}
 

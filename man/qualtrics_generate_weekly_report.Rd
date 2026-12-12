@@ -9,7 +9,7 @@ qualtrics_generate_weekly_report(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   smtp_api = Sys.getenv("SMTP_API"),
   smtp_sender = Sys.getenv("SMTP_SENDER"),
-  rmd_template = file.path("data-raw", "Qualtrics_Weekly_SurveyReportTemplate.Rmd"),
+  rmd_template = default_report_template("Qualtrics_Weekly_SurveyReportTemplate.Rmd"),
   send_email = FALSE
 )
 }
@@ -22,7 +22,9 @@ qualtrics_generate_weekly_report(
 
 \item{smtp_sender}{Character string. Sender email address used by the SMTP service. Defaults to \code{SMTP_SENDER} environment variable.}
 
-\item{rmd_template}{Character string. Path to the R Markdown template used to render the report. Defaults to \code{data-raw/Qualtrics_Weekly_SurveyReportTemplate.Rmd}.}
+\item{rmd_template}{Path to the R Markdown template. Defaults to the matching
+file in \code{REPORT_TEMPLATE_FOLDER} if configured and present, or the bundled
+weekly Qualtrics template otherwise.}
 
 \item{send_email}{Logical. If \code{TRUE}, the rendered PDF will be sent via SMTP using \code{smtp_api}/\code{smtp_sender}. Defaults to \code{FALSE}.}
 }
@@ -39,7 +41,7 @@ writes an entry to the weekly action log to avoid duplicate sends.
 \strong{Run:}
 \enumerate{
 \item Calls \code{qualtrics_concentrate_data_from_responses_weekly()} to obtain a data bundle.
-\item Renders the report from \code{template_path} using \code{rmarkdown::render()}.
+\item Renders the report from \code{rmd_template} using R Markdown.
 \item Sends the generated PDF to responsible personnel (unless \code{recipients} is provided).
 \item Records the \code{SendReport} action in the weekly log to prevent re-send.
 }

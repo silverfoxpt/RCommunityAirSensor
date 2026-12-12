@@ -7,8 +7,8 @@
 render_monthly_analysis_reports(
   start_date_of_month,
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  pm25_template_path = file.path("data-raw", "Analysis_TemplatePM2_5.Rmd"),
-  no2_template_path = file.path("data-raw", "Analysis_TemplateNO2.Rmd"),
+  pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
+  no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
   debug_turn_on = TRUE,
   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   timezone = "Etc/GMT+5"
@@ -20,9 +20,12 @@ render_monthly_analysis_reports(
 \item{upload_root_folder}{Character string specifying the root upload folder.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 
-\item{pm25_template_path}{Character string specifying the PM2.5 R Markdown template path.}
+\item{pm25_template_path}{Path to the PM2.5 R Markdown template. Defaults to
+the matching file in \code{REPORT_TEMPLATE_FOLDER} if configured and present,
+or the bundled PM2.5 template otherwise.}
 
-\item{no2_template_path}{Character string specifying the NO2 R Markdown template path.}
+\item{no2_template_path}{Path to the NO2 R Markdown template. Uses the same
+folder and bundled fallback as \code{pm25_template_path}.}
 
 \item{debug_turn_on}{Logical value passed to the report templates.}
 
@@ -34,6 +37,8 @@ Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} 
 }
 \value{
 A named list containing the combined analysis data and the render output paths.
+Reports using bundled templates are written to the current working directory.
+Reports using custom templates are written beside their templates.
 }
 \description{
 Loads the monthly Clarity and PurpleAir data, combines them into the report

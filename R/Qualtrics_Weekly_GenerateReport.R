@@ -138,7 +138,7 @@ qualtrics_concentrate_data_from_responses_weekly <- function(current_date = Sys.
 #' @details
 #' **Run:**
 #' 1. Calls `qualtrics_concentrate_data_from_responses_weekly()` to obtain a data bundle.
-#' 2. Renders the report from `template_path` using `rmarkdown::render()`.
+#' 2. Renders the report from `rmd_template` using R Markdown.
 #' 3. Sends the generated PDF to responsible personnel (unless `recipients` is provided).
 #' 4. Records the `SendReport` action in the weekly log to prevent re-send.
 #'
@@ -152,7 +152,9 @@ qualtrics_concentrate_data_from_responses_weekly <- function(current_date = Sys.
 #' @param upload_root_folder Character string. Root folder where reports will be written. Defaults to the `UPLOAD_ROOT_FOLDER` environment variable.
 #' @param smtp_api Character string. SMTP API key used for sending email when `send_email = TRUE`. Defaults to `SMTP_API` environment variable.
 #' @param smtp_sender Character string. Sender email address used by the SMTP service. Defaults to `SMTP_SENDER` environment variable.
-#' @param rmd_template Character string. Path to the R Markdown template used to render the report. Defaults to `data-raw/Qualtrics_Weekly_SurveyReportTemplate.Rmd`.
+#' @param rmd_template Path to the R Markdown template. Defaults to the matching
+#'   file in `REPORT_TEMPLATE_FOLDER` if configured and present, or the bundled
+#'   weekly Qualtrics template otherwise.
 #' @param send_email Logical. If `TRUE`, the rendered PDF will be sent via SMTP using `smtp_api`/`smtp_sender`. Defaults to `FALSE`.
 #'
 #' @return NULL. Called for side effects: writes a PDF, sends email, and logs the action.
@@ -183,7 +185,7 @@ qualtrics_generate_weekly_report <- function(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   smtp_api = Sys.getenv("SMTP_API"),
   smtp_sender = Sys.getenv("SMTP_SENDER"),
-  rmd_template = file.path("data-raw", "Qualtrics_Weekly_SurveyReportTemplate.Rmd"),
+  rmd_template = default_report_template("Qualtrics_Weekly_SurveyReportTemplate.Rmd"),
   send_email = FALSE
 ) {
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
@@ -203,7 +205,7 @@ qualtrics_generate_weekly_report <- function(
   # ensure directory exists
   dir.create(dirname(pdfFilePath), recursive = TRUE, showWarnings = FALSE)
 
-  rmarkdown::render(
+  render_report_template(
     rmd_template,
     params = list(
       title = paste("Qualtrics Weekly Sensor Status Report - week of ", start_of_current_week, sep = ""),

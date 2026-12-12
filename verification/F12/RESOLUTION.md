@@ -1,6 +1,6 @@
 # Identify the EPA 24-hour PM2.5 reference
 
-The user approved correcting the averaging-period labels and keeping the 35 µg/m³ PM2.5 line on all affected plots. Daily device, daily site, hour-of-day and day-of-week plots label the line “EPA 24-hour reference” and explain in the caption that the 24-hour limit is shown for reference only. The raw and calibrated NO2 descriptive table calls now use hourly labels for the one-hour fields. [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table), [discussion](DISCUSSION.md) and [NO2 template](../../data-raw/Analysis_TemplateNO2.Rmd#L24).
+The user approved correcting the averaging-period labels and keeping the 35 µg/m³ PM2.5 line on all affected plots. Daily device, daily site, hour-of-day and day-of-week plots label the line “EPA 24-hour reference” and explain in the caption that the 24-hour limit is shown for reference only. The raw and calibrated NO2 descriptive table calls now use hourly labels for the one-hour fields. [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table), [discussion](DISCUSSION.md) and [NO2 template](../../inst/report-templates/Analysis_TemplateNO2.Rmd#L24).
 
 ## Verification
 

@@ -205,3 +205,11 @@ All four mutations were detected and the isolated helper was restored byte for b
 | M-F15-003 | Match IDs by prefix in the instant report | TC-F15-003 |
 
 All three mutations were detected and the source copy was restored byte for byte. [Driver](F15/run_id_mutations.R) and [run log](F15/id-range-mutations.log).
+
+## F-18 Template overrides
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F18-001 | Reject matching files from the configured template folder | TC-F18-001 |
+
+The override assertion detected the change, and the scratch source was restored byte for byte. [Run log](F18/template-mutation.log).

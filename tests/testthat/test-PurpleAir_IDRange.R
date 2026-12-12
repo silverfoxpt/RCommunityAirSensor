@@ -85,7 +85,7 @@ test_that("TC-F15-003: the instant report does not mistake a longer ID for a sho
   })
   mockery::stub(workflow, "get_single_sensor_data_custom", function(...) f15_readings())
   archive_checks <- NULL
-  mockery::stub(workflow, "rmarkdown::render", function(input, params, output_file) {
+  mockery::stub(workflow, "render_report_template", function(input, params, output_file) {
     archive_checks <<- params$myData$ArchiveTest
     output_file
   })

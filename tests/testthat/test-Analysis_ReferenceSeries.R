@@ -48,7 +48,8 @@ test_that("TC-F13-018: an individual reference plot can take just the calibrated
 test_that("TC-F13-019: both templates keep references out of raw statistics and plots", {
   info <- f13_reference_metadata()
   for (pollutant in c("PM2_5", "NO2")) {
-    template <- testthat::test_path("..", "..", "data-raw", paste0("Analysis_Template", pollutant, ".Rmd"))
+    template <- system.file("report-templates", paste0("Analysis_Template", pollutant, ".Rmd"),
+                            package = "CoAirSensor", mustWork = TRUE)
     testthat::skip_if_not(file.exists(template), "Source analysis templates unavailable")
     lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
     note <- grep("Reference monitors contribute only to calibrated tables and plot series", lines, fixed = TRUE)

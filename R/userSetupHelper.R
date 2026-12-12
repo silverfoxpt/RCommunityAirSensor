@@ -105,6 +105,12 @@ save_setup_environment <- function(env_file, values, defaults) {
 #'   existing value. Skipped settings and existing defaults are preserved.
 #'   Folder and workbook setup use the paths accepted during the run.
 #'
+#'   Report templates are bundled with the package. To customize them, put your
+#'   `.Rmd` files in a folder using the bundled filenames and select that folder
+#'   during setup. Setup saves the folder as `REPORT_TEMPLATE_FOLDER`. Reports
+#'   use the bundled file when the selected folder has no matching file. Choose
+#'   the folder option and enter a blank path to return to the bundled defaults.
+#'
 #'   For SMTP, create a key with email sending enabled under **Sending > API Keys**
 #'   in SMTP2GO and verify your sender domain or email under
 #'   **Sending > Verified Senders**. Enter the key and sender address when prompted.
@@ -239,6 +245,28 @@ setup_helper <- function(testing = FALSE) {
   env_vars <- c(env_vars,
                 UPLOAD_ROOT_FOLDER = upload_root,
                 RECORDS_ROOT_FOLDER = records_root)
+
+  if (ask_yes_no("Do you want to set or reset the report template folder?")) {
+    repeat {
+      template_folder <- validate_input(
+        "Enter the report template folder (blank for bundled templates): ", allow_empty = TRUE
+      )
+      if (!nzchar(template_folder)) {
+        env_vars <- c(env_vars, REPORT_TEMPLATE_FOLDER = "''")
+        break
+      }
+      template_folder <- path.expand(template_folder)
+      if (dir.exists(template_folder)) {
+        absolute_folder <- normalizePath(template_folder, winslash = "/")
+        # Quote the path for .Renviron, including apostrophes and literal ${...}.
+        literal_folder <- gsub("'", "'\"'\"'", absolute_folder, fixed = TRUE)
+        literal_folder <- gsub("${", "$''{", literal_folder, fixed = TRUE)
+        env_vars <- c(env_vars, REPORT_TEMPLATE_FOLDER = paste0("'", literal_folder, "'"))
+        break
+      }
+      cat("Report template folder not found. Enter an existing folder or leave it blank.\n")
+    }
+  }
 
   # === Save Environment Variables ===
   cat("\n================================================================================\n")

@@ -154,7 +154,7 @@ test_that("TC-F04-006: analysis rendering passes records to both monthly loaders
     list()
   })
   mockery::stub(workflow, "duplicate_data", function(x) x)
-  mockery::stub(workflow, "rmarkdown::render", function(...) "synthetic.pdf")
+  mockery::stub(workflow, "render_report_template", function(...) "synthetic.pdf")
   workflow(as.Date("2026-04-01"), upload_root_folder = context$output,
            pm25_template_path = context$template, no2_template_path = context$template,
            records_folder = context$b)

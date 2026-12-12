@@ -2,7 +2,7 @@
 
 The user approved the SOP boundary for the Clarity and PurpleAir instant reports. When missing data is the only issue, the templates now color a cell yellow at 75% completeness or above and red below 75%. Both templates apply this rule to the recent checks and the archive completeness tables.
 
-The yellow condition matches the entire missing-data summary and accepts up to 25% missing. Red covers the cells outside the green and yellow conditions. This handles an additional issue anywhere in the summary, including a duplicate-timestamp warning after the missing percentage. [Clarity template](../../data-raw/Report_ClarityTemplate.Rmd#L58), [PurpleAir template](../../data-raw/Report_PurpleAirTemplate.Rmd#L51) and [SOP evidence](DISCUSSION.md).
+The yellow condition matches the entire missing-data summary and accepts up to 25% missing. Red covers the cells outside the green and yellow conditions. This handles an additional issue anywhere in the summary, including a duplicate-timestamp warning after the missing percentage. [Clarity template](../../inst/report-templates/Report_ClarityTemplate.Rmd#L58), [PurpleAir template](../../inst/report-templates/Report_PurpleAirTemplate.Rmd#L51) and [SOP evidence](DISCUSSION.md).
 
 ## Verification
 

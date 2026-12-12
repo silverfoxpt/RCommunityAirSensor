@@ -1,0 +1,21 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+* checking for file 'C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\Temp\RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da\fixed/DESCRIPTION' ... OK
+* preparing 'CoAirSensor':
+* checking DESCRIPTION meta-information ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+Removed empty directory 'CoAirSensor/tests/testthat/_snaps'
+Omitted 'LazyData' from DESCRIPTION
+* building 'CoAirSensor_0.1.0.tar.gz'
+System.Management.Automation.RemoteException
+R CMD build exit code: 0
+CoAirSensor/inst/report-templates/Analysis_TemplateNO2.Rmd
+CoAirSensor/inst/report-templates/Analysis_TemplatePM2_5.Rmd
+CoAirSensor/inst/report-templates/Qualtrics_Monthly_SurveyReportTemplate.Rmd
+CoAirSensor/inst/report-templates/Qualtrics_Weekly_SurveyReportTemplate.Rmd
+CoAirSensor/inst/report-templates/Report_ClarityTemplate.Rmd
+CoAirSensor/inst/report-templates/Report_PurpleAirTemplate.Rmd

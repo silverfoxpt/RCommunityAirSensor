@@ -1,0 +1,14 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed
+Filter: ^Report_TemplatePaths$
+Report_TemplatePaths: .......................
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit code: 0

@@ -1,6 +1,7 @@
 # REQ-F10-001: 540 of 720 hours is 75% complete and is yellow for missing data alone.
 f10_table_backgrounds <- function(platform, recent, archived) {
-  template <- testthat::test_path("..", "..", "data-raw", paste0("Report_", platform, "Template.Rmd"))
+  template <- system.file("report-templates", paste0("Report_", platform, "Template.Rmd"),
+                          package = "CoAirSensor", mustWork = TRUE)
   testthat::skip_if_not(file.exists(template), "Source instant-report template unavailable")
   template_env <- new.env(parent = environment())
   template_env$`%>%` <- magrittr::`%>%`

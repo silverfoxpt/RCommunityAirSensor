@@ -6,7 +6,7 @@
 \usage{
 qualtrics_generate_monthly_report(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  rmd_template = file.path("data-raw", "Qualtrics_Monthly_SurveyReportTemplate.Rmd"),
+  rmd_template = default_report_template("Qualtrics_Monthly_SurveyReportTemplate.Rmd"),
   smtp_api = Sys.getenv("SMTP_API"),
   smtp_sender = Sys.getenv("SMTP_SENDER"),
   send_email = FALSE
@@ -16,8 +16,9 @@ qualtrics_generate_monthly_report(
 \item{upload_root_folder}{Character. Root folder used for saving the PDF and imports.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 
-\item{rmd_template}{Character. Path to the RMarkdown template to render.
-Defaults to \code{data-raw/Qualtrics_Monthly_SurveyReportTemplate.Rmd}.}
+\item{rmd_template}{Path to the R Markdown template. Defaults to the matching
+file in \code{REPORT_TEMPLATE_FOLDER} if configured and present, or the bundled
+monthly Qualtrics template otherwise.}
 
 \item{smtp_api}{Character. API key for SMTP provider. Defaults to
 \code{Sys.getenv("SMTP_API")}.}

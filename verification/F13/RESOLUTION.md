@@ -2,7 +2,7 @@
 
 ## Disclose readings above the 500 cutoff
 
-The user approved retaining the cutoff and showing each reading above it beneath the corresponding analytical plot. The warning gives a count on the plot. The report prints the full list immediately below the figure with each supplied timestamp, value, device, and series label where applicable. The two-column renderer labels each list with its plot title. Report text can continue onto subsequent pages. [Discussion](DISCUSSION.md), [PM2.5 template](../../data-raw/Analysis_TemplatePM2_5.Rmd), and [NO2 template](../../data-raw/Analysis_TemplateNO2.Rmd).
+The user approved retaining the cutoff and showing each reading above it beneath the corresponding analytical plot. The warning gives a count on the plot. The report prints the full list immediately below the figure with each supplied timestamp, value, device, and series label where applicable. The two-column renderer labels each list with its plot title. Report text can continue onto subsequent pages. [Discussion](DISCUSSION.md), [PM2.5 template](../../inst/report-templates/Analysis_TemplatePM2_5.Rmd), and [NO2 template](../../inst/report-templates/Analysis_TemplateNO2.Rmd).
 
 A synthetic report with every reading above 500 exposed an empty color-scale error before the graph could print. The summary now shows a count of zero and missing statistics for such a series. The two-column figure uses `patchwork::wrap_plots()` to compose the plots in a fresh process. Plot range and time grouping are separate F-13 decisions.
 

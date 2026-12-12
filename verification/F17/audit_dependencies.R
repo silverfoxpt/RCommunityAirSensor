@@ -30,6 +30,7 @@ parse_template <- function(path) {
   parse(text = lines[chunks %in% r_openings & !markers], encoding = "UTF-8")
 }
 paths <- c(
+  list.files(file.path(source_dir, "inst", "report-templates"), "[.]Rmd$", full.names = TRUE),
   list.files(file.path(source_dir, "data-raw"), "[.]Rmd$", full.names = TRUE),
   list.files(file.path(source_dir, "vignettes"), "[.]Rmd$", full.names = TRUE)
 )

@@ -38,6 +38,8 @@ The F-17 audit corrected implicit dependency calls in package code and three rep
 
 The approved minimum is R 4.4.2. The installed dependency graph satisfied 748 R and package version declarations. Installation and the full suite passed after adding the version floor to `DESCRIPTION`. [F17 minimum version verification](F17/RESOLUTION.md#declare-r-442-as-the-package-minimum).
 
+The F-18 template change bundles all six templates and lets setup save a custom folder. The built package resolved all default files outside the checkout. Both analysis templates rendered through Pandoc in the installed-package smoke test, and the full suite passed. [F18/RESOLUTION.md](F18/RESOLUTION.md).
+
 Investigated all 31 R source files and cross-module consumers, exports, package metadata, the README and sole vignette, six report templates, 143 inventoried Rd pages with targeted comparisons, six existing test files (24 test blocks), 28 recorded fixtures, workbook/CSV schemas, configuration-variable names, relevant local history, downstream workflows and available scientific/API evidence. Both human reference documents were extracted and read. No database backend, standalone QAPP, CI/CD configuration or dependency lockfile was found in the investigated paths.
 
 The principal artifact is [REPOSITORY_INVESTIGATION.md](REPOSITORY_INVESTIGATION.md). Detailed evidence is in the source/documentation/tests/interface appendices. [FINDINGS.md](FINDINGS.md) recorded 20 initially open finding groups; F-01 through F-03 were resolved within bounded scopes, including related F-03-A. F-04A records paths are resolved; F-04B remains open.

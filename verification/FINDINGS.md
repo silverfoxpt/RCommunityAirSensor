@@ -28,6 +28,8 @@ F-15 now uses four- to six-digit PurpleAir sensor indexes in monitor tracking, a
 
 F-17 corrected the fresh-session Qualtrics distribution failure and made dependency lookups explicit in the package and report code. The clean-session probes and static audit passed. R 4.4.2 is the approved package minimum, and the installed dependency versions satisfy the declared constraints on that release. [F17/RESOLUTION.md](F17/RESOLUTION.md).
 
+The F-18 template packaging issue is resolved. All six report templates install with the package and setup accepts a custom folder. The installed-package check verified template lookup and analysis rendering in a separate working directory. F-18's other release-documentation questions remain open. [F18/RESOLUTION.md](F18/RESOLUTION.md).
+
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |
 | F-01 | Canonical workbook/setup uses `Data Sharing Setting`, `Location Short Code`, `Short Code`, `Host Contact Person` (`R/setupFolderStructure.R:202,271-273`; bundled workbook). Qualtrics readers request differently capitalized names (`R/Helper_File.R:129`; `R/Qualtrics_Helper_Secondary.R:71,518,524`). Snapshots are copied without renaming (`R/Qualtrics_Monthly_UpdateTemplateSurvey.R:56`). | Survey selection/host association can fail against the supplied schema. Reconcile readers with the approved workbook contract. | Direct static schema mismatch; affected deployed workbook variants and runtime failures not checked. |

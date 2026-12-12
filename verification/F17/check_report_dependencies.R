@@ -2,7 +2,8 @@
 arguments <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(arguments) == 3L, all(dir.exists(arguments)))
 library(CoAirSensor, lib.loc = arguments[[1L]])
-template_dir <- file.path(arguments[[2L]], "data-raw")
+template_dir <- file.path(arguments[[2L]], "inst", "report-templates")
+if (!dir.exists(template_dir)) template_dir <- file.path(arguments[[2L]], "data-raw")
 Sys.setenv(RSTUDIO_PANDOC = arguments[[3L]])
 
 for (provider in c("Clarity", "PurpleAir")) {

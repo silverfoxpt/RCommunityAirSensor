@@ -27,6 +27,6 @@ The instant report regression uses the actual workbook and archive readers with 
 
 ## Cite ALT-CF3 in the calibrated PM2.5 statistics
 
-The first paragraph of the calibrated daily PM2.5 statistics section identifies PurpleAir's `pm2.5_alt` as ALT-CF3 with links to the API documentation and the original calibration paper. The report continues to display the PurpleAir estimate under Calibrated. [Report template](../../data-raw/Analysis_TemplatePM2_5.Rmd#L39).
+The first paragraph of the calibrated daily PM2.5 statistics section identifies PurpleAir's `pm2.5_alt` as ALT-CF3 with links to the API documentation and the original calibration paper. The report continues to display the PurpleAir estimate under Calibrated. [Report template](../../inst/report-templates/Analysis_TemplatePM2_5.Rmd#L39).
 
 TC-F15-004 knitted the analysis templates with the synthetic inputs from the F-13 report check. Pandoc's HTML output placed the note and both hyperlinks immediately under the calibrated statistics heading. Pandoc's LaTeX output included both links. TinyTeX stopped before creating a PDF because it could not resolve the local AppData path. [Knit and link checks](alt-report-knit.log) and [PDF attempt](alt-report-render.log).

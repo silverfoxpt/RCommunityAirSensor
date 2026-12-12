@@ -63,7 +63,7 @@ test_that("TC-F12-004: the day-of-week plot keeps the reference and labels its p
 })
 
 test_that("TC-F12-005: the NO2 analysis labels its raw and calibrated observations hourly", {
-  template <- testthat::test_path("..", "..", "data-raw", "Analysis_TemplateNO2.Rmd")
+  template <- system.file("report-templates", "Analysis_TemplateNO2.Rmd", package = "CoAirSensor", mustWork = TRUE)
   testthat::skip_if_not(file.exists(template), "Source NO2 report template unavailable")
   template_env <- new.env()
   template_env$params <- list(debugTurnOn = TRUE)

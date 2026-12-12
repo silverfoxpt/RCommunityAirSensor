@@ -1,0 +1,34 @@
+﻿Installed scratch source matched the package files at 1bc9fd9. Pandoc was supplied from RStudio.
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+    report                                             default found_from_repo
+      PM25                 data-raw/Analysis_TemplatePM2_5.Rmd            TRUE
+       NO2                   data-raw/Analysis_TemplateNO2.Rmd            TRUE
+   Clarity                 data-raw/Report_ClarityTemplate.Rmd            TRUE
+ PurpleAir               data-raw/Report_PurpleAirTemplate.Rmd            TRUE
+    Weekly  data-raw/Qualtrics_Weekly_SurveyReportTemplate.Rmd            TRUE
+   Monthly data-raw/Qualtrics_Monthly_SurveyReportTemplate.Rmd            TRUE
+ found_from_scratch included_in_install
+              FALSE               FALSE
+              FALSE               FALSE
+              FALSE               FALSE
+              FALSE               FALSE
+              FALSE               FALSE
+              FALSE               FALSE
+PM2.5 : PM2.5 template not found: data-raw/Analysis_TemplatePM2_5.Rmd
+NO2 : NO2 template not found: data-raw/Analysis_TemplateNO2.Rmd
+Clarity : template_path does not exist: data-raw/Report_ClarityTemplate.Rmd
+PurpleAir : template_path does not exist: data-raw/Report_PurpleAirTemplate.Rmd
+Weekly Qualtrics : The file 'data-raw/Qualtrics_Weekly_SurveyReportTemplate.Rmd' does not exist.
+Warning message:
+In normalizePath(path.expand(path), winslash, mustWork) :
+  path[1]="data-raw/Qualtrics_Weekly_SurveyReportTemplate.Rmd": The system cannot find the path specified
+Monthly Qualtrics : The file 'data-raw/Qualtrics_Monthly_SurveyReportTemplate.Rmd' does not exist.
+Warning message:
+In normalizePath(path.expand(path), winslash, mustWork) :
+  path[1]="data-raw/Qualtrics_Monthly_SurveyReportTemplate.Rmd": The system cannot find the path specified
+Ran 1/1 deferred expressions
+Rscript exit code: 0

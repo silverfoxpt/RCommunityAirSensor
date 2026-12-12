@@ -146,3 +146,7 @@ The user approved fixing the Qualtrics month calculation and checking for simila
 ## REQ-F17-002 Require R 4.4.2 or later
 
 Declare R 4.4.2 as the package minimum in `DESCRIPTION`. Verify declared package and R version constraints on that release. Record the decision in a separate text note in `human_doc` for future manuscript updates. [Decision note](<../human_doc/CoAirSensor minimum R version.txt>).
+
+## REQ-F18-001 Bundle report templates and support setup overrides
+
+Install all six default templates with the package. Let users select a custom template folder during setup and apply matching files for omitted template arguments. Existing explicit template paths take priority. Stage bundled templates for rendering in a writable directory. [Discussion](F18/DISCUSSION.md).

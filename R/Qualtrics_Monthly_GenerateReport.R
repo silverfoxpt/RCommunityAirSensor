@@ -159,8 +159,9 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
 #'
 #' @param upload_root_folder Character. Root folder used for saving the PDF and imports.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
-#' @param rmd_template Character. Path to the RMarkdown template to render.
-#'   Defaults to `data-raw/Qualtrics_Monthly_SurveyReportTemplate.Rmd`.
+#' @param rmd_template Path to the R Markdown template. Defaults to the matching
+#'   file in `REPORT_TEMPLATE_FOLDER` if configured and present, or the bundled
+#'   monthly Qualtrics template otherwise.
 #' @param smtp_api Character. API key for SMTP provider. Defaults to
 #'   `Sys.getenv("SMTP_API")`.
 #' @param smtp_sender Character. Sender email address. Defaults to
@@ -190,7 +191,7 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
 #' @concept addCheckSetupFolder:true
 qualtrics_generate_monthly_report <- function(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  rmd_template = file.path("data-raw", "Qualtrics_Monthly_SurveyReportTemplate.Rmd"),
+  rmd_template = default_report_template("Qualtrics_Monthly_SurveyReportTemplate.Rmd"),
   smtp_api = Sys.getenv("SMTP_API"),
   smtp_sender = Sys.getenv("SMTP_SENDER"),
   send_email = FALSE
@@ -211,8 +212,8 @@ qualtrics_generate_monthly_report <- function(
   # render PDF report
   pdfFilePath <- file.path(upload_root_folder, "CSV", "Qualtrics", "Monthly", "Reports",
                            paste0("DataQAReport - ", start_of_current_month, ".pdf"))
-  rmarkdown::render(
-    input = rmd_template,
+  render_report_template(
+    rmd_template,
     params = list(
       title = "Qualtrics Monthly Air Sensor Data Check Report",
       subtitle = paste0("Month of ", lubridate::month(start_of_current_month), " - ", lubridate::year(start_of_current_month),

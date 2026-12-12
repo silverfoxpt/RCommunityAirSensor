@@ -261,3 +261,13 @@ TC-F15-004 uses the existing synthetic analysis report check. In Pandoc output f
 | TC-F17-004 | Both instant templates apply the expected colors to the synthetic completeness values, and report knitting includes the expected monthly and analytical content |
 | TC-F17-005 | The dependency audit finds no unresolved function lookup or missing dependency declaration or export in package functions and report and vignette R chunks |
 | TC-F17-006 | R 4.4.2 satisfies the package's declared floor and all declared R and package version constraints in the installed runtime and test dependency graph |
+
+## F-18 Bundled report templates
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F18-001 | All six defaults resolve outside the checkout. A selected folder with one matching template overrides that file and uses bundled files for the other reports. |
+| TC-F18-002 | Setup saves a path with spaces and an apostrophe, preserves the saved path when a change is declined, and clears it when the user selects bundled defaults. |
+| TC-F18-003 | The renderer stages bundled inputs and writes output outside the library. Custom inputs retain their own location. |
+| TC-F18-004 | Explicit paths bypass default lookup and reach both analysis renders. |
+| TC-F18-005 | A scratch installation supplies all six templates. The analysis smoke test renders in a separate working directory and routes a custom override correctly. |

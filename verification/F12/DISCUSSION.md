@@ -1,8 +1,8 @@
 # F-12 Averaging-period labels in the analytical reports
 
-EPA lists PM2.5 at 35 µg/m³ for a 24-hour averaging period. The regulatory form uses the annual 98th percentile of daily concentrations, averaged across three years. The project supplies the 35 line as a plot annotation in both daily plots and plots of hourly readings grouped by hour or day of week. The original label said “Hourly standard.” [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table), [annotation helper](../../R/Analysis_HelperFunction.R#L266), and [PM2.5 report](../../data-raw/Analysis_TemplatePM2_5.Rmd#L165).
+EPA lists PM2.5 at 35 µg/m³ for a 24-hour averaging period. The regulatory form uses the annual 98th percentile of daily concentrations, averaged across three years. The project supplies the 35 line as a plot annotation in both daily plots and plots of hourly readings grouped by hour or day of week. The original label said “Hourly standard.” [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table), [annotation helper](../../R/Analysis_HelperFunction.R#L266), and [PM2.5 report](../../inst/report-templates/Analysis_TemplatePM2_5.Rmd#L165).
 
-The original NO2 template passed “Daily” text to its raw and calibrated descriptive table calls despite selecting hourly inputs and one-hour fields. The section headings already said hourly. The table helper leaves its `renameName` argument unused, so the discrepancy was in the template calls. [NO2 template](../../data-raw/Analysis_TemplateNO2.Rmd#L24) and [table helper](../../R/Analysis_HelperFunction.R#L471).
+The original NO2 template passed “Daily” text to its raw and calibrated descriptive table calls despite selecting hourly inputs and one-hour fields. The section headings already said hourly. The table helper leaves its `renameName` argument unused, so the discrepancy was in the template calls. [NO2 template](../../inst/report-templates/Analysis_TemplateNO2.Rmd#L24) and [table helper](../../R/Analysis_HelperFunction.R#L471).
 
 ## Offline reproduction
 

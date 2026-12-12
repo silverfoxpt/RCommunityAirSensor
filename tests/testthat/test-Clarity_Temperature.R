@@ -18,7 +18,7 @@ f05_screen <- function(measurements, metric, ...) {
 }
 
 f05_temperature_plot <- function(measurements) {
-  template <- testthat::test_path("..", "..", "data-raw", "Report_ClarityTemplate.Rmd")
+  template <- system.file("report-templates", "Report_ClarityTemplate.Rmd", package = "CoAirSensor", mustWork = TRUE)
   # Installed/check layouts may omit repository source templates (F-18).
   testthat::skip_if_not(file.exists(template), "Source Clarity report template unavailable")
   template_environment <- new.env(parent = environment())

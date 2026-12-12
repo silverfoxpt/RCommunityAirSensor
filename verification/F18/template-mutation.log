@@ -1,0 +1,30 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed
+Filter: ^Report_TemplatePaths$
+Report_TemplatePaths: ..1....................
+
+== Failed ======================================================================
+-- 1. Failure ('test-Report_TemplatePaths.R:29:3'): TC-F18-001: all six report d
+defaults() (`actual`) not identical to `expected` (`expected`).
+
+actual vs expected
+  "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed/inst/report-templates/Analysis_TemplatePM2_5.Rmd"
+  "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed/inst/report-templates/Analysis_TemplateNO2.Rmd"
+- "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed/inst/report-templates/Report_ClarityTemplate.Rmd"
++ "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RtmpExrWcN/file26344f3b1cf1/user templates/Report_ClarityTemplate.Rmd"
+  "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed/inst/report-templates/Report_PurpleAirTemplate.Rmd"
+  "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed/inst/report-templates/Qualtrics_Weekly_SurveyReportTemplate.Rmd"
+  "C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F18-d46de6e3f77c443abecc499847c765da/fixed/inst/report-templates/Qualtrics_Monthly_SurveyReportTemplate.Rmd"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Mutated test exit code: 1
+M-F18-001 detected by TC-F18-001. Restored the original source bytes.

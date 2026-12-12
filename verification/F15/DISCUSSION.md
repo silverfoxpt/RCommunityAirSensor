@@ -12,4 +12,4 @@ On 2026-12-11 the user approved applying the published four- to six-digit range 
 
 The analysis loader puts PurpleAir's `pm2.5_alt` estimate into the shared `.value` field for plots and tables labeled “Calibrated.” The API returns ALT-CF3 by default. Its calibration factor was estimated by comparing PurpleAir readings with regulatory monitor readings. [PurpleAir API documentation](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442) and [Wallace et al. (2021)](https://doi.org/10.1016/j.atmosenv.2021.118432).
 
-The user approved keeping the label and asked for a note at the start of the calibrated PM2.5 statistics section that identifies the estimate and links to its source. [PM2.5 report template](../../data-raw/Analysis_TemplatePM2_5.Rmd#L39).
+The user approved keeping the label and asked for a note at the start of the calibrated PM2.5 statistics section that identifies the estimate and links to its source. [PM2.5 report template](../../inst/report-templates/Analysis_TemplatePM2_5.Rmd#L39).

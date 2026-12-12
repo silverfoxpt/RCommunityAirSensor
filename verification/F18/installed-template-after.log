@@ -1,0 +1,12 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Six templates resolved from the installed package outside the checkout.
+Tracing function "render" in package "namespace:rmarkdown"
+Both bundled analysis templates rendered through Pandoc into the caller's directory.
+The selected folder supplied PM2.5. NO2 used its bundled fallback.
+Installed template files and hashes matched before and after rendering.
+Untracing function "render" in package "namespace:rmarkdown"
+Rscript exit code: 0

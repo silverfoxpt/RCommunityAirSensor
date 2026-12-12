@@ -2,7 +2,7 @@
 
 The local monthly air sensor data check SOP puts incomplete data at or above 75% completeness in yellow when missing data is the only issue. Below 75% is red. This is stated for the recent hourly checks and archived completeness tables. The current controlling approval status of the SOP remains open. [SOP evidence and paragraph references](../DOCUMENTATION_EVIDENCE.md#L75).
 
-The original report templates examined the percentage missing. Yellow included percentages up to and including 25%, and red included percentages at or above 25%. The templates applied red after yellow, leaving both recent and archived cells red at exactly 25% missing. [Clarity template](../../data-raw/Report_ClarityTemplate.Rmd#L58) and [PurpleAir template](../../data-raw/Report_PurpleAirTemplate.Rmd#L51).
+The original report templates examined the percentage missing. Yellow included percentages up to and including 25%, and red included percentages at or above 25%. The templates applied red after yellow, leaving both recent and archived cells red at exactly 25% missing. [Clarity template](../../inst/report-templates/Report_ClarityTemplate.Rmd#L58) and [PurpleAir template](../../inst/report-templates/Report_PurpleAirTemplate.Rmd#L51).
 
 ## Offline reproduction
 

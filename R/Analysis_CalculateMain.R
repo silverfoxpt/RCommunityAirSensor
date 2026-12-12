@@ -363,8 +363,11 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #' @param start_date_of_month Date or date-like value used to determine the target month.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
-#' @param pm25_template_path Character string specifying the PM2.5 R Markdown template path.
-#' @param no2_template_path Character string specifying the NO2 R Markdown template path.
+#' @param pm25_template_path Path to the PM2.5 R Markdown template. Defaults to
+#'   the matching file in `REPORT_TEMPLATE_FOLDER` if configured and present,
+#'   or the bundled PM2.5 template otherwise.
+#' @param no2_template_path Path to the NO2 R Markdown template. Uses the same
+#'   folder and bundled fallback as `pm25_template_path`.
 #' @param debug_turn_on Logical value passed to the report templates.
 #' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
 #'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
@@ -372,6 +375,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #'   Defaults to fixed UTC-05:00 (`"Etc/GMT+5"`). Use `"America/New_York"` for Eastern time with daylight saving.
 #'
 #' @return A named list containing the combined analysis data and the render output paths.
+#'   Reports using bundled templates are written to the current working directory.
+#'   Reports using custom templates are written beside their templates.
 #'
 #' @section Error handling:
 #' The function stops with clear messages if the upload root is missing, the report
@@ -398,8 +403,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #' @concept addRoxygenComments:true
 render_monthly_analysis_reports <- function(start_date_of_month,
                                            upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-                                           pm25_template_path = file.path("data-raw", "Analysis_TemplatePM2_5.Rmd"),
-                                           no2_template_path = file.path("data-raw", "Analysis_TemplateNO2.Rmd"),
+                                           pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
+                                           no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
                                            debug_turn_on = TRUE,
                                            records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                            timezone = "Etc/GMT+5") {
@@ -427,8 +432,8 @@ render_monthly_analysis_reports <- function(start_date_of_month,
   )
 
   combined_data <- duplicate_data(c(clarity_data, purple_air_data))
-  pm25_output <- rmarkdown::render(
-    input = pm25_template_path,
+  pm25_output <- render_report_template(
+    pm25_template_path,
     params = report_template_params(pm25_template_path, list(
       title = paste("PM2.5 Data Analysis for CAMN sensors - Month of ", format(current_date, "%Y-%m"), sep = ""),
       myData = combined_data,
@@ -437,8 +442,8 @@ render_monthly_analysis_reports <- function(start_date_of_month,
     ), timezone)
   )
 
-  no2_output <- rmarkdown::render(
-    input = no2_template_path,
+  no2_output <- render_report_template(
+    no2_template_path,
     params = report_template_params(no2_template_path, list(
       title = paste("NO2 Data Analysis for CAMN sensors - Month of ", format(current_date, "%Y-%m"), sep = ""),
       myData = combined_data,

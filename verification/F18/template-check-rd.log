@@ -1,0 +1,12 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+man/setup_helper.Rd passed checkRd
+man/render_monthly_analysis_reports.Rd passed checkRd
+man/generate_clarity_instant_report.Rd passed checkRd
+man/generate_purple_air_instant_report.Rd passed checkRd
+man/qualtrics_generate_weekly_report.Rd passed checkRd
+man/qualtrics_generate_monthly_report.Rd passed checkRd
+Rscript exit code: 0

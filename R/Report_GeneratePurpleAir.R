@@ -29,7 +29,9 @@
 #' @param upload_root_folder Character string specifying the root folder for report output. Defaults to the `UPLOAD_ROOT_FOLDER` environment variable.
 #' @param records_root_folder Character string specifying the root folder containing `CAMNMonitorTracking.xlsx`. Defaults to the `RECORDS_ROOT_FOLDER` environment variable.
 #' @param api_key Character string containing the PurpleAir API key. Defaults to the `PURPLEAPI` environment variable.
-#' @param template_path Character string specifying the R Markdown template used to render the report.
+#' @param template_path Path to the R Markdown template. Defaults to the matching
+#'   file in `REPORT_TEMPLATE_FOLDER` if configured and present, or the bundled
+#'   PurpleAir instant-report template otherwise.
 #' @param output_file Character string specifying the final PDF path. Defaults to a dated file under `upload_root_folder`.
 #' @param debug_turn_on Logical indicating whether report debugging output should be enabled in the template. Defaults to `TRUE`.
 #' @param online_threshold_seconds Numeric threshold in seconds for marking a device as online. Defaults to 600.
@@ -69,7 +71,7 @@ generate_purple_air_instant_report <- function(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_root_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   api_key = Sys.getenv("PURPLEAPI"),
-  template_path = file.path("data-raw", "Report_PurpleAirTemplate.Rmd"),
+  template_path = default_report_template("Report_PurpleAirTemplate.Rmd"),
   output_file = NULL,
   debug_turn_on = TRUE,
   online_threshold_seconds = 600,
@@ -297,7 +299,7 @@ generate_purple_air_instant_report <- function(
     dir.create(dirname(output_file), recursive = TRUE, showWarnings = FALSE)
   }
 
-  rmarkdown::render(
+  render_report_template(
     template_path,
     params = report_template_params(template_path, list(
       title = report_title,

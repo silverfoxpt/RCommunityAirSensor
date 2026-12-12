@@ -23,6 +23,12 @@ On a rerun, setup adds missing settings and asks before replacing an
 existing value. Skipped settings and existing defaults are preserved.
 Folder and workbook setup use the paths accepted during the run.
 
+Report templates are bundled with the package. To customize them, put your
+\code{.Rmd} files in a folder using the bundled filenames and select that folder
+during setup. Setup saves the folder as \code{REPORT_TEMPLATE_FOLDER}. Reports
+use the bundled file when the selected folder has no matching file. Choose
+the folder option and enter a blank path to return to the bundled defaults.
+
 For SMTP, create a key with email sending enabled under \strong{Sending > API Keys}
 in SMTP2GO and verify your sender domain or email under
 \strong{Sending > Verified Senders}. Enter the key and sender address when prompted.

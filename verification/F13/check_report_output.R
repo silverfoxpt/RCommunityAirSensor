@@ -54,12 +54,14 @@ report_data <- list(CombinedDayNoRef = daily, CombinedDay = c(daily, reference_d
 
 output_dir <- tempfile("f13-rendered-reports-", tmpdir = source_copy)
 dir.create(output_dir)
+template_dir <- file.path(source_copy, "inst", "report-templates")
+if (!dir.exists(template_dir)) template_dir <- file.path(source_copy, "data-raw")
 cat("Report files:", output_dir, "\n")
 verify_pdf_text <- requireNamespace("pdftools", quietly = TRUE)
 for (pollutant in c("PM2_5", "NO2")) {
   template_name <- paste0("Analysis_Template", pollutant, ".Rmd")
   template <- file.path(output_dir, template_name)
-  file.copy(file.path(source_copy, "data-raw", template_name), template)
+  file.copy(file.path(template_dir, template_name), template)
   output <- rmarkdown::render(template, envir = report, clean = FALSE, quiet = TRUE, run_pandoc = !knit_only,
                               output_format = rmarkdown::pdf_document(keep_tex = TRUE),
                               params = list(myData = report_data, title = pollutant,

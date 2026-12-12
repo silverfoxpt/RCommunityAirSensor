@@ -62,7 +62,7 @@ test_that("TC-F13-012: provider QA distinguishes both occurrences of the fall-ba
 })
 
 f13_source_template <- function(filename) {
-  path <- testthat::test_path("..", "..", "data-raw", filename)
+  path <- system.file("report-templates", filename, package = "CoAirSensor", mustWork = TRUE)
   testthat::skip_if_not(file.exists(path), "Source report template unavailable")
   path
 }
@@ -81,7 +81,7 @@ test_that("TC-F13-013: analysis forwards the zone to both templates and uses its
   mockery::stub(workflow, "load_data_from_month_clarity", loader)
   mockery::stub(workflow, "load_data_from_month_purpleAir", loader)
   mockery::stub(workflow, "duplicate_data", identity)
-  mockery::stub(workflow, "rmarkdown::render", function(input, params) {
+  mockery::stub(workflow, "render_report_template", function(input, params) {
     render_params[[basename(input)]] <<- params
     "synthetic.pdf"
   })
@@ -130,6 +130,7 @@ test_that("TC-F13-015: input formats preserve epochs and explicit offsets", {
 
 test_that("TC-F13-016: both instant entry points request the local month and pass the zone to the report", {
   root <- withr::local_tempdir()
+  withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = ""))
   chunk_options <- knitr::opts_chunk$get()
   withr::defer(knitr::opts_chunk$restore(chunk_options))
   requested <- new.env()
@@ -163,7 +164,8 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
       tibble::tibble(DeviceID = fake_id, `Hardware ID` = "NODE", OrgID = "ORG", Owner = "Owner", ShortCode = "TEST")
     })
     mockery::stub(workflow, "create_new_folder", function(...) NULL)
-    mockery::stub(workflow, "rmarkdown::render", function(input, params, output_file) {
+    mockery::stub(workflow, "render_report_template", function(input, params, output_file) {
+      requested$template <- input
       requested$params <- params
       output_file
     })
@@ -193,12 +195,13 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
     }
     clock <- as.POSIXct("2026-04-01 04:30:00", tz = "UTC")
     args <- list(current_date = clock, upload_root_folder = root, records_root_folder = root,
-                 template_path = template, request_pause_seconds = 0, timezone = "America/New_York")
+                 request_pause_seconds = 0, timezone = "America/New_York")
     args[[if (is_clarity) "clarity_api_key" else "api_key"]] <- "synthetic"
     do.call(workflow, args)
 
     expect_identical(requested$bounds, c("2026-03-01T05:00:00Z", "2026-04-01T04:00:00Z"), info = platform)
     expect_identical(requested$archive_month, "2026-03-01", info = platform)
+    expect_identical(requested$template, template, info = platform)
     expect_identical(requested$params$timezone, "America/New_York", info = platform)
     graphs <- requested$params$myData[[if (is_clarity) "GraphCheck" else "GraphTest"]]
     expect_match(graphs[["PM2.5 Graph"]], "Timestamps missing: 99.73%", fixed = TRUE)
