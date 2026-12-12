@@ -143,7 +143,8 @@ get_multi_sensors_status <- function(sensor_ids,
   req <- httr2::req_url_query(
     req,
     fields = neededFields,
-    show_only = sensor_ids
+    show_only = sensor_ids,
+    .multi = "comma"
   )
   req <- httr2::req_method(req, "GET")
 
@@ -236,16 +237,14 @@ save_aq_to_csv <- function(sensorId,
     stop("current_date parameter is required.")
   }
 
-  start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  start_of_last_month <- lubridate::floor_date(current_date - lubridate::period(months = 1), unit = "month")
-
-  start_last <- format(start_of_last_month, "%Y%m%d")
-  start_current <- format(start_of_current_month - lubridate::days(1), "%Y%m%d")
+  bounds <- previous_month_bounds(current_date, iso8601 = FALSE)
+  month_start <- format(bounds$start, "%Y%m%d", tz = "UTC")
+  month_end <- format(bounds$end, "%Y%m%d", tz = "UTC")
 
   filename <- paste(
-    start_last,
+    month_start,
     "-",
-    start_current,
+    month_end,
     "_",
     file_prefix,
     "_",

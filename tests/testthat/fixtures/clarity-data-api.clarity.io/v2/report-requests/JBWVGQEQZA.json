@@ -39,7 +39,7 @@
             "DRQPE4506",
             "DRSHV5775"
         ],
-        "endTime": "2026-04-30T23:59:59.000Z",
+        "endTime": "2026-05-01T00:00:00.000Z",
         "outputFrequency": "hour",
         "startTime": "2026-04-01T00:00:00.000Z",
         "format": "csv-wide",

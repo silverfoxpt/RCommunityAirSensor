@@ -1,0 +1,28 @@
+Rscript.exe : During startup - Warning messages:
+At line:20 char:3
++   & $rScriptPath --vanilla 'verification/F01/run_tests.R' $mutantCopy ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-download-continue-915b67b72830c/status-mutation 
+Filter: ^Download_HelperPurpleAir$ 
+Download_HelperPurpleAir: ....1
+
+== Failed ======================================================================
+-- 1. Failure ('test-Download_HelperPurpleAir.R:57:3'): UT-007b: PurpleAir statu
+`requested_ids` (`actual`) not identical to rep("12345,123456", 3L) (`expected`).
+
+`actual`:   "12345"        "12345"        "12345,123456"
+`expected`: "12345,123456" "12345,123456" "12345,123456"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

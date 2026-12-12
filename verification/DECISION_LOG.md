@@ -34,6 +34,27 @@ The original step-1 investigation remains historical evidence. Follow-up changes
 
 "Awaiting user decision" means no disposition has been selected. "Need confirmation" and "decide later" will be used only when the user chooses those states. An accepted correction may remain "verification pending" until relevant checks execute successfully; this is distinct from a resolved scientific specification.
 
+## Download suite decisions on 2026-12-12
+
+| Decision | Approved behavior and evidence |
+| --- | --- |
+| ISSUE-01 / REQ-UT-002 | Parse and process download timestamps in UTC and apply the requested zone for output while preserving the instant. The time regressions cover both occurrences of a repeated local hour. [Time regressions](TEST_SUITE/RESULTS.md#approved-download-corrections) |
+| ISSUE-02 and ISSUE-04 / REQ-UT-005 and REQ-IT-003 | Derive filename dates from the previous UTC calendar month and use the start of the next month as the exclusive Clarity endpoint. The workflow regressions cover the UTC query bounds and archive dates. [Approved corrections](TEST_SUITE/RESULTS.md#approved-download-corrections) · [Leap-month replay](TEST_SUITE/RESULTS.md#clarity-download-validation) |
+| ISSUE-13 / REQ-UT-007 | Serialize PurpleAir status IDs as one comma-separated `show_only` value. Numeric vectors, character vectors and the prejoined instant report input all pass. [Status verification](TEST_SUITE/RESULTS.md#status-correction-and-further-download-helper-coverage) |
+| ISSUE-03 / REQ-UT-018 and REQ-IT-005 | Empty Clarity downloads and rows without a usable `datasourceId` raise a clear error. Direct reference writes validate the same inputs. A valid partial Clarity report can complete, preserving unusual measurements and missing values for QA/QC and writing an error CSV for a tracked sensor with zero rows. [Invalid report regression](TEST_SUITE/RESULTS.md#clarity-download-validation) · [Partial report regression](TEST_SUITE/RESULTS.md#partial-clarity-download-and-qaqc-inputs) |
+
+## Open decisions for later sessions
+
+| Area | Decision to discuss | Source |
+| --- | --- | --- |
+| Legacy archives | Define how readers handle header-only files, files containing multiple datasource IDs, or multiple files for the same sensor, month and frequency. | [REQ-UT-018](../test-plan/UNIT_TEST_PLAN.md#6-air-quality-specific-verification) |
+| Provider responses | Define handling of invalid or ambiguous provider timestamps and incompatible history field and row lengths. | [REQ-UT-016](../test-plan/UNIT_TEST_PLAN.md#6-air-quality-specific-verification) |
+| Download recovery | Define automatic retry and backoff, cleanup or replacement of partial files, concurrent writers for a month, and expected behavior for pagination and other provider schema versions. | [REQ-IT-006](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies) |
+| QA/QC and scientific policy | Define how QA/QC flags or counts non-finite and negative readings beyond approved rules, compares provider calibrations, handles provisional flags and quantiles, and accounts for commissioning or downtime in completeness. | [REQ-UT-017](../test-plan/UNIT_TEST_PLAN.md#6-air-quality-specific-verification) · [REQ-IT-007](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies) |
+| Weekly Qualtrics retrieval | Decide how long the credentials and base URL set by a retrieval call should persist in the R session. | [ISSUE-05](../test-plan/TESTING_ISSUES.md#issue-05-weekly-qualtrics-retrieval-changes-session-configuration) |
+| Qualtrics link expiry | Choose the expiry date when the following calendar month lacks the current day. | [ISSUE-10](../test-plan/TESTING_ISSUES.md#issue-10-qualtrics-link-expiry-can-be-missing-at-month-end) |
+| Release documentation | F-18 installation and first-run documentation remains deferred until testing is complete. | [F-18 discussion](F18/DISCUSSION.md#installation-and-first-run-documentation) |
+
 ## Remaining F-20, F-04B and F-14 questions
 
 The December 12 review ran `Rscript.exe --vanilla verification/check_remaining_findings.R <isolated-source-copy>` on R 4.4.2 with archived source and bundled templates from `dd2bd86`. The probe uses temporary workbooks and logs, captures the proposed Qualtrics update locally, and evaluates the Appendix B sampling expressions. Its assertions reproduce the original behavior. [Probe](check_remaining_findings.R) and [output](remaining-findings-probe.log).

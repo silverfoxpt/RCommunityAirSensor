@@ -27,7 +27,8 @@ clarity_get_single_device_data(
 \item{endT}{Character string with ISO end timestamp}
 }
 \value{
-Data frame with sensor measurements. Report or download failures raise an error.
+Data frame with sensor measurements. Report or download failures, empty data,
+and rows without a \code{datasourceId} raise an error.
 }
 \description{
 Retrieves air quality data for a specific Clarity device by creating a report

@@ -123,6 +123,24 @@ The user approved keeping the upper plot limit at 60 and including positive read
 
 The user approved fixed UTC-05:00 as the default for the analysis and both instant report entry points. An explicit `timezone` selects an IANA timezone. The report converts timestamps to that clock before assigning days, weekdays, or hours. Instant report queries use the local previous month through the exclusive start of the next month, expressed in UTC for the providers. The displayed axes, last-seen times, archived samples and plot warning entries use the selected timezone. The archived input files use the original UTC download calendar. [Clarity report request](https://api-docs.clarity.io/v2/measurements/report-request.html) and [PurpleAir history requests](https://community.purpleair.com/t/loop-api-calls-for-historical-data/4623).
 
+## Download time and calendar requirements
+
+- **REQ-UT-002.** Parse and process download timestamps in UTC. Apply the requested timezone at output while preserving the instant, including both occurrences of a repeated local hour. Interpret timestamps without an explicit input offset in UTC. [User-approved testing rule](../TESTING_PROTOCOL.md#temporal-correctness) · [Formatter contract](../man/format_timestamp.Rd) · [Converter contract](../man/convert_to_time.Rd)
+- **REQ-UT-005.** Use the first and last dates of the previous UTC calendar month in archive filenames. Clarity reference names use two-digit years. Clarity and PurpleAir sensor names use four-digit years. [Clarity sensor contract](../man/save_clarity_aq_to_csv.Rd) · [Clarity reference contract](../man/save_clarity_aq_reference_to_csv.Rd) · [PurpleAir sensor contract](../man/save_aq_to_csv.Rd)
+- **REQ-IT-003.** Clarity and PurpleAir monthly requests include the start of the preceding UTC month and exclude the start of the current UTC month for each requested frequency. Archive names use the last date of the preceding month. [Clarity endpoint contract](https://api-docs.clarity.io/v2/measurements/report-request.html#common-parameters) · [PurpleAir history contract](https://community.purpleair.com/t/loop-api-calls-for-historical-data/4623) · [Integration case plan](../test-plan/INTEGRATION_TEST_PLAN.md#it-004-month-boundaries-at-the-provider-request)
+
+## REQ-UT-007 PurpleAir status response integrity
+
+Accept a numeric or character vector of sensor IDs and return the requested status fields with their sensor IDs. Preserve valid zeros and map missing measurements to `NA`. The API query represents the IDs as a single comma-separated `show_only` value. [Status helper contract](../man/get_multi_sensors_status.Rd) · [Query reference](https://mazamascience.github.io/AirSensor2/reference/PurpleAir_getSensorsData.html)
+
+## REQ-UT-018 Validate Clarity download rows and reference exports
+
+Reject `NULL`, zero-row data, and any row with a missing or blank `datasourceId`. The historical download error identifies the report. The direct reference export raises a clear error before creating a file. [Writer contract](../man/save_clarity_aq_reference_to_csv.Rd) · [Issue-03 decision](../test-plan/TESTING_ISSUES.md#issue-03-clarity-reference-splitting-fails-on-no-match)
+
+## REQ-IT-005 Clarity completion and measurement preservation
+
+An empty report or a missing datasource ID fails the monthly run before archiving those observations or appending a completion entry. A nonempty Clarity report with identified rows can complete when a tracked sensor has no readings or measurement values are missing or unusual. Archive available readings as supplied, including missing PM2.5 and negative NO₂. Write the existing error CSV for a tracked sensor with zero rows. QA/QC evaluates the available data and flags sensor omissions and measurement abnormalities. [Integration plan](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies)
+
 ## REQ-F13-004 Report reference measurements only in the calibrated series
 
 The user confirmed that reference monitors provide calibrated comparison measurements. The PM2.5 and NO2 reports must exclude reference readings from raw descriptive tables, raw plot series, and their cutoff warning lists. Reference measurements must display when the raw input column is absent or unexpectedly populated. Explain the distinction in the note at the top of Descriptive Statistics. [Discussion](F13/DISCUSSION.md#reference-monitors-in-raw-boxplots).

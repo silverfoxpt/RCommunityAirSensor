@@ -27,7 +27,8 @@ clarity_get_organization_data(
 \item{fetch_csv_func}{Function used to fetch and parse the CSV payload.}
 }
 \value{
-Data frame with organization sensor data. Report or download failures raise an error.
+Data frame with organization sensor data. Report or download failures, empty data,
+and rows without a \code{datasourceId} raise an error.
 }
 \description{
 Retrieves air quality data for all devices within a Clarity organization.

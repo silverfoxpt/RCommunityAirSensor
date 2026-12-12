@@ -25,6 +25,8 @@ Converts timestamps to standardized ISO 8601 format with proper timezone handlin
 Handles both UTC (with 'Z' suffix) and other timezones (with offset).
 }
 \details{
+Input strings without a numeric offset are interpreted in UTC.
+The target timezone is applied to the output while preserving the instant.
 UTC timestamps use 'Z' suffix, other timezones use numeric offset (e.g., "-05:00").
 Automatically inserts colon in timezone offset for proper ISO 8601 compliance.
 }

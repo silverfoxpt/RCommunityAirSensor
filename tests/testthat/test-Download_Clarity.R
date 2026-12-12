@@ -80,7 +80,9 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
   )
 })
 
-test_that("ISSUE-12: Clarity requests the exclusive next-month UTC boundary", {
+# White-box. REQ-IT-003 requires the full previous UTC month in the provider request.
+# Clarity v2 excludes endTime. A last-second endpoint cuts the window short.
+test_that("IT-004a: Clarity requests the exclusive next-month UTC boundary", {
   root <- download_replay_root(withr::local_tempdir())
   request_body <- NULL
   local_mocked_bindings(
@@ -103,17 +105,65 @@ test_that("ISSUE-12: Clarity requests the exclusive next-month UTC boundary", {
   }
 })
 
-test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay out of the archive", {
-  root <- withr::local_tempdir()
+local_clarity_report_csv <- function(get_csv, .env = parent.frame()) {
+  local_mocked_bindings(
+    req_perform = function(req, ...) {
+      switch(httr2::url_parse(req$url)$path,
+        "/v2/report-requests" = httr2::response_json(body = list(reportId = "REPORT-TEST")),
+        "/v2/report-requests/REPORT-TEST" = httr2::response_json(body = list(
+          reportStatus = "succeeded", urls = list("https://clarity-report.example.test/data.csv")
+        )),
+        "/data.csv" = httr2::response(
+          headers = list("content-type" = "text/csv"), body = charToRaw(get_csv())
+        ),
+        stop("Unexpected synthetic Clarity request")
+      )
+    },
+    .package = "httr2", .env = .env
+  )
+}
+
+# White-box. REQ-IT-005 requires invalid downloads to fail before archiving
+# or recording the month as complete. Only the provider HTTP boundary is mocked.
+test_that("IT-005a: empty and unidentified Clarity CSV rows leave the month incomplete", {
+  header <- "datasourceId,sourceId,startOfPeriod,endOfPeriod\n"
+  payload <- NULL
+  local_clarity_report_csv(function() payload)
+
+  invalid <- paste0(header,
+    "DBBZF7614,NODE-1,2026-04-01T00:00:00Z,2026-04-01T01:00:00Z\n",
+    ",NODE-2,2026-04-01T00:00:00Z,2026-04-01T01:00:00Z\n"
+  )
+  cases <- list(
+    list(csv = header, error = "No Clarity report REPORT-TEST data"),
+    list(csv = invalid, error = "Clarity report REPORT-TEST.*datasourceId for every row")
+  )
+  for (case in cases) {
+    root <- download_replay_root(withr::local_tempdir())
+    log <- file.path(root, "CSV", "Exports", "ClarityLog.csv")
+    writeLines(c("OriginDate,Complete", "2026-03-01,COMPLETED"), log)
+    original <- readBin(log, "raw", n = file.size(log))
+    payload <- case$csv
+
+    expect_error(suppressMessages(
+      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic", "hour")
+    ), case$error)
+    expect_identical(readBin(log, "raw", n = file.size(log)), original)
+    archives <- file.path(root, "CSV", c("Clarity", "Clarity-Reference"))
+    expect_length(list.files(archives, pattern = "\\.csv$", recursive = TRUE), 0L)
+  }
+})
+
+clarity_tracking_root <- function(root, api_ids, organization_ids) {
   suppressMessages(setup_folder_and_file_structure(root))
   workbook <- openxlsx::createWorkbook()
   for (sheet in c("MonitorStatus", "ReferenceSiteData", "SitesAndHosts")) {
     openxlsx::addWorksheet(workbook, sheet)
   }
   monitors <- data.frame(
-    Label = c("CN-active", "CN-inactive"), Type = "Clarity", `Hardware ID` = "NODE",
-    `API ID` = c("D_TRACKED", "D_INACTIVE"),
-    `Dashboard/API Organization ID` = c("ORG001", ""),
+    Label = paste0("CN-", api_ids), Type = "Clarity", `Hardware ID` = "NODE",
+    `API ID` = api_ids,
+    `Dashboard/API Organization ID` = organization_ids,
     `Location Short Code` = "SITE", `Deployed Site Location` = "Synthetic site",
     `Data Sharing Setting` = "public", Owner = "Owner", check.names = FALSE
   )
@@ -130,6 +180,11 @@ test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay o
   openxlsx::writeData(workbook, "ReferenceSiteData", references, startRow = 2)
   openxlsx::writeData(workbook, "SitesAndHosts", hosts, startRow = 2)
   openxlsx::saveWorkbook(workbook, file.path(root, "CAMNMonitorTracking.xlsx"))
+  root
+}
+
+test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay out of the archive", {
+  root <- clarity_tracking_root(withr::local_tempdir(), c("D_TRACKED", "D_INACTIVE"), c("ORG001", ""))
 
   local_mocked_bindings(
     clarity_get_organization_data = function(...) data.frame(
@@ -154,4 +209,45 @@ test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay o
   expect_length(list.files(file.path(root, "CSV", "Clarity-Reference", month)), 0L)
   expect_equal(utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv")),
                data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED"))
+})
+
+# White-box. REQ-IT-005 requires partial downloads to complete and preserve
+# missing and negative measurements for downstream QA/QC.
+test_that("IT-005b: Clarity archives abnormal readings and completes a partial month", {
+  root <- clarity_tracking_root(withr::local_tempdir(), c("D_A", "D_B"), "ORG001")
+  payload <- paste0(
+    "datasourceId,sourceId,startOfPeriod,endOfPeriod,pm2_5ConcMass1HourMean.value,no2Conc1HourMean.value\n",
+    "D_A,NODE-1,2024-02-01T00:00:00Z,2024-02-01T01:00:00Z,,-2.5\n",
+    "D_A,NODE-1,2024-02-01T01:00:00Z,2024-02-01T02:00:00Z,8.25,0\n"
+  )
+  csv_requests <- 0L
+  local_clarity_report_csv(function() {
+    csv_requests <<- csv_requests + 1L
+    payload
+  })
+
+  run_download <- function() {
+    suppressMessages(save_clarity_to_csv(as.Date("2024-03-02"), root, root, "synthetic", "hour"))
+  }
+  run_download()
+
+  archive <- load_clarity_data_from_archive(as.Date("2024-02-01"), root_folder = root)
+  expect_named(archive$Hourly, "D_A")
+  actual <- archive$Hourly$D_A
+  actual <- actual[order(actual$startOfPeriod), ]
+  expect_identical(actual$startOfPeriod, c("2024-02-01T00:00:00Z", "2024-02-01T01:00:00Z"))
+  expect_equal(actual$pm2_5ConcMass1HourMean.value, c(NA_real_, 8.25))
+  expect_equal(actual$no2Conc1HourMean.value, c(-2.5, 0))
+
+  error_csv <- file.path(root, "CSV", "Clarity", "Clarity.2024-02-01.2024-02-29",
+                         "20240201-20240229_CN_D_B-Owner_SITE_Hourly.csv")
+  expect_match(utils::read.csv(error_csv)[[1L]], "No data found", fixed = TRUE)
+
+  expect_identical(csv_requests, 1L)
+  run_download()
+  expect_identical(csv_requests, 1L)
+  expect_identical(
+    utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv")),
+    data.frame(OriginDate = "2024-02-01", Complete = "COMPLETED")
+  )
 })

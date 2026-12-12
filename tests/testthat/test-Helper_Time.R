@@ -44,7 +44,9 @@ test_that("format_timestamp returns UTC timestamps with a Z suffix", {
   expect_equal(result, "2025-01-15T12:00:00Z")
 })
 
-test_that("ISSUE-11: format_timestamp preserves the UTC instant in New York", {
+# White-box. REQ-UT-002 requires preserving the UTC instant during formatting.
+# The winter UTC-05 offset gives 07:00 from 12:00 UTC and detects parsing in local time.
+test_that("UT-002a: format_timestamp preserves the UTC instant in New York", {
   result <- format_timestamp("2025-01-15T12:00:00Z", tz = "America/New_York")
 
   expect_identical(result, "2025-01-15T07:00:00-05:00")
@@ -55,6 +57,17 @@ test_that("convert_to_time parses timestamps into POSIXct objects", {
 
   expect_s3_class(result, "POSIXct")
   expect_equal(format(result, "%Y-%m-%dT%H:%M:%S", tz = "UTC"), "2025-01-15T12:00:00")
+})
+
+# White-box. REQ-UT-002 requires UTC parsing before conversion to the output zone.
+# New York's repeated 01:30 has distinct offsets and represents two instants.
+test_that("UT-002b: convert_to_time preserves both instants in a repeated local hour", {
+  utc_times <- c("2025-11-02T05:30:00Z", "2025-11-02T06:30:00Z")
+  result <- convert_to_time(utc_times, tz = "America/New_York")
+
+  expect_s3_class(result, "POSIXct")
+  expect_identical(format(result, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), utc_times)
+  expect_identical(format(result, "%H:%M:%S %z"), c("01:30:00 -0400", "01:30:00 -0500"))
 })
 
 test_that("get_last_month_hours returns hours for normal and leap years", {

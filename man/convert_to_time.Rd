@@ -13,7 +13,7 @@ convert_to_time(
 \arguments{
 \item{timestamp}{Character string timestamp to convert}
 
-\item{tz}{Character string specifying timezone (default: "UTC")}
+\item{tz}{Character string specifying output timezone (default: "UTC")}
 
 \item{original_format}{Character string specifying input format (default: "\%Y-\%m-\%dT\%H:\%M:\%SZ")}
 }
@@ -21,8 +21,8 @@ convert_to_time(
 POSIXct object in specified timezone
 }
 \description{
-Parses timestamp strings into POSIXct objects with specified timezone.
-Wrapper around as.POSIXct with standardized defaults for consistency.
+Parses timestamp strings as UTC instants and returns them in the requested
+output timezone. Input strings without a numeric offset are interpreted in UTC.
 }
 \examples{
 \dontrun{

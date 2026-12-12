@@ -152,6 +152,8 @@ Where applicable, investigate:
 
 ### Temporal correctness
 
+Parse and process download timestamps in UTC. Apply a requested output timezone at the point of return or formatting, preserving the instant. Test the exact clock time and offset with known instants, including daylight saving transitions where applicable.
+
 - UTC versus local time.
 - Daylight saving time transitions.
 - Timestamp parsing and conversion.
@@ -162,6 +164,8 @@ Where applicable, investigate:
 - Duplicate and out-of-order observations.
 
 ### Measurement correctness
+
+Preserve missing and unusual measurement values during download for downstream QA/QC. Validate required sensor identities and report structure at ingestion.
 
 - Pollutant units and unit conversions.
 - Sensor-specific measurement definitions.
@@ -233,7 +237,10 @@ Do not access production credentials, modify production databases, upload produc
 
 Do not add dependencies without documenting why they are necessary.
 
-Each significant test should include its requirement ID and, where non-obvious, a concise explanation of how its expected result was derived.
+For every test, record its requirement ID, the behavior it verifies, the source of the expected result, and the incorrect behavior the test should catch. Label each test as black-box or white-box.
+
+- **Black-box.** Devise the case from documented requirements and interface contracts without reading the relevant implementation.
+- **White-box.** Use this label whenever implementation reading informs the choice of inputs, setup, or assertions. Derive the expected result independently from the requirements.
 
 ## 8. Critically evaluate the tests
 
@@ -308,9 +315,13 @@ Do not silently modify production code to satisfy tests.
 
 Production-code defects must be reported separately, with proposed corrections and regression tests.
 
+When you identify a production-code defect, pause work on the suite and explain the expected behavior, observed behavior, impact, and evidence to the user. The user makes the final decision on how to fix it. Resume after the user decides how to proceed.
+
 ## 11. Execute and verify
 
 Run the existing test suite before introducing changes and record the baseline.
+
+After adding each test, run it and the relevant regression tests with a focused run. Run the full suite after adding all tests for the section.
 
 After implementing tests:
 
@@ -371,7 +382,9 @@ Summarize:
 
 ## 13. Execution workflow
 
-Work incrementally by logical component or package.
+Work through download, instant report, analysis, monthly survey, and weekly survey in that order. Within each section, finish the unit tests for helper files and functions before adding integration tests for the main workflows.
+
+Pause and ask the user whenever instructions or expected behavior are vague or conflicting, or an issue cannot be resolved within the current instructions. Resume the affected work after clarification.
 
 For each component:
 

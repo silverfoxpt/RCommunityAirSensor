@@ -158,8 +158,8 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
     stop("aggregation_periods cannot contain duplicate values.")
   }
 
-  # Get timestamp from start of month
-  calc_time <- previous_month_bounds(current_date)
+  # Clarity excludes the endpoint of the requested UTC month.
+  calc_time <- previous_month_bounds(current_date, nextMonth = TRUE)
   start_time_ISO <- calc_time$start
   end_time_ISO <- calc_time$end
 
@@ -209,9 +209,8 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
     is_listed <- clarity_data$datasourceId %in% listed_ids
     unlisted <- unique(clarity_data$datasourceId[!is_listed])
     if (length(unlisted)) {
-      unlisted[is.na(unlisted) | !nzchar(unlisted)] <- "<missing ID>"
       warning("Skipping unlisted Clarity datasource IDs for ", period_name, " data: ",
-              paste(unique(unlisted), collapse = ", "), call. = FALSE)
+              paste(unlisted, collapse = ", "), call. = FALSE)
     }
 
     clarity_data <- clarity_data[is_listed, , drop = FALSE] %>%

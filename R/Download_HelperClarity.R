@@ -5,6 +5,18 @@
 
 # CSV export functionalities ----
 
+validate_clarity_data <- function(data, description) {
+  if (is.null(data) || nrow(data) == 0L) {
+    stop("No ", description, " data to save. Check that the download contains rows with a datasourceId.",
+         call. = FALSE)
+  }
+
+  ids <- data[["datasourceId"]]
+  if (is.null(ids) || anyNA(ids) || any(!nzchar(trimws(ids)))) {
+    stop(description, " data must have a datasourceId for every row.", call. = FALSE)
+  }
+}
+
 #' Save Clarity sensor data to CSV file
 #'
 #' Exports Clarity air quality sensor data to a standardized CSV file format.
@@ -39,15 +51,13 @@
 #'
 #' @keywords internal
 save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, foldername, current_date) {
-  start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  start_of_last_month <- lubridate::floor_date(current_date - lubridate::period(months = 1), unit = "month")
-
-  start_last <- format(start_of_last_month, "%Y%m%d")
-  start_current <- format(start_of_current_month - lubridate::days(1), "%Y%m%d")
+  bounds <- previous_month_bounds(current_date, iso8601 = FALSE)
+  month_start <- format(bounds$start, "%Y%m%d", tz = "UTC")
+  month_end <- format(bounds$end, "%Y%m%d", tz = "UTC")
 
   filename <-
     paste(
-      start_last, "-", start_current, "_",
+      month_start, "-", month_end, "_",
       "CN", "_", sensorId, "-", owner, "_", shortcode, "_",
       average, ".csv",
       sep = ""
@@ -78,6 +88,10 @@ save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, fold
 #' File naming convention: YYMMDD-YYMMDD_datasourceId_average.csv
 #' Where datasourceId is extracted from the first row of the data.
 #'
+#' @section Error handling:
+#' Empty reference data or a row without a `datasourceId` raises an error
+#' before any CSV is written.
+#'
 #' @examples
 #' \dontrun{
 #' save_clarity_aq_reference_to_csv(
@@ -90,25 +104,19 @@ save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, fold
 #'
 #' @keywords internal
 save_clarity_aq_reference_to_csv <- function(tb, average, foldername, current_date) {
-  start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  start_of_last_month <- lubridate::floor_date(current_date - lubridate::period(months = 1), unit = "month")
+  validate_clarity_data(tb, "Clarity reference")
 
-  start_last <- format(start_of_last_month, "%y%m%d")
-  start_current <- format(start_of_current_month - lubridate::days(1), "%y%m%d")
+  bounds <- previous_month_bounds(current_date, iso8601 = FALSE)
+  month_start <- format(bounds$start, "%y%m%d", tz = "UTC")
+  month_end <- format(bounds$end, "%y%m%d", tz = "UTC")
 
   filename <-
     paste(
-      start_last, "-", start_current, "_", tb %>% dplyr::slice(1) %>% dplyr::pull(datasourceId), "_",
+      month_start, "-", month_end, "_", tb[["datasourceId"]][[1L]], "_",
       average, ".csv",
       sep = ""
     )
 
-  # Handle NULL data by creating error file
-  if (is.null(tb)) {
-    errorMessage <- data.frame(Error = "Empty reference data! Please recheck station configuration.")
-    utils::write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
-    return(invisible(NULL))
-  }
   utils::write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
 }
 
@@ -163,7 +171,8 @@ clarity_post_single_device_report <- function(deviceID, organization, clarityKey
 #' @param startT Character string with ISO start timestamp
 #' @param endT Character string with ISO end timestamp
 #'
-#' @return Data frame with sensor measurements. Report or download failures raise an error.
+#' @return Data frame with sensor measurements. Report or download failures, empty data,
+#'   and rows without a `datasourceId` raise an error.
 #' @details The first URL is downloaded. The console points to the
 #'   [Clarity polling guide](https://api-docs.clarity.io/v2/measurements/report-request-poll.html)
 #'   and warns if the report contains additional URLs.
@@ -307,6 +316,7 @@ clarity_download_report_csv <- function(reportId, clarityKey, fetch_csv_func) {
            conditionMessage(err), call. = FALSE)
     }
   )
+  validate_clarity_data(data, paste("Clarity report", reportId))
   print("Got CSV file")
   data
 }
@@ -432,7 +442,8 @@ clarity_post_organization_report <- function(organization, clarityKey, averageTi
 #' @param startT Character string with ISO start timestamp
 #' @param endT Character string with ISO end timestamp
 #'
-#' @return Data frame with organization sensor data. Report or download failures raise an error.
+#' @return Data frame with organization sensor data. Report or download failures, empty data,
+#'   and rows without a `datasourceId` raise an error.
 #'
 #' @details
 #' This is the primary function used by save_clarity_to_csv() to download

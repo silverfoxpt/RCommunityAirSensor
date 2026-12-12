@@ -26,6 +26,8 @@ The expected behavior and affected call paths below provide the basis for later 
 
 **Resolved for the monthly no-match path.** The user approved warning and skipping unlisted datasources. When no tracked reference matches, the workflow can save the tracked sensor data without a reference CSV. The direct writer's behavior for a missing reference identifier remains an open helper contract. [Decision and regression results](../verification/CLARITY_TRACKING/RESULTS.md)
 
+**Direct writer and download decision.** The user approved a clear error for a `NULL` or zero-row download and for any row without a `datasourceId`. The historical CSV retrieval and direct reference writer both apply this rule. The original probe recorded a `slice()` error and files with blank or `NA` IDs. UT-006b and UT-006c check the user-facing errors and the absence of an output file. IT-005a verifies that invalid downloads preserve the previous completion log and write no archive CSV. [Writer contract](../man/save_clarity_aq_reference_to_csv.Rd) · [Original probe](../verification/TEST_SUITE/download-reference-id-probe.log) · [Regression results](../verification/TEST_SUITE/RESULTS.md#clarity-download-validation)
+
 ### ISSUE-04 Clarity uses the last second as an exclusive request end
 
 **High impact. Source and fixture discrepancy.** The Clarity v2 historical report contract includes the start and excludes the end. The full April 2026 window therefore ends at `2026-05-01T00:00:00Z`. The four recorded POST fixtures use `2026-04-30T23:59:59.000Z`, matching the downloader's default month-boundary call. The effect of the one-second difference on returned aggregation bins remains untested. [Downloader](../R/Download_Clarity.R#L161-L163) · [Recorded request](../tests/testthat/fixtures/clarity-data-api.clarity.io/v2/report-requests-b5cc7c-POST.json) · [Clarity request contract](https://api-docs.clarity.io/v2/measurements/report-request.html#common-parameters)
@@ -43,6 +45,12 @@ The expected behavior and affected call paths below provide the basis for later 
 **Medium impact. Date expression reproduced.** The distribution payload adds one calendar month to the current instant. With `2024-01-31T12:00:00Z`, the calculation and formatter yield `NA`. Provider handling of a payload built with that value remains untested. [Distribution body](../R/Qualtrics_Helper_Main.R#L293-L307)
 
 **Decision before regression.** `REQ-UT-022` tracks the intended expiry when the next month lacks the current day. UT-015 can assert the chosen date from a pinned clock once specified. [Planned case](UNIT_TEST_PLAN.md#ut-015-qualtrics-api-helpers)
+
+### ISSUE-13 PurpleAir status rejects multiple sensor IDs
+
+**Reproduced before HTTP.** `get_multi_sensors_status()` documents a numeric or character vector of IDs and passes the vector directly as `show_only`. The httr2 query builder rejects vectors with more than one item under its default policy. The existing instant report caller joins the IDs before calling the helper. [Helper contract](../man/get_multi_sensors_status.Rd) · [Query construction](../R/Download_HelperPurpleAir.R#L143) · [Instant report caller](../R/Report_GeneratePurpleAir.R#L128)
+
+**Resolved.** The user approved serializing the IDs as one comma-separated `show_only` value. The Black-box UT-007a regression passed. White-box UT-007b verified the same query value for both documented vector types and for the prejoined string used by the instant report caller. [Status cases](../tests/testthat/test-Download_HelperPurpleAir.R#L15) · [Focused run](../verification/TEST_SUITE/download-status-after.log) · [Query parameter reference](https://mazamascience.github.io/AirSensor2/reference/PurpleAir_getSensorsData.html)
 
 ## Current test suite findings
 

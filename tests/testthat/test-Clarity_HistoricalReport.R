@@ -29,7 +29,7 @@ test_that("TC-F07-001: one URL prints the polling guide and returns the CSV", {
   f07_mock_report(function() {
     list(reportId = "REPORT-A", reportStatus = "succeeded", urls = list("first.csv"))
   })
-  fixture <- data.frame(startOfPeriod = "2026-01-01T00:00:00Z")
+  fixture <- data.frame(datasourceId = "SENSOR-A", startOfPeriod = "2026-01-01T00:00:00Z")
   fetch <- function(url, report_id) {
     expect_identical(url, "first.csv")
     expect_identical(report_id, "REPORT-A")
@@ -47,8 +47,8 @@ test_that("TC-F07-002: extra URLs warn and both helpers read only the first one"
     list(reportId = "REPORT-A", reportStatus = "succeeded", urls = list("first.csv", "second.csv"))
   })
   files_read <- character()
-  first <- data.frame(startOfPeriod = "2026-01-01T00:00:00Z")
-  second <- data.frame(startOfPeriod = "2026-01-01T01:00:00Z")
+  first <- data.frame(datasourceId = "SENSOR-A", startOfPeriod = "2026-01-01T00:00:00Z")
+  second <- data.frame(datasourceId = "SENSOR-A", startOfPeriod = "2026-01-01T01:00:00Z")
   fetch <- function(url, report_id = NULL) {
     files_read <<- c(files_read, url)
     if (url == "first.csv") first else second
@@ -67,6 +67,18 @@ test_that("TC-F07-003: failure surfaces the provider reason for both retrieval p
   for (get_data in list(f07_org_data, f07_device_data)) {
     expect_error(get_data(), "REPORT-A failed. Generation rejected", fixed = TRUE)
   }
+})
+
+# White-box. REQ-UT-018 requires the download boundary to reject an empty
+# response or a missing ID in any row, with the report ID in the error.
+test_that("UT-005b: invalid Clarity report data fails with report context", {
+  f07_mock_report(function() list(reportStatus = "succeeded", urls = list("first.csv")))
+  data <- data.frame(datasourceId = character())
+  fetch <- function(...) data
+
+  expect_error(suppressMessages(f07_org_data(fetch_csv_func = fetch)), "No Clarity report REPORT-A data")
+  data <- data.frame(datasourceId = c("SENSOR-A", ""))
+  expect_error(suppressMessages(f07_org_data(fetch_csv_func = fetch)), "Clarity report REPORT-A.*datasourceId for every row")
 })
 
 test_that("TC-F07-004: an in-progress report times out after 50 polls", {

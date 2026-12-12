@@ -1,0 +1,60 @@
+Rscript.exe : During startup - Warning messages:
+At line:19 char:3
++   & $rScriptPath --vanilla 'verification/F01/run_tests.R' $mutantCopy ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-reference-validation-1f8479e793cae/validation-mutation 
+Filter: ^(Download_HelperClarity|Clarity_HistoricalReport)$ 
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+....[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+1..[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+..[1] "Fetched report"
+...
+Download_HelperClarity: .....234.......
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_HistoricalReport.R:81:3'): UT-005b: invalid Clarity
+`suppressMessages(f07_org_data(fetch_csv_func = fetch))` did not throw the expected error.
+
+-- 2. Failure ('test-Download_HelperClarity.R:43:5'): UT-006c: Clarity reference
+`save_clarity_aq_reference_to_csv(reference, "Hourly", root, date)` did not throw the expected error.
+
+-- 3. Failure ('test-Download_HelperClarity.R:43:5'): UT-006c: Clarity reference
+`save_clarity_aq_reference_to_csv(reference, "Hourly", root, date)` did not throw the expected error.
+
+-- 4. Failure ('test-Download_HelperClarity.R:48:3'): UT-006c: Clarity reference
+list.files(root, all.files = TRUE, no.. = TRUE) has length 1, not length 0.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

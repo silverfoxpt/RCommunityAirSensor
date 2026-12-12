@@ -1,0 +1,18 @@
+Rscript.exe : During startup - Warning messages:
+At line:21 char:1
++ & $rScriptPath --vanilla $generate $docsCopy *> $log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+i Loading CoAirSensor
+Writing 'save_clarity_aq_reference_to_csv.Rd'
+Writing 'clarity_get_single_device_data.Rd'
+Writing 'clarity_get_organization_data.Rd'
+Checked save_clarity_aq_reference_to_csv 
+Checked clarity_get_organization_data 
+Checked clarity_get_single_device_data 

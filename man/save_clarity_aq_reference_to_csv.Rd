@@ -26,6 +26,12 @@ Uses 2-digit year format and extracts datasource ID from the data.
 File naming convention: YYMMDD-YYMMDD_datasourceId_average.csv
 Where datasourceId is extracted from the first row of the data.
 }
+\section{Error handling}{
+
+Empty reference data or a row without a \code{datasourceId} raises an error
+before any CSV is written.
+}
+
 \examples{
 \dontrun{
 save_clarity_aq_reference_to_csv(

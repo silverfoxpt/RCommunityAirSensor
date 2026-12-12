@@ -1,0 +1,69 @@
+Rscript.exe : During startup - Warning messages:
+At line:11 char:1
++ & $rScriptPath --vanilla 'verification/F01/run_tests.R' $sourceCopy ' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-reference-validation-1f8479e793cae/package 
+Filter: ^(Download_Clarity|Clarity_HistoricalReport)$ 
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+....[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+...[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+..[1] "Fetched report"
+...
+Download_Clarity: [1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+.....................................................................................................................[1] "Fetched report"
+[1] "Got report"
+...[1] "Fetched report"
+[1] "Got report"
+........
+
+== DONE ========================================================================
+Way to go!
+Warning message:
+package 'testthat' was built under R version 4.4.3 

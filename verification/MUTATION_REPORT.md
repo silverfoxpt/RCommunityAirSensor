@@ -265,3 +265,15 @@ All four mutations were detected. Each scratch file was restored to the producti
 | M-TS-009 | Increase the first hourly `pm2.5_alt` value for sensor `101281` by one before writing. | TC-F03-006 replay |
 
 Each mutation caused its intended assertion to fail. The run reported three failures, and SHA-256 checks confirmed restoration of all three scratch files. [Mutation evidence](TEST_SUITE/mutations.log)
+
+## PurpleAir status query
+
+M-DL-013 temporarily sent only the first element of `sensor_ids` as `show_only` in `R/Download_HelperPurpleAir.R:get_multi_sensors_status`. The isolated run used `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^Download_HelperPurpleAir$'`. Exit 1 contained one UT-007b assertion failure, as expected. The test received two truncated queries for vector inputs and a full query for the prejoined input. SHA-256 checks confirmed that the copy was restored and the approved workspace source stayed intact. [Mutation run](TEST_SUITE/download-status-mutation.log)
+
+## Clarity datasource validation
+
+M-DL-014 temporarily limited missing-ID checks to the first row in `R/Download_HelperClarity.R:validate_clarity_data`. `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^(Download_HelperClarity|Clarity_HistoricalReport)$'` exited 1. UT-005b and UT-006c detected acceptance of invalid later rows. The reference writer also created an archive file under the mutation, which failed the empty-directory assertion. SHA-256 checks confirmed restoration and matched the workspace source. [Mutation log](TEST_SUITE/download-reference-validation-mutation.log)
+
+## Clarity measurement preservation
+
+M-DL-015 temporarily clamped negative NO₂ to zero in `R/Download_HelperClarity.R:clarity_download_report_csv`. The isolated run used `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^Download_Clarity$'` and exited 1 at the expected IT-005b assertion. The archive returned `0` in place of `-2.5`. SHA-256 checks confirmed restoration and matched the workspace source. [Mutation log](TEST_SUITE/download-clarity-partial-mutation.log)

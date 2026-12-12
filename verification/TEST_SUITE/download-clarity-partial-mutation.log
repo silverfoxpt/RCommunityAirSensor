@@ -1,0 +1,57 @@
+Rscript.exe : During startup - Warning messages:
+At line:25 char:3
++   & $rScriptPath --vanilla 'verification/F01/run_tests.R' $mutationCo ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-partial-clarity-5bf352d3806dc/mutation 
+Filter: ^Download_Clarity$ 
+Download_Clarity: [1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+[1] "Fetched report"
+[1] "Got report"
+Clarity currently documents one download URL per report. Refer to the Clarity polling guide if this changes. 
+https://api-docs.clarity.io/v2/measurements/report-request-poll.html
+..[1] "Got CSV file"
+.....................................................................................................................[1] "Fetched report"
+[1] "Got report"
+...[1] "Fetched report"
+[1] "Got report"
+........[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...1..[1] "Data has already been collected for this month. Function terminating."
+..
+
+== Failed ======================================================================
+-- 1. Failure ('test-Download_Clarity.R:240:3'): IT-005b: Clarity archives abnor
+actual$no2Conc1HourMean.value (`actual`) not equal to c(-2.5, 0) (`expected`).
+
+  `actual`:  0.0 0.0
+`expected`: -2.5 0.0
+
+== DONE ========================================================================
+Frustration is a natural part of programming :)
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

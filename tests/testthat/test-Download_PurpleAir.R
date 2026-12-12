@@ -48,3 +48,40 @@ test_that("TC-F03-006: PurpleAir replay preserves history rows and leaves a fail
   expect_named(log, c("OriginDate", "Complete"))
   expect_equal(nrow(log), 0L)
 })
+
+# White-box. REQ-IT-003 requires the full previous UTC month in the history query.
+# February 2024 ends at the exclusive March 1 endpoint and inclusive February 29 filename date.
+test_that("IT-004b: PurpleAir uses the same leap month for early and late runs", {
+  history_queries <- list()
+  local_mocked_bindings(
+    req_perform = function(req, ...) {
+      url <- httr2::url_parse(req$url)
+      expect_match(url$path, "^/v1/sensors/[0-9]+/history$")
+      history_queries[[length(history_queries) + 1L]] <<- url$query
+      httr2::response_json(body = list(
+        fields = list("time_stamp", "pm2.5_atm"), data = list(list(1706745600, 12))
+      ))
+    },
+    .package = "httr2"
+  )
+
+  expected_window <- list(start_timestamp = "2024-02-01T00:00:00Z", end_timestamp = "2024-03-01T00:00:00Z")
+  for (date in c("2024-03-02", "2024-03-31")) {
+    root <- download_replay_root(withr::local_tempdir())
+    history_queries <- list()
+    save_purpleAir_to_csv(as.Date(date), root, root, "synthetic", is_testing = TRUE)
+
+    windows <- lapply(history_queries, function(query) query[names(expected_window)])
+    expect_identical(unique(windows), list(expected_window))
+    averages <- vapply(history_queries, function(query) query$average, character(1))
+    expect_identical(sort(averages), rep(c("1440", "60"), each = 8L))
+    archive <- file.path(root, "CSV", "PurpleAir", "PurpleAir.2024-02-01.2024-02-29")
+    files <- list.files(archive, pattern = "\\.csv$")
+    expect_length(files, 16L)
+    expect_true(all(startsWith(files, "20240201-20240229_PA_")))
+    expect_identical(
+      utils::read.csv(file.path(root, "CSV", "Exports", "PurpleAirLog.csv")),
+      data.frame(OriginDate = "2024-02-01", Complete = "COMPLETED")
+    )
+  }
+})

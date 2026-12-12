@@ -2,7 +2,7 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
-The [session handoff](SESSION_HANDOFF.md) records the state as of the F-05 pause. The F-06 decision and later verification are recorded below.
+The current download suite status and instant report starting point are in the [session handoff](SESSION_HANDOFF.md).
 
 Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
 
@@ -202,3 +202,40 @@ The original suite passed. Corrected assertions, case-local configuration and st
 ## Clarity unlisted datasource handling
 
 The approved Clarity change warns about unlisted datasource IDs and excludes their rows from archives. Two offline regressions verified the archive and completion outcome with zero reference matches and the reference helper's empty result. The full suite retains the five assertions for the three other production findings. [Scope and execution evidence](CLARITY_TRACKING/RESULTS.md)
+
+## Download suite baseline
+
+On 2026-12-12, the full existing suite at `c18f0a6` ran on Windows with R 4.4.2, testthat 3.2.3, lubridate 1.9.4, httptest2 1.2.2, and httr2 1.1.2. The command was `Rscript.exe --vanilla verification/F01/run_tests.R <isolated-source-copy>` with the existing local R package library. The copy contained the 262 tracked package paths selected from `DESCRIPTION`, `NAMESPACE`, `LICENSE`, `R`, `man`, `tests`, `inst`, and `data-raw`. The runner cleared provider and operational settings. Exit status 1 reproduced the five assertions from the preceding full suite. [Baseline log](TEST_SUITE/download-baseline.log)
+
+| Finding | Requirement and existing regression | Observed failure |
+| --- | --- | --- |
+| ISSUE-01 | REQ-UT-002 / UT-002 requires preserving the instant when converting an explicit UTC timestamp for display. [Time helper case](../tests/testthat/test-Helper_Time.R#L47) | `2025-01-15T12:00:00Z` displays as `12:00:00-05:00` in New York, five hours later than the correct `07:00:00-05:00`. One failing assertion. |
+| ISSUE-02 | REQ-UT-005 / UT-006 and UT-008 require the CSV name to span the first and last dates of the previous calendar month. [Clarity writers case](../tests/testthat/test-Download_HelperClarity.R#L1) · [PurpleAir writer case](../tests/testthat/test-Download_HelperPurpleAir.R#L1) | A March 31, 2024 run produces `NA-20240229` for sensor files and `NA-240229` for Clarity references. The expected prefixes are `20240201-20240229` and `240201-240229`. Two failing assertions. |
+| ISSUE-04 | REQ-IT-003 / IT-004 requires the next UTC month start as the exclusive request end. [Request case](../tests/testthat/test-Download_Clarity.R#L83) · [Clarity API contract](https://api-docs.clarity.io/v2/measurements/report-request.html#common-parameters) | The hourly and daily February 2024 requests both send `2024-02-29T23:59:59Z`. The exclusive end for the full calendar month is `2024-03-01T00:00:00Z`. Two failing assertions. |
+
+The baseline used offline fixtures and mocks. The impact of the shortened request on Clarity's returned aggregates remains unverified. New coverage work paused at this baseline for the user's decision.
+
+## Download corrections after approval
+
+The user approved UTC parsing with output-only timezone conversion, previous-month archive filenames derived from shared UTC bounds, and the exclusive Clarity request end. The focused regression runs and full offline suite passed after the three corrections. [Commands and logs](TEST_SUITE/RESULTS.md#approved-download-corrections)
+
+The first Black-box helper case added after these fixes exposed ISSUE-13. Both forms of the documented multiple-ID argument failed before HTTP. The user approved comma-separated serialization, and the focused regressions passed. Further unit tests passed for the actual Clarity single-device POST and PurpleAir historical query and parser. The status query test detected an isolated mutation that dropped an ID. [Focused results](TEST_SUITE/RESULTS.md#status-correction-and-further-download-helper-coverage) · [Mutation evidence](MUTATION_REPORT.md#purpleair-status-query)
+
+The user approved rejecting empty Clarity reports and any observation without a datasource ID. The direct reference writer and historical downloads enforce the requirement. The monthly regression confirmed that invalid CSVs produce clear errors and leave the completion log intact. The PurpleAir month-boundary replay passed for early and late March reference dates. The full offline suite passed with the new cases and existing warnings. [Test results](TEST_SUITE/RESULTS.md#clarity-download-validation) · [Full run](TEST_SUITE/download-final-full.log)
+
+The user confirmed that a valid partial Clarity report completes and that missing and unusual measurement values are retained for QA/QC. The monthly regression reloaded both the missing PM2.5 and negative NO₂ readings from the archive, checked the error file for the absent tracked sensor, and verified one completion entry. The full offline suite passed with existing warnings. [Partial report verification](TEST_SUITE/RESULTS.md#partial-clarity-download-and-qaqc-inputs)
+
+### Download source coverage
+
+On Windows with R 4.4.2, the installed-package coverage run used `covr::package_coverage(<isolated-source-copy>, type = "tests", quiet = TRUE)` and `covr::tally_coverage(..., by = "line")` with covr 3.6.4. The full suite exercised 635 of 668 instrumented lines across these six files. [Coverage log](TEST_SUITE/download-coverage.log)
+
+| Source | Lines exercised | Instrumented lines |
+| --- | ---: | ---: |
+| `R/Download_Clarity.R` | 92 | 101 |
+| `R/Download_PurpleAir.R` | 75 | 78 |
+| `R/Download_HelperClarity.R` | 146 | 162 |
+| `R/Download_HelperPurpleAir.R` | 95 | 98 |
+| `R/Helper_Time.R` | 64 | 64 |
+| `R/Helper_File.R` | 163 | 165 |
+
+Engineering decisions for duplicate or mixed-ID legacy archive files and concurrent download runs remain in the test plan. [Unit open policies](../test-plan/UNIT_TEST_PLAN.md#6-air-quality-specific-verification) · [Integration open policies](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies)

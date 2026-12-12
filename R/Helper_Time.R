@@ -47,7 +47,7 @@ checked_workflow_date <- function(date, argument = "current_date", timezone = NU
 
 format_report_time <- function(timestamp, timezone) {
   timezone <- normalize_report_timezone(timezone)
-  format_timestamp(report_time(timestamp, timezone), tz = timezone)
+  format_timestamp(report_time(timestamp, "UTC"), tz = timezone)
 }
 
 report_template_params <- function(path, params, timezone) {
@@ -150,6 +150,8 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
 #' @return Character string in ISO 8601 format
 #'
 #' @details
+#' Input strings without a numeric offset are interpreted in UTC.
+#' The target timezone is applied to the output while preserving the instant.
 #' UTC timestamps use 'Z' suffix, other timezones use numeric offset (e.g., "-05:00").
 #' Automatically inserts colon in timezone offset for proper ISO 8601 compliance.
 #'
@@ -169,8 +171,7 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%H:%M:%SZ") {
-  # Convert the input to a POSIXct object using the specified timezone
-  timestamp <- as.POSIXct(timestamp, format = original_format, tz = tz)
+  timestamp <- convert_to_time(timestamp, original_format = original_format)
   
   if (tz == "UTC") {
     # Format in ISO 8601 with 'Z' for UTC
@@ -187,11 +188,11 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
 
 #' Convert Timestamp String to POSIXct Object
 #'
-#' Parses timestamp strings into POSIXct objects with specified timezone.
-#' Wrapper around as.POSIXct with standardized defaults for consistency.
+#' Parses timestamp strings as UTC instants and returns them in the requested
+#' output timezone. Input strings without a numeric offset are interpreted in UTC.
 #'
 #' @param timestamp Character string timestamp to convert
-#' @param tz Character string specifying timezone (default: "UTC")
+#' @param tz Character string specifying output timezone (default: "UTC")
 #' @param original_format Character string specifying input format (default: "%Y-%m-%dT%H:%M:%SZ")
 #'
 #' @return POSIXct object in specified timezone
@@ -212,7 +213,8 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 convert_to_time <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%H:%M:%SZ") {
-  return(as.POSIXct(timestamp, format = original_format, tz = tz))
+  instant <- as.POSIXct(timestamp, format = original_format, tz = "UTC")
+  as.POSIXct(instant, tz = tz)
 }
 
 #' Calculate Total Hours in Previous Month

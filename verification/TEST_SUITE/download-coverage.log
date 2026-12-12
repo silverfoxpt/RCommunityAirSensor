@@ -1,0 +1,18 @@
+Rscript.exe : During startup - Warning messages:
+At line:29 char:1
++ & $rScriptPath --vanilla $script $coverageCopy 'verification/F01/run_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) | covr: 3.6.4 
+Download_Clarity.R 92 / 101 lines
+Download_PurpleAir.R 75 / 78 lines
+Download_HelperClarity.R 146 / 162 lines
+Download_HelperPurpleAir.R 95 / 98 lines
+Helper_Time.R 64 / 64 lines
+Helper_File.R 163 / 165 lines

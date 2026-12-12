@@ -1,0 +1,38 @@
+Rscript.exe : During startup - Warning messages:
+At line:20 char:1
++ & $rScriptPath --vanilla 'verification/F01/run_tests.R' $sourceCopy ' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-reference-null-729c364e2be28/package 
+Filter: ^Download_HelperClarity$ 
+Download_HelperClarity: .1.......
+
+== Failed ======================================================================
+-- 1. Error ('test-Download_HelperClarity.R:22:3'): UT-006b: Clarity reference w
+Error in `UseMethod("slice")`: no applicable method for 'slice' applied to an object of class "NULL"
+Backtrace:
+     x
+  1. +-testthat::expect_error(...) at test-Download_HelperClarity.R:22:3
+  2. | \-testthat:::expect_condition_matching(...)
+  3. |   \-testthat:::quasi_capture(...)
+  4. |     +-testthat (local) .capture(...)
+  5. |     | \-base::withCallingHandlers(...)
+  6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+  7. +-CoAirSensor::save_clarity_aq_reference_to_csv(...)
+  8. | +-base::paste(...) at package/R/Download_HelperClarity.R:95:3
+  9. | \-tb %>% dplyr::slice(1) %>% dplyr::pull(datasourceId) at package/R/Download_HelperClarity.R:95:3
+ 10. +-dplyr::pull(., datasourceId)
+ 11. \-dplyr::slice(., 1)
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

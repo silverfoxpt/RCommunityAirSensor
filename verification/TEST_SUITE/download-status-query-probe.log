@@ -1,0 +1,23 @@
+Rscript.exe : During startup - Warning messages:
+At line:38 char:1
++ & 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe' --vanilla $probeScript ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Warning message:
+package 'testthat' was built under R version 4.4.3 
+double vector rejected before HTTP: All vector elements of `...` must be length 1.
+i Use `.multi` to choose a strategy for handling vectors. 
+character vector rejected before HTTP: All vector elements of `...` must be length 1.
+i Use `.multi` to choose a strategy for handling vectors. 
+Synthetic request: https://status.example.test/v1/sensors?fields=humidity,temperature&show_only=12345,123456 
+# A tibble: 2 x 3
+  sensor_index humidity temperature
+         <int>    <int>       <int>
+1       123456       48          70
+2        12345       NA           0

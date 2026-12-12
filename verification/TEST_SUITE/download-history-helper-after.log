@@ -1,0 +1,71 @@
+Rscript.exe : During startup - Warning messages:
+At line:11 char:1
++ & $rScriptPath --vanilla 'verification/F01/run_tests.R' $sourceCopy ' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-download-continue-915b67b72830c/history-helper 
+Filter: ^(Download_HelperPurpleAir|Download_PurpleAir)$ 
+Trying to retrieve history data for sensor ID: 123456
+Successfully retrieved history data for sensor ID: 123456
+Waiting for 2 seconds to respect API rate limits...
+Download_HelperPurpleAir: ............
+Trying to retrieve history data for sensor ID: 225235
+Successfully retrieved history data for sensor ID: 225235
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 101281
+Successfully retrieved history data for sensor ID: 101281
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 150464
+Error: Error - history data retrieve empty: Sensor ID 150464
+Trying to retrieve history data for sensor ID: 225843
+Successfully retrieved history data for sensor ID: 225843
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225839
+Successfully retrieved history data for sensor ID: 225839
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225243
+Successfully retrieved history data for sensor ID: 225243
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225211
+Successfully retrieved history data for sensor ID: 225211
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 220159
+Successfully retrieved history data for sensor ID: 220159
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225235
+Successfully retrieved history data for sensor ID: 225235
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 101281
+Successfully retrieved history data for sensor ID: 101281
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 150464
+Error: Error - history data retrieve empty: Sensor ID 150464
+Trying to retrieve history data for sensor ID: 225843
+Successfully retrieved history data for sensor ID: 225843
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225839
+Successfully retrieved history data for sensor ID: 225839
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225243
+Successfully retrieved history data for sensor ID: 225243
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 225211
+Successfully retrieved history data for sensor ID: 225211
+Waiting for 2 seconds to respect API rate limits...
+Trying to retrieve history data for sensor ID: 220159
+Successfully retrieved history data for sensor ID: 220159
+Waiting for 2 seconds to respect API rate limits...
+Error: PurpleAir download for 2026-04-01 is incomplete. Failed requests: 150464 (daily), 150464 (hourly). No 
+completion entry was written to PurpleAirLog.csv. Rerun to retry.
+Download_PurpleAir: .....................................................
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3 

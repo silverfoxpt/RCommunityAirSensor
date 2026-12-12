@@ -1,0 +1,84 @@
+Rscript.exe : During startup - Warning messages:
+At line:13 char:1
++ & $rScriptPath --vanilla 'verification/F01/run_tests.R' $sourceCopy ' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (During startup - Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-reference-validation-1f8479e793cae/package 
+Filter: ^(Download_HelperClarity|Clarity_HistoricalReport)$ 
+Clarity_HistoricalReport: [1] "Fetched report"
+[1] "Got report"
+..[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+...[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+....[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+1[1] "Fetched report"
+[1] "Got report"
+[1] "Got CSV file"
+2..[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+[1] "Got report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+.[1] "Fetched report"
+..[1] "Fetched report"
+...
+Download_HelperClarity: ...34.......
+
+== Failed ======================================================================
+-- 1. Failure ('test-Clarity_HistoricalReport.R:79:3'): UT-005b: invalid Clarity
+`suppressMessages(f07_org_data(fetch_csv_func = fetch))` did not throw the expected error.
+
+-- 2. Failure ('test-Clarity_HistoricalReport.R:81:3'): UT-005b: invalid Clarity
+`suppressMessages(f07_org_data(fetch_csv_func = fetch))` did not throw the expected error.
+
+-- 3. Failure ('test-Download_HelperClarity.R:34:3'): UT-006c: Clarity reference
+`save_clarity_aq_reference_to_csv(...)` did not throw the expected error.
+
+-- 4. Error ('test-Download_HelperClarity.R:43:5'): UT-006c: Clarity reference w
+Error in `dplyr::pull(., datasourceId)`: 
+Caused by error:
+! object 'datasourceId' not found
+Backtrace:
+     x
+  1. +-testthat::expect_error(...) at test-Download_HelperClarity.R:43:5
+  2. | \-testthat:::expect_condition_matching(...)
+  3. |   \-testthat:::quasi_capture(...)
+  4. |     +-testthat (local) .capture(...)
+  5. |     | \-base::withCallingHandlers(...)
+  6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+  7. +-CoAirSensor::save_clarity_aq_reference_to_csv(...)
+  8. | +-base::paste(...) at package/R/Download_HelperClarity.R:103:3
+  9. | \-tb %>% dplyr::slice(1) %>% dplyr::pull(datasourceId) at package/R/Download_HelperClarity.R:103:3
+ 10. +-dplyr::pull(., datasourceId)
+ 11. +-dplyr:::pull.data.frame(., datasourceId)
+ 12. | \-tidyselect::vars_pull(names(.data), !!enquo(var))
+ 13. |   +-tidyselect:::with_chained_errors(...)
+ 14. |   | \-base::withCallingHandlers(...)
+ 15. |   \-rlang::eval_tidy(expr, set_names(seq_along(vars), vars))
+ 16. \-base::.handleSimpleError(...)
+ 17.   \-tidyselect (local) h(simpleError(msg, call))
+ 18.     \-cli::cli_abort(c(i = msg), call = call, parent = cnd)
+ 19.       \-rlang::abort(...)
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted

@@ -95,4 +95,22 @@ F-05 resolution: the user selected Celsius. The Clarity helper now defaults to a
 
 ## Production findings exposed by stronger test assertions
 
-Production ISSUE-01 through ISSUE-04 are reproduced by active regression cases. The observed results are a shifted UTC instant, incorrect `NA-` filename prefixes, a reference no-match grouping error, and a Clarity request end one second before the full-month exclusive endpoint. The no-match monthly completion policy awaits a decision. [Production register](../test-plan/TESTING_ISSUES.md#production-code-findings) · [Regression results](TEST_SUITE/RESULTS.md)
+The test suite review at `3eb42ed` reproduced ISSUE-01 through ISSUE-04. The user subsequently approved skipping unlisted Clarity datasources with a warning and saving the usable tracked sensor data when zero references match, resolving ISSUE-03 for that monthly path. [Production register](../test-plan/TESTING_ISSUES.md#production-code-findings) · [Regression results](TEST_SUITE/RESULTS.md) · [Clarity tracking decision](CLARITY_TRACKING/RESULTS.md)
+
+The download baseline at `c18f0a6` reproduced five failing assertions for the three defects below. The user approved the corrections, and the focused regressions and full offline suite passed after the fixes. [Download baseline](VERIFICATION_REPORT.md#download-suite-baseline) · [Verification of approved fixes](TEST_SUITE/RESULTS.md#approved-download-corrections)
+
+- **ISSUE-01.** The formatter originally parsed the UTC clock reading in the display timezone and shifted the represented instant. The formatter and converter now parse in UTC and apply the requested timezone to the output. [Time formatter and converter](../R/Helper_Time.R#L173)
+- **ISSUE-02.** Subtracting a month from the run day before finding the month start produced `NA` for a March 31 run. The three writers now derive filename dates from the shared UTC month-bounds helper. [Clarity writers](../R/Download_HelperClarity.R#L42) · [PurpleAir writer](../R/Download_HelperPurpleAir.R#L239)
+- **ISSUE-04.** Clarity's exclusive endpoint received the final second of the month. The downloader now sends the start of the next UTC month. The POST replay hashes and corresponding poll metadata reflect that boundary. [Clarity monthly caller](../R/Download_Clarity.R#L162) · [Clarity API contract](https://api-docs.clarity.io/v2/measurements/report-request.html#common-parameters)
+
+## ISSUE-13 PurpleAir status query rejects multiple IDs
+
+The requirements-only test UT-007a supplied two valid IDs to the exported status helper. Both numeric and character vectors failed in query construction with zero calls to the HTTP mock. The user approved comma-separated query serialization inside the helper. UT-007a and UT-007b passed against the corrected implementation, including the prejoined value used by the instant report. [Issue and evidence](../test-plan/TESTING_ISSUES.md#issue-13-purpleair-status-rejects-multiple-sensor-ids)
+
+## Clarity reference filename without a datasource ID
+
+The direct reference writer originally raised a `slice()` error for `NULL` and created files with blank or `NA` IDs for zero rows or an explicitly missing ID. The user approved rejecting those inputs. Historical CSV retrieval now checks the same requirement before returning observations to the monthly workflow. The integration replay verified that a header-only CSV or a missing ID leaves the archive and completion log untouched. [Shared validation](../R/Download_HelperClarity.R#L8) · [Issue-03 decision](../test-plan/TESTING_ISSUES.md#issue-03-clarity-reference-splitting-fails-on-no-match) · [Original probe](TEST_SUITE/download-reference-id-probe.log)
+
+## Clarity completion with a partially populated report
+
+The user confirmed that a nonempty report with identified rows can complete even when a tracked sensor has zero readings. The sensor splitter produces an error frame for that sensor while the workflow archives available readings and records completion. Missing and unusual measurements remain available to downstream QA/QC. [Sensor splitter](../R/Download_HelperClarity.R#L349) · [Completion write](../R/Download_Clarity.R#L254) · [Requirement](REQUIREMENTS.md#req-it-005-clarity-completion-and-measurement-preservation)
