@@ -27,3 +27,23 @@ check_archive_field_completeness <- function(readings, field, timestamp_field, e
   missing_pct <- formatC(100 * missing_hours / expected_count, digits = 2, format = "f")
   paste0("Miss: ", missing_pct, " %")
 }
+
+find_prolonged_hourly_runs <- function(values, timestamps, threshold_hours) {
+  values <- tidyr::replace_na(as.numeric(values), -9999)
+  seconds <- as.numeric(timestamps)
+  starts_run <- (values != dplyr::lag(values)) | (seconds - dplyr::lag(seconds) > 3600)
+  run_lengths <- rle(cumsum(dplyr::coalesce(starts_run, TRUE)))$lengths
+  ends <- cumsum(run_lengths)
+  starts <- ends - run_lengths + 1
+
+  tibble::tibble(
+    value = values[starts],
+    length = run_lengths,
+    start_index = starts,
+    end_index = ends,
+    start_time = timestamps[starts],
+    end_time = timestamps[ends],
+    duration_hours = (seconds[ends] - seconds[starts]) / 3600
+  ) %>%
+    dplyr::filter(value == 0 | value == -9999 | length > 1L, duration_hours > threshold_hours)
+}

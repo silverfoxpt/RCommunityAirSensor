@@ -166,3 +166,15 @@ Record `SendReport` for a weekly or monthly report only after the email provider
 ## REQ-F20-002 Date selection and historical prerequisites
 
 Default to the current reference date and accept an explicit date at report and download entry points. Reject future calendar dates before starting external requests or writing output. The reference date selects the current calendar week or month for Qualtrics and analysis reports and the preceding month for sensor downloads and instant reports. Use saved inputs for the selected period. Honor a completed download or a confirmed report send for that period before attempting more work. Historical monthly Qualtrics PDFs may read the active unresolved-monitor list without editing it. [User decision](F20/DISCUSSION.md#monthly-qualtrics-reports-use-the-current-month).
+
+## REQ-F20-003 Include occupied workbook rows after row 100
+
+Read from the existing row-2 headers through the last populated row within each tracking reader's supported columns. Infer column types across that range so eligible rows survive long stretches of blanks. An asterisk in the answer text remains the intended abnormal marker. Appendix B continues to use random archive samples. [User decision](DECISION_LOG.md#approved-f-20-f-04b-and-f-14-decisions).
+
+## REQ-F04-002 Propagate one upload root per Qualtrics workflow
+
+Use the selected upload root for each workflow's local logs, roster and question files, and snapshots as applicable. Default to `UPLOAD_ROOT_FOLDER`. The weekly template updater accepts the previous `log_root_folder` argument as the default for its upload root. [User decision](DECISION_LOG.md#approved-f-20-f-04b-and-f-14-decisions).
+
+## REQ-F14-002 Split prolonged runs across unobserved hours
+
+On an hourly series, a gap exceeding one elapsed hour starts a new run even when the readings on either side match. The default flat-run threshold is strictly more than 12 elapsed hours. Calendar-month completeness includes every expected hour in the archive window. [User decision](DECISION_LOG.md#approved-f-20-f-04b-and-f-14-decisions).

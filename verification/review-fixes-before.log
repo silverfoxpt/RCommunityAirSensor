@@ -1,0 +1,153 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-review-fixes-d307929a/baseline
+Filter: WorkflowFiles|ProlongedSequences
+Qualtrics_WorkflowFiles: .123456..78
+Report_ProlongedSequences: 9.a.b.c.d.e.fghijk....
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_WorkflowFiles.R:43:3'): TC-F20-009: all workbook
+read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = root)$DeviceID (`actual`) not identical to `ids` (`expected`).
+
+`actual`:   "555003" "555100"
+`expected`: "555003" "555100" "555101"
+
+-- 2. Failure ('test-Qualtrics_WorkflowFiles.R:44:3'): TC-F20-009: all workbook
+read_reference_info_from_monitor_tracking(root)$DatasourceID (`actual`) not identical to paste0("REF-", sites) (`expected`).
+
+`actual`:   "REF-SITE003" "REF-SITE100"
+`expected`: "REF-SITE003" "REF-SITE100" "REF-SITE101"
+
+-- 3. Failure ('test-Qualtrics_WorkflowFiles.R:45:3'): TC-F20-009: all workbook
+get_monitor_sites(date, root)$DeviceID (`actual`) not identical to `ids` (`expected`).
+
+`actual`:   "555003" "555100"
+`expected`: "555003" "555100" "555101"
+
+-- 4. Failure ('test-Qualtrics_WorkflowFiles.R:46:3'): TC-F20-009: all workbook
+get_weekly_personnel_list(date, root)$SiteShortCode (`actual`) not identical to `sites` (`expected`).
+
+`actual`:   "SITE003" "SITE100"
+`expected`: "SITE003" "SITE100" "SITE101"
+
+-- 5. Error ('test-Qualtrics_WorkflowFiles.R:112:3'): TC-F04-009: survey creatio
+Error in `(function (current_date = Sys.Date(), qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
+    template_id = Sys.getenv("QUALTRICS_WEEKLY_TEMPLATE_ID"),
+    directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"), library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
+    message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"))
+{
+    if (is.null(qualtrics_api_key) || identical(qualtrics_api_key,
+        "")) {
+        stop("qualtrics_api_key is required. Set QUALTRICS_API_KEY or pass qualtrics_api_key.")
+    }
+    if (is.null(template_id) || identical(template_id, "")) {
+        stop("template_id is required. Set QUALTRICS_WEEKLY_TEMPLATE_ID or pass template_id.")
+    }
+    start_of_current_week <- lubridate::floor_date(current_date,
+        unit = "week")
+    logfile <- get_weekly_log()
+    if (check_exist_in_log(logfile, start_of_current_week, "CreateSurvey")) {
+        return(invisible(NULL))
+    }
+    qsfData <- get_survey_qsf(qualtrics_api_key, template_id,
+        paste("Weekly Community Sensor Health Check survey - Week of ",
+            start_of_current_week, sep = ""))
+    newSurveyId <- create_survey_qsf(qualtrics_api_key, qsfData)
+    write_to_weekly_log(start_of_current_week, "CreateSurvey",
+        newSurveyId)
+    set_qualtrics_survey_active(qualtrics_api_key, newSurveyId)
+    publishInfo <- publish_survey(qualtrics_api_key, newSurveyId)
+    invisible(newSurveyId)
+})(qualtrics_api_key = "dummy-key", template_id = "SV-template",
+    upload_root_folder = "C:\\Users\\ACCOUN~2\\AppData\\Local\\Temp\\RtmpQbTN6k\\file4e846bc651be/B")`: unused argument (upload_root_folder = "C:\\Users\\ACCOUN~2\\AppData\\Local\\Temp\\RtmpQbTN6k\\file4e846bc651be/B")
+Backtrace:
+    x
+ 1. +-testthat::expect_identical(...) at test-Qualtrics_WorkflowFiles.R:112:3
+ 2. | \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3. |   \-rlang::eval_bare(expr, quo_get_env(quo))
+ 4. \-base::do.call(qualtrics_create_weekly_survey, create_args)
+
+-- 6. Failure ('test-Qualtrics_WorkflowFiles.R:139:3'): TC-F04-010: weekly templ
+`choices` (`actual`) not identical to "555902, PurpleAir, Test site SITE-B" (`expected`).
+
+`actual`:   "555901, PurpleAir, Test site SITE-A"
+`expected`: "555902, PurpleAir, Test site SITE-B"
+
+-- 7. Error ('test-Qualtrics_WorkflowFiles.R:143:3'): TC-F04-010: weekly templat
+Error in `(function (qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
+    survey_id = Sys.getenv("QUALTRICS_WEEKLY_TEMPLATE_ID"), question_ids = c(Sys.getenv("WEEKLY_QUALTRICS_TEMPLATE_PA_Q1_ID"),
+        Sys.getenv("WEEKLY_QUALTRICS_TEMPLATE_PA_Q2_ID"), Sys.getenv("WEEKLY_QUALTRICS_TEMPLATE_PA_Q3_ID"),
+        Sys.getenv("WEEKLY_QUALTRICS_TEMPLATE_CL_Q1_ID"), Sys.getenv("WEEKLY_QUALTRICS_TEMPLATE_CL_Q2_ID"),
+        Sys.getenv("WEEKLY_QUALTRICS_TEMPLATE_CL_Q3_ID")), sensor_types = c(rep("PurpleAir",
+        3), rep("Clarity", 3)), log_date = Sys.Date(), action_label = "UpdateWeeklyTemplate",
+    log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"))
+{
+    question_ids <- as.character(question_ids)
+    sensor_types <- as.character(sensor_types)
+    if (!nzchar(qualtrics_api_key)) {
+        stop("qualtrics_api_key is required and must be a non-empty string")
+    }
+    if (!nzchar(survey_id)) {
+        stop("survey_id is required and must be a non-empty string")
+    }
+    if (length(question_ids) == 0L) {
+        stop("question_ids must contain at least one Qualtrics question ID")
+    }
+    if (length(question_ids) != length(sensor_types)) {
+        stop("question_ids and sensor_types must have the same length")
+    }
+    if (any(is.na(question_ids) | !nzchar(question_ids))) {
+        stop("question_ids must not contain empty values")
+    }
+    if (any(is.na(sensor_types) | !nzchar(sensor_types))) {
+        stop("sensor_types must not contain empty values")
+    }
+    purrr::walk2(.x = question_ids, .y = sensor_types, .f = function(question_id,
+        sensor_type) {
+        custom_update_matrix_question_qualtrics(qualtrics_api_key,
+            survey_id, question_id, sensor_type)
+    })
+    write_to_weekly_template_update_log(originDate = log_date,
+        neededAction = action_label, root_folder = log_root_folder)
+    invisible(NULL)
+})(qualtrics_api_key = "dummy-key", survey_id = "SV-test", question_ids = "QID1",
+    sensor_types = "PurpleAir", log_root_folder = "C:\\Users\\ACCOUN~2\\AppData\\Local\\Temp\\RtmpQbTN6k\\file4e841e85175c/A",
+    upload_root_folder = "C:\\Users\\ACCOUN~2\\AppData\\Local\\Temp\\RtmpQbTN6k\\file4e841e85175c/B")`: unused argument (upload_root_folder = "C:\\Users\\ACCOUN~2\\AppData\\Local\\Temp\\RtmpQbTN6k\\file4e841e85175c/B")
+Backtrace:
+    x
+ 1. \-base::do.call(...) at test-Qualtrics_WorkflowFiles.R:143:3
+
+-- 8. Error ('test-Qualtrics_WorkflowFiles.R:160:3'): TC-F04-011: monthly templa
+Error in `qualtrics_update_monthly_template_survey("dummy-key", "SV-test",
+    upload_root_folder = roots$b)`: unused argument (upload_root_folder = roots$b)
+Backtrace:
+    x
+ 1. \-testthat::expect_true(...) at test-Qualtrics_WorkflowFiles.R:160:3
+ 2.   \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3.     \-rlang::eval_bare(expr, quo_get_env(quo))
+
+-- 9. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 10. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve uno
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+  ... and 10 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted

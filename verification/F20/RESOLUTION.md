@@ -27,3 +27,9 @@ Historical monthly Qualtrics runs read the active unresolved-monitor list withou
 | Regenerated affected help topics and built the source package | [Documentation](date-documentation.log), [build](date-build.log) |
 
 The date regressions use scratch logs and archived CSVs, a real snapshot workbook, and intercepted rendering and provider calls. The tests exercise date routing and the boundaries before external requests. SMTP delivery and live sensor requests were outside this verification run.
+
+## Workbook extent and report rules
+
+The four tracking readers use each worksheet's last populated row and preserve the row-2 headers and column boundaries. TC-F20-009 verifies a real workbook with data on rows 3, 100 and 101, including the host and reference sheets. TC-F20-010 verifies that all four retain the text identifiers in a lone data row at 1101. The shared reader infers column types across the populated range. [Row cap baseline](../review-fixes-before.log), [sparse sheet baseline](workbook-sparse-before.log), and [corrected regressions](../review-fixes-after.log).
+
+The user confirmed that a literal asterisk in the answer marks it abnormal. Appendix B continues to draw random rows on each render. [Approved decisions](../DECISION_LOG.md#approved-f-20-f-04b-and-f-14-decisions) and [original behavior probe](../remaining-findings-probe.log).

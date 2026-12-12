@@ -10,7 +10,8 @@ qualtrics_create_monthly_survey(
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
-  current_date = Sys.Date()
+  current_date = Sys.Date(),
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -31,6 +32,8 @@ to \code{Sys.getenv("QUALTRICS_DIRECTORY_ID")}.}
 
 \item{current_date}{Date. Reference date to derive the target month. Defaults
 to \code{Sys.Date()}.}
+
+\item{upload_root_folder}{Root folder for the monthly log. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 Invisibly returns the new survey id (character) when a survey is

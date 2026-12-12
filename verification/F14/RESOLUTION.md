@@ -19,3 +19,9 @@ The test labels duplicate ordinary-sensor observations as a synthetic edge case.
 & 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe' --vanilla verification/F14/run_archive_mutations.R $f14Source
 & 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe' --vanilla verification/F14/show_archive_completeness.R (Join-Path $f14Source 'R')
 ```
+
+## Split prolonged runs at hourly gaps
+
+Clarity and PurpleAir now start a new run when successive readings are more than one elapsed hour apart. The strictly greater than 12 hours default applies to each run individually. Present hourly rows with missing values can still form a run. Completeness continues to use the full calendar month.
+
+TC-F14-006 verifies that readings 13 hours apart leave 12 missing timestamps and produce no prolonged run. TC-F14-007 verifies two distinct long runs on either side of a missing hour, the strict duration boundary, and the run of recorded missing values. [Baseline regression](gap-before.log), [corrected regression](../review-fixes-after.log), and [isolated mutation](../review-fixes-mutations.log).

@@ -86,6 +86,8 @@ create_email_logic_qualtrics <- function(emailAddress) {
 #'   `get_merge_personnel_sensor_list()`.
 #' @param getEmailLogics Logical. If TRUE, returns a `QuestionLogics` list
 #'   populated by `create_email_logic_qualtrics()`.
+#' @param root_folder Root folder for the personnel and monitor snapshot.
+#'   Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return A list with elements `QuestionRows` (character vector) and
 #'   `QuestionLogics` (list) when requested.
@@ -103,8 +105,12 @@ create_email_logic_qualtrics <- function(emailAddress) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-generate_ID_and_email_logics_lists_qualtrics <- function(sensorType = NULL, getEmailLogics = TRUE) {
-  merger <- get_merge_personnel_sensor_list(sensorType) %>%
+generate_ID_and_email_logics_lists_qualtrics <- function(
+  sensorType = NULL,
+  getEmailLogics = TRUE,
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+) {
+  merger <- get_merge_personnel_sensor_list(sensorType, root_folder = root_folder) %>%
     dplyr::mutate(QuestionRows = paste(DeviceID, Type, SiteName, sep = ", "))
 
   res <- list(
@@ -419,6 +425,8 @@ custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, 
 #' @param applyNewAnswer Logical. If TRUE, answers will be set/updated.
 #' @param answer_choices Character vector. Answer choices to apply (defaults to Yes/No).
 #' @param DEBUG Logical. If TRUE, prints a brief update message.
+#' @param root_folder Root folder for the personnel and monitor snapshot.
+#'   Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return NULL (called for side effects). Invisibly returns NULL on success.
 #'
@@ -435,14 +443,26 @@ custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-custom_update_matrix_question_qualtrics <-
-  function(qualtrics_api_key, surveyID, questionID, sensorType = NULL, newQuestionText = NA, applyEmailLogic = TRUE, applyNewAnswer = TRUE, answer_choices = c("Yes", "No"), DEBUG = FALSE) {
+custom_update_matrix_question_qualtrics <- function(
+  qualtrics_api_key,
+  surveyID,
+  questionID,
+  sensorType = NULL,
+  newQuestionText = NA,
+  applyEmailLogic = TRUE,
+  applyNewAnswer = TRUE,
+  answer_choices = c("Yes", "No"),
+  DEBUG = FALSE,
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+) {
   # pull current question from qualtrics
   question <- get_single_qualtrics_question(qualtrics_api_key, surveyID, questionID)
   result <- question$result
 
   # update question
-  questionNewInfo <- generate_ID_and_email_logics_lists_qualtrics(sensorType, getEmailLogics = applyEmailLogic)
+  questionNewInfo <- generate_ID_and_email_logics_lists_qualtrics(
+    sensorType, getEmailLogics = applyEmailLogic, root_folder = root_folder
+  )
   modifiedResult <-
     custom_configure_matrix_question_qualtrics(
       result,

@@ -22,7 +22,8 @@
 #' @param sensor_types Character vector of sensor types aligned with `question_ids`. Defaults to three `"PurpleAir"` values followed by three `"Clarity"` values.
 #' @param log_date Date used when writing the completion log entry. Defaults to `Sys.Date()`.
 #' @param action_label Character action label written to the log. Defaults to `"UpdateWeeklyTemplate"`.
-#' @param log_root_folder Character root folder used for the update log. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
+#' @param log_root_folder Default for `upload_root_folder`. Defaults to `UPLOAD_ROOT_FOLDER`.
+#' @param upload_root_folder Root folder for the personnel and monitor snapshot and the update log.
 #' @return NULL. Called for side effects (Qualtrics API updates and logging).
 #' @section Error handling:
 #' Stops with clear messages if the API key or survey ID is missing, if the question and sensor vectors are empty or different lengths, or if any question ID is missing.
@@ -56,7 +57,8 @@ qualtrics_update_weekly_template_survey <- function(
   sensor_types = c(rep("PurpleAir", 3), rep("Clarity", 3)),
   log_date = Sys.Date(),
   action_label = "UpdateWeeklyTemplate",
-  log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  upload_root_folder = log_root_folder
 ) {
   question_ids <- as.character(question_ids)
   sensor_types <- as.character(sensor_types)
@@ -93,7 +95,8 @@ qualtrics_update_weekly_template_survey <- function(
         qualtrics_api_key,
         survey_id,
         question_id,
-        sensor_type
+        sensor_type,
+        root_folder = upload_root_folder
       )
     }
   )
@@ -101,7 +104,7 @@ qualtrics_update_weekly_template_survey <- function(
   write_to_weekly_template_update_log(
     originDate = log_date,
     neededAction = action_label,
-    root_folder = log_root_folder
+    root_folder = upload_root_folder
   )
 
   invisible(NULL)

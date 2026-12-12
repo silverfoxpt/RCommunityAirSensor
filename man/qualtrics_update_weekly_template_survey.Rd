@@ -16,7 +16,8 @@ qualtrics_update_weekly_template_survey(
   sensor_types = c(rep("PurpleAir", 3), rep("Clarity", 3)),
   log_date = Sys.Date(),
   action_label = "UpdateWeeklyTemplate",
-  log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  upload_root_folder = log_root_folder
 )
 }
 \arguments{
@@ -32,7 +33,9 @@ qualtrics_update_weekly_template_survey(
 
 \item{action_label}{Character action label written to the log. Defaults to \code{"UpdateWeeklyTemplate"}.}
 
-\item{log_root_folder}{Character root folder used for the update log. Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
+\item{log_root_folder}{Default for \code{upload_root_folder}. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
+
+\item{upload_root_folder}{Root folder for the personnel and monitor snapshot and the update log.}
 }
 \value{
 NULL. Called for side effects (Qualtrics API updates and logging).

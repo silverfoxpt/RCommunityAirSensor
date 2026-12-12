@@ -60,10 +60,7 @@ get_update_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 get_weekly_personnel_list <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   timeshift_file <- monitor_snapshot_path(date, root_folder)
 
-  df <- readxl::read_xlsx(path = timeshift_file,
-                          sheet = "SitesAndHosts",
-                          range = "A2:G100",
-                          .name_repair = "unique_quiet")
+  df <- read_tracking_sheet(timeshift_file, "SitesAndHosts", last_column = 7L)
 
   tib <- tibble::as_tibble(df)
   tib <- dplyr::rename(tib, Name = `Host Contact Person`, Email = Email, SiteShortCode = `Short Code`)
@@ -516,10 +513,7 @@ create_and_add_contact_from_personnel_list <- function(
 get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   timeshift_file <- monitor_snapshot_path(date, root_folder)
 
-  df <- readxl::read_xlsx(path = timeshift_file,
-                          sheet = "MonitorStatus",
-                          range = "A2:J100",
-                          .name_repair = "unique_quiet")
+  df <- read_tracking_sheet(timeshift_file, "MonitorStatus", last_column = 10L)
   tib <- tibble::as_tibble(df)
   tib <- dplyr::rename(tib,
                        DeviceID = `API ID`,

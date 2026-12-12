@@ -6,7 +6,8 @@
 \usage{
 generate_ID_and_email_logics_lists_qualtrics(
   sensorType = NULL,
-  getEmailLogics = TRUE
+  getEmailLogics = TRUE,
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -15,6 +16,9 @@ generate_ID_and_email_logics_lists_qualtrics(
 
 \item{getEmailLogics}{Logical. If TRUE, returns a \code{QuestionLogics} list
 populated by \code{create_email_logic_qualtrics()}.}
+
+\item{root_folder}{Root folder for the personnel and monitor snapshot.
+Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 A list with elements \code{QuestionRows} (character vector) and

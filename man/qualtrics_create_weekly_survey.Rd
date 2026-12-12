@@ -10,7 +10,8 @@ qualtrics_create_weekly_survey(
   template_id = Sys.getenv("QUALTRICS_WEEKLY_TEMPLATE_ID"),
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
-  message_id = Sys.getenv("QUALTRICS_MESSAGE_ID")
+  message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -25,6 +26,8 @@ qualtrics_create_weekly_survey(
 \item{library_id}{Character library id for Qualtrics. Defaults to Sys.getenv("QUALTRICS_LIBRARY_ID").}
 
 \item{message_id}{Character message id used for mailing (optional). Defaults to Sys.getenv("QUALTRICS_MESSAGE_ID").}
+
+\item{upload_root_folder}{Root folder for the weekly log. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 Invisibly returns the new survey_id (character) if created, or NULL if no action was taken.

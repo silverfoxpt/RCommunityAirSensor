@@ -25,6 +25,8 @@
 #' @param message_id Qualtrics message ID to use for distribution. Defaults to `QUALTRICS_MESSAGE_ID` env var.
 #' @param base_url HTTPS origin for mailing-list, contact and distribution requests.
 #'   Defaults to `https://usf.az1.qualtrics.com`.
+#' @param upload_root_folder Root folder for the analyst list and monthly log.
+#'   Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return NULL (invisibly). Side effects: creates mailing lists and triggers Qualtrics distribution; writes to monthly log.
 #'
@@ -57,7 +59,8 @@ qualtrics_send_monthly_survey <- function(
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
-  base_url = "https://usf.az1.qualtrics.com"
+  base_url = "https://usf.az1.qualtrics.com",
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
   if (is.null(current_date) || length(current_date) != 1) {
     stop("`current_date` must be a single Date-like value")
@@ -80,7 +83,7 @@ qualtrics_send_monthly_survey <- function(
   start_of_current_month <- lubridate::floor_date(as.Date(current_date), unit = "month")
 
   # Read monthly log using package helper
-  logfile <- get_monthly_log()
+  logfile <- get_monthly_log(root_folder = upload_root_folder)
 
   # If the survey has not been created yet, nothing to send
   if (check_not_exist_in_log(logfile, start_of_current_month, "CreateSurvey")) {
@@ -96,7 +99,7 @@ qualtrics_send_monthly_survey <- function(
   surveyId <- get_first_save_data_from_monthly_log(logfile, start_of_current_month, "CreateSurvey")
 
   # Get analyst(s) from project personnel list
-  participants <- get_main_personnel_list(role = "Analyst")
+  participants <- get_main_personnel_list(role = "Analyst", root_folder = upload_root_folder)
 
   # Create mailing list and add contacts
   mailingId <- create_and_add_contact_from_personnel_list(
@@ -120,7 +123,7 @@ qualtrics_send_monthly_survey <- function(
   )
 
   # Save to monthly log to prevent duplicate sends
-  write_to_monthly_log(start_of_current_month, "SendSurvey", surveyId)
+  write_to_monthly_log(start_of_current_month, "SendSurvey", surveyId, root_folder = upload_root_folder)
 
   invisible(NULL)
 }

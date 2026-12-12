@@ -75,7 +75,8 @@ Designed for Clarity API datasets with hourly air quality measurements.
 \item Timestamps are expected in ISO 8601 format ("\%Y-\%m-\%dT\%H:\%M:\%SZ")
 \item Sensor type (PM2.5, NO2, temperature, humidity) is auto-detected from \code{valueName}
 \item Missing timestamps assume expected hourly data points
-\item Prolonged sequences include runs of zero values, NA values, or repeated values
+\item Prolonged sequences include runs of zero values, NA values, or repeated values.
+A gap longer than one hour starts a new run.
 \item Trend analysis examines the full dataset for dominant monotonic patterns
 \item Clarity temperature measurements and thresholds use degrees Celsius; values are not converted.
 }

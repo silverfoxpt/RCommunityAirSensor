@@ -1,0 +1,106 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-review-fixes-d307929a/corrected
+Filter: WorkflowFiles
+Updated question: QID-b
+Updated question: Unresolved List - QID66
+Updated question: Unresolved List - QID67
+Qualtrics_WorkflowFiles: .....WWWWWWWWWWWW1WWW2WWWWWWWWW3WWWWWWW4.......................
+
+== Warnings ====================================================================
+1. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in A1101 / R1101C1: got 'PA-SITE-TAIL'
+
+2. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in B1101 / R1101C2: got 'PurpleAir'
+
+3. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in C1101 / R1101C3: got 'HW-SITE-TAIL'
+
+4. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in D1101 / R1101C4: got '555901'
+
+5. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in E1101 / R1101C5: got 'TESTORG'
+
+6. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in F1101 / R1101C6: got 'SITE-TAIL'
+
+7. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in G1101 / R1101C7: got 'Test site SITE-TAIL'
+
+8. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in H1101 / R1101C8: got 'public'
+
+9. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in I1101 / R1101C9: got 'Test Owner'
+
+10. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in A1101 / R1101C1: got 'REF-SITE-TAIL'
+
+11. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in B1101 / R1101C2: got 'Reference site SITE-TAIL'
+
+12. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:58:3') - Expecting logical in C1101 / R1101C3: got 'SITE-TAIL'
+
+13. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:59:3') - Expecting logical in A1101 / R1101C1: got 'REF-SITE-TAIL'
+
+14. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:59:3') - Expecting logical in B1101 / R1101C2: got 'Reference site SITE-TAIL'
+
+15. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:59:3') - Expecting logical in C1101 / R1101C3: got 'SITE-TAIL'
+
+16. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in A1101 / R1101C1: got 'PA-SITE-TAIL'
+
+17. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in B1101 / R1101C2: got 'PurpleAir'
+
+18. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in C1101 / R1101C3: got 'HW-SITE-TAIL'
+
+19. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in D1101 / R1101C4: got '555901'
+
+20. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in E1101 / R1101C5: got 'TESTORG'
+
+21. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in F1101 / R1101C6: got 'SITE-TAIL'
+
+22. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in G1101 / R1101C7: got 'Test site SITE-TAIL'
+
+23. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in H1101 / R1101C8: got 'public'
+
+24. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:60:3') - Expecting logical in I1101 / R1101C9: got 'Test Owner'
+
+25. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in A1101 / R1101C1: got 'Test site SITE-TAIL'
+
+26. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in B1101 / R1101C2: got 'SITE-TAIL'
+
+27. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in C1101 / R1101C3: got 'SITE-TAIL'
+
+28. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in D1101 / R1101C4: got 'Test Host'
+
+29. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in E1101 / R1101C5: got 'Host'
+
+30. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in F1101 / R1101C6: got 'site-tail@example.test'
+
+31. TC-F20-010: tracking readers infer data types from a populated row after 1000 blanks ('test-Qualtrics_WorkflowFiles.R:61:3') - Expecting logical in G1101 / R1101C7: got '000-000-0000'
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_WorkflowFiles.R:58:3'): TC-F20-010: tracking read
+read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = root)$DeviceID (`actual`) not identical to "555901" (`expected`).
+
+`actual`:
+`expected`: "555901"
+
+-- 2. Failure ('test-Qualtrics_WorkflowFiles.R:59:3'): TC-F20-010: tracking read
+read_reference_info_from_monitor_tracking(root)$DatasourceID (`actual`) not identical to "REF-SITE-TAIL" (`expected`).
+
+`actual` is a logical vector ()
+`expected` is a character vector ('REF-SITE-TAIL')
+
+-- 3. Failure ('test-Qualtrics_WorkflowFiles.R:60:3'): TC-F20-010: tracking read
+get_monitor_sites(date, root)$DeviceID (`actual`) not identical to "555901" (`expected`).
+
+`actual` is a logical vector ()
+`expected` is a character vector ('555901')
+
+-- 4. Failure ('test-Qualtrics_WorkflowFiles.R:61:3'): TC-F20-010: tracking read
+get_weekly_personnel_list(date, root)$SiteShortCode (`actual`) not identical to "SITE-TAIL" (`expected`).
+
+`actual` is a logical vector ()
+`expected` is a character vector ('SITE-TAIL')
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted

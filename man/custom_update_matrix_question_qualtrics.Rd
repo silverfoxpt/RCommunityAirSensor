@@ -13,7 +13,8 @@ custom_update_matrix_question_qualtrics(
   applyEmailLogic = TRUE,
   applyNewAnswer = TRUE,
   answer_choices = c("Yes", "No"),
-  DEBUG = FALSE
+  DEBUG = FALSE,
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -35,6 +36,9 @@ package's Qualtrics helper functions.}
 \item{answer_choices}{Character vector. Answer choices to apply (defaults to Yes/No).}
 
 \item{DEBUG}{Logical. If TRUE, prints a brief update message.}
+
+\item{root_folder}{Root folder for the personnel and monitor snapshot.
+Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 NULL (called for side effects). Invisibly returns NULL on success.

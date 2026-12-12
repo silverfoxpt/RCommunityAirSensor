@@ -16,6 +16,7 @@
  #' @param directory_id Character directory id for Qualtrics library. Defaults to Sys.getenv("QUALTRICS_DIRECTORY_ID").
  #' @param library_id Character library id for Qualtrics. Defaults to Sys.getenv("QUALTRICS_LIBRARY_ID").
  #' @param message_id Character message id used for mailing (optional). Defaults to Sys.getenv("QUALTRICS_MESSAGE_ID").
+ #' @param upload_root_folder Root folder for the weekly log. Defaults to `UPLOAD_ROOT_FOLDER`.
  #'
  #' @return Invisibly returns the new survey_id (character) if created, or NULL if no action was taken.
  #'
@@ -47,7 +48,8 @@
    template_id = Sys.getenv("QUALTRICS_WEEKLY_TEMPLATE_ID"),
    directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
    library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
-   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID")
+   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
+   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
  ) {
    # Validate required inputs
    if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "")) {
@@ -61,7 +63,7 @@
    start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
 
    # Retrieve weekly log and check for existing entry
-   logfile <- get_weekly_log()
+   logfile <- get_weekly_log(root_folder = upload_root_folder)
    if (check_exist_in_log(logfile, start_of_current_week, "CreateSurvey")) {
      return(invisible(NULL))
    }
@@ -79,7 +81,7 @@
    )
 
    # Record creation and activate/publish
-   write_to_weekly_log(start_of_current_week, 'CreateSurvey', newSurveyId)
+   write_to_weekly_log(start_of_current_week, 'CreateSurvey', newSurveyId, root_folder = upload_root_folder)
    set_qualtrics_survey_active(qualtrics_api_key, newSurveyId)
    publishInfo <- publish_survey(qualtrics_api_key, newSurveyId)
 

@@ -244,3 +244,14 @@ The regression detected the erroneous acceptance and the resulting log writes. T
 | M-F20-002 | Use today's workbook for an archived monthly Qualtrics report | TC-F20-004 failed when it looked for the current month's workbook. The fixture contains the April snapshot. |
 
 The isolated mutation was detected, and the restored source matched the production file's SHA-256 hash. [Run log](F20/date-mutation.log).
+
+## Workbook rows, upload roots, and hourly gaps
+
+| Mutation | Temporary change | Detecting case |
+| --- | --- | --- |
+| M-F20-003 | Restore the row 100 cap in the shared workbook reader | TC-F20-009 |
+| M-F20-004 | Restore the 1,000-row type-inference limit for tracking sheets | TC-F20-010 |
+| M-F04-009 | Read the weekly template snapshot from the environment root while logging to the explicit upload root | TC-F04-010 |
+| M-F14-005 | Ignore the elapsed gap when grouping equal readings | TC-F14-006 and TC-F14-007 |
+
+All four mutations were detected. Each scratch file was restored to the production file's SHA-256 hash. [Run log](review-fixes-mutations.log).

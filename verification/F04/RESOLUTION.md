@@ -82,4 +82,10 @@ Report tests intentionally stop at the first metadata read before API work. Late
 
 Final checks: git diff --check passes, all verification Markdown links resolve, and [FINAL_FILE_HASHES.csv](FINAL_FILE_HASHES.csv) confirms all 16 affected source/test/Rd files match the verified isolated copy. Synthetic fixture configuration is absent. Independent final code/test/evidence review found no blocking issue.
 
-Status: **F-04A records-folder propagation is resolved within the approved and executed scope**. F-04 as a whole remains partially resolved pending a decision on F-04B.
+Status at the end of F-04A: **records-folder propagation was resolved within the approved and executed scope**.
+
+## F-04B upload root propagation
+
+Survey creation, distribution and template updates accept `upload_root_folder` and pass it to their downstream local file operations. The default comes from `UPLOAD_ROOT_FOLDER`. The weekly updater uses the existing `log_root_folder` argument as the default for `upload_root_folder`, and an explicit `upload_root_folder` controls both its snapshot and its log. The monthly updater copies the workbook from the records root into the selected upload root.
+
+TC-F04-009 through TC-F04-011 exercise the public entry points with two different roots and intercepted provider boundaries. They verify survey IDs, recipients, question choices, snapshot copies, and log writes. F-20 already passes the selected root through response retrieval, report generation and the instant report archive reads. [Prior date resolution](../F20/RESOLUTION.md#select-report-and-download-dates), [baseline regression](../review-fixes-before.log), and [corrected regression](../review-fixes-after.log).

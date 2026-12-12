@@ -7,7 +7,8 @@
 qualtrics_update_monthly_template_survey(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
-  questionShort = NULL
+  questionShort = NULL,
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -19,6 +20,9 @@ Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID").}
 
 \item{questionShort}{Optional tibble. If provided, used instead of calling
 \code{get_monthly_question_shortlist()}.}
+
+\item{upload_root_folder}{Root folder for the snapshot, question shortlist,
+unresolved-monitor list, and update log. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 NULL. Called for side effects (API updates and logging).

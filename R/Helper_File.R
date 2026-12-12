@@ -38,6 +38,17 @@ create_new_folder <- function(folderPath, root_path = NULL) {
   }
 }
 
+read_tracking_sheet <- function(path, sheet, last_column) {
+  worksheet_row_limit <- 1048576L
+  readxl::read_xlsx(
+    path = path,
+    sheet = sheet,
+    range = readxl::cell_limits(c(2L, 1L), c(NA_integer_, last_column)),
+    guess_max = worksheet_row_limit,
+    .name_repair = "unique_quiet"
+  )
+}
+
 #' Read Monitor Information from Tracking File
 #'
 #' Extracts sensor information from CAMNMonitorTracking.xlsx based on sensor type.
@@ -75,11 +86,10 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
                                                    records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read monitor tracking data from Excel file and standardize column names
   readMonitorTracking <-
-    readxl::read_xlsx(
+    read_tracking_sheet(
       path = file.path(records_folder, "CAMNMonitorTracking.xlsx"),
       sheet = "MonitorStatus",
-      range = "A2:K100",
-      .name_repair = "unique_quiet"
+      last_column = 11L
     ) %>%
     dplyr::as_tibble() %>%
     dplyr::rename("DeviceID" = "API ID") %>%
@@ -210,11 +220,10 @@ get_reference_site_shortcodes <- function(records_folder = Sys.getenv("RECORDS_R
 read_reference_info_from_monitor_tracking <- function(records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read reference site data from Excel and standardize column names
   readReferenceTracking <-
-    readxl::read_xlsx(
+    read_tracking_sheet(
       path = file.path(records_folder, "CAMNMonitorTracking.xlsx"),
       sheet = "ReferenceSiteData",
-      range = "A2:E100",
-      .name_repair = "unique_quiet"
+      last_column = 5L
     ) %>%
     dplyr::as_tibble() %>%
     # Standardize column names to match sensor data format

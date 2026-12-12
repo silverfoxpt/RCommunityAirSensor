@@ -73,7 +73,8 @@ dominant trends. Designed for PurpleAir datasets with hourly air quality measure
 \item PurpleAir data lags by approximately 1 hour, which is accounted for in timestamp rounding
 \item Sensor type (PM2.5, temperature, humidity) is auto-detected from \code{valueName}
 \item Missing timestamps assume expected hourly data points
-\item Prolonged sequences include runs of zero values, NA values, or repeated values
+\item Prolonged sequences include runs of zero values, NA values, or repeated values.
+A gap longer than one hour starts a new run.
 \item Trend analysis examines the full dataset for dominant monotonic patterns
 }
 }

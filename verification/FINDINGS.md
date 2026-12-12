@@ -2,7 +2,7 @@
 
 Date: 2026-12-10. Scope: repository investigation only. No finding below is an executed regression-test result. Direct source/document/schema disagreements are distinguished from suspected consequences and unresolved policy. Production code and existing tests were not changed. References use stable symbols plus baseline line numbers; source-map numbered findings and TD identifiers are local appendix references, while F identifiers below are the central register.
 
-Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels, F-13 reporting policies, F-15 PurpleAir identifiers and report labeling, F-16 private test configuration, F-17 dependency lookup and minimum R version, and F-19 SMTP2GO request and response handling are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots, F-14, F-18, and F-20 remain open.
+The tables below preserve the original investigation findings. The decision log records the approved fixes for F-01 through F-17, F-19, and F-20, including both parts of F-04. The F-18 templates are bundled. Its README, first-run instructions, and comments are deferred. [Decision log](DECISION_LOG.md).
 
 ## Consequential implementation and interface discrepancies
 
@@ -35,6 +35,8 @@ F-19 now sends flat recipient arrays in both email helpers and raises an error w
 F-20's send-log issue is resolved. PDF-only runs preserve eligibility for a later send. Weekly and monthly reports log `SendReport` after confirmed SMTP2GO acceptance. [F20/RESOLUTION.md](F20/RESOLUTION.md).
 
 F-20's date selection issue is resolved. Weekly and monthly reports use the selected period's saved inputs and completion records, and date-driven report and download entry points reject future dates. [Date resolution](F20/RESOLUTION.md#select-report-and-download-dates).
+
+The approved follow-ups extend tracking workbook reads through the last populated row, route Qualtrics workflows through one selected upload root, and split prolonged runs at missing hours. The user confirmed asterisk-based follow-up flags, random Appendix B sampling, and full-calendar-month completeness. [Follow-up decisions](DECISION_LOG.md#approved-f-20-f-04b-and-f-14-decisions).
 
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |

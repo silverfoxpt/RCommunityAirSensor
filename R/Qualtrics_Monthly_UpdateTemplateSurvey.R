@@ -77,6 +77,7 @@ copy_original_QAMonitorFile <- function(
 #'   Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID").
 #' @param unresolveQuestionID Character. Qualtrics question ID to update (e.g.
 #'   "QID66").
+#' @param root_folder Root folder for the unresolved-monitor list. Defaults to `UPLOAD_ROOT_FOLDER`.
 #' @return NULL. Called for side effects (API update).
 #' @details
 #' The function expects helper utilities to exist in the package namespace:
@@ -98,7 +99,8 @@ copy_original_QAMonitorFile <- function(
 update_list_unresolved_monitor_qualtrics <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
-  unresolveQuestionID
+  unresolveQuestionID,
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
   if (missing(unresolveQuestionID) || !nzchar(unresolveQuestionID)) {
     stop("unresolveQuestionID is required and must be a non-empty string")
@@ -107,7 +109,7 @@ update_list_unresolved_monitor_qualtrics <- function(
   unresolveQues <- get_single_qualtrics_question(qualtrics_api_key, surveyId, unresolveQuestionID)
   result <- unresolveQues$result
 
-  questionRows <- get_unresolved_monitor_log() %>%
+  questionRows <- get_unresolved_monitor_log(root_folder = root_folder) %>%
     dplyr::filter(Resolved == "No") %>%
     dplyr::mutate(Info = paste(OriginDate, DeviceID, SiteName, Reason, sep = ", ")) %>%
     dplyr::pull(Info)
@@ -162,6 +164,8 @@ update_list_unresolved_monitor_qualtrics <- function(
 #'   Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID").
 #' @param questionShort Optional tibble. If provided, used instead of calling
 #'   `get_monthly_question_shortlist()`.
+#' @param upload_root_folder Root folder for the snapshot, question shortlist,
+#'   unresolved-monitor list, and update log. Defaults to `UPLOAD_ROOT_FOLDER`.
 #' @return NULL. Called for side effects (API updates and logging).
 #' @section Error handling:
 #' Stops with clear messages if required helper functions are missing or if
@@ -185,13 +189,14 @@ update_list_unresolved_monitor_qualtrics <- function(
 qualtrics_update_monthly_template_survey <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
-  questionShort = NULL
+  questionShort = NULL,
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
   # QA backup
-  copy_original_QAMonitorFile()
+  copy_original_QAMonitorFile(new_folder = file.path(upload_root_folder, "CSV", "QATimeshift"))
 
   if (is.null(questionShort)) {
-    questionShort <- get_monthly_question_shortlist()
+    questionShort <- get_monthly_question_shortlist(root_folder = upload_root_folder)
   }
 
   if (!all(c("QuestionID", "SensorType") %in% names(questionShort))) {
@@ -209,15 +214,16 @@ qualtrics_update_monthly_template_survey <- function(
         qualtrics_api_key, surveyId, x, y,
         applyEmailLogic = FALSE,
         applyNewAnswer = FALSE,
-        DEBUG = TRUE
+        DEBUG = TRUE,
+        root_folder = upload_root_folder
       )
     }
   )
 
-  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID66")
-  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID67")
+  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID66", root_folder = upload_root_folder)
+  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID67", root_folder = upload_root_folder)
 
-  write_to_monthly_template_update_log(Sys.Date(), "UpdateMonthlyTemplate")
+  write_to_monthly_template_update_log(Sys.Date(), "UpdateMonthlyTemplate", root_folder = upload_root_folder)
 
   invisible(TRUE)
 }

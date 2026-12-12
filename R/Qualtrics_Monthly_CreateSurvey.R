@@ -33,6 +33,7 @@
 #'   `Sys.getenv("QUALTRICS_MESSAGE_ID")`.
 #' @param current_date Date. Reference date to derive the target month. Defaults
 #'   to `Sys.Date()`.
+#' @param upload_root_folder Root folder for the monthly log. Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return Invisibly returns the new survey id (character) when a survey is
 #' created. Returns NULL invisibly if a survey for the target month already
@@ -69,7 +70,8 @@ qualtrics_create_monthly_survey <- function(
   directory_id = Sys.getenv("QUALTRICS_DIRECTORY_ID"),
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
-  current_date = Sys.Date()
+  current_date = Sys.Date(),
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
   # Validate required parameters
   if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "") || is.na(qualtrics_api_key)) {
@@ -83,7 +85,7 @@ qualtrics_create_monthly_survey <- function(
   start_of_current_month <- lubridate::floor_date(as.Date(current_date), unit = "month")
 
   # Check existing monthly log to avoid duplicate creation
-  logfile <- get_monthly_log()
+  logfile <- get_monthly_log(root_folder = upload_root_folder)
   if (check_exist_in_log(logfile, start_of_current_month, "CreateSurvey")) {
     return(invisible(NULL))
   }
@@ -95,7 +97,7 @@ qualtrics_create_monthly_survey <- function(
   newSurveyId <- create_survey_qsf(qualtrics_api_key, qsfData)
 
   # Record creation in monthly log
-  write_to_monthly_log(start_of_current_month, "CreateSurvey", newSurveyId)
+  write_to_monthly_log(start_of_current_month, "CreateSurvey", newSurveyId, root_folder = upload_root_folder)
 
   # Activate and publish
   set_qualtrics_survey_active(qualtrics_api_key, newSurveyId)

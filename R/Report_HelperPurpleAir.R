@@ -18,7 +18,8 @@
 #' - PurpleAir data lags by approximately 1 hour, which is accounted for in timestamp rounding
 #' - Sensor type (PM2.5, temperature, humidity) is auto-detected from \code{valueName}
 #' - Missing timestamps assume expected hourly data points
-#' - Prolonged sequences include runs of zero values, NA values, or repeated values
+#' - Prolonged sequences include runs of zero values, NA values, or repeated values.
+#'   A gap longer than one hour starts a new run.
 #' - Trend analysis examines the full dataset for dominant monotonic patterns
 #'
 #' @param data Data frame containing sensor measurements with timestamp and value columns.
@@ -143,41 +144,9 @@ test_sensor_malfunction_result_report_purpleAir <- function(
   missing_timestamps <- expected_timestamps %>%
     dplyr::anti_join(data, by = "timestamp")
 
-  # --- 2. Detect prolonged sequence of constant or NA values----
-  flag_sequences <- function(values, timestamps, threshold) {
-    values <- as.numeric(values)
-
-    # Replace NA with -9999 so rle() can treat them as a distinct value
-    filled_values <- tidyr::replace_na(values, -9999)
-    rle_data <- rle(filled_values)
-
-    # Build a tibble from the run-length encoding
-    rle_df <- tibble::tibble(
-      value       = rle_data$values,
-      length      = rle_data$lengths,
-      start_index = cumsum(c(1, utils::head(rle_data$lengths, -1))),
-      end_index   = cumsum(rle_data$lengths)
-    ) %>%
-      # Identify runs where the value is 0, -9999 (NA), or repeated
-      # and the time span of that run exceeds the threshold
-      dplyr::filter(
-        (value == 0 | value == -9999 | length > 1),
-        as.numeric(difftime(timestamps[end_index],
-                            timestamps[start_index],
-                            units = "hours")) > threshold
-      ) %>%
-      dplyr::mutate(
-        start_time     = timestamps[start_index],
-        end_time       = timestamps[end_index],
-        duration_hours = as.numeric(difftime(end_time, start_time, units = "hours"))
-      )
-
-    return(rle_df)
-  }
-
   # Only check prolonged sequences if sensor is PM2.5 or temperature
   prolonged_sequences <- if (pm25 || temperature) {
-    flag_sequences(data$value, data$timestamp, prolonged_seq_hours)
+    find_prolonged_hourly_runs(data$value, data$timestamp, prolonged_seq_hours)
   } else {
     # If humidity (or unknown sensor), skip or return an empty tibble
     tibble::tibble()

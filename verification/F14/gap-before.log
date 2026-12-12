@@ -1,0 +1,80 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-review-fixes-d307929a/baseline
+Filter: ProlongedSequences
+Report_ProlongedSequences: 1.2.3.4.5.6.789abc....
+
+== Failed ======================================================================
+-- 1. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 2. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 3. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 4. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 5. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 6. Failure ('test-Report_ProlongedSequences.R:19:7'): TC-F14-006: twelve unob
+nrow(result$prolonged_sequences) (`actual`) not equal to 0 (`expected`).
+
+  `actual`: 1.0
+`expected`: 0.0
+
+-- 7. Failure ('test-Report_ProlongedSequences.R:28:5'): TC-F14-007: each contin
+runs$length (`actual`) not identical to c(14L, 14L) (`expected`).
+
+  `actual`: 28
+`expected`: 14 14
+
+-- 8. Failure ('test-Report_ProlongedSequences.R:29:5'): TC-F14-007: each contin
+runs$duration_hours (`actual`) not identical to c(13, 13) (`expected`).
+
+  `actual`: 28
+`expected`: 13 13
+
+-- 9. Failure ('test-Report_ProlongedSequences.R:30:5'): TC-F14-007: each contin
+format(runs$start_time, "%H:%M", tz = "UTC") (`actual`) not identical to c("00:00", "15:00") (`expected`).
+
+`actual`:   "00:00"
+`expected`: "00:00" "15:00"
+
+-- 10. Failure ('test-Report_ProlongedSequences.R:28:5'): TC-F14-007: each conti
+runs$length (`actual`) not identical to c(14L, 14L) (`expected`).
+
+  `actual`: 28
+`expected`: 14 14
+  ... and 2 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted

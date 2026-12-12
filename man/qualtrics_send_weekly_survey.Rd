@@ -11,7 +11,8 @@ qualtrics_send_weekly_survey(
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
   participants = NULL,
-  base_url = "https://usf.az1.qualtrics.com"
+  base_url = "https://usf.az1.qualtrics.com",
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -29,6 +30,9 @@ qualtrics_send_weekly_survey(
 
 \item{base_url}{HTTPS origin for mailing-list, contact and distribution requests.
 Defaults to \verb{https://usf.az1.qualtrics.com}.}
+
+\item{upload_root_folder}{Root folder for the personnel snapshot and weekly log.
+Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 Invisibly returns the \code{surveyId} of the distributed survey when sent, otherwise \code{NULL} if skipped.

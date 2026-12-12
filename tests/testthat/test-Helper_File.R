@@ -16,7 +16,7 @@ test_that("create_new_folder creates nested directories under given root", {
 })
 
 test_that("read_reference_info_from_monitor_tracking parses and normalizes Excel data", {
-  # Prepare fake data that readxl::read_xlsx would return
+  # Prepare fake data from the tracking sheet reader
   fake <- tibble(
     `Datasource ID` = c("SRC1", "SRC2"),
     `Short Code` = c("SC1", "SC2"),
@@ -27,8 +27,7 @@ test_that("read_reference_info_from_monitor_tracking parses and normalizes Excel
 
   stubbed <- function(...) fake
 
-  # Stub readxl::read_xlsx only for the duration of the call
-  stub(read_reference_info_from_monitor_tracking, 'readxl::read_xlsx', stubbed)
+  stub(read_reference_info_from_monitor_tracking, 'read_tracking_sheet', stubbed)
 
   res <- read_reference_info_from_monitor_tracking()
 
@@ -61,7 +60,7 @@ test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir
     `Deployed Site Location` = c("Central Park", "Somewhere")
   )
 
-  stub(read_monitor_info_from_monitor_tracking, 'readxl::read_xlsx', function(...) fake)
+  stub(read_monitor_info_from_monitor_tracking, 'read_tracking_sheet', function(...) fake)
   stub(read_monitor_info_from_monitor_tracking, 'get_reference_site_shortcodes', function(...) c("REF1"))
 
   clarity <- read_monitor_info_from_monitor_tracking("Clarity")
@@ -78,7 +77,7 @@ test_that("read_monitor_info_from_monitor_tracking handles Clarity and PurpleAir
     `Deployed Site Location` = c("Park West"),
     `Data Sharing Setting` = c("public")
   )
-  stub(read_monitor_info_from_monitor_tracking, 'readxl::read_xlsx', function(...) fake_pa)
+  stub(read_monitor_info_from_monitor_tracking, 'read_tracking_sheet', function(...) fake_pa)
   stub(read_monitor_info_from_monitor_tracking, 'get_reference_site_shortcodes', function(...) c("REF1"))
 
   pa <- read_monitor_info_from_monitor_tracking("PurpleAir")

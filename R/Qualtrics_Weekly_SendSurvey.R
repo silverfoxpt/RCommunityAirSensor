@@ -28,6 +28,8 @@
 #' @param participants Optional participant data frame. If NULL, `get_weekly_personnel_list()` will be used.
 #' @param base_url HTTPS origin for mailing-list, contact and distribution requests.
 #'   Defaults to `https://usf.az1.qualtrics.com`.
+#' @param upload_root_folder Root folder for the personnel snapshot and weekly log.
+#'   Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return Invisibly returns the `surveyId` of the distributed survey when sent, otherwise `NULL` if skipped.
 #'
@@ -70,7 +72,8 @@ qualtrics_send_weekly_survey <- function(
   library_id = Sys.getenv("QUALTRICS_LIBRARY_ID"),
   message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
   participants = NULL,
-  base_url = "https://usf.az1.qualtrics.com"
+  base_url = "https://usf.az1.qualtrics.com",
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
   # Basic validation of credentials
   if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "")) {
@@ -90,7 +93,7 @@ qualtrics_send_weekly_survey <- function(
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
 
   # Check logs to see whether prerequisites are present
-  logfile <- get_weekly_log()
+  logfile <- get_weekly_log(root_folder = upload_root_folder)
 
   # If the survey create entry does not exist for this week, do nothing
   if (check_not_exist_in_log(logfile, start_of_current_week, "CreateSurvey")) {
@@ -107,7 +110,7 @@ qualtrics_send_weekly_survey <- function(
 
   # Get participants if not provided
   if (is.null(participants)) {
-    participants <- get_weekly_personnel_list()
+    participants <- get_weekly_personnel_list(root_folder = upload_root_folder)
   }
 
   # Build mailing list and distribute
@@ -131,7 +134,7 @@ qualtrics_send_weekly_survey <- function(
   )
 
   # Save to weekly log
-  write_to_weekly_log(start_of_current_week, "SendSurvey", surveyId)
+  write_to_weekly_log(start_of_current_week, "SendSurvey", surveyId, root_folder = upload_root_folder)
 
   invisible(surveyId)
 }

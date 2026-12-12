@@ -7,7 +7,8 @@
 update_list_unresolved_monitor_qualtrics(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
-  unresolveQuestionID
+  unresolveQuestionID,
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
@@ -19,6 +20,8 @@ Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID").}
 
 \item{unresolveQuestionID}{Character. Qualtrics question ID to update (e.g.
 "QID66").}
+
+\item{root_folder}{Root folder for the unresolved-monitor list. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 NULL. Called for side effects (API update).

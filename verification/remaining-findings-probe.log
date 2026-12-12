@@ -1,0 +1,21 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-review-fe8a6118
+F-20 workbook: schema accepted TRUE ; 99 input rows, 98 returned by each of four readers.
+Excel row 101 (monitor 555099, reference REF-SITE099, host SITE099) was omitted.
+F-20 answers: configured 'Cable loose' added 0 issue rows; 'Cable loose *' added 1 HealthFail.
+F-20 Appendix B Clarity sampled different hours from identical input with two RNG states:
+ 02:00, 09:00, 13:00, 14:00, 18:00 / 02:00, 04:00, 05:00, 12:00, 13:00
+F-20 Appendix B PurpleAir sampled different hours from identical input with two RNG states:
+ 02:00, 09:00, 13:00, 14:00, 18:00 / 02:00, 04:00, 05:00, 12:00, 13:00
+F-04B: UPLOAD_ROOT_FOLDER=A; log_root_folder=B.
+Location A supplied the survey choice: 555901, PurpleAir, Test site SITE-A
+Location B's snapshot has ID 555902 and its log received UpdateWeeklyTemplate.
+F-14 flat run: two identical readings 13 hours apart flagged as a 13-hour run by both report checks.
+Each result separately lists 12 missing hours between the readings.
+F-14 deployment: 360 hourly readings from April 16 through April 30.
+Both helpers: 360/720 month hours reports 50% missing; 360/360 deployed hours reports Full.

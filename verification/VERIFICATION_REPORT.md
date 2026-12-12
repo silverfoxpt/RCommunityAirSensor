@@ -8,9 +8,9 @@ Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as r
 
 Baseline: branch `dev`, commit `5a68792acb9af319679542cc443aa478f2139d5b` (`CoAirSensor` 0.1.0). Initially untracked: `AGENT.md`, `TESTING_PROTOCOL.md`, `human_doc/`, and `packageHelperCode/SensorCountGraph.R`. These pre-existing files are investigation inputs and must be preserved.
 
-Step 1 is complete. F-01 through F-03, F-04A records-folder behavior, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels, F-13 reporting policies, F-15 PurpleAir identifiers and report labeling, F-16 test setup, F-17 dependency lookup and minimum R version, and F-19 SMTP2GO request and response handling are resolved within stated scopes. The latest ordinary full-suite run passes without private test configuration, with recorded warnings. F-04B archive/upload/Qualtrics roots, F-14, F-18, and F-20 remain open. Repository-wide scientific correctness is not established.
+Step 1 is complete. The approved fixes for F-01 through F-17, F-19, and F-20 are resolved within their stated scopes. The latest full-suite run passes with recorded warnings. F-18 release documentation and comments are deferred.
 
-The [decision log](DECISION_LOG.md) records the approved changes and their scope. F-04B awaits a decision. The investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers. The F-16, F-05 and F-06 results record subsequent passing suites.
+The investigation and earlier fix sections preserve historical evidence, including their former F-16 blockers. The scope of each decision is recorded separately. [Decision log](DECISION_LOG.md).
 
 ## Investigation outcome
 
@@ -186,3 +186,11 @@ The existing suite passed at `c8f31cf`. The five date regression cases exposed t
 The suite command was `Rscript.exe --vanilla verification/F01/run_tests.R <isolated-source-copy>`. The regression and mutation runs passed `Workflow_Dates` as the filter. The suite logs record locale, dependency and plotting warnings. The monthly fixture also exercises an existing question-description parsing warning.
 
 The date regressions validate file selection with synthetic data, confirm log behavior with SMTP responses replayed offline, and check that missing instant-report archives stop processing before a provider request. This run did not measure coverage or exercise live APIs, SMTP delivery, or final PDF rendering. [Date resolution and command evidence](F20/RESOLUTION.md#select-report-and-download-dates).
+
+## Workbook extent, upload roots, and hourly gaps
+
+The baseline at `dd2bd86` passed the existing suite under R 4.4.2. The new regressions reproduced workbook row truncation, divergent Qualtrics roots, and flat runs that crossed a gap. A further sparse-workbook regression exposed the default type-inference limit after the row cap was lifted. Seven corrected cases and the full suite pass. [Baseline suite](review-fixes-baseline.log), [original regressions](review-fixes-before.log), [sparse case](F20/workbook-sparse-before.log), [focused checks](review-fixes-after.log), and [full suite](review-fixes-suite.log).
+
+The suite command was `Rscript.exe --vanilla verification/F01/run_tests.R <isolated-source-copy>`. The focused run included the new cases along with records-folder, Qualtrics header and distribution, and dated workflow tests. Four isolated mutations exposed the expected failures, and each scratch file was restored with a matching SHA-256 hash. Eleven help topics passed `tools::checkRd()`. `R CMD build --no-build-vignettes --no-manual` and a scratch installation passed. A clean session loaded that installation and inspected the six public upload-root signatures. [Mutation log](review-fixes-mutations.log), [documentation log](review-fixes-documentation.log), and [build and install log](review-fixes-build.log).
+
+The workbook regressions use real scratch Excel files and temporary logs. Qualtrics calls were intercepted locally. Suite logs record existing locale, dependency, plotting, and question-parsing warnings.

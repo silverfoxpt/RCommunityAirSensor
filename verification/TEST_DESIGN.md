@@ -295,3 +295,15 @@ TC-F19-002 injects HTTP 200 responses for full acceptance, a partial rejection, 
 | TC-F20-006 | A March reference date selects the February completion entry. An April reference selects a March failure entry and proceeds to API configuration checks. The default selects the month ending immediately before today in UTC. Future dates are rejected before configuration. |
 | TC-F20-007 | The entry points reject invalid or future dates and refuse to render historical reports without saved data. Instant reports use the preceding month for both explicit and default reference dates and stop before calling live providers when their archive is unavailable. |
 | TC-F20-008 | An omitted monthly analysis date selects the present month in the reporting timezone for both loaders. |
+
+## Workbook, upload-root and prolonged-run decisions
+
+| Case | Independent expectation |
+| --- | --- |
+| TC-F20-009 | A real workbook with headers on row 2 and valid data on rows 3, 100 and 101 passes schema validation. The device, reference and host IDs in all three rows survive interior blanks and the former row cap. |
+| TC-F20-010 | The sole data row on Excel row 1101 retains its text IDs in all four readers. The default 1,000-row type-inference scan otherwise reads its cells as missing. |
+| TC-F04-009 | A survey logged in the environment's folder cannot stop creation in the explicit folder. Both sends pick up the survey ID and roster from the explicit folder and log there. |
+| TC-F04-010 | Weekly template choices and update logs use the same root for the default, the legacy argument and the explicit upload root. Two scratch roots contain different monitor IDs. |
+| TC-F04-011 | The monthly updater copies the records workbook into the explicit root, builds its survey matrix from that copy, loads the explicit root's shortlist and unresolved records, and records the update there. |
+| TC-F14-006 | Two identical values, zeros, or recorded missing values 13 hours apart leave 12 unobserved hours and form no long run. Check both providers. |
+| TC-F14-007 | Fourteen consecutive hourly readings span 13 elapsed hours. Two such groups separated by an unobserved hour produce two runs. A group spanning exactly 12 hours produces zero flags. A consecutive group of explicitly missing values follows the same threshold. |
