@@ -1,0 +1,16 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+HTTP 200 | succeeded: 0 | failed: 2
+Both send calls returned the failed count through the parsed response.
+Weekly actions: RetrieveResponse, SendReport
+Monthly actions: RetrieveResponse, SendReport
+Both report data collectors stopped when rerun for those periods.
+HTTP 200 | succeeded: 1 | failed: 1
+Both send calls returned the failed count through the parsed response.
+Weekly actions: RetrieveResponse, SendReport
+Monthly actions: RetrieveResponse, SendReport
+Both report data collectors stopped when rerun for those periods.
+Rscript exit code: 0

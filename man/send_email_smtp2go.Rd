@@ -18,11 +18,17 @@ send_email_smtp2go(api_key, sender, recipient, subject, text_body)
 \item{text_body}{Character string of plain text email body}
 }
 \value{
-List containing API response with delivery status
+Parsed SMTP2GO response with submission status.
 }
 \description{
 Sends a plain text email using the SMTP2GO API service.
 Provides reliable email delivery without SMTP server configuration.
+}
+\details{
+An error is raised when SMTP2GO reports recipient-processing errors,
+including in an HTTP 200 response. The error includes accepted and failed
+counts and any failure details provided by the API. See the
+\href{https://developers.smtp2go.com/reference/send-standard-email}{SMTP2GO send reference}.
 }
 \examples{
 \dontrun{

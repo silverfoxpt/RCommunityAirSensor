@@ -1,0 +1,21 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/RCommunityAirSensor-F19-response-192971d701e348ea8f176928fb136356/fixed
+Filter: ^Helper_Email$
+Helper_Email: ..........1............
+
+== Failed ======================================================================
+-- 1. Failure ('test-Helper_Email.R:101:3'): TC-F19-002: HTTP 200 processing fai
+`send_with_reply(list(succeeded = 1L, failures = list("Synthetic rejection")))` did not throw the expected error.
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit code: 1
+M-F19-003 detected by TC-F19-002. Restored the original source bytes.

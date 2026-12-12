@@ -12,7 +12,7 @@
 #' @param req_perform_fun Function used to perform the request.
 #' @param resp_body_json_fun Function used to parse the response body.
 #'
-#' @return Parsed response body returned by SMTP2GO.
+#' @return Parsed response body returned by SMTP2GO on success.
 #'
 #' @noRd
 .send_email_smtp2go_request <- function(payload, api_key,
@@ -41,7 +41,24 @@
     req_body_json_fun(payload)
 
   resp <- req_perform_fun(req)
-  resp_body_json_fun(resp)
+  response <- resp_body_json_fun(resp)
+
+  # SMTP2GO can return HTTP 200 with recipient failures in the response body.
+  # https://developers.smtp2go.com/reference/send-standard-email
+  data <- if (is.list(response)) response[["data"]] else NULL
+  if (is.list(data)) {
+    failed <- data[["failed"]]
+    failures <- data[["failures"]]
+    if ((is.numeric(failed) && isTRUE(failed > 0L)) || length(failures) > 0L) {
+      message <- sprintf(
+        "SMTP2GO reported processing failures (accepted %s, failed %s).",
+        data[["succeeded"]] %||% "unknown", failed %||% "unknown"
+      )
+      details <- if (length(failures)) jsonlite::toJSON(failures, auto_unbox = TRUE) else ""
+      stop(trimws(paste(message, details)), call. = FALSE)
+    }
+  }
+  response
 }
 
 #' Send Email via SMTP2GO API
@@ -55,7 +72,12 @@
 #' @param subject Character string of email subject
 #' @param text_body Character string of plain text email body
 #'
-#' @return List containing API response with delivery status
+#' @return Parsed SMTP2GO response with submission status.
+#' @details An error is raised when SMTP2GO reports recipient-processing errors,
+#'   including in an HTTP 200 response. The error includes accepted and failed
+#'   counts and any failure details provided by the API. See the
+#'   [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
+#'
 #'
 #' @examples
 #' \dontrun{
@@ -98,11 +120,16 @@ send_email_smtp2go <- function(api_key, sender, recipient, subject, text_body) {
 #' @param text_body Character string of plain text email body
 #' @param attachment_path Character string path to file to attach
 #'
-#' @return List containing API response with delivery status
+#' @return Parsed SMTP2GO response with submission status.
 #'
 #' @details
 #' File is automatically Base64 encoded and MIME type is detected.
 #' Only supports single attachment per email.
+#'
+#' An error is raised when SMTP2GO reports recipient-processing errors,
+#' including in an HTTP 200 response. The error includes accepted and failed
+#' counts and any failure details provided by the API. See the
+#' [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
 #'
 #' @examples
 #' \dontrun{

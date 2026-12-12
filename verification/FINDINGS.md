@@ -2,7 +2,7 @@
 
 Date: 2026-12-10. Scope: repository investigation only. No finding below is an executed regression-test result. Direct source/document/schema disagreements are distinguished from suspected consequences and unresolved policy. Production code and existing tests were not changed. References use stable symbols plus baseline line numbers; source-map numbered findings and TD identifiers are local appendix references, while F identifiers below are the central register.
 
-Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels, F-13 reporting policies, F-15 PurpleAir identifiers and report labeling, F-16 private test configuration, and F-17 dependency lookup and minimum R version are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots, F-14, and F-18 through F-20 remain open.
+Follow-up: current decisions and evidence are tracked in [DECISION_LOG.md](DECISION_LOG.md). The tables below preserve original investigation findings. **F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius, F-06 Clarity humidity, F-07 Clarity historical retrieval diagnostics, F-08 Qualtrics send routing, F-09 setup preservation, F-10 completeness highlighting, F-11 SOP anomaly rules, F-12 averaging-period labels, F-13 reporting policies, F-15 PurpleAir identifiers and report labeling, F-16 private test configuration, F-17 dependency lookup and minimum R version, and F-19 SMTP2GO request and response handling are resolved within approved scopes.** F-04B archive/upload/Qualtrics roots, F-14, F-18, and F-20 remain open.
 
 ## Consequential implementation and interface discrepancies
 
@@ -29,6 +29,8 @@ F-15 now uses four- to six-digit PurpleAir sensor indexes in monitor tracking, a
 F-17 corrected the fresh-session Qualtrics distribution failure and made dependency lookups explicit in the package and report code. The clean-session probes and static audit passed. R 4.4.2 is the approved package minimum, and the installed dependency versions satisfy the declared constraints on that release. [F17/RESOLUTION.md](F17/RESOLUTION.md).
 
 The F-18 template packaging issue is resolved. All six report templates install with the package and setup accepts a custom folder. The installed-package check verified template lookup and analysis rendering in a separate working directory. F-18's other release-documentation questions remain open. [F18/RESOLUTION.md](F18/RESOLUTION.md).
+
+F-19 now sends flat recipient arrays in both email helpers and raises an error when SMTP2GO reports recipient-processing failures. Offline checks confirmed that both report workflows stop before logging `SendReport` on partial or complete rejection. [F19/RESOLUTION.md](F19/RESOLUTION.md).
 
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |

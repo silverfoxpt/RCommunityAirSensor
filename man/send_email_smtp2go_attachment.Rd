@@ -27,7 +27,7 @@ send_email_smtp2go_attachment(
 \item{attachment_path}{Character string path to file to attach}
 }
 \value{
-List containing API response with delivery status
+Parsed SMTP2GO response with submission status.
 }
 \description{
 Sends an email with a single file attachment using the SMTP2GO API.
@@ -36,6 +36,11 @@ Automatically encodes the file in Base64 and determines MIME type.
 \details{
 File is automatically Base64 encoded and MIME type is detected.
 Only supports single attachment per email.
+
+An error is raised when SMTP2GO reports recipient-processing errors,
+including in an HTTP 200 response. The error includes accepted and failed
+counts and any failure details provided by the API. See the
+\href{https://developers.smtp2go.com/reference/send-standard-email}{SMTP2GO send reference}.
 }
 \examples{
 \dontrun{

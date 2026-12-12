@@ -75,6 +75,33 @@ test_that(".send_email_smtp2go_request propagates request failures", {
   )
 })
 
+test_that("TC-F19-002: HTTP 200 processing failures raise an SMTP2GO error", {
+  send_with_reply <- function(data) {
+    reply <- list(request_id = "synthetic-200", data = data)
+    response <- httr2::response(
+      status_code = 200L,
+      headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
+    .send_email_smtp2go_request(
+      payload = list(to = c("one@example.test", "two@example.test")),
+      api_key = "dummy",
+      req_perform_fun = function(req) response
+    )
+  }
+
+  accepted <- list(succeeded = 2L, failed = 0L, failures = list(), email_id = "synthetic-email")
+  expect_identical(send_with_reply(accepted), list(request_id = "synthetic-200", data = accepted))
+  partial <- list(succeeded = 1L, failed = 1L,
+                  failures = list(list(recipient = "two@example.test", reason = "Synthetic rejection")))
+  expect_error(send_with_reply(partial), "accepted 1, failed 1.*two@example[.]test.*Synthetic rejection")
+
+  expect_error(send_with_reply(list(succeeded = 0L, failed = 2L)),
+               "accepted 0, failed 2", fixed = TRUE)
+  expect_error(send_with_reply(list(succeeded = 1L, failures = list("Synthetic rejection"))),
+               "accepted 1, failed unknown", fixed = TRUE)
+})
+
 with_mocked_send_email_helper <- function(mock, code) {
   # Temporarily swap the internal helper so the exported wrappers stay isolated.
   namespace <- asNamespace("CoAirSensor")

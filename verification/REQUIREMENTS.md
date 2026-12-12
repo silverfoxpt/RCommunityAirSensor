@@ -154,3 +154,7 @@ Install all six default templates with the package. Let users select a custom te
 ## REQ-F19-001 Send recipients as a flat JSON array
 
 Both SMTP2GO email helpers must send `to` as a flat array of address strings for one or more recipients. Record the provider's request contract in a code comment beside the normalization. [User decision](F19/DISCUSSION.md) and [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
+
+## REQ-F19-002 Detect SMTP2GO processing failures in HTTP 200 responses
+
+When SMTP2GO supplies a positive failed count or failure details, raise an error with the available submission counts and details. The weekly and monthly Qualtrics report workflows must stop before writing a successful send entry for such a response. Preserve the parsed response of a successful submission and document the error condition. [User decision](F19/DISCUSSION.md#api-processing-failures) and [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).

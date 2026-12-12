@@ -13,4 +13,17 @@ The before-and-after probe runs both actual email helpers and captures the JSON 
 | Final full suite | Passed with recorded warnings | [Full suite](after-suite.log) |
 | Package build | Passed from the restored scratch source | [Build](recipient-build.log) |
 
-SMTP2GO processing failures in successful HTTP responses remain a separate finding. [Discussion](DISCUSSION.md#api-processing-failures).
+## Handle processing failures in HTTP 200 responses
+
+Both email helpers use the shared response check. A positive `data.failed` count or nonempty `data.failures` produces an error with the available accepted and failed counts and the provider's details. A successful submission returns the parsed response. The public help for both helpers documents the failure check. [Implementation](../../R/Helper_Email.R#L43), [plain email help](../../man/send_email_smtp2go.Rd), and [attachment help](../../man/send_email_smtp2go_attachment.Rd).
+
+The scratch-log probe showed that weekly and monthly reports originally appended `SendReport` for both partial and complete rejection. Both now stop before appending that action on rejection. The full-acceptance control appends `SendReport` in both workflows. [Original output](processing-failure-baseline.log) and [corrected output](processing-failure-after.log).
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Baseline suite at `349d8ce` | Passed with existing warnings | [Baseline suite](processing-baseline-suite.log) |
+| New failure cases at baseline | The test exposed three missing errors | [Before](processing-regression-before.log) |
+| Focused corrected suite | All 23 assertions passed | [After](processing-regression-after.log) |
+| Count-only and details-only mutations | The regression detected removing either signal. The source was restored byte for byte. | [Count mutation](M-F19-002.log) and [details mutation](M-F19-003.log) |
+| Public help and package build | Both help topics passed `checkRd()`, and the package built successfully | [Help check](processing-check-rd.log) and [build](processing-build.log) |
+| Final full suite | Passed with existing warnings | [Full suite](processing-after-suite.log) |

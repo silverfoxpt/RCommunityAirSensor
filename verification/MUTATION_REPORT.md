@@ -221,3 +221,12 @@ The override assertion detected the change, and the scratch source was restored 
 | M-F19-001 | Skip normalization for the supplied recipients | TC-F19-001 |
 
 The JSON assertions detected the change, and the scratch source was restored byte for byte. [Run log](F19/recipient-mutation.log).
+
+## F-19 SMTP2GO processing failures
+
+| Mutation | Temporary defect | Detecting case |
+| --- | --- | --- |
+| M-F19-002 | Check failure details alone and ignore a positive failed count | TC-F19-002 |
+| M-F19-003 | Check the failed count alone and ignore failure details | TC-F19-002 |
+
+The regression detected both mutations. The scratch source was restored byte for byte. [Count mutation](F19/M-F19-002.log) and [details mutation](F19/M-F19-003.log).
