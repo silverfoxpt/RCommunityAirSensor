@@ -58,9 +58,7 @@ get_update_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 get_weekly_personnel_list <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
-  date_suffix <- lubridate::floor_date(date, unit = "month")
-  timeshift_filename <- sprintf("CAMNMonitorTracking_%s.xlsx", date_suffix)
-  timeshift_file <- file.path(root_folder, "CSV", "QATimeshift", timeshift_filename)
+  timeshift_file <- monitor_snapshot_path(date, root_folder)
 
   df <- readxl::read_xlsx(path = timeshift_file,
                           sheet = "SitesAndHosts",
@@ -516,9 +514,7 @@ create_and_add_contact_from_personnel_list <- function(
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
-  date_suffix <- lubridate::floor_date(date, unit = "month")
-  timeshift_filename <- sprintf("CAMNMonitorTracking_%s.xlsx", date_suffix)
-  timeshift_file <- file.path(root_folder, "CSV", "QATimeshift", timeshift_filename)
+  timeshift_file <- monitor_snapshot_path(date, root_folder)
 
   df <- readxl::read_xlsx(path = timeshift_file,
                           sheet = "MonitorStatus",
@@ -536,6 +532,44 @@ get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOA
   tib <- dplyr::filter(tib, nchar(ShortCode) >= 3)
   tib <- dplyr::filter(tib, grepl("public", `Data Sharing Setting`))
   tib
+}
+
+monitor_snapshot_path <- function(date, root_folder) {
+  date <- checked_workflow_date(date, "date")
+  date_suffix <- lubridate::floor_date(date, unit = "month")
+  timeshift_filename <- sprintf("CAMNMonitorTracking_%s.xlsx", date_suffix)
+  path <- file.path(root_folder, "CSV", "QATimeshift", timeshift_filename)
+  if (!file.exists(path) || dir.exists(path)) {
+    stop("Monitor snapshot not found: ", path, call. = FALSE)
+  }
+  path
+}
+
+get_qualtrics_report_files <- function(logfile, period_start, historical, frequency, root_folder) {
+  if (check_exist_in_log(logfile, period_start, "SendReport")) {
+    return(NULL)
+  }
+
+  entries <- dplyr::filter(logfile, OriginDate == period_start)
+  responses <- entries$SaveData[entries$Action %in% "RetrieveResponse"]
+  descriptions <- entries$SaveData[entries$Action %in% "RetrieveQuestionDesc"]
+  if (!historical && length(responses) == 0L) {
+    return(NULL)
+  }
+  files <- c(RetrieveResponse = utils::tail(responses, 1L),
+             RetrieveQuestionDesc = utils::tail(descriptions, 1L))
+  for (action in c("RetrieveResponse", "RetrieveQuestionDesc")) {
+    filename <- files[names(files) == action]
+    if (length(filename) == 0L || is.na(filename) || !nzchar(filename)) {
+      stop("No ", action, " file is recorded in the Qualtrics ", frequency,
+           " log for ", period_start, ".", call. = FALSE)
+    }
+    path <- file.path(root_folder, "CSV", "Qualtrics", frequency, filename)
+    if (!file.exists(path) || dir.exists(path)) {
+      stop("Qualtrics ", action, " file not found: ", path, call. = FALSE)
+    }
+  }
+  files
 }
 
 #' Read monthly question info CSV

@@ -27,7 +27,7 @@
 #' └── CSV/Exports/PurpleAirLog.csv
 #' }
 #'
-#' @param current_date Date object used to determine the target month for data extraction.
+#' @param current_date Date used to select the preceding month. Defaults to today in UTC.
 #' @param root_folder Character string specifying the root folder path for file operations. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param records_folder Character string specifying the folder path where the monitor tracking Excel file is located. Defaults to `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #' @param purpleair_api_key Character string containing the PurpleAir API key. Defaults to `Sys.getenv("PURPLEAPI")`.
@@ -64,15 +64,28 @@
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 #' @concept addCheckSetupFolder:true
-save_purpleAir_to_csv <- function(current_date,
+save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
                                   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                   purpleair_api_key = Sys.getenv("PURPLEAPI"),
                                   is_testing = FALSE) {
+  current_date <- checked_workflow_date(current_date, timezone = "UTC")
   # Validate required parameters
   if (is.null(root_folder) || root_folder == "") {
     stop("root_folder parameter is required. Set UPLOAD_ROOT_FOLDER environment variable or provide explicit path.")
   }
+
+  calc_time_day_only <- previous_month_bounds(current_date, date_only = TRUE)
+  start_of_last_month <- calc_time_day_only$start
+  start_of_current_month <- calc_time_day_only$end
+  log_path <- file.path(root_folder, "CSV", "Exports", "PurpleAirLog.csv")
+  if (file.exists(log_path)) {
+    logfile <- utils::read.csv(log_path)
+    if (start_of_last_month %in% logfile$OriginDate[logfile$Complete %in% "COMPLETED"]) {
+      return(invisible(NULL))
+    }
+  }
+
   if (is.null(purpleair_api_key) || purpleair_api_key == "") {
     stop("purpleair_api_key parameter is required. Set PURPLEAPI environment variable or provide explicit key.")
   }
@@ -85,35 +98,9 @@ save_purpleAir_to_csv <- function(current_date,
     stop("Required Excel file (CAMNMonitorTracking.xlsx) not found or has incorrect structure. Please run setup_excel_file() first.")
   }
 
-  if (missing(current_date) || is.null(current_date)) {
-    stop("`current_date` is required and must be a Date-like object.")
-  }
-
-  # compute previous month bounds (assumes helper `previous_month_bounds` exists)
   calc_time <- previous_month_bounds(current_date, nextMonth = TRUE)
-  calc_time_day_only <- previous_month_bounds(current_date, date_only = TRUE)
-
-  start_of_last_month <- calc_time_day_only$start
-  start_of_current_month <- calc_time_day_only$end
-
   start_timestamp <- calc_time$start
   end_timestamp <- calc_time$end
-
-  # prepare log path and ensure exports folder exists
-  log_dir <- file.path(root_folder, "CSV", "Exports")
-  log_path <- file.path(log_dir, "PurpleAirLog.csv")
-
-  # read existing log if present
-  if (file.exists(log_path)) {
-    logfile <- tibble::as_tibble(utils::read.csv(log_path, stringsAsFactors = FALSE))
-  } else {
-    logfile <- tibble::tibble()
-  }
-
-  # if this month already processed, exit quietly
-  if (nrow(logfile) > 0 && nrow(dplyr::filter(logfile, OriginDate == start_of_last_month)) > 0) {
-    return(invisible(NULL))
-  }
 
   # API key and monitor tracking info
   api_key <- purpleair_api_key

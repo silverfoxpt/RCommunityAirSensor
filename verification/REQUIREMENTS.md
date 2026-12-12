@@ -162,3 +162,7 @@ When SMTP2GO supplies a positive failed count or failure details, raise an error
 ## REQ-F20-001 Log accepted report email submissions only
 
 Record `SendReport` for a weekly or monthly report only after the email provider confirms acceptance. Keep PDF-only reports eligible for a later send. Raise an error for failed or unconfirmed sends before writing the action. [User decision](F20/DISCUSSION.md#pdf-only-runs-record-sendreport).
+
+## REQ-F20-002 Date selection and historical prerequisites
+
+Default to the current reference date and accept an explicit date at report and download entry points. Reject future calendar dates before starting external requests or writing output. The reference date selects the current calendar week or month for Qualtrics and analysis reports and the preceding month for sensor downloads and instant reports. Use saved inputs for the selected period. Honor a completed download or a confirmed report send for that period before attempting more work. Historical monthly Qualtrics PDFs may read the active unresolved-monitor list without editing it. [User decision](F20/DISCUSSION.md#monthly-qualtrics-reports-use-the-current-month).

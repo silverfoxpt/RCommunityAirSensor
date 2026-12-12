@@ -36,7 +36,7 @@
 #' └── CSV/Exports/ClarityLog.csv (processing log)
 #' }
 #'
-#' @param current_date Date object to determine the previous month for data extraction.
+#' @param current_date Date used to select the preceding month. Defaults to today in UTC.
 #'   The function calculates the previous month's boundaries from this date.
 #' @param root_folder Character string specifying the root folder path for all file operations.
 #'   Defaults to the UPLOAD_ROOT_FOLDER environment variable. Must be a valid directory path.
@@ -104,16 +104,30 @@
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 #' @concept addCheckSetupFolder:true
-save_clarity_to_csv <- function(current_date,
+save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
                                 root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                 records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                 clarity_api_key = Sys.getenv("CLARITYAPI"),
                                 aggregation_periods = c("day", "hour")
                         ) {
+  current_date <- checked_workflow_date(current_date, timezone = "UTC")
   # Validate required parameters
   if (is.null(root_folder) || root_folder == "") {
     stop("root_folder parameter is required. Set UPLOAD_ROOT_FOLDER environment variable or provide explicit path.")
   }
+
+  calc_time_day_only <- previous_month_bounds(current_date, date_only = TRUE)
+  start_of_last_month <- calc_time_day_only$start
+  start_of_current_month <- calc_time_day_only$end
+  log_file_full_path <- file.path(root_folder, "CSV", "Exports", "ClarityLog.csv")
+  if (file.exists(log_file_full_path)) {
+    logfile <- utils::read.csv(log_file_full_path)
+    if (start_of_last_month %in% logfile$OriginDate[logfile$Complete %in% "COMPLETED"]) {
+      print("Data has already been collected for this month. Function terminating.")
+      return(invisible(NULL))
+    }
+  }
+
   if (is.null(clarity_api_key) || clarity_api_key == "") {
     stop("clarity_api_key parameter is required. Set CLARITYAPI environment variable or provide explicit key.")
   }
@@ -145,22 +159,8 @@ save_clarity_to_csv <- function(current_date,
 
   # Get timestamp from start of month
   calc_time <- previous_month_bounds(current_date)
-  calc_time_day_only <- previous_month_bounds(current_date, date_only = TRUE)
-
-  start_of_last_month <- calc_time_day_only$start
-  start_of_current_month <- calc_time_day_only$end
-
   start_time_ISO <- calc_time$start
   end_time_ISO <- calc_time$end
-
-  # Check if Log has already been collected
-  log_file_full_path <- file.path(root_folder, "CSV", "Exports", "ClarityLog.csv")
-  logfile <- utils::read.csv(log_file_full_path) %>% dplyr::as_tibble()
-
-  if (logfile %>% dplyr::filter(OriginDate == start_of_last_month) %>% nrow > 0) {
-    print("Data has already been collected for this month. Function terminating.")
-    return()
-  }
 
   # Get DeviceID from CAMNMonitorTracking.xlsx file - synced to Box
   sitesInfo <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_folder)

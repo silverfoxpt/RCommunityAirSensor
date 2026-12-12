@@ -32,11 +32,13 @@
 #'             └── *Hourly*.csv
 #' }
 #'
-#' @param start_date_of_month Date or date-like value used to determine the target month.
+#' @param start_date_of_month Date or date-like value used to select the target month.
+#'   Defaults to today in `timezone`.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
 #'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#' @param timezone IANA timezone used to select the month. Defaults to UTC-05:00.
 #'
 #' @return A named list containing `Day`, `Hour`, `DayReference`, `HourReference`,
 #'   `Info`, `ReferenceInfo`, and `Date`.
@@ -62,14 +64,17 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-load_data_from_month_clarity <- function(start_date_of_month,
+load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
                                          upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-                                         records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+                                         records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
+                                         timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
+  date <- checked_workflow_date(start_date_of_month, "start_date_of_month", timezone)
+  start_date <- lubridate::floor_date(date, "month")
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
 
-  start_date <- lubridate::as_date(start_date_of_month)
   end_date <- (start_date + lubridate::period(month = 1)) - 1L
 
   clarity_folder <- file.path(
@@ -93,7 +98,12 @@ load_data_from_month_clarity <- function(start_date_of_month,
   }
 
   file_names <- list.files(path = clarity_folder, pattern = "\\.csv$", full.names = TRUE)
+  reference_file_names <- list.files(path = clarity_reference_folder, pattern = "\\.csv$", full.names = TRUE)
   files <- tibble::as_tibble(data.frame(Filename = file_names))
+  if (!any(grepl("Daily|Hourly", basename(c(file_names, reference_file_names))))) {
+    stop("No Clarity daily or hourly archive files found in ", clarity_folder,
+         " or ", clarity_reference_folder, call. = FALSE)
+  }
 
   daily_files <- dplyr::filter(files, grepl("Daily", Filename))
   daily_data <- purrr::map(
@@ -145,7 +155,6 @@ load_data_from_month_clarity <- function(start_date_of_month,
   )
   names(hourly_data) <- hourly_sensor_ids
 
-  reference_file_names <- list.files(path = clarity_reference_folder, pattern = "\\.csv$", full.names = TRUE)
   reference_files <- tibble::as_tibble(data.frame(Filename = reference_file_names))
 
   reference_daily_files <- dplyr::filter(reference_files, grepl("Daily", Filename))
@@ -242,11 +251,13 @@ load_data_from_month_clarity <- function(start_date_of_month,
 #'             └── *Hourly*.csv
 #' }
 #'
-#' @param start_date_of_month Date or date-like value used to determine the target month.
+#' @param start_date_of_month Date or date-like value used to select the target month.
+#'   Defaults to today in `timezone`.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
 #'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#' @param timezone IANA timezone used to select the month. Defaults to UTC-05:00.
 #'
 #' @return A named list containing `PurpleAirDay`, `PurpleAirHour`, and `PurpleAirInfo`.
 #'
@@ -271,14 +282,17 @@ load_data_from_month_clarity <- function(start_date_of_month,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-load_data_from_month_purpleAir <- function(start_date_of_month,
+load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
                                            upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
+                                           timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
+  date <- checked_workflow_date(start_date_of_month, "start_date_of_month", timezone)
+  start_date <- lubridate::floor_date(date, "month")
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
 
-  start_date <- lubridate::as_date(start_date_of_month)
   end_date <- (start_date + lubridate::period(month = 1)) - 1L
 
   purple_air_folder <- file.path(
@@ -293,6 +307,9 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
   }
 
   files <- purpleair_archive_files(purple_air_folder)
+  if (!any(grepl("Daily|Hourly", basename(files$Filename)))) {
+    stop("No PurpleAir daily or hourly archive files found: ", purple_air_folder, call. = FALSE)
+  }
   daily_files <- dplyr::filter(files, grepl("Daily", Filename))
   daily_data <- purrr::map(
     read_purpleair_archive_data(daily_files),
@@ -360,7 +377,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #'         └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
 #' }
 #'
-#' @param start_date_of_month Date or date-like value used to determine the target month.
+#' @param start_date_of_month Date or date-like value used to select the target month.
+#'   Defaults to today in `timezone`.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param pm25_template_path Path to the PM2.5 R Markdown template. Defaults to
@@ -401,7 +419,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-render_monthly_analysis_reports <- function(start_date_of_month,
+render_monthly_analysis_reports <- function(start_date_of_month = Sys.time(),
                                            upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                            pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
                                            no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
@@ -409,6 +427,8 @@ render_monthly_analysis_reports <- function(start_date_of_month,
                                            records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                            timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
+  date <- checked_workflow_date(start_date_of_month, "start_date_of_month", timezone)
+  current_date <- lubridate::floor_date(date, "month")
   if (is.null(upload_root_folder) || !is.character(upload_root_folder) || length(upload_root_folder) != 1L || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER")
   }
@@ -419,16 +439,17 @@ render_monthly_analysis_reports <- function(start_date_of_month,
     stop("NO2 template not found: ", no2_template_path)
   }
 
-  current_date <- lubridate::floor_date(report_date_in_timezone(start_date_of_month, timezone), "month")
   clarity_data <- load_data_from_month_clarity(
     start_date_of_month = current_date,
     upload_root_folder = upload_root_folder,
-    records_folder = records_folder
+    records_folder = records_folder,
+    timezone = timezone
   )
   purple_air_data <- load_data_from_month_purpleAir(
     start_date_of_month = current_date,
     upload_root_folder = upload_root_folder,
-    records_folder = records_folder
+    records_folder = records_folder,
+    timezone = timezone
   )
 
   combined_data <- duplicate_data(c(clarity_data, purple_air_data))

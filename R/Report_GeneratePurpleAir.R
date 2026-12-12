@@ -25,7 +25,9 @@
 #'   Status of Purple Air sensors - YYYY-MM-DD.pdf
 #' }
 #'
-#' @param current_date Date or POSIXt value used to determine the previous month reporting window.
+#' @param current_date Date or timestamp used to select the preceding month.
+#'   Defaults to today in the report timezone. The selected month requires saved
+#'   archive data.
 #' @param upload_root_folder Character string specifying the root folder for report output. Defaults to the `UPLOAD_ROOT_FOLDER` environment variable.
 #' @param records_root_folder Character string specifying the root folder containing `CAMNMonitorTracking.xlsx`. Defaults to the `RECORDS_ROOT_FOLDER` environment variable.
 #' @param api_key Character string containing the PurpleAir API key. Defaults to the `PURPLEAPI` environment variable.
@@ -80,6 +82,7 @@ generate_purple_air_instant_report <- function(
   timezone = "Etc/GMT+5"
 ) {
   timezone <- normalize_report_timezone(timezone)
+  report_date <- checked_workflow_date(current_date, timezone = timezone)
   if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER.")
   }
@@ -88,9 +91,6 @@ generate_purple_air_instant_report <- function(
   }
   if (is.null(api_key) || !nzchar(api_key)) {
     stop("api_key must be provided or set via PURPLEAPI.")
-  }
-  if (!inherits(current_date, c("Date", "POSIXct", "POSIXt"))) {
-    stop("current_date must be a Date or POSIXt object.")
   }
   if (!file.exists(template_path)) {
     stop("template_path does not exist: ", template_path)
@@ -102,11 +102,10 @@ generate_purple_air_instant_report <- function(
     stop("CAMNMonitorTracking.xlsx is missing or has an invalid structure under records_root_folder.")
   }
 
-  report_date <- report_date_in_timezone(current_date, timezone)
-  reference_time <- if (inherits(current_date, "Date")) {
-    as.POSIXct(as.character(current_date), tz = timezone)
-  } else {
+  reference_time <- if (inherits(current_date, "POSIXt")) {
     current_date
+  } else {
+    as.POSIXct(as.character(report_date), tz = timezone)
   }
   current_time_unix <- as.numeric(as.POSIXct(reference_time))
   month_window <- previous_month_bounds(report_date, tz = timezone, iso8601 = FALSE, nextMonth = TRUE)
@@ -117,6 +116,11 @@ generate_purple_air_instant_report <- function(
   end_time_UNIX <- as.numeric(month_window$end) - 1
 
   sites_info <- read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = records_root_folder)
+  archived <- load_purple_air_data_from_archive(start_of_last_month, root_folder = upload_root_folder)
+  if (length(archived$Daily) + length(archived$Hourly) == 0L) {
+    stop("No PurpleAir archive files for ", start_of_last_month, " under ", upload_root_folder, call. = FALSE)
+  }
+
   sensor_ids <- sites_info[["DeviceID"]]
   sensor_owners <- sites_info[["Owner"]]
   sensor_shortcode <- sites_info[["ShortCode"]]
@@ -230,7 +234,6 @@ generate_purple_air_instant_report <- function(
     }
   )
 
-  archived <- load_purple_air_data_from_archive(start_of_last_month)
   fields <- c("temperature", "humidity", "pm2.5_alt", "pm2.5_atm", "pm2.5_cf_1")
   daily_archive_ids <- purpleair_id_from_filename(archived$DailyLabel$Filename)
   hourly_archive_ids <- purpleair_id_from_filename(archived$HourlyLabel$Filename)

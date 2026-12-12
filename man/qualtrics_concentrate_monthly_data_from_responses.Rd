@@ -5,12 +5,15 @@
 \title{Concentrate monthly Qualtrics responses into structured lists}
 \usage{
 qualtrics_concentrate_monthly_data_from_responses(
-  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  current_date = Sys.Date()
 )
 }
 \arguments{
 \item{upload_root_folder}{Character. Root folder for uploads/exports. Defaults
 to the environment variable \code{UPLOAD_ROOT_FOLDER} if set.}
+
+\item{current_date}{Date used to select the reporting month. Defaults to today.}
 }
 \value{
 A named list with elements: \code{PersonnelInfo}, \code{Responsed},

@@ -25,7 +25,9 @@
 #'   Status of Clarity sensors - YYYY-MM-DD.pdf
 #' }
 #'
-#' @param current_date Date or POSIXt value used to determine the previous month reporting window.
+#' @param current_date Date or timestamp used to select the preceding month.
+#'   Defaults to today in the report timezone. The selected month requires saved
+#'   archive data.
 #' @param upload_root_folder Character string specifying the root folder for report output. Defaults to the `UPLOAD_ROOT_FOLDER` environment variable.
 #' @param records_root_folder Character string specifying the root folder containing `CAMNMonitorTracking.xlsx`. Defaults to the `RECORDS_ROOT_FOLDER` environment variable.
 #' @param clarity_api_key Character string containing the Clarity API key. Defaults to the `CLARITYAPI` environment variable.
@@ -78,6 +80,7 @@ generate_clarity_instant_report <- function(
   timezone = "Etc/GMT+5"
 ) {
   timezone <- normalize_report_timezone(timezone)
+  report_date <- checked_workflow_date(current_date, timezone = timezone)
   if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via UPLOAD_ROOT_FOLDER.")
   }
@@ -86,9 +89,6 @@ generate_clarity_instant_report <- function(
   }
   if (is.null(clarity_api_key) || !nzchar(clarity_api_key)) {
     stop("clarity_api_key must be provided or set via CLARITYAPI.")
-  }
-  if (!inherits(current_date, c("Date", "POSIXct", "POSIXt"))) {
-    stop("current_date must be a Date or POSIXt object.")
   }
   if (!file.exists(template_path)) {
     stop("template_path does not exist: ", template_path)
@@ -100,7 +100,6 @@ generate_clarity_instant_report <- function(
     stop("CAMNMonitorTracking.xlsx is missing or has an invalid structure under records_root_folder.")
   }
 
-  report_date <- report_date_in_timezone(current_date, timezone)
   current_time_utc <- lubridate::now(tzone = "UTC")
 
   month_window <- previous_month_bounds(report_date, tz = timezone, iso8601 = FALSE, nextMonth = TRUE)
@@ -109,6 +108,11 @@ generate_clarity_instant_report <- function(
   end_time_ISO <- format_timestamp(month_window$end)
 
   sites_info <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_root_folder)
+
+  archived_clarity <- load_clarity_data_from_archive(start_of_last_month, root_folder = upload_root_folder)
+  if (length(archived_clarity$Daily) + length(archived_clarity$Hourly) == 0L) {
+    stop("No Clarity archive files for ", start_of_last_month, " under ", upload_root_folder, call. = FALSE)
+  }
 
   device_id <- sites_info[["DeviceID"]]
   node_id <- sites_info[["Hardware ID"]]
@@ -243,7 +247,6 @@ generate_clarity_instant_report <- function(
     }
   )
 
-  archived_clarity <- load_clarity_data_from_archive(start_of_last_month)
   daily_fields <- c(
     "datasourceId", "sourceId", "sourceType", "outputFrequency", "startOfPeriod",
     "endOfPeriod", "locationLatitude", "locationLongitude",

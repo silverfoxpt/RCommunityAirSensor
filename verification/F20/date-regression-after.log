@@ -1,0 +1,18 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-f20-dates-aad53ca0/corrected
+Filter: Workflow_Dates
+Workflow_Dates: W..................[1] "Data has already been collected for this month. Function terminating."
+.[1] "Data has already been collected for this month. Function terminating."
+.....................
+
+== Warnings ====================================================================
+1. TC-F20-004: archived Qualtrics reports use the selected period and snapshot ('test-Workflow_Dates.R:61:3') - Expected 3 pieces. Additional pieces discarded in 1 rows [1].
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3

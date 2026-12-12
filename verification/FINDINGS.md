@@ -34,6 +34,8 @@ F-19 now sends flat recipient arrays in both email helpers and raises an error w
 
 F-20's send-log issue is resolved. PDF-only runs preserve eligibility for a later send. Weekly and monthly reports log `SendReport` after confirmed SMTP2GO acceptance. [F20/RESOLUTION.md](F20/RESOLUTION.md).
 
+F-20's date selection issue is resolved. Weekly and monthly reports use the selected period's saved inputs and completion records, and date-driven report and download entry points reject future dates. [Date resolution](F20/RESOLUTION.md#select-report-and-download-dates).
+
 | ID | Evidence and observed discrepancy | Consequence / proposed later correction | Confidence and limit |
 | --- | --- | --- | --- |
 | F-01 | Canonical workbook/setup uses `Data Sharing Setting`, `Location Short Code`, `Short Code`, `Host Contact Person` (`R/setupFolderStructure.R:202,271-273`; bundled workbook). Qualtrics readers request differently capitalized names (`R/Helper_File.R:129`; `R/Qualtrics_Helper_Secondary.R:71,518,524`). Snapshots are copied without renaming (`R/Qualtrics_Monthly_UpdateTemplateSurvey.R:56`). | Survey selection/host association can fail against the supplied schema. Reconcile readers with the approved workbook contract. | Direct static schema mismatch; affected deployed workbook variants and runtime failures not checked. |

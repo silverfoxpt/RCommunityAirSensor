@@ -7,6 +7,7 @@
 #'
 #' @param upload_root_folder Character. Root folder for uploads/exports. Defaults
 #'   to the environment variable `UPLOAD_ROOT_FOLDER` if set.
+#' @param current_date Date used to select the reporting month. Defaults to today.
 #' @return A named list with elements: `PersonnelInfo`, `Responsed`,
 #'   `Unresponsed`, `QuestionDesc`, `RawResponses`, `Monitors`,
 #'   `QuestionOtherInfo`, `UnresolvedMonitor`, `UnresolvedNotes`.
@@ -25,53 +26,32 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
-  # Determine current month bounds
-  current_date <- base::Sys.Date()
+qualtrics_concentrate_monthly_data_from_responses <- function(
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  current_date = Sys.Date()
+) {
+  current_date <- checked_workflow_date(current_date)
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-
-  # Check monthly action log
-  logfile <- get_monthly_log()
-
-  # check that at least one RetrieveResponse entry exists
-  responseData <- logfile %>% dplyr::filter(OriginDate == start_of_current_month & Action == "RetrieveResponse")
-  if (nrow(responseData) <= 0) {
+  historical <- start_of_current_month < lubridate::floor_date(Sys.Date(), unit = "month")
+  files <- get_qualtrics_report_files(get_monthly_log(upload_root_folder), start_of_current_month,
+                                      historical, "Monthly", upload_root_folder)
+  if (is.null(files)) {
     return(NULL)
   }
-  descriptionData <- logfile %>% dplyr::filter(OriginDate == start_of_current_month & Action == "RetrieveQuestionDesc")
+  dataFileName <- files[["RetrieveResponse"]]
+  descriptionFileName <- files[["RetrieveQuestionDesc"]]
 
-  # check if a monthly report has already been sent
-  if (check_exist_in_log(logfile, start_of_current_month, "SendReport")) {
-    return(NULL)
-  }
-
-  # get most recent saved response file name
-  dataFileName <- responseData$SaveData
-  if (length(dataFileName) > 1) {
-    dataFileName <- dataFileName[[length(dataFileName)]]
-  }
-
-  # get question description data
-  descriptionFileName <- descriptionData$SaveData #get description data file name
-  if (length(descriptionFileName) > 1) { # if more than one response
-    descriptionFileName <- descriptionFileName[[length(descriptionFileName)]] # get last response
-  }
-
-  # responsed & unresponsed
-  unresponsedPersonel <- get_unresponsed_analyst_list(dataFileName)
-  responsedPersonel <- get_responsed_analyst_list(dataFileName)
+  monitors <- get_monitor_sites(date = current_date, root_folder = upload_root_folder)
+  unresponsedPersonel <- get_unresponsed_analyst_list(dataFileName, root_folder = upload_root_folder)
+  responsedPersonel <- get_responsed_analyst_list(dataFileName, root_folder = upload_root_folder)
 
   # add info to personnelInfo
-  personnelInfo <- get_main_personnel_list(role = "Analyst") %>%
+  personnelInfo <- get_main_personnel_list(role = "Analyst", root_folder = upload_root_folder) %>%
     dplyr::mutate(Submitted = dplyr::if_else(Email %in% responsedPersonel$Email, "Yes", "No"))
 
   # read question descriptions and responses via helper functions
-  questionDesc <- get_monthly_question_descriptions(descriptionFileName)
-
-  responses <- get_monthly_responses_list(dataFileName)
-
-  # monitor site metadata
-  monitors <- get_monitor_sites()
+  questionDesc <- get_monthly_question_descriptions(descriptionFileName, root_folder = upload_root_folder)
+  responses <- get_monthly_responses_list(dataFileName, root_folder = upload_root_folder)
 
   get_answer_based_on_deviceID_and_main_questionTag <- function(deviceID, questionMainTag) {
     filteredSingleQuestionTag <- questionDesc %>%
@@ -87,7 +67,8 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
     return(answerBaseOnTag)
   }
 
-  questionTags <- get_monthly_question_info() %>% dplyr::pull("QuestionTag")
+  questionInfo <- get_monthly_question_info(root_folder = upload_root_folder)
+  questionTags <- questionInfo$QuestionTag
 
   monitors <- monitors %>%
     dplyr::rowwise() %>%
@@ -97,7 +78,8 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
     }, .init = .) %>%
     dplyr::ungroup()
 
-  newDesc <- get_monthly_question_descriptions(descriptionFileName, splitLikeUnresponsed = TRUE)
+  newDesc <- get_monthly_question_descriptions(descriptionFileName, splitLikeUnresponsed = TRUE,
+                                             root_folder = upload_root_folder)
 
   get_answer_for_unresolved_monitor <- function(myId, myReason, myDate, qTag) {
     filteredSingleQuestionTag <- newDesc %>%
@@ -113,7 +95,7 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
     return(answerBaseOnTag)
   }
 
-  unresolved <- get_unresolved_monitor_log() %>%
+  unresolved <- get_unresolved_monitor_log(root_folder = upload_root_folder) %>%
     dplyr::filter(Resolved == "No") %>%
     dplyr::rowwise() %>%
     dplyr::mutate(Resolved = get_answer_for_unresolved_monitor(DeviceID, Reason, OriginDate, "Unresolve_")) %>%
@@ -131,7 +113,7 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
     QuestionDesc = questionDesc,
     RawResponses = responses,
     Monitors = monitors,
-    QuestionOtherInfo = get_monthly_question_info(),
+    QuestionOtherInfo = questionInfo,
     UnresolvedMonitor = unresolved,
     UnresolvedNotes = unresolvedNotes
   ))
@@ -148,7 +130,8 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
 #' **Run:**
 #' 1. Call `qualtrics_concentrate_monthly_data_from_responses()` to collect data
 #' 2. Render the RMarkdown report to PDF using `rmarkdown::render()`
-#' 3. Save unresolved monitor records via `concentrate_unresolved_monitor_qualtrics()`
+#' 3. For the current month, save unresolved monitor records via
+#'    `concentrate_unresolved_monitor_qualtrics()`
 #' 4. Email the PDF to maintainers and admins
 #' 5. Record the SendReport action to the monthly log
 #'
@@ -168,6 +151,9 @@ qualtrics_concentrate_monthly_data_from_responses <- function(upload_root_folder
 #'   `Sys.getenv("SMTP_SENDER")` or a redacted placeholder if unset.
 #' @param send_email Logical. Whether to send the email. Defaults to
 #'   `FALSE`.
+#' @param current_date Date used to select the reporting month. Defaults to today.
+#'   Earlier months require saved response and question files and a monitor
+#'   snapshot for the selected month.
 #' @return NULL. Called for side effects: writes files and sends email.
 #' @section Error handling:
 #' The function stops with clear messages if required data is missing, if the
@@ -194,24 +180,26 @@ qualtrics_generate_monthly_report <- function(
   rmd_template = default_report_template("Qualtrics_Monthly_SurveyReportTemplate.Rmd"),
   smtp_api = Sys.getenv("SMTP_API"),
   smtp_sender = Sys.getenv("SMTP_SENDER"),
-  send_email = FALSE
+  send_email = FALSE,
+  current_date = Sys.Date()
 ) {
+  current_date <- checked_workflow_date(current_date)
+  start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
+
   # normalize sender fallback
   if (is.null(smtp_sender) || smtp_sender == "") smtp_sender <- "<REDACTED_EMAIL>"
 
   # collect consolidated data
-  data <- qualtrics_concentrate_monthly_data_from_responses(upload_root_folder = upload_root_folder)
+  data <- qualtrics_concentrate_monthly_data_from_responses(upload_root_folder = upload_root_folder,
+                                                           current_date = current_date)
   if (is.null(data)) {
     return(invisible(NULL))
   }
 
-  # determine month for labeling
-  current_date <- Sys.Date()
-  start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-
   # render PDF report
   pdfFilePath <- file.path(upload_root_folder, "CSV", "Qualtrics", "Monthly", "Reports",
                            paste0("DataQAReport - ", start_of_current_month, ".pdf"))
+  dir.create(dirname(pdfFilePath), recursive = TRUE, showWarnings = FALSE)
   render_report_template(
     rmd_template,
     params = list(
@@ -223,17 +211,18 @@ qualtrics_generate_monthly_report <- function(
     output_file = pdfFilePath
   )
 
-  # Add new unresolved and save import CSV
-  newUnresolved <- concentrate_unresolved_monitor_qualtrics(data, data[["UnresolvedMonitor"]] %>%
-                                                              dplyr::mutate(Resolved = as.character(Resolved))
-  )
-  utils::write.csv(newUnresolved,
-                   file.path(upload_root_folder, "CSV", "Imports", "UnresolvedMonitor.csv"),
-                   row.names = FALSE)
+  if (start_of_current_month == lubridate::floor_date(Sys.Date(), unit = "month")) {
+    newUnresolved <- concentrate_unresolved_monitor_qualtrics(
+      data, dplyr::mutate(data[["UnresolvedMonitor"]], Resolved = as.character(Resolved))
+    )
+    utils::write.csv(newUnresolved,
+                     file.path(upload_root_folder, "CSV", "Imports", "UnresolvedMonitor.csv"),
+                     row.names = FALSE)
+  }
 
   # Send email to Maintainer and Admin
   if (send_email) {
-    personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"))
+    personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"), root_folder = upload_root_folder)
     submission <- send_email_smtp2go_attachment(
       api_key = smtp_api,
       sender = smtp_sender,
@@ -246,7 +235,8 @@ qualtrics_generate_monthly_report <- function(
     write_to_monthly_log(
       start_of_current_month,
       "SendReport",
-      paste0("Qualtrics Monthly Data Assurance Report - month of ", start_of_current_month, ".pdf")
+      paste0("Qualtrics Monthly Data Assurance Report - month of ", start_of_current_month, ".pdf"),
+      root_folder = upload_root_folder
     )
   }
 

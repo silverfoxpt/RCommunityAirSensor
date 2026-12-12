@@ -4,10 +4,15 @@
 \alias{load_purple_air_data_from_archive}
 \title{Load PurpleAir Data from Archive}
 \usage{
-load_purple_air_data_from_archive(startDateOfMonth)
+load_purple_air_data_from_archive(
+  startDateOfMonth = Sys.Date(),
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+)
 }
 \arguments{
-\item{startDateOfMonth}{Date object representing the first day of the target month}
+\item{startDateOfMonth}{Date used to select the target month. Defaults to today.}
+
+\item{root_folder}{Character. Root of the CSV archives, defaulting to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 List containing Daily and Hourly data frames with corresponding file labels

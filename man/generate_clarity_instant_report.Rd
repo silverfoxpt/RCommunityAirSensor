@@ -18,7 +18,9 @@ generate_clarity_instant_report(
 )
 }
 \arguments{
-\item{current_date}{Date or POSIXt value used to determine the previous month reporting window.}
+\item{current_date}{Date or timestamp used to select the preceding month.
+Defaults to today in the report timezone. The selected month requires saved
+archive data.}
 
 \item{upload_root_folder}{Character string specifying the root folder for report output. Defaults to the \code{UPLOAD_ROOT_FOLDER} environment variable.}
 

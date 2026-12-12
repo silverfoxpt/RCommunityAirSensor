@@ -176,7 +176,7 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
         clarity_data
       })
       mockery::stub(workflow, "split_clarity_data_by_datasource", function(data, ...) list(list(data)))
-      mockery::stub(workflow, "load_clarity_data_from_archive", function(month) {
+      mockery::stub(workflow, "load_clarity_data_from_archive", function(month, root_folder) {
         requested$archive_month <- month
         list(Hourly = setNames(list(clarity_data[c(1L, 1L, 2L), ]), fake_id))
       })
@@ -188,7 +188,7 @@ test_that("TC-F13-016: both instant entry points request the local month and pas
         requested$bounds <- c(starting, ending)
         purple_data
       })
-      mockery::stub(workflow, "load_purple_air_data_from_archive", function(month) {
+      mockery::stub(workflow, "load_purple_air_data_from_archive", function(month, root_folder) {
         requested$archive_month <- month
         list(Hourly = setNames(list(purple_data[c(1L, 1L, 2L), ]), fake_id))
       })

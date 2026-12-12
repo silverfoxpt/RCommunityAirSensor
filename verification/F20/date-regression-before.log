@@ -1,0 +1,65 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-f20-dates-aad53ca0/baseline
+Filter: Workflow_Dates
+Workflow_Dates: 1.2345
+
+== Failed ======================================================================
+-- 1. Error ('test-Workflow_Dates.R:61:3'): TC-F20-004: archived Qualtrics repor
+Error in `qualtrics_generate_monthly_report(root, current_date = date,
+    send_email = TRUE)`: unused argument (current_date = date)
+
+-- 2. Error ('test-Workflow_Dates.R:85:14'): TC-F20-005: Qualtrics reports check
+Error in `qualtrics_generate_monthly_report(root, ...)`: unused argument (current_date = 20459)
+Backtrace:
+    x
+ 1. +-testthat::expect_error(report(current_date = date - 100), "RetrieveResponse") at test-Workflow_Dates.R:94:5
+ 2. | \-testthat:::expect_condition_matching(...)
+ 3. |   \-testthat:::quasi_capture(...)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-base::withCallingHandlers(...)
+ 6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 7. \-CoAirSensor (local) report(current_date = date - 100)
+
+-- 3. Error ('test-Workflow_Dates.R:113:5'): TC-F20-006: offline download logs s
+Error in `download(root_folder = root)`: clarity_api_key parameter is required. Set CLARITYAPI environment variable or provide explicit key.
+Backtrace:
+    x
+ 1. +-testthat::expect_null(download(root_folder = root)) at test-Workflow_Dates.R:113:5
+ 2. | \-testthat::quasi_label(enquo(object), label, arg = "object")
+ 3. |   \-rlang::eval_bare(expr, quo_get_env(quo))
+ 4. \-CoAirSensor (local) download(root_folder = root)
+
+-- 4. Error ('test-Workflow_Dates.R:123:3'): TC-F20-007: report workflows reject
+Error in `load_data_from_month_clarity(start_date_of_month = current_date,
+    upload_root_folder = upload_root_folder, records_folder = records_folder)`: Clarity export folder not found: C:\Users\ACCOUN~2\AppData\Local\Temp\Rtmp8Edytg\file4d3c5ef93e2/CSV/Clarity/Clarity.2027-01-01.2027-01-31
+Backtrace:
+    x
+ 1. +-testthat::expect_error(...) at test-Workflow_Dates.R:123:3
+ 2. | \-testthat:::expect_condition_matching(...)
+ 3. |   \-testthat:::quasi_capture(...)
+ 4. |     +-testthat (local) .capture(...)
+ 5. |     | \-base::withCallingHandlers(...)
+ 6. |     \-rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 7. \-CoAirSensor::render_monthly_analysis_reports(future, root)
+ 8.   \-CoAirSensor::load_data_from_month_clarity(...) at baseline/R/Analysis_CalculateMain.R:423:3
+
+-- 5. Error ('test-Workflow_Dates.R:164:3'): TC-F20-008: monthly analysis defaul
+Error in `report(upload_root_folder = root, timezone = timezone)`: argument "start_date_of_month" is missing, with no default
+Backtrace:
+    x
+ 1. \-CoAirSensor (local) report(upload_root_folder = root, timezone = timezone) at test-Workflow_Dates.R:164:3
+ 2.   +-lubridate::floor_date(...) at baseline/R/Analysis_CalculateMain.R:422:3
+ 3.   \-CoAirSensor::report_date_in_timezone(start_date_of_month, timezone) at baseline/R/Analysis_CalculateMain.R:422:3
+ 4.     \-base::inherits(date, "POSIXt") at baseline/R/Helper_Time.R:26:3
+
+== DONE ========================================================================
+I believe in you!
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted

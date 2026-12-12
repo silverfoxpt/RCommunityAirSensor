@@ -5,7 +5,7 @@
 \title{Download PurpleAir data and save to CSV files}
 \usage{
 save_purpleAir_to_csv(
-  current_date,
+  current_date = as.Date(Sys.time(), tz = "UTC"),
   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   purpleair_api_key = Sys.getenv("PURPLEAPI"),
@@ -13,7 +13,7 @@ save_purpleAir_to_csv(
 )
 }
 \arguments{
-\item{current_date}{Date object used to determine the target month for data extraction.}
+\item{current_date}{Date used to select the preceding month. Defaults to today in UTC.}
 
 \item{root_folder}{Character string specifying the root folder path for file operations. Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 

@@ -1,0 +1,28 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-f20-dates-aad53ca0/mutation
+Filter: Workflow_Dates
+Workflow_Dates: 1........[1] "Data has already been collected for this month. Function terminating."
+.[1] "Data has already been collected for this month. Function terminating."
+.....................
+
+== Failed ======================================================================
+-- 1. Error ('test-Workflow_Dates.R:61:3'): TC-F20-004: archived Qualtrics repor
+Error: Monitor snapshot not found: C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpCYlae9\file670423a216a0/CSV/QATimeshift/CAMNMonitorTracking_2026-12-01.xlsx
+Backtrace:
+    x
+ 1. \-CoAirSensor::qualtrics_generate_monthly_report(...) at test-Workflow_Dates.R:61:3
+ 2.   \-CoAirSensor::qualtrics_concentrate_monthly_data_from_responses(...) at mutation/R/Qualtrics_Monthly_GenerateReport.R:193:3
+ 3.     \-CoAirSensor::get_monitor_sites(date = Sys.Date(), root_folder = upload_root_folder) at mutation/R/Qualtrics_Monthly_GenerateReport.R:44:3
+ 4.       \-CoAirSensor::monitor_snapshot_path(date, root_folder) at mutation/R/Qualtrics_Helper_Secondary.R:517:3
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Mutation test exit code: 1; scratch source restored with matching SHA256.

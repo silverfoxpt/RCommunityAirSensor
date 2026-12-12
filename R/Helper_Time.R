@@ -26,6 +26,25 @@ report_date_in_timezone <- function(date, timezone) {
   if (inherits(date, "POSIXt")) as.Date(date, tz = timezone) else lubridate::as_date(date)
 }
 
+checked_workflow_date <- function(date, argument = "current_date", timezone = NULL) {
+  if (length(date) != 1L || !(is.character(date) || inherits(date, c("Date", "POSIXt")))) {
+    stop(argument, " must specify one valid date.", call. = FALSE)
+  }
+  date_value <- if (is.null(timezone)) {
+    suppressWarnings(lubridate::as_date(date))
+  } else {
+    suppressWarnings(report_date_in_timezone(date, timezone))
+  }
+  if (!is.finite(date_value)) {
+    stop(argument, " must specify one valid date.", call. = FALSE)
+  }
+  today <- if (is.null(timezone)) Sys.Date() else as.Date(Sys.time(), tz = timezone)
+  if (date_value > today) {
+    stop(argument, " cannot select a future date: ", date_value, call. = FALSE)
+  }
+  date_value
+}
+
 format_report_time <- function(timestamp, timezone) {
   timezone <- normalize_report_timezone(timezone)
   format_timestamp(report_time(timestamp, timezone), tz = timezone)

@@ -178,3 +178,11 @@ Baseline 26c4f52235772e2c78693d18d0452f3b9495a102 includes the user's F-16 commi
 REQ-F05-001 maps to TC-F05-001 through TC-F05-004. [F05/RESOLUTION.md](F05/RESOLUTION.md) records independent numeric oracles, actual template/ggplot construction, raw logs, exact mutation changes and SHA-256 restoration/file checks. The template-only case skips if repository source assets are absent in an installed/check layout; none of the executed source-copy cases skipped. No extra library attachment was added to mask F-17.
 
 Verification is limited to helper behavior and actual plot construction, plus the existing offline suite. Full PDF/report rendering, installed-layout assets (F-18), broad scientific thresholds and namespace/runtime compatibility (F-17) remain unverified. No new package build, full R CMD check, coverage measurement, live API, private configuration or production-data write was performed. Existing R 4.4.2 locale/dependency-build warnings remain recorded. F-04B still awaits its separate decision.
+
+## F-20 dated workflow verification
+
+The existing suite passed at `c8f31cf`. The five date regression cases exposed the missing defaults and guards on that baseline. The corrected package passed all five cases, the full offline suite, and `R CMD build --no-build-vignettes --no-manual` under R 4.4.2. The regression for the selected Qualtrics snapshot detected a temporary reversion to today's date.
+
+The suite command was `Rscript.exe --vanilla verification/F01/run_tests.R <isolated-source-copy>`. The regression and mutation runs passed `Workflow_Dates` as the filter. The suite logs record locale, dependency and plotting warnings. The monthly fixture also exercises an existing question-description parsing warning.
+
+The date regressions validate file selection with synthetic data, confirm log behavior with SMTP responses replayed offline, and check that missing instant-report archives stop processing before a provider request. This run did not measure coverage or exercise live APIs, SMTP delivery, or final PDF rendering. [Date resolution and command evidence](F20/RESOLUTION.md#select-report-and-download-dates).

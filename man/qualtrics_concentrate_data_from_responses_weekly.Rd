@@ -4,10 +4,16 @@
 \alias{qualtrics_concentrate_data_from_responses_weekly}
 \title{Concentrate weekly Qualtrics responses into structured lists}
 \usage{
-qualtrics_concentrate_data_from_responses_weekly(current_date = Sys.Date())
+qualtrics_concentrate_data_from_responses_weekly(
+  current_date = Sys.Date(),
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+)
 }
 \arguments{
 \item{current_date}{Date object used to determine the start of the week. Defaults to \code{Sys.Date()}.}
+
+\item{upload_root_folder}{Character. Root folder for the log, saved responses and snapshots.
+Defaults to the environment variable \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 A named list with elements: \code{PersonnelInfo}, \code{Responsed}, \code{Unresponsed},
@@ -24,23 +30,16 @@ summaries used by downstream reporting functions.
 \enumerate{
 \item Determine the week start using \code{current_date}.
 \item Read the weekly log and select the latest response/description artifacts.
-\item Load processed responses, question descriptions and personnel lists.
+\item Load processed responses, question descriptions and the personnel snapshot
+for the month of \code{current_date}.
 \item Join answers back to personnel by \code{DeviceID} and \code{Email}.
-}
-
-\strong{Data processing details:}
-\itemize{
-\item Expects helper functions such as \code{get_weekly_log()},
-\code{get_unresponsed_personnel_list()}, \code{get_responsed_personnel_list()},
-\code{get_merge_personnel_sensor_list()}, \code{get_question_descriptions()} and
-\code{get_processed_responses_list()} to be available in the package namespace.
 }
 }
 \section{Error handling}{
 
-The function returns \code{NULL} (invisibly) when there are no responses for the
-requested week, and raises errors when required helper functions or expected
-artifacts are missing.
+Returns \code{NULL} when the current week has no saved responses or the selected
+week's report has already been sent. Earlier weeks require saved response
+and question files and a monitor snapshot for the month of \code{current_date}.
 }
 
 \examples{

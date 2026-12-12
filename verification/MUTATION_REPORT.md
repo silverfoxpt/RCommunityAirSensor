@@ -238,3 +238,9 @@ The regression detected both mutations. The scratch source was restored byte for
 | M-F20-001 | Accept an SMTP2GO response with a zero success count | TC-F20-002 |
 
 The regression detected the erroneous acceptance and the resulting log writes. The scratch source was restored byte for byte. [Run log](F20/send-log-mutation.log).
+
+| Mutation | Temporary change | Detection |
+| --- | --- | --- |
+| M-F20-002 | Use today's workbook for an archived monthly Qualtrics report | TC-F20-004 failed when it looked for the current month's workbook. The fixture contains the April snapshot. |
+
+The isolated mutation was detected, and the restored source matched the production file's SHA-256 hash. [Run log](F20/date-mutation.log).

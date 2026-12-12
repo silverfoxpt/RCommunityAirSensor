@@ -9,7 +9,8 @@ qualtrics_generate_monthly_report(
   rmd_template = default_report_template("Qualtrics_Monthly_SurveyReportTemplate.Rmd"),
   smtp_api = Sys.getenv("SMTP_API"),
   smtp_sender = Sys.getenv("SMTP_SENDER"),
-  send_email = FALSE
+  send_email = FALSE,
+  current_date = Sys.Date()
 )
 }
 \arguments{
@@ -28,6 +29,10 @@ monthly Qualtrics template otherwise.}
 
 \item{send_email}{Logical. Whether to send the email. Defaults to
 \code{FALSE}.}
+
+\item{current_date}{Date used to select the reporting month. Defaults to today.
+Earlier months require saved response and question files and a monitor
+snapshot for the selected month.}
 }
 \value{
 NULL. Called for side effects: writes files and sends email.
@@ -43,7 +48,8 @@ are parameterized to avoid hard-coded credentials in package code.
 \enumerate{
 \item Call \code{qualtrics_concentrate_monthly_data_from_responses()} to collect data
 \item Render the RMarkdown report to PDF using \code{rmarkdown::render()}
-\item Save unresolved monitor records via \code{concentrate_unresolved_monitor_qualtrics()}
+\item For the current month, save unresolved monitor records via
+\code{concentrate_unresolved_monitor_qualtrics()}
 \item Email the PDF to maintainers and admins
 \item Record the SendReport action to the monthly log
 }

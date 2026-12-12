@@ -285,3 +285,13 @@ TC-F19-002 injects HTTP 200 responses for full acceptance, a partial rejection, 
 | TC-F20-001 | Both report defaults produce PDFs without attempting email or appending `SendReport`. With email enabled, a confirmed submission appends the action. |
 | TC-F20-002 | Both report workflows raise errors for a rejected submission, a zero success count and a response with no success count. Neither log gains a send entry. |
 | TC-F20-003 | Real data collectors pass the send guard after PDF-only generation and stop once a later email has been accepted and logged. |
+
+## F-20 Date selection
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F20-004 | April 16, 2026 selects the April 1 monthly period and the Sunday April 12 weekly period. The renderer receives the April workbook and the latest recorded responses from the explicit root. Both send logs use their selected period. Removing the workbook after acceptance cannot trigger another send. The active unresolved CSV remains byte-for-byte identical as text. |
+| TC-F20-005 | A current period with no responses returns quietly. An earlier period without response entries, a missing recorded description CSV, a missing snapshot, or a future date stops before rendering or emailing. |
+| TC-F20-006 | A March reference date selects the February completion entry. An April reference selects a March failure entry and proceeds to API configuration checks. The default selects the month ending immediately before today in UTC. Future dates are rejected before configuration. |
+| TC-F20-007 | The entry points reject invalid or future dates and refuse to render historical reports without saved data. Instant reports use the preceding month for both explicit and default reference dates and stop before calling live providers when their archive is unavailable. |
+| TC-F20-008 | An omitted monthly analysis date selects the present month in the reporting timezone for both loaders. |

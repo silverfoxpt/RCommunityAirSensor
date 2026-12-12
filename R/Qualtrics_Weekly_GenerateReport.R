@@ -10,24 +10,21 @@
 #' **Run:**
 #' 1. Determine the week start using `current_date`.
 #' 2. Read the weekly log and select the latest response/description artifacts.
-#' 3. Load processed responses, question descriptions and personnel lists.
+#' 3. Load processed responses, question descriptions and the personnel snapshot
+#'    for the month of `current_date`.
 #' 4. Join answers back to personnel by `DeviceID` and `Email`.
 #'
-#' **Data processing details:**
-#' - Expects helper functions such as `get_weekly_log()`,
-#'   `get_unresponsed_personnel_list()`, `get_responsed_personnel_list()`,
-#'   `get_merge_personnel_sensor_list()`, `get_question_descriptions()` and
-#'   `get_processed_responses_list()` to be available in the package namespace.
-#'
 #' @param current_date Date object used to determine the start of the week. Defaults to `Sys.Date()`.
+#' @param upload_root_folder Character. Root folder for the log, saved responses and snapshots.
+#'   Defaults to the environment variable `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return A named list with elements: `PersonnelInfo`, `Responsed`, `Unresponsed`,
 #' `QuestionDesc`, `RawResponses`, `WeeklyShortlist`.
 #'
 #' @section Error handling:
-#' The function returns `NULL` (invisibly) when there are no responses for the
-#' requested week, and raises errors when required helper functions or expected
-#' artifacts are missing.
+#' Returns `NULL` when the current week has no saved responses or the selected
+#' week's report has already been sent. Earlier weeks require saved response
+#' and question files and a monitor snapshot for the month of `current_date`.
 #'
 #' @examples
 #' \dontrun{
@@ -46,44 +43,28 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-qualtrics_concentrate_data_from_responses_weekly <- function(current_date = Sys.Date()) {
+qualtrics_concentrate_data_from_responses_weekly <- function(
+  current_date = Sys.Date(),
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+) {
+  current_date <- checked_workflow_date(current_date)
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
-
-  # Check weekly log for response artifacts
-  logfile <- get_weekly_log()
-
-  # select response and description entries for this week
-  responseData <- logfile %>% dplyr::filter(OriginDate == start_of_current_week & Action == "RetrieveResponse")
-  if (nrow(responseData) <= 0) {
-    return(invisible(NULL))
-  }
-  descriptionData <- logfile %>% dplyr::filter(OriginDate == start_of_current_week & Action == "RetrieveQuestionDesc")
-
-  # if report already sent, nothing to do
-  if (check_exist_in_log(logfile, start_of_current_week, "SendReport")) {
+  historical <- start_of_current_week < lubridate::floor_date(Sys.Date(), unit = "week")
+  files <- get_qualtrics_report_files(get_weekly_log(upload_root_folder), start_of_current_week,
+                                      historical, "Weekly", upload_root_folder)
+  if (is.null(files)) {
     return(invisible(NULL))
   }
 
-  # get last saved artifact names
-  dataFileName <- responseData$SaveData
-  if (length(dataFileName) > 1) {
-    dataFileName <- dataFileName[[length(dataFileName)]]
-  }
+  personnelInfo <- get_merge_personnel_sensor_list(root_folder = upload_root_folder, date = current_date)
+  questionDesc <- get_question_descriptions(files[["RetrieveQuestionDesc"]], root_folder = upload_root_folder)
+  responses <- get_processed_responses_list(files[["RetrieveResponse"]], root_folder = upload_root_folder)
 
-  descriptionFileName <- descriptionData$SaveData
-  if (length(descriptionFileName) > 1) {
-    descriptionFileName <- descriptionFileName[[length(descriptionFileName)]]
-  }
+  unresponsedPersonel <- dplyr::filter(personnelInfo, !is.na(Email), !Email %in% responses$RecipientEmail)
+  responsedPersonel <- dplyr::filter(personnelInfo, !is.na(Email), Email %in% responses$RecipientEmail)
 
-  # responsed & unresponsed lists 
-  unresponsedPersonel <- get_unresponsed_personnel_list(dataFileName)
-  responsedPersonel <- get_responsed_personnel_list(dataFileName)
-
-  personnelInfo <- get_merge_personnel_sensor_list() %>%
+  personnelInfo <- personnelInfo %>%
     dplyr::mutate(Submitted = dplyr::if_else(DeviceID %in% responsedPersonel$DeviceID, "Yes", "No"))
-
-  questionDesc <- get_question_descriptions(descriptionFileName)
-  responses <- get_processed_responses_list(dataFileName)
 
   get_answer_based_on_deviceID_and_main_questionTag <- function(email, deviceID, questionMainTag) {
     filteredSingleQuestionTag <- questionDesc %>%
@@ -116,7 +97,7 @@ qualtrics_concentrate_data_from_responses_weekly <- function(current_date = Sys.
     ) %>%
     dplyr::ungroup()
 
-  weeklyShortcode <- get_weekly_question_shortlist()
+  weeklyShortcode <- get_weekly_question_shortlist(root_folder = upload_root_folder)
 
   return(list(
     PersonnelInfo = personnelInfo,
@@ -188,9 +169,11 @@ qualtrics_generate_weekly_report <- function(
   rmd_template = default_report_template("Qualtrics_Weekly_SurveyReportTemplate.Rmd"),
   send_email = FALSE
 ) {
+  current_date <- checked_workflow_date(current_date)
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
 
-  data <- qualtrics_concentrate_data_from_responses_weekly(current_date = current_date)
+  data <- qualtrics_concentrate_data_from_responses_weekly(current_date = current_date,
+                                                          upload_root_folder = upload_root_folder)
   if (is.null(data)) {
     return(invisible(NULL))
   }
@@ -216,7 +199,7 @@ qualtrics_generate_weekly_report <- function(
   )
 
   if (send_email) {
-    personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"))
+    personnelInfo <- get_main_personnel_list(role = c("Maintainer", "Admin"), root_folder = upload_root_folder)
     submission <- send_email_smtp2go_attachment(
       api_key = smtp_api,
       sender = smtp_sender,
@@ -229,7 +212,8 @@ qualtrics_generate_weekly_report <- function(
     write_to_weekly_log(
       start_of_current_week,
       "SendReport",
-      paste("Qualtrics Weekly Sensor Health Report - week of ", start_of_current_week, ".pdf", sep = "")
+      paste("Qualtrics Weekly Sensor Health Report - week of ", start_of_current_week, ".pdf", sep = ""),
+      root_folder = upload_root_folder
     )
   }
 }

@@ -275,7 +275,8 @@ read_purpleair_archive_data <- function(files) {
 #' Loads previously saved PurpleAir sensor data from CSV archive files.
 #' Processes both daily and hourly data for the specified month.
 #'
-#' @param startDateOfMonth Date object representing the first day of the target month
+#' @param startDateOfMonth Date used to select the target month. Defaults to today.
+#' @param root_folder Character. Root of the CSV archives, defaulting to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return List containing Daily and Hourly data frames with corresponding file labels
 #'
@@ -299,15 +300,16 @@ read_purpleair_archive_data <- function(files) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-load_purple_air_data_from_archive <- function(startDateOfMonth) {
+load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
+                                              root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   # Calculate date range for the specified month
   sensorType <- "PurpleAir"
-  startDate <- lubridate::as_date(startDateOfMonth)
+  startDate <- lubridate::floor_date(checked_workflow_date(startDateOfMonth, "startDateOfMonth"), "month")
   endDate <- (startDate + lubridate::period(month = 1)) - 1L
 
   # Build folder path for archived CSV files
   folderName <- file.path(
-    Sys.getenv("UPLOAD_ROOT_FOLDER"),
+    root_folder,
     "CSV", as.character(sensorType),
     paste(sensorType, startDate, endDate, sep = ".")
   )
@@ -329,7 +331,8 @@ load_purple_air_data_from_archive <- function(startDateOfMonth) {
 #' Loads previously saved Clarity sensor data from CSV archive files.
 #' Processes both daily and hourly data for the specified month.
 #'
-#' @param startDateOfMonth Date object representing the first day of the target month
+#' @param startDateOfMonth Date used to select the target month. Defaults to today.
+#' @param root_folder Character. Root of the CSV archives, defaulting to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return List containing Daily and Hourly data frames with corresponding file labels
 #'
@@ -354,15 +357,16 @@ load_purple_air_data_from_archive <- function(startDateOfMonth) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-load_clarity_data_from_archive <- function(startDateOfMonth) {
+load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
+                                           root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   # Calculate date range for the specified month
   sensorType <- "Clarity"
-  startDate <- lubridate::as_date(startDateOfMonth)
+  startDate <- lubridate::floor_date(checked_workflow_date(startDateOfMonth, "startDateOfMonth"), "month")
   endDate <- (startDate + lubridate::period(month = 1)) - 1L
 
   # Build folder path for archived CSV files
   folderName <- file.path(
-    Sys.getenv("UPLOAD_ROOT_FOLDER"),
+    root_folder,
     "CSV", as.character(sensorType),
     paste(sensorType, startDate, endDate, sep = ".")
   )

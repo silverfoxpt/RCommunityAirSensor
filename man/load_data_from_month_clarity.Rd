@@ -5,19 +5,23 @@
 \title{Load monthly Clarity CSV exports}
 \usage{
 load_data_from_month_clarity(
-  start_date_of_month,
+  start_date_of_month = Sys.time(),
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")
+  records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
+  timezone = "Etc/GMT+5"
 )
 }
 \arguments{
-\item{start_date_of_month}{Date or date-like value used to determine the target month.}
+\item{start_date_of_month}{Date or date-like value used to select the target month.
+Defaults to today in \code{timezone}.}
 
 \item{upload_root_folder}{Character string specifying the root upload folder.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 
 \item{records_folder}{Folder containing CAMNMonitorTracking.xlsx. Defaults to
 \code{Sys.getenv("RECORDS_ROOT_FOLDER")}.}
+
+\item{timezone}{IANA timezone used to select the month. Defaults to UTC-05:00.}
 }
 \value{
 A named list containing \code{Day}, \code{Hour}, \code{DayReference}, \code{HourReference},

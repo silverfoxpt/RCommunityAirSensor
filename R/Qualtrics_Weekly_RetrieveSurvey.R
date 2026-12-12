@@ -64,6 +64,7 @@ qualtrics_retrieve_weekly_response <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   qualtrics_base_url = "usf.az1.qualtrics.com"
 ) {
+  current_date <- checked_workflow_date(current_date)
   # Validate inputs
   if (is.null(upload_root_folder) || identical(upload_root_folder, "")) {
     stop("upload_root_folder must be provided either via parameter or UPLOAD_ROOT_FOLDER environment variable")
@@ -76,7 +77,7 @@ qualtrics_retrieve_weekly_response <- function(
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
 
   # Check if Log has already been collected
-  logfile <- get_weekly_log()
+  logfile <- get_weekly_log(upload_root_folder)
   if (is.null(logfile)) {
     stop("Unable to read weekly log via get_weekly_log()")
   }
@@ -88,7 +89,7 @@ qualtrics_retrieve_weekly_response <- function(
 
   # retrieve survey id from logfile, through "CreateSurvey" tag
   surveyId <- get_first_save_data_from_weekly_log(logfile, start_of_current_week, "CreateSurvey")
-  if (is.null(surveyId) || identical(surveyId, "")) {
+  if (length(surveyId) != 1L || is.na(surveyId) || !nzchar(surveyId)) {
     stop("No survey id found in weekly log for the week starting ", as.character(start_of_current_week))
   }
 
@@ -134,8 +135,8 @@ qualtrics_retrieve_weekly_response <- function(
   )
 
   # Save to log - Weekly Action Log
-  write_to_weekly_log(start_of_current_week, "RetrieveResponse", mainFilename)
-  write_to_weekly_log(start_of_current_week, "RetrieveQuestionDesc", subFilename)
+  write_to_weekly_log(start_of_current_week, "RetrieveResponse", mainFilename, root_folder = upload_root_folder)
+  write_to_weekly_log(start_of_current_week, "RetrieveQuestionDesc", subFilename, root_folder = upload_root_folder)
 
   invisible(NULL)
 }

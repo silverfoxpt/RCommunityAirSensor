@@ -5,7 +5,7 @@
 \title{Render monthly analysis reports}
 \usage{
 render_monthly_analysis_reports(
-  start_date_of_month,
+  start_date_of_month = Sys.time(),
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
   no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
@@ -15,7 +15,8 @@ render_monthly_analysis_reports(
 )
 }
 \arguments{
-\item{start_date_of_month}{Date or date-like value used to determine the target month.}
+\item{start_date_of_month}{Date or date-like value used to select the target month.
+Defaults to today in \code{timezone}.}
 
 \item{upload_root_folder}{Character string specifying the root upload folder.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}

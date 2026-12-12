@@ -62,6 +62,7 @@
    surveyId = NULL,
    current_date = Sys.Date()
  ) {
+   current_date <- checked_workflow_date(current_date)
    # Basic validation
    if (is.null(upload_root_folder) || identical(upload_root_folder, "") ) {
      stop("`upload_root_folder` must be provided or set via UPLOAD_ROOT_FOLDER env var")
@@ -73,7 +74,7 @@
    start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
 
    # Check logs and workflow state using package helpers
-   logfile <- get_monthly_log()
+   logfile <- get_monthly_log(upload_root_folder)
 
    # If the survey hasn't been sent, nothing to retrieve
    if (check_not_exist_in_log(logfile, start_of_current_month, "SendSurvey")) {
@@ -83,6 +84,9 @@
    # Get survey id from log when not provided
    if (is.null(surveyId)) {
      surveyId <- get_first_save_data_from_monthly_log(logfile, start_of_current_month, "CreateSurvey")
+   }
+   if (length(surveyId) != 1L || is.na(surveyId) || !nzchar(surveyId)) {
+     stop("No survey ID found for the month starting ", start_of_current_month, call. = FALSE)
    }
 
    # Set up qualtrics credentials for the request (no package install).
@@ -118,8 +122,8 @@
    utils::write.csv(surveyQuestionDescription, file = subPath, row.names = FALSE)
 
    # Record actions in monthly log
-   write_to_monthly_log(start_of_current_month, "RetrieveResponse", mainFilename)
-   write_to_monthly_log(start_of_current_month, "RetrieveQuestionDesc", subFilename)
+   write_to_monthly_log(start_of_current_month, "RetrieveResponse", mainFilename, root_folder = upload_root_folder)
+   write_to_monthly_log(start_of_current_month, "RetrieveQuestionDesc", subFilename, root_folder = upload_root_folder)
 
    invisible(list(main = mainPath, question_desc = subPath))
  }

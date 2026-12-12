@@ -1,0 +1,10 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+April 2026 has a saved response and a readable monitor snapshot.
+Default monthly report render calls: 0
+Supplying the archived month: unused argument (current_date = month)
+The snapshot helper read the April file with an explicit date and looked for a different file with its default.
+Rscript exit code: 0
