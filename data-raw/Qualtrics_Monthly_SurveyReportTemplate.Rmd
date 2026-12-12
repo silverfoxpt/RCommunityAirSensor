@@ -37,7 +37,7 @@ CreateMonthlyDisplayTable <- function(QuestionMainCode, SensorMainCode, isNoteTa
   
   pInfo <- params$myData$Monitors %>%
     dplyr::filter(grepl(SensorMainCode, Label)) %>%
-    dplyr::select(all_of(c("DeviceID", "ShortCode", pQuestionTag))) %>%
+    dplyr::select(dplyr::all_of(c("DeviceID", "ShortCode", pQuestionTag))) %>%
     dplyr::rename(ID = DeviceID, Code = ShortCode)
   
   # modify name

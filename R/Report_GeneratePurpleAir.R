@@ -153,7 +153,7 @@ generate_purple_air_instant_report <- function(
     gap = "60",
     api_key = api_key
   )
-  temp_list_sensors_data <- setNames(temp_list_sensors_data, sensor_ids)
+  temp_list_sensors_data <- stats::setNames(temp_list_sensors_data, sensor_ids)
 
   summarize_issues <- function(result, month_hours) {
     if (!is.null(result$error) && !is.na(result$error)) {

@@ -121,14 +121,14 @@ qualtrics_retrieve_weekly_response <- function(
 
   # save to main CSV files - this will overwrite past write
   mainFilename <- paste0("Qualtrics_Weekly_Response_weekOf_", start_of_current_week, ".csv")
-  write.csv(
+  utils::write.csv(
     mySurveyResponse,
     file = file.path(upload_root_folder, "CSV", "Qualtrics", "Weekly", mainFilename)
   )
 
   # save subfile for question description
   subFilename <- paste0("QuestionDescription_weekOf_", start_of_current_week, ".csv")
-  write.csv(
+  utils::write.csv(
     surveyQuestionDescription,
     file = file.path(upload_root_folder, "CSV", "Qualtrics", "Weekly", subFilename)
   )

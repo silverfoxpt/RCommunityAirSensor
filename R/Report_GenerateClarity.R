@@ -164,7 +164,7 @@ generate_clarity_instant_report <- function(
 
   clarity_last_month_data_clean <- split_clarity_data_by_datasource(clarity_last_month, device_id) %>%
     purrr::list_flatten() %>%
-    setNames(device_id)
+    stats::setNames(device_id)
 
   summarize_issues <- function(result, month_hours) {
     if (!is.null(result$error) && !is.na(result$error)) {

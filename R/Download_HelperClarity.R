@@ -40,7 +40,7 @@
 #' @keywords internal
 save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, foldername, current_date) {
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  start_of_last_month <- lubridate::floor_date(current_date - months(1), unit = "month")
+  start_of_last_month <- lubridate::floor_date(current_date - lubridate::period(months = 1), unit = "month")
 
   start_last <- format(start_of_last_month, "%Y%m%d")
   start_current <- format(start_of_current_month - lubridate::days(1), "%Y%m%d")
@@ -56,10 +56,10 @@ save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, fold
   # Handle NULL data by creating error file
   if (is.null(tb)) {
     errorMessage <- data.frame(Error = "Empty data! Please recheck sensor configuration.")
-    write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
+    utils::write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
     return(invisible(NULL))
   }
-  write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
+  utils::write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
 }
 
 #' Save Clarity reference station data to CSV file
@@ -91,7 +91,7 @@ save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, fold
 #' @keywords internal
 save_clarity_aq_reference_to_csv <- function(tb, average, foldername, current_date) {
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  start_of_last_month <- lubridate::floor_date(current_date - months(1), unit = "month")
+  start_of_last_month <- lubridate::floor_date(current_date - lubridate::period(months = 1), unit = "month")
 
   start_last <- format(start_of_last_month, "%y%m%d")
   start_current <- format(start_of_current_month - lubridate::days(1), "%y%m%d")
@@ -106,10 +106,10 @@ save_clarity_aq_reference_to_csv <- function(tb, average, foldername, current_da
   # Handle NULL data by creating error file
   if (is.null(tb)) {
     errorMessage <- data.frame(Error = "Empty reference data! Please recheck station configuration.")
-    write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
+    utils::write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
     return(invisible(NULL))
   }
-  write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
+  utils::write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
 }
 
 # API Clarity request - single ----

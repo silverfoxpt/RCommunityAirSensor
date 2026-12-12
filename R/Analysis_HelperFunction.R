@@ -451,7 +451,7 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
     }
   )
 
-  label_map <- setNames(dataInfo$ShortCode, dataInfo$DeviceID)
+  label_map <- stats::setNames(dataInfo$ShortCode, dataInfo$DeviceID)
 
   plot <- ggplot2::ggplot(dataTb, mapping = ggplot2::aes(x = datasourceId, y = y_value)) +
     ggplot2::geom_boxplot() +
@@ -516,8 +516,8 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     dplyr::mutate(BoxLabel = paste(DeviceID, "\n", ShortCode, sep = ""),
                   BoxLabel = ifelse(Type == "Reference", paste0(BoxLabel, " (ref)"), BoxLabel))
 
-  label_map <- setNames(dataInfo$BoxLabel, dataInfo$DeviceID)
-  variable_labels <- setNames(c(renameLegend1, renameLegend2), c(columnName1, columnName2))
+  label_map <- stats::setNames(dataInfo$BoxLabel, dataInfo$DeviceID)
+  variable_labels <- stats::setNames(c(renameLegend1, renameLegend2), c(columnName1, columnName2))
 
   dataTb$datasourceId <- factor(dataTb$datasourceId, levels = unique(dataTb$datasourceId))
 
@@ -568,9 +568,9 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
     as.character(names(datafiles)),
     purrr::map_int(datafiles, function(x) nrow(x)),
     purrr::map_dbl(datafiles, function(x) if (nrow(x)) min(x[[columnName]]) else NA_real_),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.25)),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.50)),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% na.omit() %>% quantile(probs = 0.75)),
+    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% stats::na.omit() %>% stats::quantile(probs = 0.25)),
+    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% stats::na.omit() %>% stats::quantile(probs = 0.50)),
+    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% stats::na.omit() %>% stats::quantile(probs = 0.75)),
     purrr::map_dbl(datafiles, function(x) if (nrow(x)) max(x[[columnName]]) else NA_real_)
   ) %>%
     tibble::as_tibble() %>%
@@ -641,7 +641,7 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
   timezone <- normalize_report_timezone(timezone)
   series <- c("Raw Values" = columnName1, "Calibrated Values" = columnName2)
   columns <- unname(series)
-  variable_labels <- setNames(names(series), columns)
+  variable_labels <- stats::setNames(names(series), columns)
   data <- data %>%
     dplyr::mutate(dplyr::across(dplyr::all_of(columns), as.double)) %>%
     tidyr::pivot_longer(cols = dplyr::all_of(columns),

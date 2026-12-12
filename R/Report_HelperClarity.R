@@ -154,7 +154,7 @@ test_sensor_malfunction_result_report_clarity <- function(
     rle_df <- tibble::tibble(
       value       = rle_data$values,
       length      = rle_data$lengths,
-      start_index = cumsum(c(1, head(rle_data$lengths, -1))),
+      start_index = cumsum(c(1, utils::head(rle_data$lengths, -1))),
       end_index   = cumsum(rle_data$lengths)
     ) %>%
       # Identify runs where the value is 0, -9999 (NA), or repeated

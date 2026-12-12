@@ -78,7 +78,7 @@ colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_
     x = ft,
     j = colName,
     bg = "#80EF80",
-    i = as.formula(paste0("~ `", colName, "` == '", no_problem_text, "'")),
+    i = stats::as.formula(paste0("~ `", colName, "` == '", no_problem_text, "'")),
     part = "body"
   )
   

@@ -263,7 +263,7 @@ purpleair_archive_files <- function(folder) {
 read_purpleair_archive_data <- function(files) {
   paths <- purrr::set_names(files$Filename, files$DeviceID)
   data <- purrr::map(paths, function(path) {
-    readings <- read.csv(path)
+    readings <- utils::read.csv(path)
     if (!"time_stamp" %in% names(readings)) return(NULL)
     tibble::as_tibble(readings)
   }) %>% purrr::compact()
@@ -379,7 +379,7 @@ load_clarity_data_from_archive <- function(startDateOfMonth) {
   dailyData <- purrr::map(
     .x = dailyFiles %>% dplyr::pull(Filename),
     .f = \(x) {
-      df <- read.csv(x)
+      df <- utils::read.csv(x)
       return(if ("datasourceId" %in% colnames(df)) dplyr::as_tibble(df) else NULL)
     }
   ) %>%
@@ -400,7 +400,7 @@ load_clarity_data_from_archive <- function(startDateOfMonth) {
   hourlyData <- purrr::map(
     .x = hourlyFiles %>% dplyr::pull(Filename),
     .f = \(x) {
-      df <- read.csv(x)
+      df <- utils::read.csv(x)
       return(if ("datasourceId" %in% colnames(df)) dplyr::as_tibble(df) else NULL)
     }
   ) %>%

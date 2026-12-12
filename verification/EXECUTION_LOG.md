@@ -218,3 +218,7 @@ The baseline passed on a tracked copy at `8f29371`. Both instant report workflow
 The baseline passed at `31e9f3c`. The new regressions exposed workbook, archive and instant report ID inconsistencies. Three corrected cases and 15 assertions passed. All three isolated mutations were detected and the full suite passed after restoration. The three regenerated help topics passed `checkRd()`. The revised SOP opened and its content comparison passed. [Evidence](F15/RESOLUTION.md).
 
 The ALT-CF3 note appeared immediately below the calibrated daily PM2.5 statistics heading in Pandoc HTML. Both links were present in HTML and LaTeX. The local TinyTeX path error stopped PDF compilation. [Knit check](F15/alt-report-knit.log) and [PDF log](F15/alt-report-render.log).
+
+## F-17 Dependency lookup
+
+The full suite passed at `2bd7967`. Separate clean-session probes reproduced the missing numeric month method, CSV writer and report formula function. After correction the Qualtrics helper reached the intercepted POST, all three archive filenames matched April 2026, both instant-report templates applied the expected colors, and the monthly and analytical reports knitted. The final static audit, full suite, installation and build passed. [Evidence and reproduction commands](F17/RESOLUTION.md).

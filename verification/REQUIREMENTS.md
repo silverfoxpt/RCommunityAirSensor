@@ -138,3 +138,7 @@ The user approved applying the provider's published range to every existing Purp
 ## REQ-F15-002 Cite the PurpleAir calibrated estimate in the report
 
 Place a note at the start of the calibrated daily PM2.5 statistics section identifying the PurpleAir `pm2.5_alt` estimate as ALT-CF3 and linking to the method's documentation. [PurpleAir API documentation](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442) and [Wallace et al. (2021)](https://doi.org/10.1016/j.atmosenv.2021.118432).
+
+## REQ-F17-001 Resolve package functions independently of session startup order
+
+The user approved fixing the Qualtrics month calculation and checking for similar dependency lookups across the package. Package functions and report code must resolve these dependencies in a fresh R session. The existing month offsets, CSV formats and report results still apply. [Discussion](F17/DISCUSSION.md) and [Writing R Extensions](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Package-Dependencies).

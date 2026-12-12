@@ -86,7 +86,7 @@ get_single_sensor_data_custom <- function(sensor_id,
 
   sensor_data <- dplyr::bind_rows(sensor_data)
   sensor_data <- tibble::as_tibble(sensor_data)
-  sensor_data <- setNames(sensor_data, sensor_fields)
+  sensor_data <- stats::setNames(sensor_data, sensor_fields)
   sensor_data <- sensor_data[order(sensor_data$time_stamp, decreasing = TRUE), , drop = FALSE]
   sensor_data$time_stamp <- format_timestamp(sensor_data$time_stamp)
   sensor_data$sensor_index <- sensor_id
@@ -172,7 +172,7 @@ get_multi_sensors_status <- function(sensor_ids,
 
   sensor_data <- dplyr::bind_rows(sensor_data)
   sensor_data <- tibble::as_tibble(sensor_data)
-  setNames(sensor_data, sensor_fields)
+  stats::setNames(sensor_data, sensor_fields)
 }
 
 #' Save PurpleAir sensor data to CSV
@@ -237,7 +237,7 @@ save_aq_to_csv <- function(sensorId,
   }
 
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  start_of_last_month <- lubridate::floor_date(current_date - months(1), unit = "month")
+  start_of_last_month <- lubridate::floor_date(current_date - lubridate::period(months = 1), unit = "month")
 
   start_last <- format(start_of_last_month, "%Y%m%d")
   start_current <- format(start_of_current_month - lubridate::days(1), "%Y%m%d")
@@ -263,9 +263,9 @@ save_aq_to_csv <- function(sensorId,
 
   if (is.null(tb)) {
     errorMessage <- c("Error: Empty data! Please recheck!")
-    write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
+    utils::write.csv(errorMessage, file = file.path(foldername, filename), row.names = FALSE)
     return()
   }
 
-  write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
+  utils::write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
 }

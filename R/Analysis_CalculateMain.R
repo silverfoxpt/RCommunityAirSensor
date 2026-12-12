@@ -99,7 +99,7 @@ load_data_from_month_clarity <- function(start_date_of_month,
   daily_data <- purrr::map(
     dplyr::pull(daily_files, Filename),
     function(x) {
-      df <- read.csv(x)
+      df <- utils::read.csv(x)
       if ("datasourceId" %in% names(df)) {
         tibble::as_tibble(df)
       } else {
@@ -124,7 +124,7 @@ load_data_from_month_clarity <- function(start_date_of_month,
   hourly_data <- purrr::map(
     dplyr::pull(hourly_files, Filename),
     function(x) {
-      df <- read.csv(x)
+      df <- utils::read.csv(x)
       if ("datasourceId" %in% names(df)) {
         tibble::as_tibble(df)
       } else {
@@ -152,7 +152,7 @@ load_data_from_month_clarity <- function(start_date_of_month,
   daily_reference_data <- purrr::map(
     dplyr::pull(reference_daily_files, Filename),
     function(x) {
-      df <- read.csv(x)
+      df <- utils::read.csv(x)
       if ("datasourceId" %in% names(df)) {
         tibble::as_tibble(df)
       } else {
@@ -176,7 +176,7 @@ load_data_from_month_clarity <- function(start_date_of_month,
   hourly_reference_data <- purrr::map(
     dplyr::pull(reference_hourly_files, Filename),
     function(x) {
-      df <- read.csv(x)
+      df <- utils::read.csv(x)
       if ("datasourceId" %in% names(df)) {
         tibble::as_tibble(df)
       } else {

@@ -1,0 +1,21 @@
+﻿Baseline minimal session, expected instant-report failure
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Error in as.formula(paste0("~ `", colName, "` == '", no_problem_text,  : 
+  could not find function "as.formula"
+Calls: <Anonymous> -> %>% -> <Anonymous> -> check_formula_i_and_part
+Execution halted
+Baseline probe exit code: 1
+Corrected report helpers
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Clarity instant report applied all three expected colors.
+PurpleAir instant report applied all three expected colors.
+Monthly Qualtrics report knitted with the selected columns and without those packages attached.
+Corrected probe exit code: 0

@@ -250,3 +250,13 @@ Use four, five, and six digit IDs with neighboring invalid lengths and malformed
 | TC-F15-003 | An instant report finds the archived daily and hourly files only for the matching sensor |
 
 TC-F15-004 uses the existing synthetic analysis report check. In Pandoc output for the PM2.5 template, the first paragraph under the calibrated daily statistics heading must identify ALT-CF3 and the `pm2.5_alt` field. The paragraph must link to PurpleAir's field documentation and the Wallace et al. paper. [Execution](F15/alt-report-knit.log).
+
+## F-17 Dependency lookup
+
+| Case | Expected behavior |
+| --- | --- |
+| TC-F17-001 | A direct Qualtrics helper call reaches exactly one intercepted POST in a fresh session |
+| TC-F17-002 | All three archive writers produce the expected filenames for April 1–30 from a May 1 input |
+| TC-F17-003 | With `stats` and `utils` unattached, CSV creation and survey choice naming succeed and readings of 10, 20 and 30 yield quartiles of 15, 20 and 25 |
+| TC-F17-004 | Both instant templates apply the expected colors to the synthetic completeness values, and report knitting includes the expected monthly and analytical content |
+| TC-F17-005 | The dependency audit finds no unresolved function lookup or missing dependency declaration or export in package functions and report and vignette R chunks |

@@ -1,0 +1,57 @@
+﻿Baseline minimal session, expected CSV writer failure
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: standard-library 
+Search path: .GlobalEnv, package:CoAirSensor, Autoloads, package:base 
+lubridate namespace at package load: FALSE 
+Error in value[[3L]](cond) : 
+  Error creating CSV file: could not find function "write.csv"
+Calls: create_csv_with_columns ... tryCatch -> tryCatchList -> tryCatchOne -> <Anonymous>
+Execution halted
+Baseline probe exit code: 1
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: qualtrics-fixed 
+Search path: .GlobalEnv, package:CoAirSensor, Autoloads, package:base 
+lubridate namespace at package load: FALSE 
+lubridate namespace at distribution: FALSE 
+Unqualified months resolves to base: TRUE 
+Captured offline request: POST https://qualtrics.example.test/API/v3/distributions 
+Offline requests: 1 
+Corrected probe exit code: 0
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: archives 
+Search path: .GlobalEnv, package:CoAirSensor, Autoloads, package:base 
+lubridate namespace at package load: FALSE 
+Archive files: 20260401-20260430_CN_DTEST-Owner_SITE_Hourly.csv, 20260401-20260430_PA_123456-Owner_SITE_Hourly_PM25-atm-alt-T-H.csv, 260401-260430_REF-test_Hourly.csv 
+lubridate namespace after exports: TRUE 
+Corrected probe exit code: 0
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: standard-library 
+Search path: .GlobalEnv, package:CoAirSensor, Autoloads, package:base 
+lubridate namespace at package load: FALSE 
+CSV file created successfully: C:\Users\ACCOUN~2\AppData\Local\Temp\RtmpmKyEvf\f17-csv-1824505d4802/template.csv
+Columns: DeviceID, Reading
+CSV header, survey choices, and PM2.5 quartiles passed without attaching stats or utils.
+Corrected probe exit code: 0

@@ -154,7 +154,7 @@ check_folder_and_file_structure <- function(directory, debug = FALSE) {
     # Check if file has correct column structure
     tryCatch({
       # Read only the header to check column names
-      csv_data <- read.csv(full_csv_path, nrows = 0, stringsAsFactors = FALSE)
+      csv_data <- utils::read.csv(full_csv_path, nrows = 0, stringsAsFactors = FALSE)
       actual_columns <- names(csv_data)
       expected_columns <- required_csv_files[[csv_path]]
 
@@ -396,7 +396,7 @@ create_csv_with_columns <- function(column_names_string, directory, filename = "
 
   # Write to CSV file
   tryCatch({
-    write.csv(empty_df, file_path, row.names = FALSE)
+    utils::write.csv(empty_df, file_path, row.names = FALSE)
     message("CSV file created successfully: ", file_path)
     message("Columns: ", paste(column_names, collapse = ", "))
     invisible(file_path)

@@ -12,8 +12,6 @@ f08_capture_requests <- function(.env = parent.frame()) {
   )
   mailing <- create_and_add_contact_from_personnel_list
   mockery::stub(mailing, "Sys.sleep", function(seconds) invisible(NULL))
-  # Load the existing numeric months() method used for distribution expiration.
-  loadNamespace("lubridate")
   local_mocked_bindings(
     create_and_add_contact_from_personnel_list = mailing,
     .package = "CoAirSensor", .env = .env

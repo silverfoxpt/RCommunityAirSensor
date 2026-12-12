@@ -180,7 +180,7 @@ save_purpleAir_to_csv <- function(current_date,
   }
 
   # append to log to mark completion
-  write.table(
+  utils::write.table(
     data.frame(OriginDate = c(start_of_last_month), Complete = c("COMPLETED")),
     file = log_path,
     sep = ",",

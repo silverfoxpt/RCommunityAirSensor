@@ -298,7 +298,9 @@ distribute_qualtrics_survey <- function(
     header = list(fromName = from_name, replyToEmail = reply_to_email, fromEmail = from_email, subject = header_subject),
     surveyLink = list(
       surveyId = surveyID,
-      expirationDate = strftime(Sys.time() + months(1), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") %>% as.character(),
+      expirationDate = strftime(
+        Sys.time() + lubridate::period(months = 1), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"
+      ) %>% as.character(),
       type = if (isMultiple) "Multiple" else "Individual"
     ),
     #safeguards
@@ -397,7 +399,7 @@ modify_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, que
 create_multiple_choice_body <- function(questionOptions, questionText, allowMultipleChoice = FALSE) {
   Order <- as.character(seq_along(questionOptions))
 
-  Choice <- setNames(purrr::map(questionOptions, function(x) list(Display = x)), Order)
+  Choice <- stats::setNames(purrr::map(questionOptions, function(x) list(Display = x)), Order)
 
   body <- list(
     ChoiceOrder = Order,
@@ -483,7 +485,7 @@ create_text_box_body <- function(questionText, allowMultipleLineTextbox = FALSE)
 create_text_form_body <- function(questionOptions, questionText) {
   Order <- as.character(seq_along(questionOptions))
 
-  Choice <- setNames(purrr::map(questionOptions, function(x) list(Display = x)), Order)
+  Choice <- stats::setNames(purrr::map(questionOptions, function(x) list(Display = x)), Order)
 
   body <- list(
     ChoiceOrder = Order,
@@ -531,10 +533,10 @@ create_text_form_body <- function(questionOptions, questionText) {
 create_matrix_body <- function(questionStatements, questionText, questionColumns, allowMultipleAnswer = FALSE) {
   Order <- as.character(seq_along(questionColumns))
 
-  Choice <- setNames(purrr::map(questionColumns, function(x) list(Display = x)), Order)
+  Choice <- stats::setNames(purrr::map(questionColumns, function(x) list(Display = x)), Order)
 
   StatementOrder <- as.character(seq_along(questionStatements))
-  Statement <- setNames(purrr::map(questionStatements, function(x) list(Display = x)), StatementOrder)
+  Statement <- stats::setNames(purrr::map(questionStatements, function(x) list(Display = x)), StatementOrder)
 
   body <- list(
     ChoiceOrder = Order,

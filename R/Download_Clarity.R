@@ -155,7 +155,7 @@ save_clarity_to_csv <- function(current_date,
 
   # Check if Log has already been collected
   log_file_full_path <- file.path(root_folder, "CSV", "Exports", "ClarityLog.csv")
-  logfile <- read.csv(log_file_full_path) %>% dplyr::as_tibble()
+  logfile <- utils::read.csv(log_file_full_path) %>% dplyr::as_tibble()
 
   if (logfile %>% dplyr::filter(OriginDate == start_of_last_month) %>% nrow > 0) {
     print("Data has already been collected for this month. Function terminating.")
@@ -235,7 +235,7 @@ save_clarity_to_csv <- function(current_date,
   }
 
   # Write to log
-  write.table(
+  utils::write.table(
     data.frame(
       OriginDate = c(start_of_last_month),
       Complete = c('COMPLETED')

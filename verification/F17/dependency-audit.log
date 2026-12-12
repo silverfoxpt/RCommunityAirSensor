@@ -1,0 +1,60 @@
+﻿Baseline audit
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Unresolved function lookups: 28: 
+  check_folder_and_file_structure: read.csv
+  create_csv_with_columns: write.csv
+  create_matrix_body: setNames
+  create_multiple_choice_body: setNames
+  create_text_form_body: setNames
+  generate_box_plot_data: setNames
+  generate_clarity_instant_report: setNames
+  generate_descriptive_stats_table: na.omit, quantile
+  generate_double_box_plot: setNames
+  generate_purple_air_instant_report: setNames
+  generate_scatter_plot_data: setNames
+  get_multi_sensors_status: setNames
+  get_single_sensor_data_custom: setNames
+  load_clarity_data_from_archive: read.csv
+  load_data_from_month_clarity: read.csv
+  qualtrics_generate_monthly_report: write.csv
+  qualtrics_retrieve_weekly_response: write.csv
+  read_purpleair_archive_data: read.csv
+  save_aq_to_csv: write.csv
+  save_clarity_aq_reference_to_csv: write.csv
+  save_clarity_aq_to_csv: write.csv
+  save_clarity_to_csv: read.csv, write.table
+  save_purpleAir_to_csv: write.table
+  test_sensor_malfunction_result_report_clarity: head
+  test_sensor_malfunction_result_report_purpleAir: head
+  Qualtrics_Monthly_SurveyReportTemplate.Rmd: all_of
+  Report_ClarityTemplate.Rmd: as.formula
+  Report_PurpleAirTemplate.Rmd: as.formula
+Bare numeric months() calls: 4: 
+  Download_HelperClarity.R
+  Download_HelperClarity.R
+  Download_HelperPurpleAir.R
+  Qualtrics_Helper_Main.R
+Undeclared namespaces: 4: 
+  grDevices
+  grid
+  tools
+  utils
+Missing namespace exports: 0: 
+Error: !length(c(unqualified, bare_months, undeclared, bad_exports)) is not TRUE
+Execution halted
+Expected nonzero baseline exit: 1
+Corrected source audit
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Unresolved function lookups: 0: 
+Bare numeric months() calls: 0: 
+Undeclared namespaces: 0: 
+Missing namespace exports: 0: 
+Corrected audit exit code: 0

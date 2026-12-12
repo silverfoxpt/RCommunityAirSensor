@@ -226,9 +226,9 @@ qualtrics_generate_monthly_report <- function(
   newUnresolved <- concentrate_unresolved_monitor_qualtrics(data, data[["UnresolvedMonitor"]] %>%
                                                               dplyr::mutate(Resolved = as.character(Resolved))
   )
-  write.csv(newUnresolved,
-                  file.path(upload_root_folder, "CSV", "Imports", "UnresolvedMonitor.csv"),
-                  row.names = FALSE)
+  utils::write.csv(newUnresolved,
+                   file.path(upload_root_folder, "CSV", "Imports", "UnresolvedMonitor.csv"),
+                   row.names = FALSE)
 
   # Send email to Maintainer and Admin
   if (send_email) {

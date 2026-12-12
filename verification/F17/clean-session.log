@@ -1,0 +1,43 @@
+﻿Baseline: 2bd7967 Addressed F15
+Isolated R CMD INSTALL: exit 0
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: qualtrics 
+lubridate namespace at package load: FALSE 
+lubridate namespace at distribution: FALSE 
+Unqualified months resolves to base: TRUE 
+Distribution error: no applicable method for 'months' applied to an object of class "c('double', 'numeric')" 
+Offline requests: 0 
+Probe exit code: 0
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: qualtrics-loaded 
+lubridate namespace at package load: FALSE 
+lubridate namespace at distribution: TRUE 
+Unqualified months resolves to base: TRUE 
+Captured offline request: POST https://qualtrics.example.test/API/v3/distributions 
+Offline requests: 1 
+Probe exit code: 0
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Mode: archives 
+lubridate namespace at package load: FALSE 
+Archive files: 20260401-20260430_CN_DTEST-Owner_SITE_Hourly.csv, 20260401-20260430_PA_123456-Owner_SITE_Hourly_PM25-atm-alt-T-H.csv, 260401-260430_REF-test_Hourly.csv 
+lubridate namespace after exports: TRUE 
+Probe exit code: 0
+lubridate::period(months = 1) works in a fresh session and equals the numeric months(1) result after loading lubridate.
