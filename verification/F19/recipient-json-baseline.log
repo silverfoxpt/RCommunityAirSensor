@@ -1,0 +1,10 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+Plain, one : ["one@example.test"]
+Plain, two : [["one@example.test","two@example.test"]]
+Attachment, one : "one@example.test"
+Attachment, two : ["one@example.test","two@example.test"]
+Rscript exit code: 0

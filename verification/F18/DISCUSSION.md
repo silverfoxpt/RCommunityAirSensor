@@ -16,3 +16,9 @@ Install the tracked source into a scratch R library. Use the directory containin
 $env:RSTUDIO_PANDOC = $pandocDirectory
 & 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe' --vanilla verification/F18/check_installed_templates.R (Get-Location).Path $scratchLibrary
 ```
+
+## Installation and first-run documentation
+
+At `4f3e8bb`, the tracked `README.Rmd` still has the R package starter text. Its installation section contains a placeholder. Its example loads `CoAirSensor` and then shows the unrelated `cars` and `pressure` datasets. The repository has no tracked generated `README.md`. A new user would need to find the R 4.4.2 minimum and setup instructions elsewhere in the source. [README source](../../README.Rmd#L16), [package metadata](../../DESCRIPTION#L21), and [setup help](../../man/setup_helper.Rd).
+
+The package build and scratch installation already passed from a checkout. A proposed README would explain the package purpose, document that installation route and R minimum, then lead users through `library(CoAirSensor)`, `setup_helper()` and an offline first example. On December 11, 2026, the user deferred the documentation and comment updates until testing is complete. [Verified installation](template-install.log).
