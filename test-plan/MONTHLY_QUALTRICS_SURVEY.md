@@ -1,6 +1,6 @@
 # Monthly Qualtrics Survey test procedures
 
-Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I10 passed offline. Review MQ-I11 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I10 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i10-current-report-carries-issues-forward) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
+Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I11 passed offline. Review MQ-I12 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I11 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i11-confirmed-email-submission-and-duplicate-suppression) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
 
 ## Order and pause before each integration test
 
@@ -153,9 +153,10 @@ Each case below is White-box. The file and API details specify the proposed setu
 
 ### MQ-I11 Confirmed email submission and duplicate suppression
 
+- **Status.** Passed offline with 20 assertions. The first invocation reproduced the three MQ-F11 warnings. [Run log](../verification/TEST_SUITE/monthly-qualtrics-mq-i11.log) · [MQ-F11](../verification/MONTHLY_QUALTRICS/MQ-F11.md)
 - **API mock.** Capture rendering and create known scratch bytes. Intercept SMTP2GO `POST /v3/email/send` with HTTP 200 and `data = {"succeeded": 2, "failed": 0, "failures": []}`. Reject Qualtrics calls and any further render/SMTP request in the duplicate invocation.
-- **File access.** Read real April report files and B's current roster with one maintainer, one admin and one analyst. Read the scratch report through the real attachment encoder. Inspect B's real log before submission and after acceptance. In the same case, remove the scratch April snapshot after confirmation to prove the repeat exits before it opens archived inputs.
-- **Expected.** The serialized `to` is a flat array of the maintainer and admin addresses. The attachment filename, MIME type and decoded bytes match the scratch report. One April `SendReport` is written after acceptance, with zero extra requests or rows on repetition. This catches a false sent state, bad attachment, wrong recipient selection or repeat submission. [SMTP2GO request contract](https://developers.smtp2go.com/reference/send-standard-email) · [Send-log decision](../verification/F20/RESOLUTION.md)
+- **File access.** Read real April report files and B's current roster with one maintainer, one admin and one analyst. Read the scratch report through the real attachment encoder. Inspect B's real log before submission and after acceptance. Remove the scratch April snapshot after confirmation to test that the repeat returns without requiring it.
+- **Expected.** The serialized `to` is a flat array containing `maintainer@example.test` and `admin@example.test`. The attachment is `DataQAReport - 2026-04-01.pdf`, has MIME type `application/pdf`, and decodes to the bytes written by the renderer. One April `SendReport` is written after acceptance. Repetition adds no render calls, requests or rows. This catches a false sent state, bad attachment, wrong recipient selection or repeat submission. [SMTP2GO replay contract](../verification/EXTERNAL_INTERFACES.md#smtp2go-acceptance-replay-for-mq-i11) · [Send-log decision](../verification/F20/RESOLUTION.md)
 
 ### MQ-I12 HTTP 200 without a successful email
 

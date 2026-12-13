@@ -52,6 +52,8 @@ On 2026-12-13, the user approved MQ-I09 and deferred review of the findings. Con
 
 The user then approved the current-report case MQ-I10. The run passed for an explicitly open prior issue and one newly flagged health issue. [MQ-I10 result](TEST_SUITE/RESULTS.md#mq-i10-current-report-carries-issues-forward)
 
+The user approved MQ-I11. The offline run verified the April report's SMTP2GO request, logging after acceptance and suppression of a repeat. [MQ-I11 result](TEST_SUITE/RESULTS.md#mq-i11-confirmed-email-submission-and-duplicate-suppression)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

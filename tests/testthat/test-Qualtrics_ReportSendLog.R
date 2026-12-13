@@ -96,3 +96,134 @@ test_that("TC-F20-002: failed or unconfirmed emails leave both send logs intact"
   }
   expect_identical(fixture$state$email_calls, 6L)
 })
+
+mq_april_report_fixture <- function(root) {
+  csv <- file.path(root, "CSV")
+  imports <- file.path(csv, "Imports")
+  exports <- file.path(csv, "Qualtrics", "Monthly")
+  for (folder in c(imports, exports, file.path(csv, c("Exports", "QATimeshift")))) {
+    dir.create(folder, recursive = TRUE)
+  }
+  monthly_log <- file.path(csv, "Exports", "QualtricsMonthlyLog.csv")
+  response_path <- file.path(exports, "Qualtrics_Monthly_Response_monthOf_2026-04-01.csv")
+  questions_path <- file.path(exports, "QuestionDescription_monthOf_2026-04-01.csv")
+  tracker <- file.path(imports, "UnresolvedMonitor.csv")
+  roster <- file.path(imports, "MainPersonnel.csv")
+  shortlist <- file.path(imports, "MonthlyUpdateQuestion.csv")
+  snapshot <- file.path(csv, "QATimeshift", "CAMNMonitorTracking_2026-04-01.xlsx")
+
+  log_entries <- data.frame(
+    OriginDate = rep("2026-04-01", 2L), Action = c("RetrieveResponse", "RetrieveQuestionDesc"),
+    SaveData = basename(c(response_path, questions_path))
+  )
+  utils::write.csv(log_entries, monthly_log, row.names = FALSE)
+  writeLines(c("FirstName,LastName,Email,Role",
+               "Taylor,Chen,analyst@example.test,Analyst",
+               "Morgan,Reed,maintainer@example.test,Maintainer",
+               "Casey,Diaz,admin@example.test,Admin"), roster)
+  writeLines(c("QuestionID,SensorType,QuestionTag,QuestionColumnName,NotNormalAnswer",
+               "QID1,PurpleAir,PATQuestion1,Site Check,"), shortlist)
+  writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-03-01,555901,April site,HealthFail,No"), tracker)
+  writeLines(c("ResponseId,RecipientEmail,EndDate,PATQuestion1_1,Unresolve_3,UnresolveNotes_3",
+               "R_MQApril2026,analyst@example.test,2026-04-18 11:00:00,Online,No,Site visit pending"), response_path)
+  descriptions <- c("Response ID", "Recipient Email", "End Date", "Site Check", "Is the issue resolved?", "Follow-up notes")
+  utils::write.csv(data.frame(
+    qname = c("ResponseId", "RecipientEmail", "EndDate", "PATQuestion1_1", "Unresolve_3", "UnresolveNotes_3"),
+    description = descriptions, main = descriptions,
+    sub = c("", "", "", "555901, PurpleAir, April site", rep("2026-03-01, 555901, April site, HealthFail", 2L)),
+    ImportId = c("_recordId", "recipientEmail", "endDate", "QID1_1", "QID66_3", "QID67_3"),
+    timeZone = c(NA_character_, NA_character_, "UTC", rep(NA_character_, 3L)),
+    choiceId = c(rep(NA_character_, 3L), "1", "3", "3")
+  ), questions_path, row.names = FALSE)
+
+  workbook <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(workbook, "MonitorStatus")
+  openxlsx::writeData(workbook, "MonitorStatus", data.frame(
+    Label = "PA-APR", Type = "PurpleAir", `API ID` = "555901", `Dashboard/API Organization ID` = "TESTORG",
+    `Location Short Code` = "APR", `Deployed Site Location` = "April site", `Data Sharing Setting` = "public",
+    check.names = FALSE
+  ), startRow = 2L)
+  openxlsx::saveWorkbook(workbook, snapshot)
+
+  list(log = monthly_log, log_entries = log_entries, snapshot = snapshot,
+       inputs = c(response_path, questions_path, roster, shortlist, tracker),
+       report_path = file.path(exports, "Reports", "DataQAReport - 2026-04-01.pdf"))
+}
+
+test_that("MQ-I11: accepted monthly report email is recorded and a repeat exits early", {
+  # REQ-F19-001, REQ-F20-001, and REQ-F20-002 govern the payload, the
+  # timing of the send entry, and the earlier-period duplicate guard.
+  root <- withr::local_tempdir()
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
+  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  fixture <- mq_april_report_fixture(root)
+  log_before <- tools::md5sum(fixture$log)
+  input_hashes <- tools::md5sum(c(fixture$inputs, fixture$snapshot))
+
+  unexpected_qualtrics_call <- function(...) stop("Unexpected Qualtrics call while sending the April report")
+  local_mocked_bindings(
+    qualtrics_api_credentials = unexpected_qualtrics_call,
+    fetch_survey = unexpected_qualtrics_call,
+    .package = "qualtRics"
+  )
+  report_bytes <- c(charToRaw("%PDF-1.4\nMQ-I11 scratch report\n"), as.raw(c(0, 255)))
+  rendered_paths <- character()
+  local_mocked_bindings(
+    render_report_template = function(template_path, params, output_file) {
+      if (length(rendered_paths)) stop("Unexpected second rendering of the April report")
+      rendered_paths <<- c(rendered_paths, output_file)
+      writeBin(report_bytes, output_file)
+    },
+    .package = "CoAirSensor"
+  )
+
+  smtp_url <- "https://api.smtp2go.com/v3/email/send"
+  token <- "monthly-smtp-mock-token"
+  requests <- list()
+  log_at_submission <- NULL
+  httr2::local_mocked_responses(function(req) {
+    if (!identical(as.character(req$url), smtp_url) || !identical(req$method, "POST") ||
+        !identical(req$headers[["X-Smtp2go-Api-Key"]], token) || length(requests)) {
+      stop("Unexpected HTTP request while sending the April report: ", req$method, " ", req$url)
+    }
+    log_at_submission <<- tools::md5sum(fixture$log)
+    wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
+    requests[[1L]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+    httr2::response(status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
+                    body = charToRaw('{"request_id":"mq-i11","data":{"succeeded":2,"failed":0,"failures":[]}}'))
+  })
+
+  send_report <- function() {
+    qualtrics_generate_monthly_report(
+      upload_root_folder = root, send_email = TRUE, current_date = as.Date("2026-04-18"),
+      smtp_api = token, smtp_sender = "reports@example.test"
+    )
+  }
+  expect_null(send_report())
+  expect_identical(rendered_paths, fixture$report_path)
+  expect_length(requests, 1L)
+  payload <- requests[[1L]]
+  expect_identical(payload$sender, "reports@example.test")
+  expect_type(payload$to, "list")
+  recipients <- vapply(payload$to, identity, character(1))
+  expect_identical(sort(recipients), c("admin@example.test", "maintainer@example.test"))
+  expect_length(payload$attachments, 1L)
+  attachment <- payload$attachments[[1L]]
+  expect_identical(attachment$filename, "DataQAReport - 2026-04-01.pdf")
+  expect_identical(attachment$mimetype, "application/pdf")
+  expect_identical(jsonlite::base64_dec(attachment$fileblob), report_bytes)
+  expect_identical(log_at_submission, log_before)
+  log_after <- utils::read.csv(fixture$log)
+  expect_identical(log_after[seq_len(nrow(fixture$log_entries)), ], fixture$log_entries)
+  expect_identical(log_after[log_after$Action == "SendReport", ]$OriginDate, "2026-04-01")
+  expect_equal(nrow(log_after), nrow(fixture$log_entries) + 1L)
+  expect_identical(tools::md5sum(c(fixture$inputs, fixture$snapshot)), input_hashes)
+
+  preserved_paths <- c(fixture$log, fixture$report_path, fixture$inputs)
+  preserved_hashes <- tools::md5sum(preserved_paths)
+  expect_true(file.remove(fixture$snapshot))
+  expect_null(send_report())
+  expect_identical(rendered_paths, fixture$report_path)
+  expect_length(requests, 1L)
+  expect_identical(tools::md5sum(preserved_paths), preserved_hashes)
+})
