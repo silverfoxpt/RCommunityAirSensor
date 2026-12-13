@@ -64,6 +64,12 @@ The user approved the first acceptance case, MQ-B01. The replay verified that th
 
 The user approved MQ-B02 and asked to check existing logs and ask about requirements that remain unclear before making assumptions. The replay verified that both public devices appeared once at the shared site in both workbook variants. [MQ-B02 result](TEST_SUITE/RESULTS.md#mq-b02-the-purpleair-checklist-covers-each-eligible-device)
 
+The user approved MQ-B03. The May replay verified that the resolved March issue retained its note and that both April issues kept their individual open dispositions and notes. [MQ-B03 result](TEST_SUITE/RESULTS.md#mq-b03-report-data-associates-a-resolved-repeat-issue-with-its-note)
+
+The user approved MQ-B04. The run confirmed MQ-F04 by finding March marked `Yes` in the active tracker after the May PDF rendered. Both June follow-up questions contained only April. [MQ-B04 result](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Confirmed finding](MONTHLY_QUALTRICS/MQ-F04.md)
+
+On 2026-12-13, the user deferred the MQ-F04 correction and asked to record the finding and continue building the remaining tests. The failing MQ-B04 assertion stays in the suite. [Monthly test procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

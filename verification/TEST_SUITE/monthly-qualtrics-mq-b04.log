@@ -1,0 +1,131 @@
+Baseline of the related Qualtrics helper units on cd758fb.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b04-uy4i5zmoe4\source" "^Qualtrics_(Helper_Secondary|UnresolvedMonitor|Monthly_UpdateTemplateSurvey)$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b04-uy4i5zmoe4/source
+Filter: ^Qualtrics_(Helper_Secondary|UnresolvedMonitor|Monthly_UpdateTemplateSurvey)$
+Qualtrics_Helper_Secondary: ..............
+Qualtrics_Monthly_UpdateTemplateSurvey: ............
+Qualtrics_UnresolvedMonitor: ............
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+MQ-B04 toolchain preflight using the MQ-I14 scratch-path setup.
+Scratch pdfTeX: D:\R\RCommunityAirSensor\.toolchain-coairsensor-mq-b04-uy4i5zmoe4\bin\windows/pdflatex.exe
+PDF work TMPDIR: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b04-uy4i5zmoe4/temp
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2024)
+pdfTeX exit status: 0
+pandoc 3.8.3
+Pandoc exit status: 0
+MQ-B04 only, extracted unchanged. The June replay reads the tracker written by the real May PDF workflow.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b04-uy4i5zmoe4\source" "^Qualtrics_MQ_B04$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b04-uy4i5zmoe4/source
+Filter: ^Qualtrics_MQ_B04$
+Qualtrics_MQ_B04: MQ-B04 toolchain: rmarkdown 2.31 | Pandoc 3.8.3 | pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2024)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+processing file: Qualtrics_Monthly_SurveyReportTemplate.Rmd
+WWW1/35
+2/35 [unnamed-chunk-1]
+3/35
+4/35 [unnamed-chunk-2]
+5/35
+6/35 [unnamed-chunk-3]
+7/35
+8/35 [unnamed-chunk-4]
+9/35
+10/35 [unnamed-chunk-5]
+11/35
+12/35 [unnamed-chunk-6]
+13/35
+14/35 [unnamed-chunk-7]
+15/35
+16/35 [unnamed-chunk-8]
+17/35
+18/35 [unnamed-chunk-9]
+19/35
+20/35 [unnamed-chunk-10]
+21/35
+22/35 [unnamed-chunk-11]
+23/35
+24/35 [unnamed-chunk-12]
+25/35
+26/35 [unnamed-chunk-13]
+27/35
+28/35 [unnamed-chunk-14]
+29/35
+30/35 [unnamed-chunk-15]
+31/35
+32/35 [unnamed-chunk-16]
+33/35
+34/35 [unnamed-chunk-17]
+35/35
+output file: Qualtrics_Monthly_SurveyReportTemplate.knit.md
+System.Management.Automation.RemoteException
+"C:/Program Files/RStudio/resources/app/bin/quarto/bin/tools/pandoc" +RTS -K512m -RTS Qualtrics_Monthly_SurveyReportTemplate.knit.md --to latex --from markdown+autolink_bare_uris+tex_math_single_backslash --output pandoc118c77e23bb0.tex --lua-filter "C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\R\win-library\4.4\rmarkdown\rmarkdown\lua\pagebreak.lua" --lua-filter "C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\R\win-library\4.4\rmarkdown\rmarkdown\lua\latex-div.lua" --embed-resources --standalone --syntax-highlighting tango --pdf-engine pdflatex --variable graphics --extract-media "C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\Temp\coairsensor-mq-b04-uy4i5zmoe4\temp\RtmpQFi0US\file118c7ee172d8\CSV\Qualtrics\Monthly\Reports\DataQAReport - 2026-05-01_files" --include-in-header "C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\Temp\coairsensor-mq-b04-uy4i5zmoe4\temp\RtmpQFi0US\rmarkdown-str118c3fb7b59.html" --include-in-header "C:\Users\ACCOUNT_NOSYSADMIN2\AppData\Local\Temp\coairsensor-mq-b04-uy4i5zmoe4\temp\RtmpQFi0US\rmarkdown-str118c36d34b16.html"
+System.Management.Automation.RemoteException
+Output created: CSV/Qualtrics/Monthly/Reports/DataQAReport - 2026-05-01.pdf
+W.MQ-B04 May PDF bytes: 152365
+.MQ-B04 tracker after the May report:
+OriginDate|DeviceID|SiteName|Reason|Resolved
+2026-03-01|1234|Shared site|HealthFail|Yes
+2026-04-01|1234|Shared site|HealthFail|No
+MQ-B04 June requests: GET QID1, PUT QID1, GET QID66, PUT QID66, GET QID67, PUT QID67
+.MQ-B04 QID66 June follow-up rows: 2026-04-01, 1234, Shared site, HealthFail
+.MQ-B04 QID67 June follow-up rows: 2026-04-01, 1234, Shared site, HealthFail
+.....1
+
+== Warnings ====================================================================
+1. MQ-B04: the active tracker and next survey retain only the open issue ('test-Qualtrics_MQ_B04.R:142:3') - Expected 3 pieces. Additional pieces discarded in 4 rows [32, 33, 34, 35].
+
+2. MQ-B04: the active tracker and next survey retain only the open issue ('test-Qualtrics_MQ_B04.R:142:3') - Expected 3 pieces. Missing pieces filled with `NA` in 3 rows [1, 2, 3].
+
+3. MQ-B04: the active tracker and next survey retain only the open issue ('test-Qualtrics_MQ_B04.R:142:3') - Expected 4 pieces. Missing pieces filled with `NA` in 31 rows [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, ...].
+
+4. MQ-B04: the active tracker and next survey retain only the open issue ('test-Qualtrics_MQ_B04.R:142:3') - Package epstopdf Warning: Shell escape feature is not enabled.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_MQ_B04.R:168:3'): MQ-B04: the active tracker and
+`after_may` (`actual`) not identical to data.frame(...) (`expected`).
+
+  `attr(actual, 'row.names')`: 1 2
+`attr(expected, 'row.names')`: 1
+
+actual vs expected
+                OriginDate DeviceID    SiteName     Reason Resolved
+- actual[1, ]   2026-03-01     1234 Shared site HealthFail      Yes
+  actual[2, ]   2026-04-01     1234 Shared site HealthFail      No
+
+`actual$OriginDate`:   "2026-03-01" "2026-04-01"
+`expected$OriginDate`:              "2026-04-01"
+
+`actual$DeviceID`:   "1234" "1234"
+`expected$DeviceID`: "1234"
+
+`actual$SiteName`:   "Shared site" "Shared site"
+`expected$SiteName`: "Shared site"
+
+`actual$Reason`:   "HealthFail" "HealthFail"
+`expected$Reason`: "HealthFail"
+
+`actual$Resolved`:   "Yes" "No"
+`expected$Resolved`:       "No"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit status: 1

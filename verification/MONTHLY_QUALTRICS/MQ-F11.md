@@ -15,3 +15,7 @@ MQ-I12 reproduced all three warnings on each of its two April attempts. Both att
 MQ-I13 reproduced the same three warnings while collecting the saved April report data. The report reached the renderer and surfaced its injected error before submission or logging. [MQ-I13 run](../TEST_SUITE/monthly-qualtrics-mq-i13.log) · [MQ-I13 results](../TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission)
 
 MQ-I14 reproduced the same three warnings in the installed package with the full monthly question set. The successful render passed the April subtitle, device ID and site code checks in the actual PDF. [MQ-I14 run](../TEST_SUITE/monthly-qualtrics-mq-i14.log) · [MQ-I14 results](../TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)
+
+MQ-B03 reproduced the same three warnings with six follow-up descriptions spanning three issues for one device. The report-data checks verified that each note and resolution reached its intended issue, including the note on the resolved March row. [MQ-B03 run](../TEST_SUITE/monthly-qualtrics-mq-b03.log) · [MQ-B03 results](../TEST_SUITE/RESULTS.md#mq-b03-report-data-associates-a-resolved-repeat-issue-with-its-note)
+
+MQ-B04 reproduced the same three warnings while rendering the May PDF. The PDF signature and both June follow-up checks passed. The tracker-population failure is documented separately. [MQ-B04 run](../TEST_SUITE/monthly-qualtrics-mq-b04.log) · [MQ-F04](MQ-F04.md)

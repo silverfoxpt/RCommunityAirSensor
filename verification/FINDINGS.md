@@ -13,14 +13,14 @@ The standalone records distinguish source observations, executed probes, and unr
 | [MQ-F01](MONTHLY_QUALTRICS/MQ-F01.md) | Multiple-analyst answer selection. The user confirmed the current one-analyst scope. |
 | [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | The create log precedes activation and publication. Recovery after a failing request needs a decision. |
 | [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Template question GET and PUT target different datacenters by default. The API guide documents possible proxying for token requests. |
-| [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | Source review points to resolved rows remaining in the active tracker. MQ-B04 will check the user-approved removal rule. |
+| [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | **Confirmed by MQ-B04. Correction deferred.** The current-month report kept the resolved March row in the active tracker. Both June follow-up questions offered only the open April row. |
 | [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The snapshot helper returned invisible `TRUE` in a scratch probe. Its help documents `NULL`. |
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The shared QSF uploader now uses the documented multipart Import Survey endpoint and passes offline. Confirm that live Qualtrics accepts the API-exported QSF and preserves the survey definition. |
 | [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | Source review found that the create entry point reads the monthly log and does not consult the template-update log. Verify which component enforces the required preceding update. |
 | [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The user requires an error and no new retrieval entries when an export has no usable responses. The code has no explicit zero-row check before writing files and log markers. The thrown-error case passed offline. |
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** Qualtrics' Create Distribution guidance and example disagree about recipient fields. Confirm live acceptance of a whole-list send using the package's recipient payload. |
 | [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md) | **Closed by user decision.** Automatic retrieval ends at the deadline. The Multiple link can stay open because later submissions do not enter saved report inputs unless someone intervenes manually. |
-| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08 and MQ-I10 through MQ-I14 reproduced parsing warnings on column maps with monitor descriptions, follow-up descriptions, and metadata. The report, tracker, submission and rendered PDF assertions passed in their respective cases. |
+| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced parsing warnings on mixed column maps. Both real PDF cases rendered successfully. The MQ-B04 tracker failure is recorded under MQ-F04. |
 
 See the [case limitations](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#open-findings-and-coverage-limits) for the affected test scope.
 

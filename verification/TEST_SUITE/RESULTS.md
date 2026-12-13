@@ -126,6 +126,28 @@ MQ-B02 passed sixteen assertions offline using package source at `407f782` and t
 
 Each variant replayed six calls, one GET and PUT each for `QID1`, `QID66` and `QID67`. Both captured checklists displayed `1234, PurpleAir, Shared site` and `654321, PurpleAir, Shared site` exactly once. The private `34567` in the second workbook did not appear. Each real May snapshot matched its source workbook. The update logs kept their original hashes through the PUT requests and then gained one `UpdateMonthlyTemplate` dated `2026-05-18`. The source workbooks, shortlists and trackers retained their hashes. Live routing remains open under MQ-F03. [MQ-B02 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b02-the-purpleair-checklist-covers-each-eligible-device) · [Replay contract](../EXTERNAL_INTERFACES.md#qualtrics-checklist-replay-for-mq-b02) · [MQ-F03](../MONTHLY_QUALTRICS/MQ-F03.md)
 
+### MQ-B03 Report data associates a resolved repeat issue with its note
+
+MQ-B03 passed nine assertions offline against `cd758fb` plus the new case on 2026-12-13. The disposable source tree staged only MQ-B03 as `test-Qualtrics_MQ_B03.R`. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_MQ_B03$'` exited 0. The related helper units passed fourteen assertions before and after with `^Qualtrics_Helper_Secondary$`. The runtime was Windows R 4.4.2 with testthat 3.2.3, qualtRics 3.2.0, httr2 1.1.2, openxlsx 4.2.8, readxl 1.4.3 and dplyr 1.2.1. [Run log](monthly-qualtrics-mq-b03.log)
+
+The replay called credential setup once with `install = FALSE` and fetched the logged May survey once. The real retrieval wrote both May CSVs and both file pointers to the selected root. No HTTP requests reached the transport guard. The report used the replayed May response. For device `1234`, the output associated the following resolutions and notes even though the tracker, resolution columns and note columns listed the issues in different orders.
+
+| Issue month | Reason | Resolved | Note |
+| --- | --- | --- | --- |
+| March | `HealthFail` | `Yes` | Repeated in April, follow the April record |
+| April | `DataArchiveFail` | `No` | Archived file check pending |
+| April | `HealthFail` | `No` | Maintenance visit still pending |
+
+The original input hashes matched after retrieval and collection. The saved response, question descriptions, and log also retained their hashes during collection. Three parser warnings reproduced MQ-F11. [MQ-B03 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b03-report-data-associates-a-resolved-repeat-issue-with-its-note) · [Qualtrics replay](../EXTERNAL_INTERFACES.md#qualtrics-issue-review-replay-for-mq-b03) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
+
+### MQ-B04 Resolved issues leave the active tracker
+
+MQ-B04 ran against `cd758fb` plus the new case on 2026-12-13. The disposable source tree staged only MQ-B04 as `test-Qualtrics_MQ_B04.R`. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_MQ_B04$'` exited 1 with nine assertions passed and one failed. The related helper baseline passed 38 assertions under `^Qualtrics_(Helper_Secondary|UnresolvedMonitor|Monthly_UpdateTemplateSurvey)$`. The run used Windows R 4.4.2, rmarkdown 2.31, Pandoc 3.8.3 and pdfTeX 1.40.26 from TeX Live 2024. The PDF toolchain ran from scratch with full temporary paths as verified in MQ-I14. [Run log](monthly-qualtrics-mq-b04.log) · [Toolchain evidence](#mq-i14-render-the-installed-monthly-template-locally)
+
+The May pipeline produced the 152,365-byte `DataQAReport - 2026-05-01.pdf` with a `%PDF-` signature and zero outbound requests. The active tracker contained two `HealthFail` rows for device `1234`: March `Yes` and April `No`. The tracker should contain only April `No`. The June updater used the tracker as written, replayed one GET and PUT each for `QID1`, `QID66` and `QID67`, and offered only the April row in both follow-up questions. Its June snapshot matched the source workbook and its log contained the one dated update marker. The saved May inputs and monthly send log retained their original hashes. The run reproduced three MQ-F11 parser warnings and the expected notice that TeX shell escape was disabled. [MQ-B04 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Confirmed finding](../MONTHLY_QUALTRICS/MQ-F04.md)
+
+The failing acceptance assertion is retained for the one-row tracker requirement. The user deferred the correction and asked to continue building the remaining tests. The integration mutations and full mixed suite await review under the monthly procedure. [Decision](../DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Monthly procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

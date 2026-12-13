@@ -64,13 +64,17 @@ MQ-B01 passed nine assertions offline. The serialized May 4 invitation named `05
 
 MQ-B02 passed sixteen assertions offline. Both captured checklists displayed the public indexes `1234` and `654321` exactly once at the shared site. The list excluded private device `34567` when that row was present. Both runs wrote a May snapshot matching the source workbook and one dated update marker after the question writes. [MQ-B02 evidence](TEST_SUITE/RESULTS.md#mq-b02-the-purpleair-checklist-covers-each-eligible-device)
 
+MQ-B03 passed nine assertions offline. The actual May response and question-description files fed the report collector. Its output retained the `Yes` and explanatory note for March maintenance, and it paired each of the two April `No` answers with its own note. Collection preserved the active tracker and saved files. [MQ-B03 evidence](TEST_SUITE/RESULTS.md#mq-b03-report-data-associates-a-resolved-repeat-issue-with-its-note)
+
+MQ-B04 passed nine assertions and failed one. The real May PDF rendered and the June question replays contained only the open April issue. The active tracker also retained March's resolved issue. This confirms MQ-F04. [MQ-B04 evidence](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Confirmed finding](MONTHLY_QUALTRICS/MQ-F04.md)
+
 ## Monthly Qualtrics Survey stage dependencies
 
 The user confirmed the sequence for each month. A successful template update precedes creation. Creation precedes distribution. Distribution and at least one response precede retrieval. Saved retrieval outputs precede report generation and email. The log actions coordinate the handoffs across the separate operations. Source review identified two gates to verify at the workflow level: update before creation and response availability before retrieval. [Decision](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Stage and log mapping](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)
 
 ## Monthly Qualtrics findings review checkpoint
 
-Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I14 and MQ-B01 through MQ-B02, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. All fourteen MQ-I cases and the first two MQ-B cases passed for their offline scope. MQ-B03, MQ-B04, integration mutations and the full mixed monthly suite remain pending. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
+Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I14 and MQ-B01 through MQ-B04, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I01 through MQ-I14 and MQ-B01 through MQ-B03 passed for their offline scope. MQ-B04 confirmed MQ-F04, and the user deferred the correction. The empty-response replay, planned integration mutations and full mixed monthly suite await review under the monthly procedure. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
 
 ## Initial investigation and follow-up evidence
 
