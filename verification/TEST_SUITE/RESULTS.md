@@ -96,6 +96,22 @@ MQ-I13 passed six assertions offline against `cd99e05` plus the new test on 2026
 
 With email requested, the renderer was called once for `DataQAReport - 2026-04-01.pdf` and raised `Synthetic April render failure` before writing. That exact error reached the caller. Qualtrics credential setup, Qualtrics fetch, SMTP2GO attachment submission and httr2 request execution each had zero calls. No PDF or other new file appeared. The monthly log and the other scratch files retained their original hashes. Three parser warnings reproduced MQ-F11 before the renderer was entered. [MQ-I13 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i13-render-failure-stops-email-submission) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
 
+### MQ-I14 Render the installed monthly template locally
+
+MQ-I14 passed 13 assertions offline on 2026-12-13. The package at `6f1e64d` built and installed in a scratch library. The separately invoked case ran outside the checkout and used the installed monthly template and the real R Markdown, Pandoc and pdfTeX pipeline. The template-default unit case TC-F18-001 passed all four assertions before and after the case was added. [Run log](monthly-qualtrics-mq-i14.log) · [Installed case](../F18/check_bundled_render.R)
+
+The 152,007-byte `DataQAReport - 2026-04-01.pdf` had the `%PDF-` signature and MD5 `0bdae56c615a412c2a039df905643f6e` in this run. PDF.js extracted `Month of 4 - 2026`, `555901`, `APPA`, `CLAPR001`, and `APCL`. Qualtrics, SMTP2GO and httr2 request execution had zero calls. The installed template inventory and hashes and the hashes of the saved inputs, monthly log, and active unresolved list matched before and after rendering. The collector reproduced the three MQ-F11 warnings. TeX also reported that shell escape was disabled. [MQ-I14 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i14-render-the-installed-monthly-template-locally) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
+
+Windows R 4.4.2, rmarkdown 2.31, Pandoc 3.8.3, pdfTeX 1.40.26 (TeX Live 2024), Deno 2.4.5, and PDF.js 2.8.335 were used. The first render stopped at LaTeX. A minimal R Markdown document reproduced TeX's emergency stop when the input path contained the `ACCOUN~2` short directory name. Setting `TMPDIR`, `TMP` and `TEMP` to the full spelling of the same scratch path restored both renders. The successful run used a scratch copy of the existing TinyTeX toolchain because the original AppData executable could not resolve its installation path in the test environment. The run log records the failed attempt, the diagnostic, and the successful command. [Run log](monthly-qualtrics-mq-i14.log) · [PDF.js extractor](../F18/extract_pdf_text.mjs)
+
+For a repeat run with RStudio's bundled Deno and PDF.js, set the three temporary-directory variables to an existing full scratch path, set `DENO_DIR` inside scratch, and put the local TeX bin directory on `PATH`. Run outside the checkout. `$readPermission` is a single `--allow-read=...` argument that allows the scratch tree, extractor script and local PDF.js installation. The R script appends the PDF path to the extractor arguments.
+
+```powershell
+& 'C:/Program Files/R/R-4.4.2/bin/Rscript.exe' --vanilla $checker $scratchLibrary $pandocDirectory `
+  MQ-I14 $deno run --no-config --no-remote --cached-only --unstable-detect-cjs `
+  $readPermission $extractorScript $pdfjsModule
+```
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

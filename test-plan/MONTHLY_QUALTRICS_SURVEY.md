@@ -1,6 +1,6 @@
 # Monthly Qualtrics Survey test procedures
 
-Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I13 passed offline. Review MQ-I14 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I13 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
+Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and all 14 integration cases passed offline. Review MQ-B01 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I14 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
 
 ## Order and pause before each integration test
 
@@ -174,9 +174,10 @@ Each case below is White-box. The file and API details specify the proposed setu
 
 ### MQ-I14 Render the installed monthly template locally
 
+- **Status.** Passed offline with 13 assertions. The initial render failed at a Windows short temporary path. The full spelling of the same path let the PDF and text checks complete. [Run log](../verification/TEST_SUITE/monthly-qualtrics-mq-i14.log) · [Reproduction](../verification/TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)
 - **API mock.** Reject every Qualtrics and SMTP2GO call. Run the real template resolution, staging and R Markdown/Pandoc/PDF toolchain with egress blocked.
 - **File access.** Build and install into a scratch library and run outside the checkout. Use real April CSVs and an XLSX snapshot with one PurpleAir and one Clarity row. Supply the complete synthetic question-tag and answer set used by the bundled template. Capture installed template hashes before and after. Put PDF and intermediate files in scratch locations only.
-- **Expected.** The bundled template renders `DataQAReport - 2026-04-01.pdf` with a PDF signature and the April subtitle and both synthetic device labels visible in extracted text. The installed template hashes and active unresolved list are unchanged. Record R, Pandoc and LaTeX versions. A toolchain without a PDF engine or text extractor limits what this case can verify and should be recorded. [Bundled-template decision](../verification/REQUIREMENTS.md#req-f18-001-bundle-report-templates-and-support-setup-overrides) · [Monthly template](../inst/report-templates/Qualtrics_Monthly_SurveyReportTemplate.Rmd)
+- **Expected.** The bundled template renders `DataQAReport - 2026-04-01.pdf` with a PDF signature. The extracted text contains `Month of 4 - 2026`, PurpleAir ID `555901` and site code `APPA`, and Clarity ID `CLAPR001` and site code `APCL`. The installed template inventory and hashes, the monthly log, and the active unresolved list retain their original contents. Record R, Pandoc, LaTeX and PDF extractor versions. [Bundled-template decision](../verification/REQUIREMENTS.md#req-f18-001-bundle-report-templates-and-support-setup-overrides) · [Monthly template](../inst/report-templates/Qualtrics_Monthly_SurveyReportTemplate.Rmd)
 
 ## Case selection and execution evidence
 

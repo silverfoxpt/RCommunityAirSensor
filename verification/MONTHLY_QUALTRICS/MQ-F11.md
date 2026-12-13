@@ -13,3 +13,5 @@ MQ-I11 reproduced all three warnings on the initial April report, with three met
 MQ-I12 reproduced all three warnings on each of its two April attempts. Both attempts reached SMTP2GO submission, raised their expected errors and preserved the saved inputs and log. [MQ-I12 run](../TEST_SUITE/monthly-qualtrics-mq-i12.log) · [MQ-I12 results](../TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email)
 
 MQ-I13 reproduced the same three warnings while collecting the saved April report data. The report reached the renderer and surfaced its injected error before submission or logging. [MQ-I13 run](../TEST_SUITE/monthly-qualtrics-mq-i13.log) · [MQ-I13 results](../TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission)
+
+MQ-I14 reproduced the same three warnings in the installed package with the full monthly question set. The successful render passed the April subtitle, device ID and site code checks in the actual PDF. [MQ-I14 run](../TEST_SUITE/monthly-qualtrics-mq-i14.log) · [MQ-I14 results](../TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)

@@ -58,6 +58,8 @@ The user approved MQ-I12. The offline run verified that the partial rejection le
 
 The user approved MQ-I13. The offline run verified that the renderer's error reached the caller before any attempt to submit email or record a send. [MQ-I13 result](TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission)
 
+The user approved MQ-I14 with the displayed device IDs and site codes as the PDF text checks. The installed package rendered the expected April PDF offline. [MQ-I14 result](TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

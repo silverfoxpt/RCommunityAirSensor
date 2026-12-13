@@ -20,7 +20,7 @@ The standalone records distinguish source observations, executed probes, and unr
 | [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The user requires an error and no new retrieval entries when an export has no usable responses. The code has no explicit zero-row check before writing files and log markers. The thrown-error case passed offline. |
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** Qualtrics' Create Distribution guidance and example disagree about recipient fields. Confirm live acceptance of a whole-list send using the package's recipient payload. |
 | [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md) | **Closed by user decision.** Automatic retrieval ends at the deadline. The Multiple link can stay open because later submissions do not enter saved report inputs unless someone intervenes manually. |
-| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08 and MQ-I10 through MQ-I13 reproduced parsing warnings on column maps with monitor descriptions, follow-up descriptions, and metadata. The report, tracker and submission assertions passed in their respective cases. |
+| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08 and MQ-I10 through MQ-I14 reproduced parsing warnings on column maps with monitor descriptions, follow-up descriptions, and metadata. The report, tracker, submission and rendered PDF assertions passed in their respective cases. |
 
 See the [case limitations](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#open-findings-and-coverage-limits) for the affected test scope.
 
