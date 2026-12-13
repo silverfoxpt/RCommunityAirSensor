@@ -60,6 +60,10 @@ The user approved MQ-I13. The offline run verified that the renderer's error rea
 
 The user approved MQ-I14 with the displayed device IDs and site codes as the PDF text checks. The installed package rendered the expected April PDF offline. [MQ-I14 result](TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)
 
+The user approved the first acceptance case, MQ-B01. The replay verified that the May review invitation names May and references the May survey. [MQ-B01 result](TEST_SUITE/RESULTS.md#mq-b01-the-monthly-invitation-identifies-the-review-cycle)
+
+The user approved MQ-B02 and asked to check existing logs and ask about requirements that remain unclear before making assumptions. The replay verified that both public devices appeared once at the shared site in both workbook variants. [MQ-B02 result](TEST_SUITE/RESULTS.md#mq-b02-the-purpleair-checklist-covers-each-eligible-device)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

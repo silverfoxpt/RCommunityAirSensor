@@ -112,6 +112,20 @@ For a repeat run with RStudio's bundled Deno and PDF.js, set the three temporary
   $readPermission $extractorScript $pdfjsModule
 ```
 
+### MQ-B01 The monthly invitation identifies the review cycle
+
+MQ-B01 passed nine assertions offline against `407f782` plus the new case on 2026-12-13. Stage only `MQ-B01` from `test-Workflow_QualtricsMonthlyAcceptance.R` as `test-Qualtrics_MQ_B01.R` in the disposable source tree. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_MQ_B01$'` exited 0. The related request helper tests passed 41 assertions before and after using `^Qualtrics_Helper_Main$`. The runtime was Windows R 4.4.2 with testthat 3.2.3, httr2 1.1.2, withr 3.0.2 and jsonlite 1.9.1. [Run log](monthly-qualtrics-mq-b01.log)
+
+The May 4 replay made one POST each for the list, analyst contact and distribution. The distribution subject was `Monthly CAMN monitor Quality Assurance survey - month of 05-2026` and the link referenced the logged May survey `SV_N7dF396X`. The log kept its original bytes through submission. Mocked acceptance added one `SendSurvey` dated `2026-05-01` and preserved the two creation entries and the roster. Request serialization and local logging are verified by this replay. Live delivery and the provider's required recipient fields remain outside this run. [MQ-B01 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b01-the-monthly-invitation-identifies-the-review-cycle) · [Qualtrics replay](../EXTERNAL_INTERFACES.md#qualtrics-invitation-replay-for-mq-b01) · [MQ-F09](../MONTHLY_QUALTRICS/MQ-F09.md)
+
+The initial run passed the invitation checks and failed an unsupported assertion that the distribution ID would occupy the new row's `SaveData`. The approved contract calls for the dated action after acceptance, so the revised test verifies the new row's date and action and preserves the full earlier rows. Both runs are recorded in the log. [Send-log decision](../DECISION_LOG.md#monthly-invitation-and-repeat-submissions) · [Writer help](../../man/write_to_monthly_log.Rd)
+
+### MQ-B02 The PurpleAir checklist covers each eligible device
+
+MQ-B02 passed sixteen assertions offline using package source at `407f782` and the new case on 2026-12-13. The disposable tree contained only the unchanged MQ-B02 block as `test-Qualtrics_MQ_B02.R`. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_MQ_B02$'` exited 0. The related request and workbook units passed 44 assertions before and after using `^Qualtrics_(Helper_Main|WorkbookHeaders)$`. The runtime was Windows R 4.4.2 with testthat 3.2.3, httr2 1.1.2, openxlsx 4.2.8 and readxl 1.4.3. [Run log](monthly-qualtrics-mq-b02.log)
+
+Each variant replayed six calls, one GET and PUT each for `QID1`, `QID66` and `QID67`. Both captured checklists displayed `1234, PurpleAir, Shared site` and `654321, PurpleAir, Shared site` exactly once. The private `34567` in the second workbook did not appear. Each real May snapshot matched its source workbook. The update logs kept their original hashes through the PUT requests and then gained one `UpdateMonthlyTemplate` dated `2026-05-18`. The source workbooks, shortlists and trackers retained their hashes. Live routing remains open under MQ-F03. [MQ-B02 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b02-the-purpleair-checklist-covers-each-eligible-device) · [Replay contract](../EXTERNAL_INTERFACES.md#qualtrics-checklist-replay-for-mq-b02) · [MQ-F03](../MONTHLY_QUALTRICS/MQ-F03.md)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

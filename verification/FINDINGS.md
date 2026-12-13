@@ -6,7 +6,7 @@ The tables below preserve the original investigation findings. The decision log 
 
 ## Monthly Qualtrics Survey planning findings
 
-The standalone records distinguish source observations, executed probes, and unresolved decisions. The user confirmed one analyst, removal of resolved records, and the log-based stage order. Start the next session with the open findings in the handoff. [Acceptance decisions](DECISION_LOG.md#monthly-qualtrics-acceptance-requirements) · [Workflow order](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Handoff](SESSION_HANDOFF.md#open-monthly-findings)
+The standalone records distinguish source observations, executed probes, and unresolved decisions. The user confirmed one analyst, removal of resolved records, and the log-based stage order. Findings review is deferred while approved tests continue. [Acceptance decisions](DECISION_LOG.md#monthly-qualtrics-acceptance-requirements) · [Workflow order](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption)
 
 | Reference | Evidence and consequence |
 | --- | --- |
@@ -23,6 +23,8 @@ The standalone records distinguish source observations, executed probes, and unr
 | [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08 and MQ-I10 through MQ-I14 reproduced parsing warnings on column maps with monitor descriptions, follow-up descriptions, and metadata. The report, tracker, submission and rendered PDF assertions passed in their respective cases. |
 
 See the [case limitations](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#open-findings-and-coverage-limits) for the affected test scope.
+
+The first MQ-B01 run exposed an unsupported assertion about the new send log row's `SaveData` field. The acceptance contract specifies the dated `SendSurvey` action after acceptance. The assertion was corrected to that contract and the replay passed. [MQ-B01 evidence](TEST_SUITE/RESULTS.md#mq-b01-the-monthly-invitation-identifies-the-review-cycle)
 
 ## Consequential implementation and interface discrepancies
 

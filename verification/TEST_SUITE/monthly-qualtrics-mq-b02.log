@@ -1,0 +1,54 @@
+Baseline for the Qualtrics request and workbook helper units on 407f782.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b02-jd7hqhef81\source" "^Qualtrics_(Helper_Main|WorkbookHeaders)$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b02-jd7hqhef81/source
+Filter: ^Qualtrics_(Helper_Main|WorkbookHeaders)$
+Qualtrics_Helper_Main: .........................................
+Qualtrics_WorkbookHeaders: ...
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+MQ-B02 only, extracted unchanged from test-Workflow_QualtricsMonthlyAcceptance.R.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b02-jd7hqhef81\source" "^Qualtrics_MQ_B02$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b02-jd7hqhef81/source
+Filter: ^Qualtrics_MQ_B02$
+Qualtrics_MQ_B02: MQ-B02 public requests: GET QID1, PUT QID1, GET QID66, PUT QID66, GET QID67, PUT QID67
+..MQ-B02 public checklist rows: 1234, PurpleAir, Shared site | 654321, PurpleAir, Shared site
+......MQ-B02 mixed requests: GET QID1, PUT QID1, GET QID66, PUT QID66, GET QID67, PUT QID67
+..MQ-B02 mixed checklist rows: 1234, PurpleAir, Shared site | 654321, PurpleAir, Shared site
+......
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+Post-change run of the related Qualtrics request and workbook helper units.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b02-jd7hqhef81\source" "^Qualtrics_(Helper_Main|WorkbookHeaders)$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b02-jd7hqhef81/source
+Filter: ^Qualtrics_(Helper_Main|WorkbookHeaders)$
+Qualtrics_Helper_Main: .........................................
+Qualtrics_WorkbookHeaders: ...
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0

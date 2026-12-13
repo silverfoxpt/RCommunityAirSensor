@@ -1,0 +1,84 @@
+Baseline for the related Qualtrics request helper units on 407f782.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b01-dnart9n1c9\source" "^Qualtrics_Helper_Main$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b01-dnart9n1c9/source
+Filter: ^Qualtrics_Helper_Main$
+Qualtrics_Helper_Main: .........................................
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+MQ-B01 only, extracted unchanged from test-Workflow_QualtricsMonthlyAcceptance.R.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b01-dnart9n1c9\source" "^Qualtrics_MQ_B01$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b01-dnart9n1c9/source
+Filter: ^Qualtrics_MQ_B01$
+Qualtrics_MQ_B01: ..MQ-B01 invitation subject: Monthly CAMN monitor Quality Assurance survey - month of 05-2026
+MQ-B01 invitation survey: SV_N7dF396X
+....1.
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_MQ_B01.R:73:3'): MQ-B01: the May invitation ident
+utils::read.csv(monthly_log) (`actual`) not identical to rbind(...) (`expected`).
+
+actual vs expected
+                           SaveData
+  actual[1, ]   SV_R2cM712V
+  actual[2, ]   SV_N7dF396X
+- actual[3, ]   SV_N7dF396X
++ expected[3, ] EMD_MQMayInvitation
+
+`actual$SaveData`:   "SV_R2cM712V" "SV_N7dF396X" "SV_N7dF396X"
+`expected$SaveData`: "SV_R2cM712V" "SV_N7dF396X" "EMD_MQMayInvitation"
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3
+Execution halted
+Rscript exit status: 1
+MQ-B01 with the send-log assertion scoped to the documented dated marker and preserved creation rows.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b01-dnart9n1c9\source" "^Qualtrics_MQ_B01$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b01-dnart9n1c9/source
+Filter: ^Qualtrics_MQ_B01$
+Qualtrics_MQ_B01: ..MQ-B01 invitation subject: Monthly CAMN monitor Quality Assurance survey - month of 05-2026
+MQ-B01 invitation survey: SV_N7dF396X
+.......
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+Post-change run of the related Qualtrics request helper units.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-b01-dnart9n1c9\source" "^Qualtrics_Helper_Main$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-b01-dnart9n1c9/source
+Filter: ^Qualtrics_Helper_Main$
+Qualtrics_Helper_Main: .........................................
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
