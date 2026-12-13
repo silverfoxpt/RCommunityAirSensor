@@ -170,6 +170,10 @@ On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qua
 
 An isolated `Rscript --vanilla -` probe on Windows R 4.4.2 passed. It parsed `man/copy_original_QAMonitorFile.Rd` with `tools::parse_Rd()`, passed `tools::checkRd()`, and found `invisible(TRUE)` in the rendered help. It sourced the helper, copied a synthetic workbook dated May 18 to `CAMNMonitorTracking_2026-05-01.xlsx`, verified matching file hashes, and observed `list(value = TRUE, visible = FALSE)` from `withVisible()`. The command exited 0 with existing Windows locale warnings. [Help](../../man/copy_original_QAMonitorFile.Rd) · [Finding](../MONTHLY_QUALTRICS/MQ-F05.md)
 
+### MQ-F07 Monthly template update prerequisite
+
+On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_(Helper_(Main|Secondary)|Monthly_CreateSurvey)$'` passed 79 baseline assertions and 89 assertions after the change. The 10 MQ-F07-U01 assertions exercised the selected update CSV and stubbed the Qualtrics and completion-log calls. A missing, empty or stale selected update log blocked import, and one or two valid May markers allowed it. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. The runs reported the existing Windows locale warnings and the testthat build-version notice. MQ-I03 was outside these runs. [Unit test](../../tests/testthat/test-Qualtrics_Monthly_CreateSurvey.R) · [Mutation results](../MUTATION_REPORT.md#mq-f07-template-update-prerequisite)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

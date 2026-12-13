@@ -4,6 +4,8 @@ test_that("MQ-F02-U01: monthly creation completes only after confirmed publicati
   root <- withr::local_tempdir()
   exports <- file.path(root, "CSV", "Exports")
   dir.create(exports, recursive = TRUE)
+  writeLines(c("OriginDate,Action", "2026-05-02,UpdateMonthlyTemplate"),
+             file.path(exports, "QualtricsUpdateLog.csv"))
   month <- as.Date("2026-05-01")
   survey_id <- "SV_MQMayNew2026"
   template_id <- "SV_MQTemplate2026"
@@ -73,4 +75,73 @@ test_that("MQ-F02-U01: monthly creation completes only after confirmed publicati
 
   expect_null(create_may())
   expect_identical(calls, expected_calls)
+})
+
+test_that("MQ-F07-U01: a new monthly import requires at least one update in the selected month", {
+  # White-box, REQ-MQ-009. The user's prerequisite is a successful monthly
+  # update in the target calendar month. Weekly updates and other months do not qualify.
+  root <- withr::local_tempdir()
+  decoy <- withr::local_tempdir()
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = decoy)
+  selected_exports <- file.path(root, "CSV", "Exports")
+  decoy_exports <- file.path(decoy, "CSV", "Exports")
+  dir.create(selected_exports, recursive = TRUE)
+  dir.create(decoy_exports, recursive = TRUE)
+  update_log <- file.path(selected_exports, "QualtricsUpdateLog.csv")
+  header <- "OriginDate,Action"
+  may_update <- "2026-05-02,UpdateMonthlyTemplate"
+  writeLines(c(header, may_update), file.path(decoy_exports, "QualtricsUpdateLog.csv"))
+
+  api_calls <- character()
+  completion_log <- character()
+  survey_id <- "SV_MQMay2026"
+  local_mocked_bindings(
+    get_monthly_log = function(root_folder) {
+      data.frame(OriginDate = as.Date(character()), Action = character(), SaveData = character())
+    },
+    get_survey_qsf = function(...) {
+      api_calls <<- c(api_calls, "export")
+      list()
+    },
+    create_survey_qsf = function(...) {
+      api_calls <<- c(api_calls, "import")
+      survey_id
+    },
+    set_qualtrics_survey_active = function(...) {
+      api_calls <<- c(api_calls, "activate")
+    },
+    publish_survey = function(...) {
+      api_calls <<- c(api_calls, "publish")
+      list(result = list(metadata = list(surveyID = survey_id, published = TRUE)))
+    },
+    write_to_monthly_log = function(originDate, neededAction, saveData, root_folder) {
+      completion_log <<- c(completion_log, paste(originDate, neededAction, saveData))
+    },
+    .package = "CoAirSensor"
+  )
+
+  create_may <- function() {
+    qualtrics_create_monthly_survey("mock-token", "SV_MQTemplate2026",
+                                   current_date = as.Date("2026-05-18"), upload_root_folder = root)
+  }
+  expect_error(create_may(), "2026-05.*Template update log missing at .*QualtricsUpdateLog\\.csv")
+  no_update <- "2026-05.*No successful UpdateMonthlyTemplate entry in .*QualtricsUpdateLog\\.csv"
+  writeLines(header, update_log)
+  expect_error(create_may(), no_update)
+
+  other_updates <- c(header, "2026-04-30,UpdateMonthlyTemplate", "2026-06-01,UpdateMonthlyTemplate",
+                     "2025-05-18,UpdateMonthlyTemplate", "2026-05-18,UpdateWeeklyTemplate")
+  writeLines(other_updates, update_log)
+  expect_error(create_may(), no_update)
+  expect_length(api_calls, 0L)
+  expect_length(completion_log, 0L)
+  expect_identical(list.files(selected_exports), "QualtricsUpdateLog.csv")
+
+  # Each positive fixture starts with no completion entry.
+  writeLines(c(other_updates, may_update), update_log)
+  expect_identical(create_may(), survey_id)
+  writeLines(c(other_updates, may_update, "2026-05-17,UpdateMonthlyTemplate"), update_log)
+  expect_identical(create_may(), survey_id)
+  expect_identical(api_calls, rep(c("export", "import", "activate", "publish"), 2L))
+  expect_identical(completion_log, rep("2026-05-01 CreateSurvey SV_MQMay2026", 2L))
 })

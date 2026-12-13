@@ -101,6 +101,9 @@ qualtrics_workflow_files <- function() {
 
 test_that("TC-F04-009: survey creation and sending use the same selected root", {
   roots <- qualtrics_workflow_files()
+  run_date <- Sys.Date()
+  writeLines(c("OriginDate,Action", paste(run_date, "UpdateMonthlyTemplate", sep = ",")),
+             file.path(roots$b, "CSV", "Exports", "QualtricsUpdateLog.csv"))
   created <- 0L
   recipients <- character()
   sent <- character()
@@ -123,7 +126,8 @@ test_that("TC-F04-009: survey creation and sending use the same selected root", 
     },
     .package = "CoAirSensor"
   )
-  create_args <- list(qualtrics_api_key = "dummy-key", template_id = "SV-template", upload_root_folder = roots$b)
+  create_args <- list(qualtrics_api_key = "dummy-key", template_id = "SV-template",
+                      current_date = run_date, upload_root_folder = roots$b)
   send_args <- list(qualtrics_api_key = "dummy-key", directory_id = "DIR-test", library_id = "LIB-test",
                     message_id = "MSG-test", upload_root_folder = roots$b)
   expect_identical(do.call(qualtrics_create_weekly_survey, create_args), "SV-created-1")

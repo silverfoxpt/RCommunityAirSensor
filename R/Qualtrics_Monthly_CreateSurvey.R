@@ -11,6 +11,8 @@
 #' 1. **Validation**: Checks required API and template identifiers are provided
 #' 2. **Log check**: Verifies whether a survey for the target month already
 #'    exists in the monthly log to avoid duplicate creation
+#'    and requires at least one successful `UpdateMonthlyTemplate` entry in
+#'    that calendar month before a new import.
 #' 3. **Survey import**: Imports the QSF template and saves the new survey ID
 #'    in a per-month pending file under `CSV/Exports`. A retry reuses that ID.
 #' 4. **Activation and publication**: Activates the survey and confirms publication
@@ -33,14 +35,16 @@
 #'   `Sys.getenv("QUALTRICS_MESSAGE_ID")`.
 #' @param current_date Date. Reference date to derive the target month. Defaults
 #'   to `Sys.Date()`.
-#' @param upload_root_folder Root folder for the monthly log. Defaults to `UPLOAD_ROOT_FOLDER`.
+#' @param upload_root_folder Root folder for the monthly and template-update logs.
+#'   Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
 #' @return Invisibly returns the survey ID (character) after publication.
 #' Returns NULL invisibly if the target month already has a `CreateSurvey` entry.
 #'
 #' @section Error handling:
 #' The function stops with a clear error message if required parameters such as
-#' `qualtrics_api_key` or `template_id` are missing or empty. It also assumes
+#' `qualtrics_api_key` or `template_id` are missing or empty, or if a new import
+#' lacks a successful template update for the target month. It also assumes
 #' that the helper functions mentioned above handle their own API errors and
 #' raise informative errors on failure.
 #'
@@ -89,7 +93,8 @@ qualtrics_create_monthly_survey <- function(
     return(invisible(NULL))
   }
 
-  pending_survey_path <- file.path(upload_root_folder, "CSV", "Exports",
+  exports <- file.path(upload_root_folder, "CSV", "Exports")
+  pending_survey_path <- file.path(exports,
                                    paste0("QualtricsMonthlySurveyPending_", start_of_current_month, ".txt"))
   if (file.exists(pending_survey_path)) {
     newSurveyId <- readLines(pending_survey_path, warn = FALSE)
@@ -97,6 +102,20 @@ qualtrics_create_monthly_survey <- function(
       stop("Missing or invalid pending survey ID in ", pending_survey_path, ".", call. = FALSE)
     }
   } else {
+    update_log_path <- file.path(exports, "QualtricsUpdateLog.csv")
+    target_month <- format(start_of_current_month, "%Y-%m")
+    if (!file.exists(update_log_path)) {
+      stop("Cannot create the monthly survey for ", target_month, ". Template update log missing at ",
+           update_log_path, ". Set up the upload folder and run the monthly template update.", call. = FALSE)
+    }
+    update_log <- get_update_log(root_folder = upload_root_folder)
+    update_dates <- update_log[["OriginDate"]][update_log[["Action"]] %in% "UpdateMonthlyTemplate"]
+    update_months <- lubridate::floor_date(as.Date(as.character(update_dates), format = "%Y-%m-%d"), unit = "month")
+    if (!start_of_current_month %in% update_months) {
+      stop("Cannot create the monthly survey for ", target_month, ". No successful UpdateMonthlyTemplate entry in ",
+           update_log_path, " for that month. Run the monthly template update and retry.", call. = FALSE)
+    }
+
     qsf_name <- paste0("Monthly Community Sensor Data Quality Assurance survey - Month of ", start_of_current_month)
     qsfData <- get_survey_qsf(qualtrics_api_key, template_id, qsf_name)
     newSurveyId <- create_survey_qsf(qualtrics_api_key, qsfData)

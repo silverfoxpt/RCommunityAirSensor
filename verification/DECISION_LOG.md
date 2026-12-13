@@ -34,6 +34,10 @@ The user confirmed two distinct operations. The update workflow changes the temp
 
 On 2026-12-12, the user confirmed that the separate operations have a required order for each month. First update the hosted template. After a successful update, download it and create the new survey. After creation, send that survey to the analyst. After sending and once the analyst has responded, retrieve the response and question descriptions. After retrieval, generate the report and send it. Logs coordinate the handoffs. Qualtrics response availability is an additional prerequisite for retrieval. [Requirements and gate evidence](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies) · [Test plan](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#monthly-workflow-dependencies)
 
+### Monthly template update required before creation
+
+On 2026-12-13, the user confirmed that a new monthly survey needs at least one successful `UpdateMonthlyTemplate` entry in the selected calendar month. The creation entry point reads `QualtricsUpdateLog.csv` from the selected upload root before fetching the template. One or more qualifying rows permit the import. [Requirement](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies) · [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md)
+
 ### Monthly creation completion after publication
 
 On 2026-12-13, the user confirmed that `CreateSurvey` belongs at the end, after publication is confirmed. A per-month pending file preserves the imported survey ID while activation and publication are attempted. The workflow records completion only when the version response identifies that survey and reports it published. [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) · [Qualtrics version response schema](https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/schemas/create-survey-version-response/)

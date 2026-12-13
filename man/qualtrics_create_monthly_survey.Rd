@@ -33,7 +33,8 @@ to \code{Sys.getenv("QUALTRICS_DIRECTORY_ID")}.}
 \item{current_date}{Date. Reference date to derive the target month. Defaults
 to \code{Sys.Date()}.}
 
-\item{upload_root_folder}{Root folder for the monthly log. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
+\item{upload_root_folder}{Root folder for the monthly and template-update logs.
+Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
 Invisibly returns the survey ID (character) after publication.
@@ -52,6 +53,8 @@ dependency loading.
 \item \strong{Validation}: Checks required API and template identifiers are provided
 \item \strong{Log check}: Verifies whether a survey for the target month already
 exists in the monthly log to avoid duplicate creation
+and requires at least one successful \code{UpdateMonthlyTemplate} entry in
+that calendar month before a new import.
 \item \strong{Survey import}: Imports the QSF template and saves the new survey ID
 in a per-month pending file under \verb{CSV/Exports}. A retry reuses that ID.
 \item \strong{Activation and publication}: Activates the survey and confirms publication
@@ -66,7 +69,8 @@ and \code{publish_survey()} are available in the package.
 \section{Error handling}{
 
 The function stops with a clear error message if required parameters such as
-\code{qualtrics_api_key} or \code{template_id} are missing or empty. It also assumes
+\code{qualtrics_api_key} or \code{template_id} are missing or empty, or if a new import
+lacks a successful template update for the target month. It also assumes
 that the helper functions mentioned above handle their own API errors and
 raise informative errors on failure.
 }

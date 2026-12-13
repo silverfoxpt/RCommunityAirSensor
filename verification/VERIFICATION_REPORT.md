@@ -70,7 +70,7 @@ The original MQ-B04 run passed nine assertions and failed the tracker assertion.
 
 ## Monthly Qualtrics Survey stage dependencies
 
-The user confirmed the sequence for each month. A successful template update precedes creation. Creation precedes distribution. Distribution and at least one response precede retrieval. Saved retrieval outputs precede report generation and email. The log actions coordinate the handoffs across the separate operations. Source review identified two gates to verify at the workflow level: update before creation and response availability before retrieval. [Decision](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Stage and log mapping](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)
+The user confirmed the sequence for each month. At least one successful template update in the selected month precedes a new import. Creation precedes distribution. Distribution and at least one response precede retrieval. Saved retrieval outputs precede report generation and email. The log actions coordinate the handoffs. The update gate passed its unit regression, while response availability before retrieval remains under review. [Decision](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Stage and log mapping](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)
 
 ## Monthly Qualtrics findings review checkpoint
 
@@ -91,6 +91,10 @@ MQ-F03 standardizes question requests on USF by default and propagates the calle
 ## Monthly snapshot helper help
 
 MQ-F05 closed after the package help documented the snapshot helper's `invisible(TRUE)` return. The help passed `checkRd()` and a synthetic snapshot probe confirmed the documented return and matching file hashes. [Finding](MONTHLY_QUALTRICS/MQ-F05.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f05-snapshot-helper-help)
+
+## Monthly template update prerequisite
+
+MQ-F07 now checks the selected update log for at least one monthly template update in the target calendar month before a new survey import. The focused offline run passed 89 assertions and the source build passed. The regression detected stale-date acceptance, an exactly-one requirement, and a weekly action satisfying the monthly gate. A post-change MQ-I03 replay remains pending. [Finding](MONTHLY_QUALTRICS/MQ-F07.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f07-monthly-template-update-prerequisite)
 
 ## Initial investigation and follow-up evidence
 

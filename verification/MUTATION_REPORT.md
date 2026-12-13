@@ -44,6 +44,16 @@ Each mutation ran in the disposable source tree with the matching unit-file filt
 | M-MQ-F03-03 | Hardcode USF on the unresolved-question PUT | MQ-F03-U03 |
 | M-MQ-F03-04 | Drop the monthly entry point's override on both unresolved-question updates | MQ-F03-U04 |
 
+### MQ-F07 Template update prerequisite
+
+Three isolated runs of `^Qualtrics_Monthly_CreateSurvey$` each exited 1 at the MQ-F07-U01 checks. The scratch file was restored after each run and matched the original working SHA-256.
+
+| Mutation | Change | Detected behavior |
+| --- | --- | --- |
+| M-MQ-F07-01 | Accept any monthly update date | A stale log permitted import and completion |
+| M-MQ-F07-02 | Require exactly one qualifying update | The fixture with two valid May updates raised an error |
+| M-MQ-F07-03 | Treat all update actions as monthly updates | A May weekly entry satisfied the monthly gate |
+
 ## F-01: canonical-heading sensitivity
 
 Requirement: REQ-F01-001. Source/test baseline: `5a68792acb9af319679542cc443aa478f2139d5b` plus the approved F-01 correction and new canonical-header regressions. Tests use the user-approved headings and hand-specified expected associations.
