@@ -300,9 +300,9 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
   expect_identical(tools::md5sum(original_inputs), original_hashes)
 })
 
-test_that("MQ-B04: the active tracker and next survey retain only the open issue", {
-  # REQ-MQ-008. A current-month review removes explicitly resolved rows
-  # from the active tracker and carries forward the open occurrences.
+test_that("MQ-B04: the issue log may keep resolved rows and the next survey shows open issues", {
+  # REQ-MQ-008. Resolved rows may remain in the tracker as a log.
+  # Only open occurrences carry forward to the next survey.
   skip_if_not(rmarkdown::pandoc_available(), "Pandoc is required for the monthly PDF")
   pdf_engine <- Sys.which("pdflatex")
   skip_if(!nzchar(pdf_engine), "pdfTeX is required for the monthly PDF")
@@ -467,6 +467,10 @@ test_that("MQ-B04: the active tracker and next survey retain only the open issue
   expect_identical(unname(tools::md5sum(june_snapshot)), unname(input_hashes[[source_workbook]]))
   expect_identical(tools::md5sum(inputs), input_hashes)
   expect_identical(tools::md5sum(tracker), tracker_after_may)
-  expect_identical(after_may, data.frame(OriginDate = "2026-04-01", DeviceID = "1234", SiteName = "Shared site",
-                                         Reason = "HealthFail", Resolved = "No"))
+  expected_tracker <- tibble::tibble(
+    OriginDate = c("2026-03-01", "2026-04-01"), DeviceID = "1234", SiteName = "Shared site",
+    Reason = "HealthFail", Resolved = c("Yes", "No")
+  )
+  expected_tracker <- dplyr::filter(expected_tracker, Resolved == "No" | OriginDate %in% after_may$OriginDate)
+  expect_identical(dplyr::arrange(tibble::as_tibble(after_may), OriginDate), expected_tracker)
 })

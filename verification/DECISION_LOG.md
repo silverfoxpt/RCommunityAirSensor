@@ -16,7 +16,11 @@ The user clarified that each pause must provide enough context and a concrete ex
 
 ## Monthly Qualtrics acceptance requirements
 
-On 2026-12-12, the user requested both Black-box and White-box coverage and identified `human_doc/` as a source of standalone requirements. The user confirmed that the monthly workflow has one analyst for now. After a current-month review resolves a tracked issue, remove the resolved row from the active tracker. [Black-box cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#black-box-acceptance-cases) · [Requirements](REQUIREMENTS.md#monthly-qualtrics-survey-workflow-contracts)
+On 2026-12-12, the user requested both Black-box and White-box coverage and identified `human_doc/` as a source of standalone requirements. The user confirmed that the monthly workflow has one analyst for now. The original tracker rule called for removal of resolved rows. The subsequent tracker decision supersedes that rule. [Black-box cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#black-box-acceptance-cases) · [Tracker decision](#resolved-rows-in-the-monthly-issue-log)
+
+### Resolved rows in the monthly issue log
+
+On 2026-12-13, the user confirmed that `UnresolvedMonitor.csv` also serves as an issue log, so rows marked `Yes` may remain after the current-month report. The next survey continues to offer only open issues for follow-up. The May example in MQ-B04, with March marked resolved in the CSV and only April offered in June, meets this requirement. The user closed MQ-F04 as acceptable behavior. [Finding](MONTHLY_QUALTRICS/MQ-F04.md) · [Updated case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b04-the-next-survey-offers-only-open-issues)
 
 ### Enforce the monthly one-analyst rule
 
@@ -78,9 +82,9 @@ The user approved MQ-B02 and asked to check existing logs and ask about requirem
 
 The user approved MQ-B03. The May replay verified that the resolved March issue retained its note and that both April issues kept their individual open dispositions and notes. [MQ-B03 result](TEST_SUITE/RESULTS.md#mq-b03-report-data-associates-a-resolved-repeat-issue-with-its-note)
 
-The user approved MQ-B04. The run confirmed MQ-F04 by finding March marked `Yes` in the active tracker after the May PDF rendered. Both June follow-up questions contained only April. [MQ-B04 result](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Confirmed finding](MONTHLY_QUALTRICS/MQ-F04.md)
+The user approved MQ-B04. The run found March marked `Yes` in the active tracker after the May PDF rendered. Both June follow-up questions contained only April. The original tracker assertion treated the March row as a discrepancy. [MQ-B04 result](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Finding](MONTHLY_QUALTRICS/MQ-F04.md)
 
-On 2026-12-13, the user deferred the MQ-F04 correction and asked to record the finding and continue building the remaining tests. The failing MQ-B04 assertion stays in the suite. [Monthly test procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
+On 2026-12-13, the user deferred the MQ-F04 correction and asked to record the original MQ-B04 failure while testing continued. The later findings review accepted the observed tracker behavior. [Monthly test procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test) · [Tracker decision](#resolved-rows-in-the-monthly-issue-log)
 
 ## Discussion queue
 

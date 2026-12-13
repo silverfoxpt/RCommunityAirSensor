@@ -1,6 +1,6 @@
 # Session handoff
 
-Updated 2026-12-13 (America/New_York). The user paused testing until the next session. All numbered monthly cases have been run. MQ-U01 through MQ-U08, MQ-I01 through MQ-I14, and MQ-B01 through MQ-B03 passed offline. MQ-B04 rendered the May PDF and verified both June follow-up questions. Its active-tracker assertion failed because the report kept the resolved March row. The user deferred the MQ-F04 correction. [MQ-B04 evidence](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Confirmed finding](MONTHLY_QUALTRICS/MQ-F04.md) · [Decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption)
+Updated 2026-12-13 (America/New_York). All numbered monthly cases have been run. MQ-U01 through MQ-U08, MQ-I01 through MQ-I14, and MQ-B01 through MQ-B03 passed offline. MQ-B04 rendered the May PDF and verified both June follow-up questions. The original tracker assertion failed on the logged March resolution, which the user subsequently accepted. A full rerun using the revised assertion is pending. [MQ-B04 evidence](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Finding disposition](MONTHLY_QUALTRICS/MQ-F04.md) · [Tracker decision](DECISION_LOG.md#resolved-rows-in-the-monthly-issue-log)
 
 ## Start here
 
@@ -12,7 +12,6 @@ Updated 2026-12-13 (America/New_York). The user paused testing until the next se
 
 | Finding | Evidence and remaining decision or check |
 | --- | --- |
-| [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | MQ-B04 confirmed that the May report retains March marked `Yes` in the active tracker. The June question payloads included only the open April occurrence. The user deferred the tracker correction. |
 | [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The copy probe returned invisible `TRUE`. The help says `NULL`. Decide which return to support. |
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The documented multipart upload passed offline. Confirm that the live API accepts the API-exported QSF, preserves the definition, and activates and publishes the new survey. |
 | [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | Determine which component checks the successful template-update marker before creation and how it matches that marker to the intended month. |
@@ -20,14 +19,14 @@ Updated 2026-12-13 (America/New_York). The user paused testing until the next se
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** The Qualtrics reference and example specify different distribution recipient fields. Confirm the accepted fields for a live whole-list send. |
 | [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced three warnings from parsing mixed question descriptions. Both real PDF renders completed. Review the warnings when findings review resumes. |
 
-MQ-F01, MQ-F02 and MQ-F03 are fixed and unit verified. MQ-F04 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [One-analyst validation](MONTHLY_QUALTRICS/MQ-F01.md) · [Creation recovery](MONTHLY_QUALTRICS/MQ-F02.md) · [Host routing](MONTHLY_QUALTRICS/MQ-F03.md) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
+MQ-F01, MQ-F02 and MQ-F03 are fixed and unit verified. MQ-F04 is closed as acceptable issue-log behavior. MQ-F05 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [One-analyst validation](MONTHLY_QUALTRICS/MQ-F01.md) · [Creation recovery](MONTHLY_QUALTRICS/MQ-F02.md) · [Host routing](MONTHLY_QUALTRICS/MQ-F03.md) · [Issue log](MONTHLY_QUALTRICS/MQ-F04.md) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
 
 ## Monthly verification still pending
 
 1. Review the four planned integration mutations with the user before preparing or running them. The mutation plan starts with distribution host propagation (MQ-I04), then lists latest-response selection (MQ-I06), unresolved-row preservation (MQ-I10), and logging before email acceptance (MQ-I12). The monthly procedure requires a per-case go-ahead or explicit agreement for a combined run. [Mutation plan](MUTATION_REPORT.md#monthly-qualtrics-survey-mutations) · [Monthly procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
-2. Review the full monthly suite under the same procedure. Keep MQ-B04 in the suite and record its tracker failure if reproduced. The numbered integration plan ends at MQ-I14. The zero-row export check stays with MQ-F08 for findings review. [MQ-B04 evidence](TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md)
+2. Review the full monthly suite under the same procedure, including MQ-B04 with the revised issue-log assertion. The numbered integration plan ends at MQ-I14. The zero-row export check stays with MQ-F08 for findings review. [MQ-B04 assertion check](TEST_SUITE/RESULTS.md#mq-b04-revised-tracker-assertion) · [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md)
 
-MQ-B04 remains the regression for MQ-F04 when the correction is picked up. Its assertion requires the April row alone in the tracker and in both June follow-up questions. The local PDF rerun uses the MQ-I14 scratch toolchain and full temporary paths. The disposable TeX tree and MQ-B04 source copy were removed after the run. [MQ-B04 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b04-resolved-issues-leave-the-active-tracker) · [MQ-I14 toolchain evidence](TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)
+MQ-B04 now permits March as a resolved row in the issue log and requires April alone in both June follow-up questions. The local PDF rerun uses the MQ-I14 scratch toolchain and full temporary paths. The disposable TeX tree and MQ-B04 source copy were removed after the original run. [MQ-B04 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b04-the-next-survey-offers-only-open-issues) · [MQ-I14 toolchain evidence](TEST_SUITE/RESULTS.md#mq-i14-render-the-installed-monthly-template-locally)
 
 After the monthly section, the suite order is instant report, analysis, and Weekly Qualtrics Survey. For instant report, start with [UT-009 through UT-012](../test-plan/UNIT_TEST_PLAN.md#ut-009-archive-completeness-arithmetic), then [IT-007 through IT-008](../test-plan/INTEGRATION_TEST_PLAN.md#it-007-archive-data-to-instant-report-completeness). Use the approved UTC archive calendar for completeness and the selected report timezone for local grouping and query boundaries. [F-10 color rule](F10/RESOLUTION.md) · [F-13 timezone rule](REQUIREMENTS.md#req-f13-003-choose-a-report-timezone-and-convert-before-grouping) · [F-14 archive rule](F14/RESOLUTION.md)
 

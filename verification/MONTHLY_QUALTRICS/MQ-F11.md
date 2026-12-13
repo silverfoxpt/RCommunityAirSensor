@@ -18,4 +18,4 @@ MQ-I14 reproduced the same three warnings in the installed package with the full
 
 MQ-B03 reproduced the same three warnings with six follow-up descriptions spanning three issues for one device. The report-data checks verified that each note and resolution reached its intended issue, including the note on the resolved March row. [MQ-B03 run](../TEST_SUITE/monthly-qualtrics-mq-b03.log) · [MQ-B03 results](../TEST_SUITE/RESULTS.md#mq-b03-report-data-associates-a-resolved-repeat-issue-with-its-note)
 
-MQ-B04 reproduced the same three warnings while rendering the May PDF. The PDF signature and both June follow-up checks passed. The tracker-population failure is documented separately. [MQ-B04 run](../TEST_SUITE/monthly-qualtrics-mq-b04.log) · [MQ-F04](MQ-F04.md)
+MQ-B04 reproduced the same three warnings while rendering the May PDF. The PDF signature and both June follow-up checks passed. The original tracker assertion was revised after the user clarified that the issue log may retain resolved rows. [MQ-B04 run](../TEST_SUITE/monthly-qualtrics-mq-b04.log) · [MQ-F04](MQ-F04.md)
