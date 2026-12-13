@@ -1,0 +1,19 @@
+﻿During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-monthly-0267433208c64ca7aa4fd31861a9cd05/source 
+Filter: ^(Helper_Email|Qualtrics_(WorkbookHeaders|UnresolvedMonitor)|MonthlyQualtrics_ExistingUnit_(Host|Workbook))$ 
+Helper_Email: .......................
+Error in parse(con, n = -1, srcfile = srcfile, encoding = "UTF-8") : 
+  test-MonthlyQualtrics_ExistingUnit_Host.R:1:1: unexpected end of file
+1: �
+    ^
+Calls: <Anonymous> ... doTryCatch -> lapply -> FUN -> source_file -> parse
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+MonthlyQualtrics_ExistingUnit_Host: 
+Rscript exit status: 1

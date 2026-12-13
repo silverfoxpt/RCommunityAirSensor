@@ -315,7 +315,7 @@ Do not silently modify production code to satisfy tests.
 
 Production-code defects must be reported separately, with proposed corrections and regression tests.
 
-When you identify a production-code defect, pause work on the suite and explain the expected behavior, observed behavior, impact, and evidence to the user. The user makes the final decision on how to fix it. Resume after the user decides how to proceed.
+When you identify a production-code defect, pause work on the suite and give the user the evidence, a concrete example, and the decision needed using the guidance in [What to explain when pausing](#what-to-explain-when-pausing). The user makes the final decision on how to fix it. Resume after the user decides how to proceed.
 
 ## 11. Execute and verify
 
@@ -382,7 +382,11 @@ Summarize:
 
 ## 13. Execution workflow
 
-Work through download, instant report, analysis, monthly survey, and weekly survey in that order. Within each section, finish the unit tests for helper files and functions before adding integration tests for the main workflows.
+Work through download, Monthly Qualtrics Survey, instant report, analysis, and Weekly Qualtrics Survey in that order. Within each section, finish the unit tests for helper files and functions before adding integration tests for the main workflows. [Sequence decision](verification/DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses)
+
+Before designing an integration case, check the standalone requirements in `human_doc/`. If the expected project behavior is missing, unclear, or conflicting, ask the user and wait for clarification before writing assertions or running the affected case. Record their decision in the requirements or decision log and cite it in the test plan. Use third-party documentation for the external API contract and mock responses. Record unresolved provider behavior as **Need reverify** in the relevant finding and report the limits of the offline test.
+
+For Monthly Qualtrics Survey, pause before each integration case and wait for the user's go-ahead for that case. [Monthly procedures](test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
 
 Pause and ask the user whenever instructions or expected behavior are vague or conflicting, or an issue cannot be resolved within the current instructions. Resume the affected work after clarification.
 
@@ -402,3 +406,12 @@ Preserve an auditable history of decisions.
 Do not treat passing tests as the sole completion criterion. A component is considered verified only within the scope of documented requirements, independently justified expectations, and successfully executed verification procedures.
 
 When evidence is insufficient, report uncertainty rather than manufacturing confidence.
+
+### What to explain when pausing
+
+Give the user the context and a concrete example before asking for approval or a decision. Include enough detail for them to understand the behavior and its consequences from the pause message itself.
+
+- **Before a test.** Name the case and workflow entry point, the behavior it checks, and a representative input with the expected outcome. Describe each intercepted API or client call and what the mock will return, the scratch files the case will read or write, and the checks that determine whether it passed. State which part of the workflow the mock exercises and identify any important live behavior that still needs verification.
+- **For an inconsistency or open requirement.** Explain what the requirement says or leaves unspecified, what the code or service actually did or documents, and why the difference matters. Show a small example with concrete inputs and outcomes. Distinguish observed evidence from hypothetical examples. Explain how the available choices affect the workflow, then ask the specific question and wait for the user’s decision.
+
+For example, an HTTP 500 during a monthly survey send creates a concrete logging decision. With no May `SendSurvey` entry, a later run can retry. If the failed attempt gets a `SendSurvey` entry, the next run skips the May send. Present that difference before asking what to record. [Example decision](verification/DECISION_LOG.md#monthly-invitation-and-repeat-submissions)

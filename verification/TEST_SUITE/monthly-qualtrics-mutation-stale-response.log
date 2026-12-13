@@ -1,0 +1,28 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-monthly-0267433208c64ca7aa4fd31861a9cd05/mutation-stale-response 
+Filter: ^Qualtrics_Helper_Secondary$ 
+Qualtrics_Helper_Secondary: ...1..........
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_Helper_Secondary.R:33:3'): MQ-U04: monthly lookup
+get_qualtrics_report_files(log, april, TRUE, "Monthly", root) (`actual`) not identical to c(RetrieveResponse = "apr-latest.csv", RetrieveQuestionDesc = "apr-questions.csv") (`expected`).
+
+`actual`:   "apr-old.csv"    "apr-questions.csv"
+`expected`: "apr-latest.csv" "apr-questions.csv"
+
+== DONE ========================================================================
+Keep trying!
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+Rscript exit status: 1
+SHA256 source before: 045FE1113D52712A202D720D372A2C7E2BEEBA9CD5670BE2EA20FECE0EBC1409
+SHA256 mutation: 3A66A0F36A210759C5471AF6A70FDB1CEB29DB92211004F3934D23D8400BE09D
+SHA256 restored copy: 045FE1113D52712A202D720D372A2C7E2BEEBA9CD5670BE2EA20FECE0EBC1409
+SHA256 source after: 045FE1113D52712A202D720D372A2C7E2BEEBA9CD5670BE2EA20FECE0EBC1409

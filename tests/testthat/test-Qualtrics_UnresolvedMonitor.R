@@ -96,3 +96,17 @@ test_that("TC-F02-005: no monitor observations preserve incoming schema and rows
   expect_identical(f02_consolidate(no_monitors, existing), existing)
   expect_identical(f02_consolidate(no_monitors, existing[0, ]), existing[0, ])
 })
+
+test_that("MQ-U06: a literal asterisk adds a health issue and preserves prior records", {
+  monitors <- f02_monitor_rows()[c(1L, 1L), ]
+  monitors$DeviceID <- c("1234", "654321")
+  monitors$SiteName <- c("East", "West")
+  monitors$PAHQuestion1 <- c("Cable loose", "Cable loose (*)")
+  existing <- f02_existing_issues()[1L, ]
+
+  expect_identical(
+    f02_consolidate(monitors, existing),
+    rbind(existing, tibble::tibble(OriginDate = "2026-04-01", DeviceID = "654321",
+                                  SiteName = "West", Reason = "HealthFail", Resolved = "No"))
+  )
+})

@@ -4,6 +4,26 @@ Date: 2026-12-10. Scope: repository investigation only. No finding below is an e
 
 The tables below preserve the original investigation findings. The decision log records the approved fixes for F-01 through F-17, F-19, and F-20, including both parts of F-04. The F-18 templates are bundled. Its README, first-run instructions, and comments are deferred. [Decision log](DECISION_LOG.md).
 
+## Monthly Qualtrics Survey planning findings
+
+The standalone records distinguish source observations, executed probes, and unresolved decisions. The user confirmed one analyst, removal of resolved records, and the log-based stage order. Start the next session with the open findings in the handoff. [Acceptance decisions](DECISION_LOG.md#monthly-qualtrics-acceptance-requirements) · [Workflow order](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Handoff](SESSION_HANDOFF.md#open-monthly-findings)
+
+| Reference | Evidence and consequence |
+| --- | --- |
+| [MQ-F01](MONTHLY_QUALTRICS/MQ-F01.md) | Multiple-analyst answer selection. The user confirmed the current one-analyst scope. |
+| [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | The create log precedes activation and publication. Recovery after a failing request needs a decision. |
+| [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Template question GET and PUT target different datacenters by default. The API guide documents possible proxying for token requests. |
+| [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | Source review points to resolved rows remaining in the active tracker. MQ-B04 will check the user-approved removal rule. |
+| [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The snapshot helper returned invisible `TRUE` in a scratch probe. Its help documents `NULL`. |
+| [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The shared QSF uploader now uses the documented multipart Import Survey endpoint and passes offline. Confirm that live Qualtrics accepts the API-exported QSF and preserves the survey definition. |
+| [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | Source review found that the create entry point reads the monthly log and does not consult the template-update log. Verify which component enforces the required preceding update. |
+| [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The user requires an error and no new retrieval entries when an export has no usable responses. The code has no explicit zero-row check before writing files and log markers. The thrown-error case passed offline. |
+| [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** Qualtrics' Create Distribution guidance and example disagree about recipient fields. Confirm live acceptance of a whole-list send using the package's recipient payload. |
+| [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md) | **Closed by user decision.** Automatic retrieval ends at the deadline. The Multiple link can stay open because later submissions do not enter saved report inputs unless someone intervenes manually. |
+| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08 reproduced parsing warnings when the report read a column map with monitor descriptions, follow-up descriptions, and metadata. The tested report values were correct. |
+
+See the [case limitations](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#open-findings-and-coverage-limits) for the affected test scope.
+
 ## Consequential implementation and interface discrepancies
 
 F-06 follow-up reproduced the Clarity helper's fallback and verified that the approved correction applies the humidity cutoff to the report's actual column. [F06/RESOLUTION.md](F06/RESOLUTION.md).

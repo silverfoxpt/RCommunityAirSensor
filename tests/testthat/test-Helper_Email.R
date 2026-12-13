@@ -102,6 +102,14 @@ test_that("TC-F19-002: HTTP 200 processing failures raise an SMTP2GO error", {
                "accepted 1, failed unknown", fixed = TRUE)
 })
 
+test_that("MQ-U08: SMTP2GO acceptance requires a positive succeeded count", {
+  expect_no_error(require_smtp2go_acceptance(list(data = list(succeeded = 1L))))
+
+  for (reply in list(list(data = list(succeeded = 0L)), list(request_id = "synthetic"))) {
+    expect_error(require_smtp2go_acceptance(reply), "SMTP2GO did not confirm email acceptance", fixed = TRUE)
+  }
+})
+
 with_mocked_send_email_helper <- function(mock, code) {
   # Temporarily swap the internal helper so the exported wrappers stay isolated.
   namespace <- asNamespace("CoAirSensor")

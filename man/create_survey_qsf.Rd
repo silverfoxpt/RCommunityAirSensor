@@ -13,7 +13,7 @@ create_survey_qsf(
 \arguments{
 \item{qualtrics_api_key}{API token for Qualtrics.}
 
-\item{qsfData}{A list representing the QSF payload (as returned by \code{get_survey_qsf}).}
+\item{qsfData}{A QSF definition list as returned by \code{get_survey_qsf()}.}
 
 \item{base_url}{Character string for Qualtrics base URL.}
 }
@@ -21,7 +21,8 @@ create_survey_qsf(
 The new survey ID as a character string.
 }
 \description{
-Create a survey from QSF data
+Uploads the definition as a QSF file using the Qualtrics Import Survey API.
+The multipart survey name comes from \code{SurveyEntry$SurveyName}.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

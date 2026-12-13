@@ -1,0 +1,48 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-monthly-0267433208c64ca7aa4fd31861a9cd05/mutation-unstarred-answer 
+Filter: ^Qualtrics_UnresolvedMonitor$ 
+Qualtrics_UnresolvedMonitor: ...........1
+
+== Failed ======================================================================
+-- 1. Failure ('test-Qualtrics_UnresolvedMonitor.R:107:3'): MQ-U06: a literal as
+f02_consolidate(monitors, existing) (`actual`) not identical to rbind(...) (`expected`).
+
+  `attr(actual, 'row.names')`: 1 2 3
+`attr(expected, 'row.names')`: 1 2  
+
+actual vs expected
+                OriginDate DeviceID       SiteName       Reason Resolved
+  actual[1, ]   2026-02-01   OLD1   Earlier site 1 TrackingFail       No
+- actual[2, ]   2026-04-01   1234   East           HealthFail         No
+  actual[3, ]   2026-04-01   654321 West           HealthFail         No
+
+`actual$OriginDate`:   "2026-02-01" "2026-04-01" "2026-04-01"
+`expected$OriginDate`: "2026-02-01" "2026-04-01"             
+
+`actual$DeviceID`:   "OLD1" "1234" "654321"
+`expected$DeviceID`: "OLD1"        "654321"
+
+`actual$SiteName`:   "Earlier site 1" "East" "West"
+`expected$SiteName`: "Earlier site 1"        "West"
+
+`actual$Reason`:   "TrackingFail" "HealthFail" "HealthFail"
+`expected$Reason`: "TrackingFail" "HealthFail"             
+
+`actual$Resolved`:   "No" "No" "No"
+`expected$Resolved`: "No" "No"     
+
+== DONE ========================================================================
+Error: Test failures
+In addition: Warning message:
+package 'testthat' was built under R version 4.4.3 
+Execution halted
+Rscript exit status: 1
+SHA256 source before: 045FE1113D52712A202D720D372A2C7E2BEEBA9CD5670BE2EA20FECE0EBC1409
+SHA256 mutation: A005322010AC9A8F2A1978C2550C99BB9A76138C397B945769A2BB67F302BA81
+SHA256 restored copy: 045FE1113D52712A202D720D372A2C7E2BEEBA9CD5670BE2EA20FECE0EBC1409
+SHA256 source after: 045FE1113D52712A202D720D372A2C7E2BEEBA9CD5670BE2EA20FECE0EBC1409

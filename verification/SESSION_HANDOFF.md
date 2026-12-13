@@ -1,15 +1,34 @@
 # Session handoff
 
-Saved 2026-12-12 (America/New_York). The download test section is complete for the agreed offline scope. The next section is **instant report**, followed by analysis, monthly survey, and weekly survey. Resume when the user starts the next session.
+Updated 2026-12-12 (America/New_York). **Start the next session with the Monthly Qualtrics Survey findings.** The user paused test execution after MQ-I08 to review and resolve findings one at a time. The download test section is complete for the agreed offline scope. After the monthly section, the test-suite order is instant report, analysis, and Weekly Qualtrics Survey. [Checkpoint decision](DECISION_LOG.md#monthly-qualtrics-findings-review-checkpoint) · [Verification report](VERIFICATION_REPORT.md#monthly-qualtrics-findings-review-checkpoint)
 
 ## Start here
 
-1. Read [AGENT.md](../AGENT.md), [TESTING_PROTOCOL.md sections 7 onward](../TESTING_PROTOCOL.md#7-implement-tests), and the [test plan index](../test-plan/README.md). Inspect Git status and confirm which download changes are in the working tree.
-2. Establish a fresh offline baseline. Compare the existing archive completeness, prolonged-run, temperature, humidity, report timezone, and template-color regressions against [UT-009 through UT-012](../test-plan/UNIT_TEST_PLAN.md#ut-009-archive-completeness-arithmetic). Start with the report helpers, then cover the workflow handoffs in [IT-007 and IT-008](../test-plan/INTEGRATION_TEST_PLAN.md#it-007-archive-data-to-instant-report-completeness).
-3. State the requirement, evidence, and plausible defect for each new case. Design Black-box cases from requirements before reading the relevant implementation. Label cases informed by the implementation as White-box and derive their expected results independently. Run focused tests and related regressions after each addition, then the full suite after the section.
-4. Pause on a production defect or unresolved requirement. Provide a small reproducible example and the affected behavior so the user can choose a correction. Keep requirement, execution, and mutation evidence in `verification/`.
+1. Read [AGENT.md](../AGENT.md), [TESTING_PROTOCOL.md sections 7 onward](../TESTING_PROTOCOL.md#7-implement-tests), and the [monthly procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md). The download work from the previous handoff is committed at `f5980bc`.
+2. Review the finding the user selects. Consult `human_doc/` and the existing decisions. Explain the expected and observed behavior, give a concrete example, and describe what the available choices would change before asking the user to decide. Label hypothetical examples. Record each decision and its verification evidence in `verification/`. [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings) · [Pause guidance](../TESTING_PROTOCOL.md#what-to-explain-when-pausing)
+3. The offline monthly unit baseline and MQ-U01 through MQ-U08 passed, including the scoped rerun of the updated QSF helper. MQ-I01 through MQ-I08 passed. MQ-I08 verified the April historical report handoff using a renderer stub and recorded three parsing warnings. [Monthly unit evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [QSF helper evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract) · [Historical report evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-historical-report)
 
-Use the approved UTC archive calendar for archive completeness. Apply the selected report timezone for local report grouping and query boundaries. The existing decisions cover the 75% missing-only color boundary, distinct UTC hourly observations, and splitting prolonged runs at gaps. [F-10 color rule](F10/RESOLUTION.md) · [F-13 timezone rule](REQUIREMENTS.md#req-f13-003-choose-a-report-timezone-and-convert-before-grouping) · [F-14 archive rule](F14/RESOLUTION.md)
+## Open monthly findings
+
+| Finding | Evidence and remaining decision or check |
+| --- | --- |
+| [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | Source places `CreateSurvey` before activation and publication. Decide how a partial failure should resume and when the sender can proceed. |
+| [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Source shows different default hosts for question reads and writes. The replay modeled successful proxying. Confirm the intended template datacenter and live routing. |
+| [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | The user approved removal of resolved rows. Source review found those rows can remain in the active tracker. Confirm with MQ-B04. Treatment of unanswered statuses and repeated new flags remains open. |
+| [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The copy probe returned invisible `TRUE`. The help says `NULL`. Decide which return to support. |
+| [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The documented multipart upload passed offline. Confirm that the live API accepts the API-exported QSF, preserves the definition, and activates and publishes the new survey. |
+| [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | Determine which component checks the successful template-update marker before creation and how it matches that marker to the intended month. |
+| [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The thrown-error test passed. Verify that a returned zero-row table raises an error without overwriting old exports or adding new retrieval markers. Identify the component that checks for a response before retrieval. |
+| [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** The Qualtrics reference and example specify different distribution recipient fields. Confirm the accepted fields for a live whole-list send. |
+| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08 reproduced three warnings from parsing metadata, monitor descriptions, and follow-up descriptions together. The report data checks all passed. Review the warnings and decide their disposition. |
+
+MQ-F01 is settled for the one-analyst workflow, using `RecipientEmail` and the latest submission. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [Analyst scope](MONTHLY_QUALTRICS/MQ-F01.md) · [Retrieval and deadline decision](DECISION_LOG.md#monthly-invitation-and-repeat-submissions) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
+
+## Monthly tests still pending
+
+The next planned integration case is MQ-I09, where a missing April question-description CSV must stop the historical report before rendering. MQ-I09 through MQ-I14 and MQ-B01 through MQ-B04 remain pending. Integration mutations and the full mixed monthly suite also remain pending. When tests resume, describe each case with a concrete example, API mocks, file boundaries, and pass criteria. Wait for the user's go-ahead before execution. [Remaining integration cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i09-historical-input-missing-before-rendering) · [Black-box cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#black-box-acceptance-cases) · [Mutation plan](MUTATION_REPORT.md#monthly-qualtrics-survey-mutations)
+
+For the later instant-report section, start with [UT-009 through UT-012](../test-plan/UNIT_TEST_PLAN.md#ut-009-archive-completeness-arithmetic) and [IT-007 through IT-008](../test-plan/INTEGRATION_TEST_PLAN.md#it-007-archive-data-to-instant-report-completeness). Use the approved UTC archive calendar for completeness and the selected report timezone for local grouping and query boundaries. [F-10 color rule](F10/RESOLUTION.md) · [F-13 timezone rule](REQUIREMENTS.md#req-f13-003-choose-a-report-timezone-and-convert-before-grouping) · [F-14 archive rule](F14/RESOLUTION.md)
 
 ## Download verification
 
@@ -28,16 +47,15 @@ The discussion queue covers legacy archive files with mixed or repeated IDs, mal
 
 ## Worktree and test commands
 
-At handoff, `dev` is at `c18f0a6fc06ac25678a7f676897cc511e4e53127` with the verified download code, tests, docs, and logs in the working tree. The four replacement Clarity POST fixtures and new evidence logs are untracked. Preserve them when preparing the next snapshot or commit.
+The download handoff was saved at `c18f0a6` with the verified download code, tests, documents and logs in the worktree. The next commit, `f5980bc`, includes those changes and the four replacement Clarity POST fixtures.
 
-Create a fresh temporary source copy from the current worktree. Use tracked `DESCRIPTION`, `NAMESPACE`, `LICENSE`, `R`, `man`, `tests`, `inst`, and any tracked `data-raw` inputs. Include the four replacement POST fixtures under `tests/testthat/fixtures/clarity-data-api.clarity.io/v2/` even if they are still untracked. Their hashes are `6b103d`, `885893`, `946c0d`, and `a502aa`. The retired POST fixtures use `b5cc7c`, `2e6e03`, `eec4e9`, and `913fcd`. Copy the current poll fixtures alongside them. Use synthetic credentials, offline service mocks, and scratch output paths.
+The monthly tests, QSF import correction, and verification notes are in the worktree. Create a fresh temporary source copy from the current worktree, including the new monthly test files. Copy `DESCRIPTION`, `NAMESPACE`, `LICENSE`, `R`, `man`, `tests`, `inst`, and any tracked `data-raw` inputs. Include the four replacement POST fixtures under `tests/testthat/fixtures/clarity-data-api.clarity.io/v2/` (`6b103d`, `885893`, `946c0d`, and `a502aa`) and the current polling fixtures. Use synthetic credentials, offline service mocks, and scratch output paths.
 
 ```powershell
 git -c safe.directory=D:/R/RCommunityAirSensor status --short --branch
 git -c safe.directory=D:/R/RCommunityAirSensor log -5 --oneline
-# Set $nextSourceCopy to the verified temporary source tree.
-& 'C:\Program Files\R\R-4.4.2\bin\Rscript.exe' --vanilla verification/F01/run_tests.R $nextSourceCopy
-& 'C:\Program Files\R\R-4.4.2\bin\Rscript.exe' --vanilla verification/F01/run_tests.R $nextSourceCopy '^(Archive_Completeness|Report_ProlongedSequences|Clarity_(Temperature|Humidity)|Report_(CompletenessColors|Timezone)|Workflow_Dates)$'
+# Set $nextSourceCopy to the temporary source tree and $nextTestFilter to the scoped test file filter.
+& 'C:\Program Files\R\R-4.4.2\bin\Rscript.exe' --vanilla verification/F01/run_tests.R $nextSourceCopy $nextTestFilter
 ```
 
 The [runner](F01/run_tests.R) clears provider credentials and operational roots. R is outside PATH in this environment. If library packages are unavailable, point `R_LIBS_USER` for the test process at the verified local library `C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/R/win-library/4.4`. Record the actual R exit status alongside its warnings.

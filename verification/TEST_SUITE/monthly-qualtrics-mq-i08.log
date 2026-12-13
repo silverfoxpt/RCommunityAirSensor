@@ -1,0 +1,24 @@
+Only MQ-I08 was extracted from test-Workflow_QualtricsMonthlyResponses.R.
+qualtRics version: 3.2.0
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R runtime: R version 4.4.2 (2024-10-31 ucrt) 
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-qsf-import-da811737fbe44788912365f240554332/source 
+Filter: ^Qualtrics_MQ_I08$ 
+Qualtrics_MQ_I08: WWW...........
+
+== Warnings ====================================================================
+1. MQ-I08: the historical report uses the newly retrieved April data ('test-Qualtrics_MQ_I08.R:97:3') - Expected 3 pieces. Additional pieces discarded in 2 rows [6, 7].
+
+2. MQ-I08: the historical report uses the newly retrieved April data ('test-Qualtrics_MQ_I08.R:97:3') - Expected 3 pieces. Missing pieces filled with `NA` in 4 rows [1, 2, 3, 4].
+
+3. MQ-I08: the historical report uses the newly retrieved April data ('test-Qualtrics_MQ_I08.R:97:3') - Expected 4 pieces. Missing pieces filled with `NA` in 5 rows [1, 2, 3, 4, 5].
+
+== DONE ========================================================================
+You rock!
+Warning message:
+package 'testthat' was built under R version 4.4.3 
+Rscript exit status: 0

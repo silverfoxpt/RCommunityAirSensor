@@ -2,7 +2,53 @@
 
 Investigation date: 2026-12-10 (America/New_York).
 
-The current download suite status and instant report starting point are in the [session handoff](SESSION_HANDOFF.md).
+The completed offline download section and the Monthly Qualtrics Survey starting point are in the [session handoff](SESSION_HANDOFF.md).
+
+## Monthly Qualtrics Survey planning and sequence change
+
+On 2026-12-12, the user moved Monthly Qualtrics Survey ahead of instant report and analysis. The test suite creation order is **download (complete for the agreed offline scope) → Monthly Qualtrics Survey → instant report → analysis → Weekly Qualtrics Survey**. Start the monthly section with helper tests. Pause before each monthly integration case to describe the third-party API responses and file access it will simulate, then wait for the user's go-ahead. [User decision](DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses) · [Testing protocol](../TESTING_PROTOCOL.md#13-execution-workflow)
+
+Planning basis is `dev` at `f5980bc`. The procedures cover eight White-box helper test groups, fourteen White-box integration cases, and four Black-box acceptance cases informed by the standalone SOP. The user confirmed one analyst for the current monthly workflow and removal of resolved rows from the active tracker. Publication recovery, template datacenter routing, and unanswered issue statuses still need decisions. [Monthly procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md) · [Acceptance decisions](DECISION_LOG.md#monthly-qualtrics-acceptance-requirements) · [Traceability](TRACEABILITY.csv) · [Findings](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+
+## Monthly Qualtrics Survey unit execution
+
+The offline baseline passed 18 existing unit cases. The final scoped run passed 34 cases across nine files, including 16 new cases spanning MQ-U01 through MQ-U08. The package source build passed. Three isolated mutations were detected by the intended unit assertions and the original source hashes matched after restoration. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [Mutations](MUTATION_REPORT.md#monthly-qualtrics-survey-mutations)
+
+The installed-package unit run covered 347 of 709 instrumented lines in the five helper and template source files. The denominator includes workflow and other Qualtrics paths outside the unit selection. Coverage is by line. [Coverage log](TEST_SUITE/monthly-qualtrics-unit-coverage.log)
+
+## Monthly Qualtrics Survey template integration
+
+MQ-I01 passed 20 assertions covering the three Qualtrics question GET/PUT pairs, workbook and CSV handoffs, and completion logging. MQ-I02 passed six assertions for a 503 during the second question update. The workflow propagated the HTTP error, stopped before QID67, retained the copied snapshot, and left the logs and imports intact. Both cases use synthetic responses based on the official API guide. Each monthly survey inconsistency has its own finding file. [Case evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-template-integration) · [API evidence](EXTERNAL_INTERFACES.md#qualtrics-question-replay-for-mq-i01) · [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+
+## Monthly Qualtrics Survey creation contract
+
+The shared monthly and weekly QSF helper now uses the Qualtrics multipart Import Survey endpoint. The helper tests passed all 41 assertions and the package source build passed. MQ-I03 passed 15 assertions covering the export, import, activation, publication, and scratch log behavior on repeat creation. MQ-F06 is marked **Need reverify** for live acceptance of the API-exported QSF and subsequent activation and publication. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract) · [Qualtrics Import Survey](https://developer-docs.qualtrics.com/docs/public-api/surveys/import-survey/) · [Standalone finding](MONTHLY_QUALTRICS/MQ-F06.md)
+
+## Monthly Qualtrics Survey distribution
+
+MQ-I04 passed 14 assertions offline. It submitted the May survey with a Multiple link to the selected roster's analyst, recorded one `SendSurvey` after mocked request acceptance, and skipped the repeat. MQ-I05 passed six assertions. It surfaced the mocked HTTP 500 and preserved the roster and monthly log without recording `SendSurvey`. A later run remains eligible to retry. Live recipient compatibility remains **Need reverify**. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-distribution) · [Recipient finding](MONTHLY_QUALTRICS/MQ-F09.md)
+
+The user confirmed that the Multiple link can stay open after the deadline. Scheduled retrieval has ended by then, so subsequent submissions leave the saved report inputs unchanged unless someone intervenes manually. MQ-F10 is closed by user decision. The protocol requires consulting `human_doc/` and asking the user to resolve specification gaps before integration testing. [User decision](DECISION_LOG.md#monthly-invitation-and-repeat-submissions) · [Deadline finding](MONTHLY_QUALTRICS/MQ-F10.md) · [Protocol](../TESTING_PROTOCOL.md#13-execution-workflow)
+
+## Monthly Qualtrics Survey response retrieval
+
+MQ-I06 passed nine assertions offline. Using `RecipientEmail`, the workflow saved only the analyst's latest of three unsorted submissions. It fetched the April survey from the selected root, saved the question descriptions, wrote both April log pointers, and preserved the decoy files. MQ-I07 passed six assertions for a thrown export error. The error reached the caller and both saved CSVs and the monthly log were byte-identical afterward. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-response-retrieval)
+
+The user confirmed that an unusable export also requires an error and no new retrieval entries. Source review found no zero-row check before writing the CSVs and log. MQ-F08 records that discrepancy and the open test. [User decision](DECISION_LOG.md#failed-or-unusable-monthly-response-export) · [Response gate finding](MONTHLY_QUALTRICS/MQ-F08.md)
+
+## Monthly Qualtrics Survey historical report
+
+MQ-I08 passed 11 assertions offline. The historical report used the newly retrieved April response and April workbook, recognized the analyst's submission, and joined the March issue to its resolution and note. The renderer stub wrote the expected scratch path. The active issue tracker and decoy files retained their original bytes, and the monthly log gained only retrieval pointers. The parser emitted three warnings on the mixed question descriptions. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-historical-report) · [Parsing finding](MONTHLY_QUALTRICS/MQ-F11.md)
+
+## Monthly Qualtrics Survey stage dependencies
+
+The user confirmed the sequence for each month. A successful template update precedes creation. Creation precedes distribution. Distribution and at least one response precede retrieval. Saved retrieval outputs precede report generation and email. The log actions coordinate the handoffs across the separate operations. Source review identified two gates to verify at the workflow level: update before creation and response availability before retrieval. [Decision](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Stage and log mapping](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)
+
+## Monthly Qualtrics findings review checkpoint
+
+Test execution paused after MQ-I08 for the user to review the monthly findings next session. The handoff distinguishes confirmed observations, source-level discrepancies that need a test, and live Qualtrics checks marked **Need reverify**. MQ-I09 through MQ-I14, MQ-B01 through MQ-B04, integration mutations, and the full mixed monthly suite remain pending. [Checkpoint decision](DECISION_LOG.md#monthly-qualtrics-findings-review-checkpoint) · [Handoff](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
+
+## Initial investigation and follow-up evidence
 
 Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
 

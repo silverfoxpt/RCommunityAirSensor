@@ -2,6 +2,18 @@
 
 Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved F-01 through F-03 and F-04A records-folder corrections. Targeted experiments are recorded below; this is not a project-wide mutation score.
 
+## Monthly Qualtrics Survey mutations
+
+Run each mutation in its own temporary source tree with the offline runner on R 4.4.2. Each R run exited 1 at its expected assertion. SHA-256 values confirmed restoration of the scratch sources and preservation of the worktree sources.
+
+| Mutation | Change and detecting case | Evidence |
+| --- | --- | --- |
+| M-MQ-U01 | Force answer replacement in `custom_configure_matrix_question_qualtrics()`. MQ-U03 detected altered answer IDs and order when answer replacement was disabled. | [Matrix log](TEST_SUITE/monthly-qualtrics-mutation-matrix-answers.log) |
+| M-MQ-U02 | Select the oldest response pointer in `get_qualtrics_report_files()`. MQ-U04 had both files available and detected selection of `apr-old.csv` instead of the latest response pointer. | [Response pointer log](TEST_SUITE/monthly-qualtrics-mutation-stale-response.log) |
+| M-MQ-U03 | Treat plain `Cable loose` as an abnormal PurpleAir health answer in `concentrate_unresolved_monitor_qualtrics()`. MQ-U06 detected the false follow-up row for device `1234`. | [Answer marker log](TEST_SUITE/monthly-qualtrics-mutation-unstarred-answer.log) |
+
+Planned integration mutations cover distribution host propagation (MQ-I04), latest-response selection (MQ-I06), unresolved-row preservation (MQ-I10), and premature send logging (MQ-I12). [Procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#case-selection-and-execution-evidence)
+
 ## F-01: canonical-heading sensitivity
 
 Requirement: REQ-F01-001. Source/test baseline: `5a68792acb9af319679542cc443aa478f2139d5b` plus the approved F-01 correction and new canonical-header regressions. Tests use the user-approved headings and hand-specified expected associations.

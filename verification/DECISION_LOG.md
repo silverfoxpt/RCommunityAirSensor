@@ -6,6 +6,46 @@ The user requested that findings be discussed one at a time: explain the discrep
 
 The original step-1 investigation remains historical evidence. Follow-up changes and checks will be linked here and reflected in FINDINGS.md and VERIFICATION_REPORT.md. Each correction must retain independently justified expectations; execution evidence is required before marking behavior verified. Unrelated findings remain open.
 
+## Monthly Qualtrics suite sequence and integration pauses
+
+On 2026-12-12 (America/New_York), the user confirmed that Monthly Qualtrics Survey moves up as the next section for test creation after the completed offline download section. Instant report, analysis, and Weekly Qualtrics Survey follow in their previous relative order. Finish monthly helper tests first. Before each monthly integration case, explain the API mocks and file access and pause for the user's go-ahead. [Protocol](../TESTING_PROTOCOL.md#13-execution-workflow) · [Monthly procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md)
+
+The user also instructed that integration test expectations must start with the standalone requirements in `human_doc/`. Ask the user about any missing, unclear, or conflicting project behavior before setting the expected result or running the case. Record provider behavior the mock cannot establish as **Need reverify** in the relevant finding. [Protocol](../TESTING_PROTOCOL.md#13-execution-workflow)
+
+The user clarified that each pause must provide enough context and a concrete example before asking for approval or a decision. Test pauses explain the intended behavior, mocks, file access, and pass criteria. Inconsistency pauses explain the evidence, expected and observed behavior where known, and consequences of the available choices. Label hypothetical examples explicitly. [Pause guidance](../TESTING_PROTOCOL.md#what-to-explain-when-pausing)
+
+## Monthly Qualtrics acceptance requirements
+
+On 2026-12-12, the user requested both Black-box and White-box coverage and identified `human_doc/` as a source of standalone requirements. The user confirmed that the monthly workflow has one analyst for now. After a current-month review resolves a tracked issue, remove the resolved row from the active tracker. [Black-box cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#black-box-acceptance-cases) · [Requirements](REQUIREMENTS.md#monthly-qualtrics-survey-workflow-contracts)
+
+## Template update and survey creation are separate
+
+The user confirmed two distinct operations. The update workflow changes the template hosted in Qualtrics. The create workflow treats the hosted template as read-only, downloads its current QSF and uploads that definition as a new survey. A separate survey ID for each period keeps monthly or weekly responses from accumulating in the same survey. [MQ-I01 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i01-update-the-template-and-snapshot) · [MQ-I03 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i03-create-activate-and-publish-the-monthly-survey) · [Upload finding](MONTHLY_QUALTRICS/MQ-F06.md)
+
+## Monthly Qualtrics workflow order and log gates
+
+On 2026-12-12, the user confirmed that the separate operations have a required order for each month. First update the hosted template. After a successful update, download it and create the new survey. After creation, send that survey to the analyst. After sending and once the analyst has responded, retrieve the response and question descriptions. After retrieval, generate the report and send it. Logs coordinate the handoffs. Qualtrics response availability is an additional prerequisite for retrieval. [Requirements and gate evidence](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies) · [Test plan](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#monthly-workflow-dependencies)
+
+## MQ-F06 QSF file import
+
+On 2026-12-12, the user approved updating the shared uploader to the current Qualtrics file-import API and asked to mark the finding **Need reverify**. The monthly and weekly callers use the same multipart helper. MQ-U01 and MQ-I03 passed offline. Live acceptance of the API-exported QSF, activation, and publication remain to be checked. [Finding](MONTHLY_QUALTRICS/MQ-F06.md) · [Test results](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract)
+
+## Monthly invitation and repeat submissions
+
+On 2026-12-12, the user confirmed that the monthly email uses a Qualtrics **Multiple** link and that retrieval keeps only the latest submission for the month. Submissions can continue after the deadline. Automatic retrieval does not run again after the deadline, so responses submitted after retrieval do not enter the saved report inputs unless someone intervenes manually. [Retrieval case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i06-retrieve-and-save-the-latest-response-per-analyst) · [Deadline decision](MONTHLY_QUALTRICS/MQ-F10.md)
+
+The user confirmed that an accepted distribution request records `SendSurvey` without waiting for delivery. If Qualtrics returns HTTP 500 to the distribution request itself, leave `SendSurvey` absent so a later run can retry. MQ-I04 covers acceptance and MQ-I05 covers rejection. [Distribution case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i04-distribute-the-logged-survey-to-the-analyst) · [HTTP 500 case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i05-distribution-is-rejected)
+
+The user confirmed that the monthly export uses the standard `RecipientEmail` field and has no backup email column. Use `RecipientEmail` directly to identify the analyst in MQ-I06. [Retrieval case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i06-retrieve-and-save-the-latest-response-per-analyst) · [Test results](TEST_SUITE/RESULTS.md#monthly-qualtrics-response-retrieval)
+
+## Failed or unusable monthly response export
+
+When retrieval asks for the latest response, a failed export or an export without a usable response must produce an error and leave no new `RetrieveResponse` or `RetrieveQuestionDesc` entries. Preserve both prior CSVs and their existing log entries if this happens during a re-fetch. MQ-I07 covers a thrown client error. MQ-F08 records the source-level discrepancy for an empty export returned as data. [MQ-I07 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i07-retrieve-fails-before-exports) · [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md)
+
+## Monthly Qualtrics findings review checkpoint
+
+On 2026-12-12, the user asked to start the next session by working through the Monthly Qualtrics Survey findings. The offline unit work and integration cases through MQ-I08 are complete for their recorded scope. Resume the remaining integration and acceptance cases after the findings review, starting with MQ-I09. The handoff records open decisions, live checks, and pending tests. [Session handoff](SESSION_HANDOFF.md#open-monthly-findings) · [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

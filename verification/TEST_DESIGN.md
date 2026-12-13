@@ -4,6 +4,10 @@ Initial step-1 status: no tests were designed or implemented during repository i
 
 Existing tests and their limitations are inventoried in [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md). Candidate rules, contradictions, and missing authority are recorded in [REQUIREMENTS.md](REQUIREMENTS.md) and [FINDINGS.md](FINDINGS.md). Only approved requirements receive test/traceability entries here; F-04B archive/upload roots and other findings remain unresolved.
 
+## Monthly Qualtrics Survey design
+
+The [monthly procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md) record the fixture inputs, independent oracles and plausible defects for eight White-box helper groups, fourteen White-box integration cases, and four Black-box acceptance cases. The acceptance cases derive review month, eligible sensors, issue dispositions and tracker updates from SOP F1c revision 5 and the user's answers. The other cases use source review to design mocks or fixtures and derive their expected results independently. Each integration case requires its own mock and file-access review. [Requirements](REQUIREMENTS.md#monthly-qualtrics-survey-workflow-contracts) · [Traceability](TRACEABILITY.csv)
+
 ## REQ-F01-001: independent header/association regressions
 
 Authority: the user's canonical-heading decision, the supplied workbook schema, and documented normalized output fields. The fixture explicitly spells those headings; it does not call package setup to construct inputs or expected results. Tests use real temporary XLSX files written by the existing openxlsx dependency and read by production readxl. Only local input files and environment roots are substituted; the reader/selection/normalization logic executes unchanged.

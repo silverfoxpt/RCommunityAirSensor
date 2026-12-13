@@ -1,0 +1,7 @@
+# MQ-F08 Response availability gate needs verification
+
+The user confirmed that retrieval occurs after the survey is sent and once the analyst has responded. If a retrieval attempt fails or returns no usable response, it should raise an error, preserve the existing files and pointers, and leave no new retrieval entries. [Workflow order](../DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Failure decision](../DECISION_LOG.md#failed-or-unusable-monthly-response-export)
+
+**Source-level discrepancy.** The monthly entry point checks `SendSurvey` and calls `qualtRics::fetch_survey()`. After the call, it sorts and deduplicates responses, then writes the two CSVs and both retrieval actions without a row-count check. For example, if the client supplies the expected columns and question map with zero rows on an April re-fetch, the source permits a header-only response CSV to replace April's saved response and new retrieval entries to be appended. The approved outcome is an error with the saved files and log unchanged. [Retrieval workflow](../../R/Qualtrics_Monthly_RetrieveSurvey.R#L98)
+
+MQ-I07 verified preservation when the client throws. A returned zero-row table still needs its own offline check. Verify separately which component checks that a response exists before retrieval and whether the live client can return a zero-row export. [MQ-I07 results](../TEST_SUITE/RESULTS.md#monthly-qualtrics-response-retrieval) · [Stage requirements](../REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)

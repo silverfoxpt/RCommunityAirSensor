@@ -23,6 +23,7 @@ Depends:
     R (>= 4.4.2)
 Imports:
     base64enc,
+    curl,
     data.table,
     dplyr,
     DT,

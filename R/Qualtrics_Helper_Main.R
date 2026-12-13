@@ -611,8 +611,11 @@ get_survey_qsf <- function(qualtrics_api_key, surveyID, newSurveyName, base_url 
 
 #' Create a survey from QSF data
 #'
+#' Uploads the definition as a QSF file using the Qualtrics Import Survey API.
+#' The multipart survey name comes from `SurveyEntry$SurveyName`.
+#'
 #' @param qualtrics_api_key API token for Qualtrics.
-#' @param qsfData A list representing the QSF payload (as returned by `get_survey_qsf`).
+#' @param qsfData A QSF definition list as returned by `get_survey_qsf()`.
 #' @param base_url Character string for Qualtrics base URL.
 #'
 #' @return The new survey ID as a character string.
@@ -627,18 +630,30 @@ get_survey_qsf <- function(qualtrics_api_key, surveyID, newSurveyName, base_url 
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 create_survey_qsf <- function(qualtrics_api_key, qsfData, base_url = "https://usf.az1.qualtrics.com") {
-  req <- glue::glue("{base_url}/API/v3/survey-definitions") %>%
+  survey_name <- qsfData[["SurveyEntry"]][["SurveyName"]]
+  if (!rlang::is_string(survey_name) || !nzchar(trimws(survey_name))) {
+    stop("QSF data must include a non-empty SurveyEntry.SurveyName.", call. = FALSE)
+  }
+
+  qsf_file <- withr::local_tempfile(pattern = "qualtrics-survey-", fileext = ".qsf")
+  jsonlite::write_json(qsfData, qsf_file, auto_unbox = TRUE, null = "null", digits = 22)
+
+  req <- glue::glue("{base_url}/API/v3/surveys") %>%
     httr2::request() %>%
-    httr2::req_headers(
-      "X-API-TOKEN" = qualtrics_api_key,
-      "Content-Type" = "application/json"
-    ) %>%
+    httr2::req_headers("X-API-TOKEN" = qualtrics_api_key) %>%
     httr2::req_method("POST") %>%
-    httr2::req_body_json(qsfData)
+    httr2::req_body_multipart(
+      name = survey_name,
+      file = curl::form_file(qsf_file, type = "application/vnd.qualtrics.survey.qsf")
+    )
 
   response <- httr2::req_perform(req)
   resp_body <- httr2::resp_body_json(response)
-  resp_body$result$SurveyID
+  survey_id <- resp_body[["result"]][["id"]]
+  if (!rlang::is_string(survey_id) || !nzchar(trimws(survey_id))) {
+    stop("Qualtrics did not return a survey ID after QSF import.", call. = FALSE)
+  }
+  survey_id
 }
 
 #' Add a contact to a Qualtrics mailing list

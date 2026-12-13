@@ -1,0 +1,7 @@
+# MQ-F04 Resolved issue rows may remain in the active tracker
+
+The user specified that a current-month review removes resolved rows from the active tracker and keeps open issues available for the next survey. SOP v5 section D calls for recording the resolution and an explanatory note. [User decision](../DECISION_LOG.md#monthly-qualtrics-acceptance-requirements) · [SOP v5](../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck%20-%20v5%20Full%20Automation.docx)
+
+The collector starts with open issues and assigns the new resolution from the response. The current-month writer supplies those rows to the accumulator, which preserves the supplied rows, and writes the result to `UnresolvedMonitor.csv`. Source review indicates that a row just marked `Yes` can remain in the active CSV. The separate survey updater filters choices to `No`, so the tracker and the next questionnaire can show different sets of rows. [Collector](../../R/Qualtrics_Monthly_GenerateReport.R#L98) · [Tracker write](../../R/Qualtrics_Monthly_GenerateReport.R#L214) · [Question filter](../../R/Qualtrics_Monthly_UpdateTemplateSurvey.R#L112)
+
+MQ-B04 will verify the active tracker and next survey with one resolved and one open occurrence. The approved outcome concerns resolved rows. Unanswered statuses and repeated new flags still need their own decisions. [Acceptance case](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-b04-resolved-issues-leave-the-active-tracker)

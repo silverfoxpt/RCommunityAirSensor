@@ -1,0 +1,15 @@
+Source copy: C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-i03-5bae87cf4d414ad69705f7648675d506\source
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Replay calls:
+GET https://usf.az1.qualtrics.com/API/v3/survey-definitions/SV_MQTemplate2026?format=qsf
+POST https://usf.az1.qualtrics.com/API/v3/survey-definitions
+Submitted top-level fields: SurveyEntry, SurveyElements 
+Missing documented create fields: SurveyName, Language, ProjectCategory 
+Nested survey name: Monthly Community Sensor Data Quality Assurance survey - Month of 2026-05-01 
+Real httr2 condition from simulated rejection: HTTP 400 Bad Request. 
+Both monthly logs retained their original hashes. Activation and publication were not requested.
+Rscript exit status: 0

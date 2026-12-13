@@ -127,9 +127,12 @@ Test `default_report_template()` with unset, matching, missing-file and nonexist
 
 ## 5. Coverage and implementation order
 
-1. **Start with time and ingestion.** UT-001 through UT-008 address the highest-impact observed defects and the unit contracts needed for IT-001 through IT-006. Prioritize exact instants, complete filenames, matching device/site IDs and error versus success results.
-2. **Verify the scientific helpers.** UT-009 through UT-013 cover small independent calculations, missing/degenerate data, timestamp boundaries, row-order invariants, counts, rounding and report statistics. The integration cases then verify that these results reach the archived or reported output.
-3. **Verify state and requests.** UT-014 through UT-021 cover payloads, external failures, file schemas, side effects, idempotency and recovery. Exercise concurrent-edit handling where an existing contract applies. Toolchain-dependent and multi-component behavior is covered by the workflow cases.
+Follow the [revised sequence](../verification/DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses).
+
+1. **Time and ingestion.** Retain UT-001 through UT-008 as coverage of the download section. [Download evidence](../verification/SESSION_HANDOFF.md#download-verification)
+2. **Monthly Qualtrics Survey.** Finish the monthly helper cases before the first monthly workflow test. UT-014 through UT-018 and UT-021 inform checks of requests, file schemas, state and report staging. [Monthly unit cases](MONTHLY_QUALTRICS_SURVEY.md#unit-plan)
+3. **Instant report and analysis.** Continue with UT-009 through UT-013 for small independent calculations, missing data, timestamp boundaries, row-order invariants, counts, rounding and report statistics.
+4. **Weekly Qualtrics Survey.** Use the relevant request, state and file helpers from UT-014 through UT-021. Apply setup and template checks where they support the workflow's prerequisites.
 
 Use exact expectations for discrete outcomes. Check meaningful classes and column types where consumers depend on them. Use missing-file, write/fetch failure and zero-row variants where documented. Reuse existing cases when their inputs and assertions already detect the same fault. Numeric, scientific, and operational gaps are listed below and in the issues report.
 
