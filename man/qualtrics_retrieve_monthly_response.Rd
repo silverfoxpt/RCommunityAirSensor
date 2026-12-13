@@ -53,7 +53,9 @@ and the first \code{RecipientEmail} column is used.
 \section{Error handling}{
 
 The function stops with a clear message if \code{upload_root_folder} or
-\code{qualtrics_api_key} is missing or empty. It assumes helper functions used
+\code{qualtrics_api_key} is missing or empty. If the export returns no response
+rows, it raises an error before writing either CSV or recording retrieval.
+It assumes helper functions used
 below (e.g. \code{get_monthly_log}, \code{get_first_save_data_from_monthly_log},
 \code{check_not_exist_in_log}, \code{write_to_monthly_log}) exist in
 the package and will error if they are not available.

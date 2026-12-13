@@ -34,7 +34,7 @@ The user confirmed that the Multiple link can stay open after the deadline. Sche
 
 MQ-I06 passed nine assertions offline. Using `RecipientEmail`, the workflow saved only the analyst's latest of three unsorted submissions. It fetched the April survey from the selected root, saved the question descriptions, wrote both April log pointers, and preserved the decoy files. MQ-I07 passed six assertions for a thrown export error. The error reached the caller and both saved CSVs and the monthly log were byte-identical afterward. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-response-retrieval)
 
-The user confirmed that an unusable export also requires an error and no new retrieval entries. Source review found no zero-row check before writing the CSVs and log. MQ-F08 records that discrepancy and the open test. [User decision](DECISION_LOG.md#failed-or-unusable-monthly-response-export) · [Response gate finding](MONTHLY_QUALTRICS/MQ-F08.md)
+The user confirmed that an empty export also requires an error and no new retrieval entries. MQ-F08 added an immediate check after the client fetch. The focused suite passed 97 assertions, the package built, and the regression detected both guard mutations. The weekly plan includes a case with the same zero-row client return and a valid retry. [User decision](DECISION_LOG.md#failed-or-unusable-monthly-response-export) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f08-empty-monthly-response-export) · [Weekly case](../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
 
 ## Monthly Qualtrics Survey historical report
 
@@ -74,7 +74,7 @@ The user confirmed the sequence for each month. At least one successful template
 
 ## Monthly Qualtrics findings review checkpoint
 
-Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I14 and MQ-B01 through MQ-B04, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I01 through MQ-I14 and MQ-B01 through MQ-B03 passed for their offline scope. The user later closed MQ-F04 as acceptable tracker behavior. The planned integration mutations and full mixed monthly suite await review under the monthly procedure. MQ-F08 records the empty-response replay as a findings follow-up. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Tracker decision](DECISION_LOG.md#resolved-rows-in-the-monthly-issue-log) · [Pending verification](SESSION_HANDOFF.md#monthly-verification-still-pending)
+Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I14 and MQ-B01 through MQ-B04, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I01 through MQ-I14 and MQ-B01 through MQ-B03 passed for their offline scope. The user later closed MQ-F04 as acceptable tracker behavior. The planned integration mutations and full mixed monthly suite await review under the monthly procedure. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Tracker decision](DECISION_LOG.md#resolved-rows-in-the-monthly-issue-log) · [Pending verification](SESSION_HANDOFF.md#monthly-verification-still-pending)
 
 ## Monthly one-analyst validation
 

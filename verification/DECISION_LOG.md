@@ -66,7 +66,9 @@ The user confirmed that the monthly export uses the standard `RecipientEmail` fi
 
 ## Failed or unusable monthly response export
 
-When retrieval asks for the latest response, a failed export or an export without a usable response must produce an error and leave no new `RetrieveResponse` or `RetrieveQuestionDesc` entries. Preserve both prior CSVs and their existing log entries if this happens during a re-fetch. MQ-I07 covers a thrown client error. MQ-F08 records the source-level discrepancy for an empty export returned as data. [MQ-I07 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i07-retrieve-fails-before-exports) · [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md)
+When retrieval asks for the latest response, a failed export or an export without a usable response must produce an error and leave no new `RetrieveResponse` or `RetrieveQuestionDesc` entries. Preserve both prior CSVs and their existing log entries if this happens during a re-fetch. MQ-I07 covers a thrown client error. [MQ-I07 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i07-retrieve-fails-before-exports)
+
+On 2026-12-13, the user approved the monthly zero-row check and requested recording the equivalent empty-export case for the weekly suite. The check runs immediately after `fetch_survey()`, before reading the question map or writing either CSV or retrieval marker. [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) · [Weekly empty-export case](../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
 
 ## Monthly Qualtrics findings review checkpoint
 

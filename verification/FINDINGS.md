@@ -17,7 +17,7 @@ The standalone records distinguish source observations, executed probes, and unr
 | [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | **Closed with a help correction.** The snapshot helper documents its existing `invisible(TRUE)` return on success. |
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | The shared QSF uploader uses the multipart Import Survey endpoint and passes offline. [Live check needed](#live-check-needed). |
 | [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | The creation entry point now requires at least one successful template update for the selected month before a new import. |
-| [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The user requires an error and no new retrieval entries when an export has no usable responses. The code has no explicit zero-row check before writing files and log markers. The thrown-error case passed offline. |
+| [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | Monthly retrieval now rejects zero-row exports before replacing either CSV or recording retrieval. The equivalent weekly test is queued. |
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** Qualtrics' Create Distribution guidance and example disagree about recipient fields. Confirm live acceptance of a whole-list send using the package's recipient payload. |
 | [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md) | **Closed by user decision.** Automatic retrieval ends at the deadline. The Multiple link can stay open because later submissions do not enter saved report inputs unless someone intervenes manually. |
 | [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced parsing warnings on mixed column maps. Both real PDF cases rendered successfully. The original MQ-B04 tracker assertion was superseded under MQ-F04. |

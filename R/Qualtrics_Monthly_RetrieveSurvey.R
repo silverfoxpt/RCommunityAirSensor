@@ -31,7 +31,9 @@
  #'
  #' @section Error handling:
  #' The function stops with a clear message if `upload_root_folder` or
- #' `qualtrics_api_key` is missing or empty. It assumes helper functions used
+ #' `qualtrics_api_key` is missing or empty. If the export returns no response
+ #' rows, it raises an error before writing either CSV or recording retrieval.
+ #' It assumes helper functions used
  #' below (e.g. `get_monthly_log`, `get_first_save_data_from_monthly_log`,
  #' `check_not_exist_in_log`, `write_to_monthly_log`) exist in
  #' the package and will error if they are not available.
@@ -96,6 +98,10 @@
 
    # Fetch survey responses
    mySurveyResponse <- qualtRics::fetch_survey(surveyID = surveyId, verbose = FALSE)
+   if (NROW(mySurveyResponse) == 0L) {
+     stop("Qualtrics returned no responses for monthly survey ", surveyId,
+          " (month starting ", start_of_current_month, "). Check the export and retry.", call. = FALSE)
+   }
    surveyQuestionDescription <- qualtRics::extract_colmap(mySurveyResponse)
 
    # Merge multiple RecipientEmail* columns if present

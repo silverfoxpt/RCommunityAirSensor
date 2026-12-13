@@ -54,6 +54,15 @@ Three isolated runs of `^Qualtrics_Monthly_CreateSurvey$` each exited 1 at the M
 | M-MQ-F07-02 | Require exactly one qualifying update | The fixture with two valid May updates raised an error |
 | M-MQ-F07-03 | Treat all update actions as monthly updates | A May weekly entry satisfied the monthly gate |
 
+### MQ-F08 Empty export guard
+
+Two isolated runs with `^Qualtrics_Monthly_RetrieveSurvey$` exited 1 in MQ-F08-U01. After restoration, the scratch and working source matched the original SHA-256.
+
+| Mutation | Change | Detected behavior |
+| --- | --- | --- |
+| M-MQ-F08-01 | Bypass the empty export check | Both saved CSV hashes changed and the logger received both retrieval actions during the empty fetch |
+| M-MQ-F08-02 | Reject one row as well as zero rows | The valid one-row retry raised an error |
+
 ## F-01: canonical-heading sensitivity
 
 Requirement: REQ-F01-001. Source/test baseline: `5a68792acb9af319679542cc443aa478f2139d5b` plus the approved F-01 correction and new canonical-header regressions. Tests use the user-approved headings and hand-specified expected associations.
