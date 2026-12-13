@@ -54,6 +54,8 @@ The user then approved the current-report case MQ-I10. The run passed for an exp
 
 The user approved MQ-I11. The offline run verified the April report's SMTP2GO request, logging after acceptance and suppression of a repeat. [MQ-I11 result](TEST_SUITE/RESULTS.md#mq-i11-confirmed-email-submission-and-duplicate-suppression)
 
+The user approved MQ-I12. The offline run verified that the partial rejection left April eligible for a retry and that both unaccepted attempts preserved the log and active tracker. [MQ-I12 result](TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

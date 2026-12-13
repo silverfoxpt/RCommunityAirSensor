@@ -227,3 +227,71 @@ test_that("MQ-I11: accepted monthly report email is recorded and a repeat exits 
   expect_length(requests, 1L)
   expect_identical(tools::md5sum(preserved_paths), preserved_hashes)
 })
+
+test_that("MQ-I12: processing failures and zero successes leave the April report eligible to retry", {
+  # REQ-F19-002 and REQ-F20-001 require an error and an unchanged log
+  # for failed or unconfirmed submissions, even when HTTP status is 200.
+  root <- withr::local_tempdir()
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
+  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  fixture <- mq_april_report_fixture(root)
+  preserved_paths <- c(fixture$log, fixture$inputs, fixture$snapshot)
+  original_hashes <- tools::md5sum(preserved_paths)
+
+  unexpected_qualtrics_call <- function(...) stop("Unexpected Qualtrics call while sending the April report")
+  local_mocked_bindings(
+    qualtrics_api_credentials = unexpected_qualtrics_call,
+    fetch_survey = unexpected_qualtrics_call,
+    .package = "qualtRics"
+  )
+  report_bytes <- c(charToRaw("%PDF-1.4\nMQ-I12 scratch report\n"), as.raw(c(0, 255)))
+  rendered_paths <- character()
+  local_mocked_bindings(
+    render_report_template = function(template_path, params, output_file) {
+      rendered_paths <<- c(rendered_paths, output_file)
+      writeBin(report_bytes, output_file)
+    },
+    .package = "CoAirSensor"
+  )
+
+  smtp_url <- "https://api.smtp2go.com/v3/email/send"
+  token <- "monthly-smtp-mock-token"
+  replies <- list(
+    list(request_id = "mq-i12-partial", data = list(
+      succeeded = 1L, failed = 1L, failures = list(list(recipient = "admin@example.test", reason = "Synthetic rejection"))
+    )),
+    list(request_id = "mq-i12-unconfirmed", data = list(succeeded = 0L, failed = 0L, failures = list()))
+  )
+  requests <- list()
+  httr2::local_mocked_responses(function(req) {
+    attempt <- length(requests) + 1L
+    if (!identical(as.character(req$url), smtp_url) || !identical(req$method, "POST") ||
+        !identical(req$headers[["X-Smtp2go-Api-Key"]], token) || attempt > length(replies)) {
+      stop("Unexpected HTTP request while retrying the April report: ", req$method, " ", req$url)
+    }
+    wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
+    requests[[attempt]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+    httr2::response(status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
+                    body = charToRaw(as.character(jsonlite::toJSON(replies[[attempt]], auto_unbox = TRUE))))
+  })
+
+  send_report <- function() {
+    qualtrics_generate_monthly_report(
+      upload_root_folder = root, send_email = TRUE, current_date = as.Date("2026-04-18"),
+      smtp_api = token, smtp_sender = "reports@example.test"
+    )
+  }
+
+  rejection <- expect_error(send_report(), "SMTP2GO reported processing failures (accepted 1, failed 1).", fixed = TRUE)
+  expect_match(conditionMessage(rejection), "admin@example.test", fixed = TRUE)
+  expect_match(conditionMessage(rejection), "Synthetic rejection", fixed = TRUE)
+  expect_length(requests, 1L)
+  expect_identical(tools::md5sum(preserved_paths), original_hashes)
+
+  expect_error(send_report(), "SMTP2GO did not confirm email acceptance.", fixed = TRUE)
+  expect_length(requests, 2L)
+  expect_identical(rendered_paths, rep(fixture$report_path, 2L))
+  attachments <- lapply(requests, function(request) jsonlite::base64_dec(request$attachments[[1L]]$fileblob))
+  expect_identical(attachments, rep(list(report_bytes), 2L))
+  expect_identical(tools::md5sum(preserved_paths), original_hashes)
+})

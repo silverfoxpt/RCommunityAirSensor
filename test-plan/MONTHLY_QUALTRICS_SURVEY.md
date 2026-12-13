@@ -1,6 +1,6 @@
 # Monthly Qualtrics Survey test procedures
 
-Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I11 passed offline. Review MQ-I12 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I11 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i11-confirmed-email-submission-and-duplicate-suppression) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
+Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I12 passed offline. Review MQ-I13 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I12 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
 
 ## Order and pause before each integration test
 
@@ -160,9 +160,10 @@ Each case below is White-box. The file and API details specify the proposed setu
 
 ### MQ-I12 HTTP 200 without a successful email
 
-- **API mock.** Use the same render stub as MQ-I11. Intercept SMTP2GO with a processing-failure response (`succeeded = 1`, `failed = 1`, one failure detail). Then simulate a distinct request with an unconfirmed response (`succeeded = 0`, `failed = 0`, empty `failures`). Report both responses in the pause for this case, which checks that a failed attempt leaves the period eligible. Reject Qualtrics calls.
+- **Status.** Passed offline with 10 assertions. Both attempts reproduced the three MQ-F11 parser warnings. [Run log](../verification/TEST_SUITE/monthly-qualtrics-mq-i12.log) · [MQ-F11](../verification/MONTHLY_QUALTRICS/MQ-F11.md)
+- **API and renderer mocks.** The renderer stub writes fixed attachment bytes for each attempt. The first SMTP2GO HTTP 200 reports `succeeded = 1`, `failed = 1`, and a synthetic rejection detail for `admin@example.test`. The retry receives HTTP 200 with `succeeded = 0`, `failed = 0`, and empty `failures`. Reject Qualtrics calls.
 - **File access.** Use real B April inputs, roster, attachment reads and monthly log. Hash the original log and active unresolved list, and inspect them after each call.
-- **Expected.** Surface provider failure details and then the missing-acceptance error. The second attempt reaches submission; both preserve the log and active list. This catches treating HTTP 200, partial acceptance, or a zero count as a confirmed send. [SMTP2GO processing failures](https://developers.smtp2go.com/reference/send-standard-email) · [F-19 and F-20 rules](../verification/REQUIREMENTS.md#req-f19-002-detect-smtp2go-processing-failures-in-http-200-responses)
+- **Expected.** Surface the accepted and failed counts and the rejection detail, then the missing-acceptance error. Both attempts reach submission with the expected attachment bytes and preserve the log and active list. This catches treating HTTP 200, partial acceptance or a zero count as a confirmed send. [SMTP2GO failure replay](../verification/EXTERNAL_INTERFACES.md#smtp2go-failure-replay-for-mq-i12) · [F-19 and F-20 rules](../verification/REQUIREMENTS.md#req-f19-002-detect-smtp2go-processing-failures-in-http-200-responses)
 
 ### MQ-I13 Render failure stops email submission
 
