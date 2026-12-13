@@ -343,3 +343,114 @@ test_that("MQ-I09: a missing historical question file stops the monthly report",
   expect_identical(tools::md5sum(paths), hashes)
   expect_false(dir.exists(file.path(selected_exports, "Reports")))
 })
+
+test_that("MQ-I10: the current report retains open issues and adds one starred health issue", {
+  # REQ-F02-001, REQ-F20-003, and REQ-F20-001 specify the carry-forward,
+  # literal asterisk, and PDF-only logging behavior.
+  root <- withr::local_tempdir()
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
+  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+
+  csv <- file.path(root, "CSV")
+  imports <- file.path(csv, "Imports")
+  exports <- file.path(csv, "Qualtrics", "Monthly")
+  for (folder in c(imports, exports, file.path(csv, c("Exports", "QATimeshift")))) {
+    dir.create(folder, recursive = TRUE)
+  }
+  response_path <- file.path(exports, "Qualtrics_Monthly_Response_monthOf_2026-05-01.csv")
+  questions_path <- file.path(exports, "QuestionDescription_monthOf_2026-05-01.csv")
+  monthly_log <- file.path(csv, "Exports", "QualtricsMonthlyLog.csv")
+  tracker <- file.path(imports, "UnresolvedMonitor.csv")
+  roster <- file.path(imports, "MainPersonnel.csv")
+  shortlist <- file.path(imports, "MonthlyUpdateQuestion.csv")
+  snapshot <- file.path(csv, "QATimeshift", "CAMNMonitorTracking_2026-05-01.xlsx")
+
+  utils::write.csv(data.frame(
+    OriginDate = rep("2026-05-01", 2L), Action = c("RetrieveResponse", "RetrieveQuestionDesc"),
+    SaveData = basename(c(response_path, questions_path))
+  ), monthly_log, row.names = FALSE)
+  writeLines(c("FirstName,LastName,Email,Role", "Taylor,Chen,analyst@example.test,Analyst"), roster)
+  writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-04-01,555901,April site,TrackingFail,No"), tracker)
+
+  tags <- c("PATQuestion1", "PAHQuestion1", "PADQuestion1", "CTQuestion1", "CHQuestion1", "CDQuestion1")
+  question_ids <- c("QID1", "QID15", "QID23", "QID30", "QID35", "QID49")
+  question_labels <- c("Site Check", "Wi-Fi", "Data Files", "Site Check", "Overall Status", "Data Files")
+  utils::write.csv(data.frame(
+    QuestionID = question_ids, SensorType = rep(c("PurpleAir", "Clarity"), each = 3L),
+    QuestionTag = tags, QuestionColumnName = question_labels, NotNormalAnswer = ""
+  ), shortlist, row.names = FALSE)
+  utils::write.csv(data.frame(
+    ResponseId = "R_MQMay2026", RecipientEmail = "analyst@example.test", EndDate = "2026-05-18 11:00:00",
+    PATQuestion1_1 = "No", PAHQuestion1_1 = "Weak Wi-Fi (*)", PADQuestion1_1 = "No",
+    CTQuestion1_2 = "No", CHQuestion1_2 = "Healthy", CDQuestion1_2 = "No",
+    Unresolve_3 = "No", UnresolveNotes_3 = "Site visit still pending"
+  ), response_path, row.names = FALSE)
+  matrix_rows <- rep(c("1", "2"), each = 3L)
+  descriptions <- c("Response ID", "Recipient Email", "End Date", question_labels,
+                    "Is the issue resolved?", "Follow-up notes")
+  utils::write.csv(data.frame(
+    qname = c("ResponseId", "RecipientEmail", "EndDate", paste(tags, matrix_rows, sep = "_"),
+              "Unresolve_3", "UnresolveNotes_3"),
+    description = descriptions, main = descriptions,
+    sub = c(rep("", 3L), rep("555902, PurpleAir, May site", 3L), rep("CL-MAY, Clarity, Clarity site", 3L),
+            rep("2026-04-01, 555901, April site, TrackingFail", 2L)),
+    ImportId = c("_recordId", "recipientEmail", "endDate", paste(question_ids, matrix_rows, sep = "_"),
+                 "QID66_3", "QID67_3"),
+    timeZone = c(NA_character_, NA_character_, "UTC", rep(NA_character_, 8L)),
+    choiceId = c(rep(NA_character_, 3L), matrix_rows, "3", "3")
+  ), questions_path, row.names = FALSE)
+
+  workbook <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(workbook, "MonitorStatus")
+  openxlsx::writeData(workbook, "MonitorStatus", data.frame(
+    Label = c("PA-MAY", "CN-MAY"), Type = c("PurpleAir", "Clarity"), `API ID` = c("555902", "CL-MAY"),
+    `Dashboard/API Organization ID` = "TESTORG", `Location Short Code` = c("MAY", "CLR"),
+    `Deployed Site Location` = c("May site", "Clarity site"), `Data Sharing Setting` = "public",
+    check.names = FALSE
+  ), startRow = 2L)
+  openxlsx::saveWorkbook(workbook, snapshot)
+
+  inputs <- c(monthly_log, response_path, questions_path, snapshot, roster, shortlist)
+  original_hashes <- tools::md5sum(inputs)
+  calls <- character()
+  unexpected_call <- function(boundary) {
+    calls <<- c(calls, boundary)
+    stop("Unexpected call to ", boundary, call. = FALSE)
+  }
+  local_mocked_bindings(
+    qualtrics_api_credentials = function(...) unexpected_call("Qualtrics credentials"),
+    fetch_survey = function(...) unexpected_call("Qualtrics export"),
+    .package = "qualtRics"
+  )
+  local_mocked_bindings(req_perform = function(...) unexpected_call("HTTP"), .package = "httr2")
+  rendering <- list()
+  placeholder <- charToRaw("Offline renderer fixture for MQ-I10")
+  local_mocked_bindings(
+    render_report_template = function(template_path, params, output_file) {
+      rendering[[length(rendering) + 1L]] <<- list(params = params, path = output_file)
+      writeBin(placeholder, output_file)
+    },
+    send_email_smtp2go_attachment = function(...) unexpected_call("SMTP2GO"),
+    .package = "CoAirSensor"
+  )
+
+  qualtrics_generate_monthly_report(upload_root_folder = root, send_email = FALSE, current_date = as.Date("2026-05-18"))
+
+  expect_length(rendering, 1L)
+  report_path <- file.path(exports, "Reports", "DataQAReport - 2026-05-01.pdf")
+  expect_identical(rendering[[1L]]$path, report_path)
+  expect_identical(readBin(report_path, "raw", n = file.info(report_path)$size), placeholder)
+  report <- rendering[[1L]]$params$myData
+  expect_identical(report$RawResponses$ResponseId, "R_MQMay2026")
+  expect_identical(report$UnresolvedNotes[c("OriginDate", "DeviceID", "Reason", "Resolved", "Notes")], tibble::tibble(
+    OriginDate = "2026-04-01", DeviceID = "555901", Reason = "TrackingFail",
+    Resolved = "No", Notes = "Site visit still pending"
+  ))
+  updated_tracker <- utils::read.csv(tracker, colClasses = "character")
+  expect_identical(dplyr::arrange(updated_tracker, OriginDate), data.frame(
+    OriginDate = c("2026-04-01", "2026-05-01"), DeviceID = c("555901", "555902"),
+    SiteName = c("April site", "May site"), Reason = c("TrackingFail", "HealthFail"), Resolved = c("No", "No")
+  ))
+  expect_identical(tools::md5sum(inputs), original_hashes)
+  expect_length(calls, 0L)
+})

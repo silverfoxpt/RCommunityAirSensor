@@ -1,0 +1,73 @@
+Baseline of the related Qualtrics helper units on a1f7997.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-i10-puuu19k2kg\source" "^Qualtrics_(Helper_Secondary|UnresolvedMonitor)$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-i10-puuu19k2kg/source
+Filter: ^Qualtrics_(Helper_Secondary|UnresolvedMonitor)$
+Qualtrics_Helper_Secondary: ..............
+Qualtrics_UnresolvedMonitor: ............
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+MQ-I10 only, extracted unchanged from test-Workflow_QualtricsMonthlyResponses.R.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-i10-puuu19k2kg\source" "^Qualtrics_MQ_I10$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-i10-puuu19k2kg/source
+Filter: ^Qualtrics_MQ_I10$
+Qualtrics_MQ_I10: WWW........
+
+== Warnings ====================================================================
+1. MQ-I10: the current report retains open issues and adds one starred health issue ('test-Qualtrics_MQ_I10.R:91:3') - Expected 3 pieces. Additional pieces discarded in 2 rows [10, 11].
+
+2. MQ-I10: the current report retains open issues and adds one starred health issue ('test-Qualtrics_MQ_I10.R:91:3') - Expected 3 pieces. Missing pieces filled with `NA` in 3 rows [1, 2, 3].
+
+3. MQ-I10: the current report retains open issues and adds one starred health issue ('test-Qualtrics_MQ_I10.R:91:3') - Expected 4 pieces. Missing pieces filled with `NA` in 9 rows [1, 2, 3, 4, 5, 6, 7, 8, 9].
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+Post-change run of the related helper units.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "D:\R\RCommunityAirSensor\verification\F01\run_tests.R" "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-i10-puuu19k2kg\source" "^Qualtrics_(Helper_Secondary|UnresolvedMonitor)$"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+R runtime: R version 4.4.2 (2024-10-31 ucrt)
+Source copy: C:/Users/ACCOUNT_NOSYSADMIN2/AppData/Local/Temp/coairsensor-mq-i10-puuu19k2kg/source
+Filter: ^Qualtrics_(Helper_Secondary|UnresolvedMonitor)$
+Qualtrics_Helper_Secondary: ..............
+Qualtrics_UnresolvedMonitor: ............
+
+== DONE ========================================================================
+Warning message:
+package 'testthat' was built under R version 4.4.3
+Rscript exit status: 0
+Syntax check of the full workflow test file and dependency versions. No case executed.
+Command: & "C:/Program Files/R/R-4.4.2/bin/Rscript.exe" --vanilla "C:\Users\ACCOUN~2\AppData\Local\Temp\coairsensor-mq-i10-puuu19k2kg\check-test-source.R" "D:\R\RCommunityAirSensor\tests\testthat\test-Workflow_QualtricsMonthlyResponses.R"
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+testthat 3.2.3
+withr 3.0.2
+openxlsx 4.2.8
+readxl 1.4.3
+qualtRics 3.2.0
+httr2 1.1.2
+dplyr 1.2.1
+tidyr 1.3.1
+Rscript exit status: 0

@@ -50,6 +50,8 @@ On 2026-12-12, the user asked to start the next session by working through the M
 
 On 2026-12-13, the user approved MQ-I09 and deferred review of the findings. Continue recording new findings and pause on unclear or conflicting information. The per-case approval procedure still applies to the remaining integration and acceptance cases. [MQ-I09 result](TEST_SUITE/RESULTS.md#mq-i09-missing-historical-question-file) · [Pause procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
 
+The user then approved the current-report case MQ-I10. The run passed for an explicitly open prior issue and one newly flagged health issue. [MQ-I10 result](TEST_SUITE/RESULTS.md#mq-i10-current-report-carries-issues-forward)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

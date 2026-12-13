@@ -62,7 +62,7 @@ Authority/confidence: **Verified requirement authority**, from the user's explic
 
 Implementation: `concentrate_unresolved_monitor_qualtrics()` and nested `add_unresolved_rows()` in `R/Qualtrics_Helper_Secondary.R:425-449`. Downstream importance: the monthly report writes the result to `UnresolvedMonitor.csv`. This decision does not establish duplicate handling, resolution-status filtering or monthly-report transaction policy.
 
-TC-F02-001 through TC-F02-005 map to this requirement in `tests/testthat/test-Qualtrics_UnresolvedMonitor.R`. The tests specify expected records independently; their outcomes and bounded verification scope are in [F02/RESOLUTION.md](F02/RESOLUTION.md). Live downstream CSV behavior has not been executed.
+TC-F02-001 through TC-F02-005 map to this requirement in `tests/testthat/test-Qualtrics_UnresolvedMonitor.R`. MQ-I10 verifies the downstream CSV write with synthetic inputs in a scratch root. [Unit evidence](F02/RESOLUTION.md) · [MQ-I10 evidence](TEST_SUITE/RESULTS.md#mq-i10-current-report-carries-issues-forward)
 
 ## REQ-F03-001: incomplete PurpleAir downloads must not complete the month
 
