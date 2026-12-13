@@ -12,14 +12,13 @@ Updated 2026-12-13 (America/New_York). All numbered monthly cases have been run.
 
 | Finding | Evidence and remaining decision or check |
 | --- | --- |
-| [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The copy probe returned invisible `TRUE`. The help says `NULL`. Decide which return to support. |
-| [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The documented multipart upload passed offline. Confirm that the live API accepts the API-exported QSF, preserves the definition, and activates and publishes the new survey. |
+| [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | The monthly and weekly importer uses the current multipart API. Its provider acceptance check is listed under [Live check needed](FINDINGS.md#live-check-needed). |
 | [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | Determine which component checks the successful template-update marker before creation and how it matches that marker to the intended month. |
 | [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The thrown-error test passed. Verify that a returned zero-row table raises an error without overwriting old exports or adding new retrieval markers. Identify the component that checks for a response before retrieval. |
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** The Qualtrics reference and example specify different distribution recipient fields. Confirm the accepted fields for a live whole-list send. |
 | [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced three warnings from parsing mixed question descriptions. Both real PDF renders completed. Review the warnings when findings review resumes. |
 
-MQ-F01, MQ-F02 and MQ-F03 are fixed and unit verified. MQ-F04 is closed as acceptable issue-log behavior. MQ-F05 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [One-analyst validation](MONTHLY_QUALTRICS/MQ-F01.md) · [Creation recovery](MONTHLY_QUALTRICS/MQ-F02.md) · [Host routing](MONTHLY_QUALTRICS/MQ-F03.md) · [Issue log](MONTHLY_QUALTRICS/MQ-F04.md) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
+MQ-F01, MQ-F02 and MQ-F03 are fixed and unit verified. MQ-F04 is closed as acceptable issue-log behavior. MQ-F05 is closed with a help correction. MQ-F06 is queued for a live check. MQ-F07 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [One-analyst validation](MONTHLY_QUALTRICS/MQ-F01.md) · [Creation recovery](MONTHLY_QUALTRICS/MQ-F02.md) · [Host routing](MONTHLY_QUALTRICS/MQ-F03.md) · [Issue log](MONTHLY_QUALTRICS/MQ-F04.md) · [Snapshot return](MONTHLY_QUALTRICS/MQ-F05.md) · [Live check needed](FINDINGS.md#live-check-needed) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
 
 ## Monthly verification still pending
 

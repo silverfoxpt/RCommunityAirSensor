@@ -42,9 +42,15 @@ On 2026-12-13, the user confirmed that `CreateSurvey` belongs at the end, after 
 
 On 2026-12-13, the user confirmed the USF default for Qualtrics and requested that API findings be recorded for the weekly tests. The question helpers use `https://usf.az1.qualtrics.com` by default. Monthly and weekly template updaters accept a `base_url` override and propagate it through their question reads and writes. The weekly test plans link to the shared API findings, response fixtures and live-verification limits. [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) · [Weekly API evidence](EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
 
+### Monthly snapshot helper return value
+
+On 2026-12-13, the user confirmed that the monthly workflow does not use the snapshot helper's return value and requested documenting its existing `invisible(TRUE)` result on success. [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) · [Package help](../man/copy_original_QAMonitorFile.Rd)
+
 ## MQ-F06 QSF file import
 
 On 2026-12-12, the user approved updating the shared uploader to the current Qualtrics file-import API and asked to mark the finding **Need reverify**. The monthly and weekly callers use the same multipart helper. MQ-U01 and MQ-I03 passed offline. Live acceptance of the API-exported QSF, activation, and publication remain to be checked. [Finding](MONTHLY_QUALTRICS/MQ-F06.md) · [Test results](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract)
+
+On 2026-12-13, the user reaffirmed the current Import Survey API and asked to record the remaining provider check for later review. The findings register now includes MQ-F06 under **Live check needed**. [Live check needed](FINDINGS.md#live-check-needed)
 
 ## Monthly invitation and repeat submissions
 

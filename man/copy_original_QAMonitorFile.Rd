@@ -22,7 +22,7 @@ be placed. Defaults to file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"),
 Sys.Date().}
 }
 \value{
-NULL. Called for side effects (file copy).
+\code{invisible(TRUE)} after a successful file copy.
 }
 \description{
 Copies the \code{CAMNMonitorTracking.xlsx} workbook from a records location

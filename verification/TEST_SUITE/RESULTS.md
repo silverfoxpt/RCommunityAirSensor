@@ -24,7 +24,7 @@ Executed against a disposable copy of the worktree at `f5980bc` on Windows with 
 | Build | `R CMD build --no-build-vignettes --no-manual <copy>` | Source package built, exit 0. [Build log](monthly-qualtrics-unit-build.log) |
 | Installed-package line coverage | `covr::package_coverage(<unit-only-copy>, type = "tests", quiet = TRUE)` and `covr::tally_coverage(..., by = "line")` | Exit 0. Helper Main 78/257, Logic and Flow 35/132, Secondary 144/205, Monthly Template Update 38/63 and Helper Email 52/52. [Coverage log](monthly-qualtrics-unit-coverage.log) |
 
-The runs reported existing Windows locale warnings and the testthat build-version notice. The full mixed suite remains pending review of the integration cases. The snapshot help return value differs from the observed return. [Finding](../FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+The runs reported existing Windows locale warnings and the testthat build-version notice. The full mixed suite remains pending review of the integration cases. At the time of the unit run, the snapshot help differed from the observed return. The later help correction is recorded in MQ-F05. [Snapshot help check](#mq-f05-snapshot-helper-help)
 
 ## Monthly Qualtrics template integration
 
@@ -43,6 +43,8 @@ The pre-fix diagnostic captured `SurveyEntry` and `SurveyElements` in a JSON POS
 The updated QSF helper passed all 41 assertions in `test-Qualtrics_Helper_Main.R` on Windows with R 4.4.2 and httr2 1.1.2. Run `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_Helper_Main$'`. The request dry run checked the serialized multipart body, the QSF data types and the token and host. The tests also checked ID extraction and temporary-file cleanup on success and HTTP rejection. The package source build passed. [Unit run](monthly-qualtrics-qsf-import-unit.log) · [Build](monthly-qualtrics-qsf-import-build.log)
 
 MQ-I03 passed all 15 assertions offline on the same runtime. Stage only the MQ-I03 case from `test-Qualtrics_WorkflowFiles.R` as `test-Qualtrics_MQ_I03.R` in a disposable source tree and run `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_MQ_I03$'`. The mock received the exported questions and settings in the renamed QSF and supplied a distinct survey ID for activation and publication. The selected monthly log added exactly one May creation and a repeat made no API calls or log changes. The update and decoy logs retained their initial hashes. The runner exited 0 with the existing locale and dependency-build warnings. Live acceptance of the exported QSF remains **Need reverify**. [MQ-I03 run](monthly-qualtrics-mq-i03.log) · [MQ-F06](../MONTHLY_QUALTRICS/MQ-F06.md)
+
+On 2026-12-13, a fresh offline run using `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_Helper_Main$'` passed all 43 assertions on Windows R 4.4.2, including multipart upload, survey ID extraction, and temporary-file cleanup on success and rejection. It exited 0 with the existing locale warnings and testthat build-version notice. Provider acceptance and preservation of the imported definition are listed under **Live check needed**. [Helper tests](../../tests/testthat/test-Qualtrics_Helper_Main.R) · [Live check needed](../FINDINGS.md#live-check-needed)
 
 ## Monthly Qualtrics distribution
 
@@ -163,6 +165,10 @@ On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qua
 ### MQ-F03 Qualtrics question routing
 
 On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_(Helper_(Main|LogicAndFlow)|Monthly_UpdateTemplateSurvey)$'` passed 58 baseline assertions. The same runner with `^Qualtrics_(Helper_(Main|LogicAndFlow)|Monthly_(CreateSurvey|UpdateTemplateSurvey))$` passed 81 assertions, including six added assertions across the four host-routing unit cases and the 17 from MQ-F02. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. The runs reported the existing Windows locale warnings and the testthat build-version notice. Monthly and weekly integration replays were outside these runs. [Mutation results](../MUTATION_REPORT.md#mq-f03-question-host-routing) · [Weekly API evidence](../EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
+
+### MQ-F05 Snapshot helper help
+
+An isolated `Rscript --vanilla -` probe on Windows R 4.4.2 passed. It parsed `man/copy_original_QAMonitorFile.Rd` with `tools::parse_Rd()`, passed `tools::checkRd()`, and found `invisible(TRUE)` in the rendered help. It sourced the helper, copied a synthetic workbook dated May 18 to `CAMNMonitorTracking_2026-05-01.xlsx`, verified matching file hashes, and observed `list(value = TRUE, visible = FALSE)` from `withVisible()`. The command exited 0 with existing Windows locale warnings. [Help](../../man/copy_original_QAMonitorFile.Rd) · [Finding](../MONTHLY_QUALTRICS/MQ-F05.md)
 
 ## Production decisions
 

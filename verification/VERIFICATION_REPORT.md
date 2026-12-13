@@ -22,7 +22,7 @@ MQ-I01 passed 20 assertions covering the three Qualtrics question GET/PUT pairs,
 
 ## Monthly Qualtrics Survey creation contract
 
-The shared monthly and weekly QSF helper now uses the Qualtrics multipart Import Survey endpoint. The helper tests passed all 41 assertions and the package source build passed. MQ-I03 passed 15 assertions covering the export, import, activation, publication, and scratch log behavior on repeat creation. MQ-F06 is marked **Need reverify** for live acceptance of the API-exported QSF and subsequent activation and publication. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract) · [Qualtrics Import Survey](https://developer-docs.qualtrics.com/docs/public-api/surveys/import-survey/) · [Standalone finding](MONTHLY_QUALTRICS/MQ-F06.md)
+The shared monthly and weekly QSF helper uses the Qualtrics multipart Import Survey endpoint. The current helper suite passed all 43 assertions. The initial source build passed, and MQ-I03 passed 15 assertions covering the export, import, activation, publication, and scratch log behavior on repeat creation. MQ-F06 is listed under **Live check needed** for provider acceptance of the API-exported QSF and subsequent activation and publication. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract) · [Qualtrics Import Survey](https://developer-docs.qualtrics.com/docs/public-api/surveys/import-survey/) · [Live check needed](FINDINGS.md#live-check-needed)
 
 ## Monthly Qualtrics Survey distribution
 
@@ -87,6 +87,10 @@ MQ-F02 now records `CreateSurvey` after publication is confirmed for the importe
 ## Qualtrics question routing
 
 MQ-F03 standardizes question requests on USF by default and propagates the caller's host through monthly and weekly template updaters. The focused offline run passed 81 assertions and the source build passed. Four route mutations failed at the expected checks. The weekly test plans link to the reusable API contracts and response fixtures. Integration replays and live routing remain outside this evidence. [Finding](MONTHLY_QUALTRICS/MQ-F03.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f03-qualtrics-question-routing) · [Weekly API evidence](EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
+
+## Monthly snapshot helper help
+
+MQ-F05 closed after the package help documented the snapshot helper's `invisible(TRUE)` return. The help passed `checkRd()` and a synthetic snapshot probe confirmed the documented return and matching file hashes. [Finding](MONTHLY_QUALTRICS/MQ-F05.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f05-snapshot-helper-help)
 
 ## Initial investigation and follow-up evidence
 

@@ -14,8 +14,8 @@ The standalone records distinguish source observations, executed probes, and unr
 | [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | Monthly creation logs completion after confirmed publication. A retry uses the pending imported ID. The regression passed offline. |
 | [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Question requests now default to USF, and monthly and weekly template updaters propagate the selected host. The routing units passed offline. |
 | [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | **Closed as acceptable behavior.** The CSV can log the resolved March row. Both June follow-up questions offered only the open April row. |
-| [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The snapshot helper returned invisible `TRUE` in a scratch probe. Its help documents `NULL`. |
-| [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The shared QSF uploader now uses the documented multipart Import Survey endpoint and passes offline. Confirm that live Qualtrics accepts the API-exported QSF and preserves the survey definition. |
+| [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | **Closed with a help correction.** The snapshot helper documents its existing `invisible(TRUE)` return on success. |
+| [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | The shared QSF uploader uses the multipart Import Survey endpoint and passes offline. [Live check needed](#live-check-needed). |
 | [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | Source review found that the create entry point reads the monthly log and does not consult the template-update log. Verify which component enforces the required preceding update. |
 | [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | The user requires an error and no new retrieval entries when an export has no usable responses. The code has no explicit zero-row check before writing files and log markers. The thrown-error case passed offline. |
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** Qualtrics' Create Distribution guidance and example disagree about recipient fields. Confirm live acceptance of a whole-list send using the package's recipient payload. |
@@ -25,6 +25,12 @@ The standalone records distinguish source observations, executed probes, and unr
 See the [case limitations](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#open-findings-and-coverage-limits) for the affected test scope.
 
 The first MQ-B01 run exposed an unsupported assertion about the new send log row's `SaveData` field. The acceptance contract specifies the dated `SendSurvey` action after acceptance. The assertion was corrected to that contract and the replay passed. [MQ-B01 evidence](TEST_SUITE/RESULTS.md#mq-b01-the-monthly-invitation-identifies-the-review-cycle)
+
+## Live check needed
+
+| Finding | Live check | Evidence to capture |
+| --- | --- | --- |
+| [MQ-F06 · Qualtrics QSF import](MONTHLY_QUALTRICS/MQ-F06.md#live-reverification) | Export an approved test template using `?format=qsf`, import it through `POST /API/v3/surveys`, and confirm the new survey preserves its questions, choices, and settings. Confirm activation and publication on the new ID. Both monthly and weekly creation use this importer. | Datacenter, request IDs, distinct template and imported survey IDs, and a comparison of their question definitions and settings. |
 
 ## Consequential implementation and interface discrepancies
 

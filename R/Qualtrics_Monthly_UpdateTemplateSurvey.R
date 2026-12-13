@@ -16,7 +16,7 @@
 #'   "CSV", "QATimeshift").
 #' @param date Date. Date used to compute the month suffix. Defaults to
 #'   Sys.Date().
-#' @return NULL. Called for side effects (file copy).
+#' @return `invisible(TRUE)` after a successful file copy.
 #' @section Error handling:
 #' Stops with informative messages when the source file does not exist or the
 #' copy operation fails.

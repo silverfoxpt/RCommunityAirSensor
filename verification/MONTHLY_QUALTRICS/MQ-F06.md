@@ -1,6 +1,6 @@
 # MQ-F06 QSF file import compatibility
 
-**Status. Need reverify.** The helper now uses the documented Import Survey API. The unit and workflow replays passed offline. Live compatibility of the API-exported QSF with the import endpoint remains unverified. [Unit run](../TEST_SUITE/monthly-qualtrics-qsf-import-unit.log) · [MQ-I03 run](../TEST_SUITE/monthly-qualtrics-mq-i03.log)
+**Status. Need reverify.** The helper uses the documented Import Survey API. The unit and workflow replays passed offline. Live compatibility of the API-exported QSF with the import endpoint is tracked in the live check category. [Live check needed](../FINDINGS.md#live-check-needed) · [Unit run](../TEST_SUITE/monthly-qualtrics-qsf-import-unit.log) · [MQ-I03 run](../TEST_SUITE/monthly-qualtrics-mq-i03.log)
 
 The template updater changes questions in the hosted Qualtrics template. The separate create workflow downloads the definition that is present at the time and uploads it as a new survey for the month. It preserves the downloaded questions and settings and uses the new survey ID for that month's responses. [User clarification](../DECISION_LOG.md#template-update-and-survey-creation-are-separate)
 
