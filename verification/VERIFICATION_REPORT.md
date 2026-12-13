@@ -52,13 +52,15 @@ MQ-I11 passed 20 assertions offline. A single intercepted SMTP2GO request carrie
 
 MQ-I12 passed 10 assertions offline. The April report surfaced the partial rejection from the first HTTP 200 and reached submission again on retry. The second HTTP 200 with zero successes raised the missing-acceptance error. Both attempts preserved the log and active tracker. The two renders reproduced the three existing parser warnings each. [MQ-I12 evidence](TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email) · [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md)
 
+MQ-I13 passed six assertions offline. With email requested, the April report surfaced the renderer error before producing a file or attempting submission. The scratch file inventory and monthly log retained their original contents. [MQ-I13 evidence](TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission)
+
 ## Monthly Qualtrics Survey stage dependencies
 
 The user confirmed the sequence for each month. A successful template update precedes creation. Creation precedes distribution. Distribution and at least one response precede retrieval. Saved retrieval outputs precede report generation and email. The log actions coordinate the handoffs across the separate operations. Source review identified two gates to verify at the workflow level: update before creation and response availability before retrieval. [Decision](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Stage and log mapping](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)
 
 ## Monthly Qualtrics findings review checkpoint
 
-Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I12, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I13 through MQ-I14, MQ-B01 through MQ-B04, integration mutations and the full mixed monthly suite remain pending. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
+Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I13, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I14, MQ-B01 through MQ-B04, integration mutations and the full mixed monthly suite remain pending. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
 
 ## Initial investigation and follow-up evidence
 

@@ -56,6 +56,8 @@ The user approved MQ-I11. The offline run verified the April report's SMTP2GO re
 
 The user approved MQ-I12. The offline run verified that the partial rejection left April eligible for a retry and that both unaccepted attempts preserved the log and active tracker. [MQ-I12 result](TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email)
 
+The user approved MQ-I13. The offline run verified that the renderer's error reached the caller before any attempt to submit email or record a send. [MQ-I13 result](TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission)
+
 ## Discussion queue
 
 | Finding | Discussion / decision status | Implementation and evidence |

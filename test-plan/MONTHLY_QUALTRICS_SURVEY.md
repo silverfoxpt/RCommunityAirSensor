@@ -1,6 +1,6 @@
 # Monthly Qualtrics Survey test procedures
 
-Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I12 passed offline. Review MQ-I13 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I12 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
+Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I13 passed offline. Review MQ-I14 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-I13 evidence](../verification/TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
 
 ## Order and pause before each integration test
 
@@ -167,9 +167,10 @@ Each case below is White-box. The file and API details specify the proposed setu
 
 ### MQ-I13 Render failure stops email submission
 
-- **API mock.** Make the render stub raise a synthetic error before writing its output. Reject every SMTP2GO and Qualtrics call.
-- **File access.** Use the real April saved files, snapshot and monthly log under B. Give the renderer the expected scratch output path and compare the before/after file inventory and log.
-- **Expected.** Surface the render error with no report artifact, SMTP call or `SendReport` entry. This catches a send triggered by an incomplete render. [IT-011](INTEGRATION_TEST_PLAN.md#it-011-report-submission-to-send-log)
+- **Status.** Passed offline with six assertions. The data collector reproduced the three MQ-F11 parser warnings before reaching the renderer. [Run log](../verification/TEST_SUITE/monthly-qualtrics-mq-i13.log) · [MQ-F11](../verification/MONTHLY_QUALTRICS/MQ-F11.md)
+- **API and renderer guards.** Request email. Capture the requested PDF path and make the stub raise `Synthetic April render failure` before writing. Reject every SMTP2GO, Qualtrics and HTTP call.
+- **File access.** Use the real April saved files, snapshot, roster, tracker and monthly log under B. Compare the file inventory and hashes before and after the call.
+- **Expected.** The caller receives the synthetic render error. The attempted path is `DataQAReport - 2026-04-01.pdf`. There are no report files or external calls, and the inputs and monthly log retain their original bytes. This catches a send triggered by an incomplete render. [IT-011](INTEGRATION_TEST_PLAN.md#it-011-report-submission-to-send-log)
 
 ### MQ-I14 Render the installed monthly template locally
 

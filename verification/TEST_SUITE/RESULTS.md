@@ -90,6 +90,12 @@ MQ-I12 passed 10 assertions offline against `24a36ae` plus the new test on 2026-
 
 The first HTTP 200 produced `SMTP2GO reported processing failures (accepted 1, failed 1).` with `admin@example.test` and `Synthetic rejection` in the error details. The log and active tracker retained their original hashes. The retry reached the same SMTP2GO endpoint and surfaced `SMTP2GO did not confirm email acceptance.` for zero successes. Each attempt rendered once and submitted the expected scratch attachment bytes. Both attempts preserved the monthly log, active tracker and other saved inputs. There were zero Qualtrics calls. Each render reproduced the three MQ-F11 warnings. [MQ-I12 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i12-http-200-without-a-successful-email) · [SMTP2GO replay](../EXTERNAL_INTERFACES.md#smtp2go-failure-replay-for-mq-i12) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
 
+### MQ-I13 Render failure stops email submission
+
+MQ-I13 passed six assertions offline against `cd99e05` plus the new test on 2026-12-13. The disposable source tree contained only the unchanged MQ-I13 block and the shared April fixture in `test-Qualtrics_MQ_I13.R`. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_MQ_I13$'` exited 0. The related email helper tests passed 26 assertions before and after the edit with `^Helper_Email$`. The full report-send test file passed a syntax check. The log records the commands, Windows R 4.4.2, dependency versions and startup notices. [Run log](monthly-qualtrics-mq-i13.log)
+
+With email requested, the renderer was called once for `DataQAReport - 2026-04-01.pdf` and raised `Synthetic April render failure` before writing. That exact error reached the caller. Qualtrics credential setup, Qualtrics fetch, SMTP2GO attachment submission and httr2 request execution each had zero calls. No PDF or other new file appeared. The monthly log and the other scratch files retained their original hashes. Three parser warnings reproduced MQ-F11 before the renderer was entered. [MQ-I13 procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i13-render-failure-stops-email-submission) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

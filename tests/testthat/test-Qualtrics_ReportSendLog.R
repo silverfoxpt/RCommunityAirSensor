@@ -295,3 +295,49 @@ test_that("MQ-I12: processing failures and zero successes leave the April report
   expect_identical(attachments, rep(list(report_bytes), 2L))
   expect_identical(tools::md5sum(preserved_paths), original_hashes)
 })
+
+test_that("MQ-I13: a monthly render error stops submission and preserves the April log", {
+  # REQ-MQ-009 and REQ-F20-001 require a generated report before
+  # submission and confirmed acceptance before the send entry.
+  root <- withr::local_tempdir()
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
+  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  fixture <- mq_april_report_fixture(root)
+  original_paths <- list.files(root, recursive = TRUE, full.names = TRUE, all.files = TRUE)
+  original_hashes <- tools::md5sum(original_paths)
+
+  external_calls <- character()
+  unexpected_call <- function(boundary) {
+    external_calls <<- c(external_calls, boundary)
+    stop("Unexpected call to ", boundary, call. = FALSE)
+  }
+  local_mocked_bindings(
+    qualtrics_api_credentials = function(...) unexpected_call("Qualtrics credentials"),
+    fetch_survey = function(...) unexpected_call("Qualtrics export"),
+    .package = "qualtRics"
+  )
+  httr2::local_mocked_responses(function(req) unexpected_call(paste(req$method, req$url)))
+
+  rendered_paths <- character()
+  local_mocked_bindings(
+    render_report_template = function(template_path, params, output_file) {
+      rendered_paths <<- c(rendered_paths, output_file)
+      stop("Synthetic April render failure", call. = FALSE)
+    },
+    send_email_smtp2go_attachment = function(...) unexpected_call("SMTP2GO attachment sender"),
+    .package = "CoAirSensor"
+  )
+
+  expect_error(
+    qualtrics_generate_monthly_report(
+      upload_root_folder = root, send_email = TRUE, current_date = as.Date("2026-04-18"),
+      smtp_api = "monthly-smtp-mock-token", smtp_sender = "reports@example.test"
+    ),
+    "^Synthetic April render failure$"
+  )
+  expect_identical(rendered_paths, fixture$report_path)
+  expect_length(external_calls, 0L)
+  expect_false(file.exists(fixture$report_path))
+  expect_identical(list.files(root, recursive = TRUE, full.names = TRUE, all.files = TRUE), original_paths)
+  expect_identical(tools::md5sum(original_paths), original_hashes)
+})

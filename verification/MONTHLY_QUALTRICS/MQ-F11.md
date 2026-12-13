@@ -11,3 +11,5 @@ MQ-I10 reproduced all three warnings in a current-month run with three metadata 
 MQ-I11 reproduced all three warnings on the initial April report, with three metadata fields, one monitor question and two follow-up questions. The attachment and send-log checks passed. The repeat exited without another render or parser warning. [MQ-I11 run](../TEST_SUITE/monthly-qualtrics-mq-i11.log) · [MQ-I11 results](../TEST_SUITE/RESULTS.md#mq-i11-confirmed-email-submission-and-duplicate-suppression)
 
 MQ-I12 reproduced all three warnings on each of its two April attempts. Both attempts reached SMTP2GO submission, raised their expected errors and preserved the saved inputs and log. [MQ-I12 run](../TEST_SUITE/monthly-qualtrics-mq-i12.log) · [MQ-I12 results](../TEST_SUITE/RESULTS.md#mq-i12-http-200-without-a-successful-email)
+
+MQ-I13 reproduced the same three warnings while collecting the saved April report data. The report reached the renderer and surfaced its injected error before submission or logging. [MQ-I13 run](../TEST_SUITE/monthly-qualtrics-mq-i13.log) · [MQ-I13 results](../TEST_SUITE/RESULTS.md#mq-i13-render-failure-stops-email-submission)
