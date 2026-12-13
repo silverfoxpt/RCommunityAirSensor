@@ -44,7 +44,11 @@ When retrieval asks for the latest response, a failed export or an export withou
 
 ## Monthly Qualtrics findings review checkpoint
 
-On 2026-12-12, the user asked to start the next session by working through the Monthly Qualtrics Survey findings. The offline unit work and integration cases through MQ-I08 are complete for their recorded scope. Resume the remaining integration and acceptance cases after the findings review, starting with MQ-I09. The handoff records open decisions, live checks, and pending tests. [Session handoff](SESSION_HANDOFF.md#open-monthly-findings) · [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+On 2026-12-12, the user asked to start the next session by working through the Monthly Qualtrics Survey findings. At that checkpoint, the offline unit work and integration cases through MQ-I08 were complete for their recorded scope, and MQ-I09 was next after the planned findings review. [Session handoff](SESSION_HANDOFF.md#open-monthly-findings) · [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+
+## Monthly Qualtrics integration resumption
+
+On 2026-12-13, the user approved MQ-I09 and deferred review of the findings. Continue recording new findings and pause on unclear or conflicting information. The per-case approval procedure still applies to the remaining integration and acceptance cases. [MQ-I09 result](TEST_SUITE/RESULTS.md#mq-i09-missing-historical-question-file) · [Pause procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
 
 ## Discussion queue
 

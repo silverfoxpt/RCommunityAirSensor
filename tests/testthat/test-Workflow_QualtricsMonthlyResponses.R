@@ -265,3 +265,81 @@ test_that("MQ-I08: the historical report uses the newly retrieved April data", {
   expect_identical(tools::md5sum(preserved_inputs), input_hashes)
   expect_identical(list.files(default_root, recursive = TRUE, full.names = TRUE), decoy_snapshot)
 })
+
+test_that("MQ-I09: a missing historical question file stops the monthly report", {
+  # REQ-F20-002 and REQ-F04-002 require the selected period's saved inputs
+  # under the selected root. The matching decoy file exposes a fallback.
+  selected_root <- withr::local_tempdir()
+  default_root <- withr::local_tempdir()
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root, REPORT_TEMPLATE_FOLDER = "")
+  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+
+  selected_csv <- file.path(selected_root, "CSV")
+  monthly_exports <- file.path("CSV", "Qualtrics", "Monthly")
+  selected_exports <- file.path(selected_root, monthly_exports)
+  default_exports <- file.path(default_root, monthly_exports)
+  for (folder in c(selected_exports, default_exports, file.path(selected_csv, c("Exports", "Imports", "QATimeshift")))) {
+    dir.create(folder, recursive = TRUE)
+  }
+
+  response_name <- "Qualtrics_Monthly_Response_monthOf_2026-04-01.csv"
+  questions_name <- "QuestionDescription_monthOf_2026-04-01.csv"
+  missing_questions <- file.path(selected_exports, questions_name)
+  utils::write.csv(data.frame(
+    OriginDate = rep("2026-04-01", 2L),
+    Action = c("RetrieveResponse", "RetrieveQuestionDesc"),
+    SaveData = c(response_name, questions_name)
+  ), file.path(selected_csv, "Exports", "QualtricsMonthlyLog.csv"), row.names = FALSE)
+  writeLines(c("ResponseId,RecipientEmail,EndDate,PATQuestion1_1",
+               "R_MQApril2026,analyst@example.test,2026-04-18 11:00:00,Online"),
+             file.path(selected_exports, response_name))
+  utils::write.csv(data.frame(
+    qname = "PATQuestion1_1", description = "Site Check", main = "Site Check",
+    sub = "555903, PurpleAir, Decoy site", ImportId = "QID1_1", timeZone = NA_character_, choiceId = "1"
+  ), file.path(default_exports, questions_name), row.names = FALSE)
+  writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-03-01,555901,April site,HealthFail,No"),
+             file.path(selected_csv, "Imports", "UnresolvedMonitor.csv"))
+
+  workbook <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(workbook, "MonitorStatus")
+  openxlsx::writeData(workbook, "MonitorStatus", data.frame(
+    Label = "PA-APR", Type = "PurpleAir", `API ID` = "555901", `Dashboard/API Organization ID` = "TESTORG",
+    `Location Short Code` = "APR", `Deployed Site Location` = "April site", `Data Sharing Setting` = "public",
+    check.names = FALSE
+  ), startRow = 2L)
+  openxlsx::saveWorkbook(workbook, file.path(selected_csv, "QATimeshift", "CAMNMonitorTracking_2026-04-01.xlsx"))
+
+  paths <- list.files(c(selected_root, default_root), all.files = TRUE, recursive = TRUE, full.names = TRUE)
+  hashes <- tools::md5sum(paths)
+  calls <- character()
+  unexpected_call <- function(boundary) {
+    calls <<- c(calls, boundary)
+    stop("Unexpected call to ", boundary, call. = FALSE)
+  }
+  local_mocked_bindings(
+    qualtrics_api_credentials = function(...) unexpected_call("Qualtrics credentials"),
+    fetch_survey = function(...) unexpected_call("Qualtrics export"),
+    .package = "qualtRics"
+  )
+  local_mocked_bindings(
+    req_perform = function(...) unexpected_call("HTTP"),
+    .package = "httr2"
+  )
+  local_mocked_bindings(
+    render_report_template = function(...) unexpected_call("renderer"),
+    send_email_smtp2go_attachment = function(...) unexpected_call("SMTP2GO"),
+    .package = "CoAirSensor"
+  )
+
+  expect_error(
+    qualtrics_generate_monthly_report(
+      upload_root_folder = selected_root, current_date = as.Date("2026-04-18"),
+      send_email = TRUE, smtp_api = "monthly-mock-token", smtp_sender = "maintainer@example.test"
+    ),
+    paste0("file not found: ", missing_questions), fixed = TRUE
+  )
+  expect_length(calls, 0L)
+  expect_identical(list.files(c(selected_root, default_root), all.files = TRUE, recursive = TRUE, full.names = TRUE), paths)
+  expect_identical(tools::md5sum(paths), hashes)
+  expect_false(dir.exists(file.path(selected_exports, "Reports")))
+})

@@ -40,13 +40,15 @@ The user confirmed that an unusable export also requires an error and no new ret
 
 MQ-I08 passed 11 assertions offline. The historical report used the newly retrieved April response and April workbook, recognized the analyst's submission, and joined the March issue to its resolution and note. The renderer stub wrote the expected scratch path. The active issue tracker and decoy files retained their original bytes, and the monthly log gained only retrieval pointers. The parser emitted three warnings on the mixed question descriptions. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-historical-report) · [Parsing finding](MONTHLY_QUALTRICS/MQ-F11.md)
 
+MQ-I09 passed five assertions offline. With email requested, the April report raised an error naming the missing question-description CSV in the selected root despite the matching file in the default root. No external, submission or render calls occurred, and both scratch roots retained their original files and hashes. The related helper baseline and regression runs also passed. [MQ-I09 evidence](TEST_SUITE/RESULTS.md#mq-i09-missing-historical-question-file)
+
 ## Monthly Qualtrics Survey stage dependencies
 
 The user confirmed the sequence for each month. A successful template update precedes creation. Creation precedes distribution. Distribution and at least one response precede retrieval. Saved retrieval outputs precede report generation and email. The log actions coordinate the handoffs across the separate operations. Source review identified two gates to verify at the workflow level: update before creation and response availability before retrieval. [Decision](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Stage and log mapping](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies)
 
 ## Monthly Qualtrics findings review checkpoint
 
-Test execution paused after MQ-I08 for the user to review the monthly findings next session. The handoff distinguishes confirmed observations, source-level discrepancies that need a test, and live Qualtrics checks marked **Need reverify**. MQ-I09 through MQ-I14, MQ-B01 through MQ-B04, integration mutations, and the full mixed monthly suite remain pending. [Checkpoint decision](DECISION_LOG.md#monthly-qualtrics-findings-review-checkpoint) · [Handoff](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
+Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I10 through MQ-I14, MQ-B01 through MQ-B04, integration mutations and the full mixed monthly suite remain pending. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
 
 ## Initial investigation and follow-up evidence
 

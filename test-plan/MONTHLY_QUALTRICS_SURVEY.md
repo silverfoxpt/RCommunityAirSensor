@@ -1,6 +1,6 @@
 # Monthly Qualtrics Survey test procedures
 
-Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and the approved integration cases MQ-I01 through MQ-I08 passed offline. The next session starts with findings review. When test execution resumes, start with MQ-I09 and review each remaining case before running it. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [Historical report evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-historical-report) · [Findings review handoff](../verification/SESSION_HANDOFF.md#open-monthly-findings)
+Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases and approved integration cases MQ-I01 through MQ-I09 passed offline. Review MQ-I10 before preparing or running it. The user deferred findings review on 2026-12-13 and asked to keep recording new findings and pause on unclear or conflicting requirements. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [Historical report evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-historical-report) · [Resumption decision](../verification/DECISION_LOG.md#monthly-qualtrics-integration-resumption)
 
 ## Order and pause before each integration test
 
@@ -139,9 +139,10 @@ Each case below is White-box. The file and API details specify the proposed setu
 
 ### MQ-I09 Historical input missing before rendering
 
-- **API mock.** Use fail-on-call guards for Qualtrics, SMTP2GO and rendering.
-- **File access.** Seed B's April pointers and their real files, then leave the named question-description CSV missing. Keep A's matching file valid to expose a fallback. Record the selected root's original log and unresolved list.
-- **Expected.** Raise an error identifying the missing B file, with zero external or render calls and unchanged logs and unresolved state. This catches a wrong-root fallback or pretending the report completed. [Date and prerequisites decision](../verification/REQUIREMENTS.md#req-f20-002-date-selection-and-historical-prerequisites)
+- **Status.** Passed offline with five assertions. [Run log](../verification/TEST_SUITE/monthly-qualtrics-mq-i09.log)
+- **API and renderer guards.** Reject Qualtrics credentials and fetch calls, HTTR2 requests, SMTP2GO submission and rendering. Request email to verify that the missing prerequisite also stops that path.
+- **File access.** Seed B's April response CSV, both retrieval pointers, April workbook and unresolved list. Leave the logged question-description CSV absent from B and put a valid file of that name in A to expose a fallback. Record both scratch roots' file inventories and hashes.
+- **Expected.** Raise an error identifying the missing B file. All guarded call counts are zero, the report directory is absent, and the log, unresolved list and other scratch inputs retain their bytes. This catches a wrong-root fallback or a skipped prerequisite. [Date and prerequisites decision](../verification/REQUIREMENTS.md#req-f20-002-date-selection-and-historical-prerequisites) · [Selected root decision](../verification/REQUIREMENTS.md#req-f04-002-propagate-one-upload-root-per-qualtrics-workflow)
 
 ### MQ-I10 Current report carries issues forward
 
