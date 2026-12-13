@@ -59,8 +59,9 @@ log to prevent duplicate sends.
 }
 \section{Error handling}{
 
-The function stops with a clear message when required parameters or environment
-variables are missing. It returns silently (invisibly) when the send is not
+The function raises an error if required parameters or environment variables
+are missing or \code{MainPersonnel.csv} lists more than one analyst.
+It returns silently (invisibly) when the send is not
 applicable (survey not created yet or already sent for the month).
 }
 

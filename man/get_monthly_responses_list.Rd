@@ -20,6 +20,9 @@ A tibble with processed monthly responses.
 \description{
 Read processed monthly responses
 }
+\details{
+Raises an error if \code{RecipientEmail} identifies more than one analyst.
+}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

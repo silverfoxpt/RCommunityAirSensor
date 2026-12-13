@@ -31,8 +31,9 @@
 #' @return NULL (invisibly). Side effects: creates mailing lists and triggers Qualtrics distribution; writes to monthly log.
 #'
 #' @section Error handling:
-#' The function stops with a clear message when required parameters or environment
-#' variables are missing. It returns silently (invisibly) when the send is not
+#' The function raises an error if required parameters or environment variables
+#' are missing or `MainPersonnel.csv` lists more than one analyst.
+#' It returns silently (invisibly) when the send is not
 #' applicable (survey not created yet or already sent for the month).
 #'
 #' @examples
@@ -98,8 +99,7 @@ qualtrics_send_monthly_survey <- function(
   # Retrieve survey id that was saved when survey was created
   surveyId <- get_first_save_data_from_monthly_log(logfile, start_of_current_month, "CreateSurvey")
 
-  # Get analyst(s) from project personnel list
-  participants <- get_main_personnel_list(role = "Analyst", root_folder = upload_root_folder)
+  participants <- get_monthly_analysts(upload_root_folder)
 
   # Create mailing list and add contacts
   mailingId <- create_and_add_contact_from_personnel_list(

@@ -14,6 +14,15 @@ Run each mutation in its own temporary source tree with the offline runner on R 
 
 Planned integration mutations cover distribution host propagation (MQ-I04), latest-response selection (MQ-I06), unresolved-row preservation (MQ-I10), and premature send logging (MQ-I12). [Procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#case-selection-and-execution-evidence)
 
+### MQ-F01 One-analyst input validation
+
+Each mutation raised the limit from one to two in a separate run of `^Qualtrics_Helper_Secondary$` with the offline runner. R exited 1 on the expected missing-error assertion for each change. The scratch helper was restored after each run and its SHA-256 matched the working source before and after both runs.
+
+| Mutation | Modified helper | Detecting case |
+| --- | --- | --- |
+| M-MQ-F01-01 | `get_monthly_analysts()` | MQ-F01-U01 |
+| M-MQ-F01-02 | `get_monthly_responses_list()` | MQ-F01-U02 |
+
 ## F-01: canonical-heading sensitivity
 
 Requirement: REQ-F01-001. Source/test baseline: `5a68792acb9af319679542cc443aa478f2139d5b` plus the approved F-01 correction and new canonical-header regressions. Tests use the user-approved headings and hand-specified expected associations.

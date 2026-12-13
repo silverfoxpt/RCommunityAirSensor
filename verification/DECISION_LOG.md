@@ -18,6 +18,10 @@ The user clarified that each pause must provide enough context and a concrete ex
 
 On 2026-12-12, the user requested both Black-box and White-box coverage and identified `human_doc/` as a source of standalone requirements. The user confirmed that the monthly workflow has one analyst for now. After a current-month review resolves a tracked issue, remove the resolved row from the active tracker. [Black-box cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#black-box-acceptance-cases) · [Requirements](REQUIREMENTS.md#monthly-qualtrics-survey-workflow-contracts)
 
+### Enforce the monthly one-analyst rule
+
+On 2026-12-13, the user approved stopping with a clear error when the monthly workflow reads a file with two or more analysts. The monthly roster reader rejects multiple `Analyst` rows in `MainPersonnel.csv`. The saved response reader also rejects an export containing more than one distinct nonblank `RecipientEmail` so an older export cannot send multiple analysts' answers to the report. [MQ-F01](MONTHLY_QUALTRICS/MQ-F01.md)
+
 ## Template update and survey creation are separate
 
 The user confirmed two distinct operations. The update workflow changes the template hosted in Qualtrics. The create workflow treats the hosted template as read-only, downloads its current QSF and uploads that definition as a new survey. A separate survey ID for each period keeps monthly or weekly responses from accumulating in the same survey. [MQ-I01 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i01-update-the-template-and-snapshot) · [MQ-I03 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i03-create-activate-and-publish-the-monthly-survey) · [Upload finding](MONTHLY_QUALTRICS/MQ-F06.md)

@@ -74,7 +74,11 @@ The user confirmed the sequence for each month. A successful template update pre
 
 ## Monthly Qualtrics findings review checkpoint
 
-Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I14 and MQ-B01 through MQ-B04, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I01 through MQ-I14 and MQ-B01 through MQ-B03 passed for their offline scope. MQ-B04 confirmed MQ-F04, and the user deferred the correction. The empty-response replay, planned integration mutations and full mixed monthly suite await review under the monthly procedure. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending tests](SESSION_HANDOFF.md#monthly-tests-still-pending)
+Test execution paused after MQ-I08 for findings review. The user subsequently approved MQ-I09 through MQ-I14 and MQ-B01 through MQ-B04, deferred the review, and asked to continue recording findings and pause on unclear or conflicting information. MQ-I01 through MQ-I14 and MQ-B01 through MQ-B03 passed for their offline scope. MQ-B04 confirmed MQ-F04, and the user deferred the correction. The planned integration mutations and full mixed monthly suite await review under the monthly procedure. MQ-F08 records the empty-response replay as a findings follow-up. [Resumption decision](DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Open findings](SESSION_HANDOFF.md#open-monthly-findings) · [Pending verification](SESSION_HANDOFF.md#monthly-verification-still-pending)
+
+## Monthly one-analyst validation
+
+MQ-F01 now stops monthly roster and saved response reads that contain more than one analyst. The file-reader regressions and related units passed with 103 assertions. Both targeted mutations were detected and the source package built successfully. The monthly integration cases were outside these runs. [Finding](MONTHLY_QUALTRICS/MQ-F01.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f01-monthly-one-analyst-validation)
 
 ## Initial investigation and follow-up evidence
 

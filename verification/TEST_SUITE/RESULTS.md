@@ -148,6 +148,10 @@ The May pipeline produced the 152,365-byte `DataQAReport - 2026-05-01.pdf` with 
 
 The failing acceptance assertion is retained for the one-row tracker requirement. The user deferred the correction and asked to continue building the remaining tests. The integration mutations and full mixed suite await review under the monthly procedure. [Decision](../DECISION_LOG.md#monthly-qualtrics-integration-resumption) · [Monthly procedure](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
 
+### MQ-F01 Monthly one-analyst validation
+
+The offline runner used an isolated source copy, Windows R 4.4.2 and synthetic CSVs. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_Helper_Secondary$'` passed 14 assertions before the change. The same runner with `^(Qualtrics_Helper_(Main|LogicAndFlow|Secondary)|Qualtrics_UnresolvedMonitor|Helper_Email)$` passed 103 assertions after the change, including 19 in `Qualtrics_Helper_Secondary` and five for the new cases. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. Runs reported the existing Windows locale warnings, and testthat reported it was built under R 4.4.3. Send and report integration replays were outside these runs. [Reader tests](../../tests/testthat/test-Qualtrics_Helper_Secondary.R) · [Mutation results](../MUTATION_REPORT.md#mq-f01-one-analyst-input-validation)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

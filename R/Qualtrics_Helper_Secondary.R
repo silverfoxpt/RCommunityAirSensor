@@ -103,6 +103,16 @@ get_main_personnel_list <- function(role = NULL, root_folder = Sys.getenv("UPLOA
   dplyr::filter(participants, Role %in% role)
 }
 
+get_monthly_analysts <- function(root_folder) {
+  analysts <- get_main_personnel_list(role = "Analyst", root_folder = root_folder)
+  if (nrow(analysts) > 1L) {
+    path <- file.path(root_folder, "CSV", "Imports", "MainPersonnel.csv")
+    stop("Monthly Qualtrics supports only one analyst. Found ", nrow(analysts),
+         " Analyst rows in ", path, ". Keep one Analyst row and retry.", call. = FALSE)
+  }
+  analysts
+}
+
 #' Get monthly Qualtrics log
 #'
 #' Read the monthly Qualtrics log CSV from the configured upload folder.
@@ -706,6 +716,7 @@ get_responsed_personnel_list <- function(responseFileName, root_folder = Sys.get
 #' @param responseFileName Character. CSV filename within `CSV/Qualtrics/Monthly/`.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with processed monthly responses.
+#' @details Raises an error if `RecipientEmail` identifies more than one analyst.
 #' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
@@ -717,7 +728,14 @@ get_responsed_personnel_list <- function(responseFileName, root_folder = Sys.get
 #' @concept addRoxygenComments:true
 get_monthly_responses_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Qualtrics", "Monthly", responseFileName)
-  tibble::as_tibble(utils::read.csv(path))
+  responses <- tibble::as_tibble(utils::read.csv(path))
+  emails <- responses[["RecipientEmail"]]
+  analyst_count <- length(unique(emails[!is.na(emails) & nzchar(emails)]))
+  if (analyst_count > 1L) {
+    stop("Monthly Qualtrics supports only one analyst. Found responses from ", analyst_count,
+         " analysts in ", path, ". Provide a response file for a single analyst.", call. = FALSE)
+  }
+  responses
 }
 
 #' Get analysts who did not respond (monthly)
@@ -736,7 +754,7 @@ get_monthly_responses_list <- function(responseFileName, root_folder = Sys.geten
 #' @concept addRoxygenComments:true
 get_unresponsed_analyst_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   responses <- get_monthly_responses_list(responseFileName, root_folder = root_folder)
-  personnel_sensor_list <- get_main_personnel_list(role = "Analyst", root_folder = root_folder) %>% dplyr::filter(!is.na(Email))
+  personnel_sensor_list <- get_monthly_analysts(root_folder) %>% dplyr::filter(!is.na(Email))
   dplyr::filter(personnel_sensor_list, !Email %in% responses$RecipientEmail)
 }
 
@@ -755,7 +773,7 @@ get_unresponsed_analyst_list <- function(responseFileName, root_folder = Sys.get
 #' @concept addRoxygenComments:true
 get_responsed_analyst_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   responses <- get_monthly_responses_list(responseFileName, root_folder = root_folder)
-  personnel_sensor_list <- get_main_personnel_list(role = "Analyst", root_folder = root_folder) %>% dplyr::filter(!is.na(Email))
+  personnel_sensor_list <- get_monthly_analysts(root_folder) %>% dplyr::filter(!is.na(Email))
   dplyr::filter(personnel_sensor_list, Email %in% responses$RecipientEmail)
 }
 

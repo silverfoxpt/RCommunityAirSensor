@@ -46,7 +46,7 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
   responsedPersonel <- get_responsed_analyst_list(dataFileName, root_folder = upload_root_folder)
 
   # add info to personnelInfo
-  personnelInfo <- get_main_personnel_list(role = "Analyst", root_folder = upload_root_folder) %>%
+  personnelInfo <- get_monthly_analysts(upload_root_folder) %>%
     dplyr::mutate(Submitted = dplyr::if_else(Email %in% responsedPersonel$Email, "Yes", "No"))
 
   # read question descriptions and responses via helper functions

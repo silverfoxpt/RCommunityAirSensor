@@ -84,6 +84,40 @@ test_that("MQ-U05: monthly membership distinguishes a submitted and missing anal
   expect_identical(get_unresponsed_analyst_list("empty.csv", root)$Email, "analyst@example.test")
 })
 
+test_that("MQ-F01-U01: monthly roster rejects a second Analyst row", {
+  # White-box, REQ-MQ-004. The user's one-analyst rule applies to Analyst
+  # rows in MainPersonnel.csv. Other roles do not count toward the limit.
+  root <- withr::local_tempdir()
+  imports <- file.path(root, "CSV", "Imports")
+  dir.create(imports, recursive = TRUE)
+  roster <- file.path(imports, "MainPersonnel.csv")
+  rows <- c("Email,Role", "alex@example.test,Analyst", "admin@example.test,Admin")
+
+  writeLines(rows, roster)
+  expect_identical(get_monthly_analysts(root)$Email, "alex@example.test")
+
+  writeLines(c(rows, "casey@example.test,Analyst"), roster)
+  expect_error(get_monthly_analysts(root), "Found 2 Analyst rows in .*MainPersonnel\\.csv")
+  expect_identical(get_main_personnel_list("Admin", root)$Email, "admin@example.test")
+})
+
+test_that("MQ-F01-U02: the saved monthly response rejects a second analyst", {
+  # White-box, REQ-MQ-004. The report has one answer per monitor question,
+  # and the documented response interface identifies analysts by RecipientEmail.
+  root <- withr::local_tempdir()
+  output <- file.path(root, "CSV", "Qualtrics", "Monthly")
+  dir.create(output, recursive = TRUE)
+  filename <- "may-response.csv"
+  path <- file.path(output, filename)
+  rows <- c("RecipientEmail,PATQuestion1_1", "alex@example.test,Online")
+
+  writeLines(rows, path)
+  expect_identical(get_monthly_responses_list(filename, root)$PATQuestion1_1, "Online")
+
+  writeLines(c(rows, "casey@example.test,Offline"), path)
+  expect_error(get_monthly_responses_list(filename, root), "Found responses from 2 analysts in .*may-response\\.csv")
+})
+
 test_that("MQ-U05: an unresolved question description preserves the full issue key", {
   root <- withr::local_tempdir()
   output <- file.path(root, "CSV", "Qualtrics", "Monthly")

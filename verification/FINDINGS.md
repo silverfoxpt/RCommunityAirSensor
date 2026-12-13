@@ -10,7 +10,7 @@ The standalone records distinguish source observations, executed probes, and unr
 
 | Reference | Evidence and consequence |
 | --- | --- |
-| [MQ-F01](MONTHLY_QUALTRICS/MQ-F01.md) | Multiple-analyst answer selection. The user confirmed the current one-analyst scope. |
+| [MQ-F01](MONTHLY_QUALTRICS/MQ-F01.md) | Monthly roster and saved response readers reject multiple analysts with a file-specific error. |
 | [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | The create log precedes activation and publication. Recovery after a failing request needs a decision. |
 | [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Template question GET and PUT target different datacenters by default. The API guide documents possible proxying for token requests. |
 | [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | **Confirmed by MQ-B04. Correction deferred.** The current-month report kept the resolved March row in the active tracker. Both June follow-up questions offered only the open April row. |
