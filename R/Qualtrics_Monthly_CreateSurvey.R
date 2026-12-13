@@ -1,8 +1,8 @@
 #' Create monthly QA survey in Qualtrics from a QSF template
 #'
 #' Creates a new monthly Quality Assurance survey in Qualtrics using a stored
-#' QSF template, records the creation in the monthly log, activates the survey,
-#' and publishes it. This is a high-level workflow intended to be called by
+#' QSF template, activates and publishes the survey, and records its completed
+#' creation in the monthly log. This is a high-level workflow intended to be called by
 #' scheduled package tasks; it does not perform interactive package-level
 #' dependency loading.
 #'
@@ -11,10 +11,10 @@
 #' 1. **Validation**: Checks required API and template identifiers are provided
 #' 2. **Log check**: Verifies whether a survey for the target month already
 #'    exists in the monthly log to avoid duplicate creation
-#' 3. **Template fetch**: Retrieves the QSF template from Qualtrics
-#' 4. **Survey creation**: Creates a new survey from the template
-#' 5. **Logging**: Writes the created survey ID to the monthly log
-#' 6. **Activation & publish**: Activates and publishes the newly created survey
+#' 3. **Survey import**: Imports the QSF template and saves the new survey ID
+#'    in a per-month pending file under `CSV/Exports`. A retry reuses that ID.
+#' 4. **Activation and publication**: Activates the survey and confirms publication
+#' 5. **Logging**: Records `CreateSurvey` after publication and removes the pending file
 #'
 #' **Notes:** This function assumes helper functions such as
 #' `get_monthly_log()`, `check_exist_in_log()`, `get_survey_qsf()`,
@@ -35,9 +35,8 @@
 #'   to `Sys.Date()`.
 #' @param upload_root_folder Root folder for the monthly log. Defaults to `UPLOAD_ROOT_FOLDER`.
 #'
-#' @return Invisibly returns the new survey id (character) when a survey is
-#' created. Returns NULL invisibly if a survey for the target month already
-#' exists.
+#' @return Invisibly returns the survey ID (character) after publication.
+#' Returns NULL invisibly if the target month already has a `CreateSurvey` entry.
 #'
 #' @section Error handling:
 #' The function stops with a clear error message if required parameters such as
@@ -90,18 +89,29 @@ qualtrics_create_monthly_survey <- function(
     return(invisible(NULL))
   }
 
-  # Fetch QSF template and create the survey
-  qsf_name <- paste0("Monthly Community Sensor Data Quality Assurance survey - Month of ", start_of_current_month)
-  qsfData <- get_survey_qsf(qualtrics_api_key, template_id, qsf_name)
+  pending_survey_path <- file.path(upload_root_folder, "CSV", "Exports",
+                                   paste0("QualtricsMonthlySurveyPending_", start_of_current_month, ".txt"))
+  if (file.exists(pending_survey_path)) {
+    newSurveyId <- readLines(pending_survey_path, warn = FALSE)
+    if (length(newSurveyId) != 1L || !nzchar(trimws(newSurveyId))) {
+      stop("Missing or invalid pending survey ID in ", pending_survey_path, ".", call. = FALSE)
+    }
+  } else {
+    qsf_name <- paste0("Monthly Community Sensor Data Quality Assurance survey - Month of ", start_of_current_month)
+    qsfData <- get_survey_qsf(qualtrics_api_key, template_id, qsf_name)
+    newSurveyId <- create_survey_qsf(qualtrics_api_key, qsfData)
+    writeLines(newSurveyId, pending_survey_path)
+  }
 
-  newSurveyId <- create_survey_qsf(qualtrics_api_key, qsfData)
-
-  # Record creation in monthly log
-  write_to_monthly_log(start_of_current_month, "CreateSurvey", newSurveyId, root_folder = upload_root_folder)
-
-  # Activate and publish
   set_qualtrics_survey_active(qualtrics_api_key, newSurveyId)
-  publish_survey(qualtrics_api_key, newSurveyId)
+  publication <- publish_survey(qualtrics_api_key, newSurveyId)
+  metadata <- publication[["result"]][["metadata"]]
+  if (!isTRUE(metadata[["published"]]) || !identical(metadata[["surveyID"]], newSurveyId)) {
+    stop("Qualtrics did not confirm publication of monthly survey ", newSurveyId, ".", call. = FALSE)
+  }
+
+  write_to_monthly_log(start_of_current_month, "CreateSurvey", newSurveyId, root_folder = upload_root_folder)
+  file.remove(pending_survey_path)
 
   invisible(newSurveyId)
 }

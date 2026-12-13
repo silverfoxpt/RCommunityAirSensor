@@ -9,7 +9,7 @@ modify_qualtrics_question(
   jsonBody,
   surveyID,
   questionID,
-  base_url = "https://iad1.qualtrics.com"
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -21,7 +21,7 @@ modify_qualtrics_question(
 
 \item{questionID}{Question identifier to modify.}
 
-\item{base_url}{Character string for Qualtrics base URL. Defaults to IAD datacenter.}
+\item{base_url}{HTTPS origin for the Qualtrics datacenter. Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 Parsed JSON response invisibly.

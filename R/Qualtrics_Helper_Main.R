@@ -322,7 +322,7 @@ distribute_qualtrics_survey <- function(
 #' @param qualtrics_api_key API token for Qualtrics.
 #' @param jsonBody A list representing the question payload (see Qualtrics API docs).
 #' @param surveyID Survey identifier.
-#' @param base_url Character string for Qualtrics base URL. Defaults to the IAD datacenter used historically.
+#' @param base_url HTTPS origin for the Qualtrics datacenter. Defaults to `https://usf.az1.qualtrics.com`.
 #'
 #' @return Parsed JSON response invisibly.
 #'
@@ -335,7 +335,7 @@ distribute_qualtrics_survey <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, base_url = "https://iad1.qualtrics.com") {
+create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions") %>%
     httr2::request() %>%
     httr2::req_headers("X-API-TOKEN" = qualtrics_api_key) %>%
@@ -352,7 +352,7 @@ create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID,
 #' @param jsonBody A list representing the updated question payload.
 #' @param surveyID Survey identifier.
 #' @param questionID Question identifier to modify.
-#' @param base_url Character string for Qualtrics base URL. Defaults to IAD datacenter.
+#' @param base_url HTTPS origin for the Qualtrics datacenter. Defaults to `https://usf.az1.qualtrics.com`.
 #'
 #' @return Parsed JSON response invisibly.
 #'
@@ -365,7 +365,7 @@ create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-modify_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, questionID, base_url = "https://iad1.qualtrics.com") {
+modify_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, questionID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions/{questionID}") %>%
     httr2::request() %>%
     httr2::req_headers("X-API-TOKEN" = qualtrics_api_key) %>%

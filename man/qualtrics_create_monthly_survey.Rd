@@ -36,14 +36,13 @@ to \code{Sys.Date()}.}
 \item{upload_root_folder}{Root folder for the monthly log. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 }
 \value{
-Invisibly returns the new survey id (character) when a survey is
-created. Returns NULL invisibly if a survey for the target month already
-exists.
+Invisibly returns the survey ID (character) after publication.
+Returns NULL invisibly if the target month already has a \code{CreateSurvey} entry.
 }
 \description{
 Creates a new monthly Quality Assurance survey in Qualtrics using a stored
-QSF template, records the creation in the monthly log, activates the survey,
-and publishes it. This is a high-level workflow intended to be called by
+QSF template, activates and publishes the survey, and records its completed
+creation in the monthly log. This is a high-level workflow intended to be called by
 scheduled package tasks; it does not perform interactive package-level
 dependency loading.
 }
@@ -53,10 +52,10 @@ dependency loading.
 \item \strong{Validation}: Checks required API and template identifiers are provided
 \item \strong{Log check}: Verifies whether a survey for the target month already
 exists in the monthly log to avoid duplicate creation
-\item \strong{Template fetch}: Retrieves the QSF template from Qualtrics
-\item \strong{Survey creation}: Creates a new survey from the template
-\item \strong{Logging}: Writes the created survey ID to the monthly log
-\item \strong{Activation & publish}: Activates and publishes the newly created survey
+\item \strong{Survey import}: Imports the QSF template and saves the new survey ID
+in a per-month pending file under \verb{CSV/Exports}. A retry reuses that ID.
+\item \strong{Activation and publication}: Activates the survey and confirms publication
+\item \strong{Logging}: Records \code{CreateSurvey} after publication and removes the pending file
 }
 
 \strong{Notes:} This function assumes helper functions such as

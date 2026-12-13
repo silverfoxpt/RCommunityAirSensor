@@ -17,7 +17,8 @@ qualtrics_update_weekly_template_survey(
   log_date = Sys.Date(),
   action_label = "UpdateWeeklyTemplate",
   log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  upload_root_folder = log_root_folder
+  upload_root_folder = log_root_folder,
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -36,6 +37,9 @@ qualtrics_update_weekly_template_survey(
 \item{log_root_folder}{Default for \code{upload_root_folder}. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 
 \item{upload_root_folder}{Root folder for the personnel and monitor snapshot and the update log.}
+
+\item{base_url}{HTTPS origin used for all template question requests.
+Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 NULL. Called for side effects (Qualtrics API updates and logging).

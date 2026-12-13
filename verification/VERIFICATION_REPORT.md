@@ -80,6 +80,14 @@ Test execution paused after MQ-I08 for findings review. The user subsequently ap
 
 MQ-F01 now stops monthly roster and saved response reads that contain more than one analyst. The file-reader regressions and related units passed with 103 assertions. Both targeted mutations were detected and the source package built successfully. The monthly integration cases were outside these runs. [Finding](MONTHLY_QUALTRICS/MQ-F01.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f01-monthly-one-analyst-validation)
 
+## Monthly creation confirmation
+
+MQ-F02 now records `CreateSurvey` after publication is confirmed for the imported survey ID. The targeted run passed 77 assertions, including activation failure, publication failure, unpublished and wrong-survey responses, retry and final logging. The package built, and the unit regression detected all three targeted mutations. The MQ-I03 integration replay was outside these runs. [Finding](MONTHLY_QUALTRICS/MQ-F02.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f02-confirmation-before-monthly-creation-logging)
+
+## Qualtrics question routing
+
+MQ-F03 standardizes question requests on USF by default and propagates the caller's host through monthly and weekly template updaters. The focused offline run passed 81 assertions and the source build passed. Four route mutations failed at the expected checks. The weekly test plans link to the reusable API contracts and response fixtures. Integration replays and live routing remain outside this evidence. [Finding](MONTHLY_QUALTRICS/MQ-F03.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f03-qualtrics-question-routing) · [Weekly API evidence](EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
+
 ## Initial investigation and follow-up evidence
 
 Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.

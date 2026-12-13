@@ -78,6 +78,8 @@ copy_original_QAMonitorFile <- function(
 #' @param unresolveQuestionID Character. Qualtrics question ID to update (e.g.
 #'   "QID66").
 #' @param root_folder Root folder for the unresolved-monitor list. Defaults to `UPLOAD_ROOT_FOLDER`.
+#' @param base_url HTTPS origin used for both reading and updating the question.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #' @return NULL. Called for side effects (API update).
 #' @details
 #' The function expects helper utilities to exist in the package namespace:
@@ -100,13 +102,14 @@ update_list_unresolved_monitor_qualtrics <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
   unresolveQuestionID,
-  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   if (missing(unresolveQuestionID) || !nzchar(unresolveQuestionID)) {
     stop("unresolveQuestionID is required and must be a non-empty string")
   }
 
-  unresolveQues <- get_single_qualtrics_question(qualtrics_api_key, surveyId, unresolveQuestionID)
+  unresolveQues <- get_single_qualtrics_question(qualtrics_api_key, surveyId, unresolveQuestionID, base_url = base_url)
   result <- unresolveQues$result
 
   questionRows <- get_unresolved_monitor_log(root_folder = root_folder) %>%
@@ -128,7 +131,7 @@ update_list_unresolved_monitor_qualtrics <- function(
     changeAnswer = FALSE
   )
 
-  modify_qualtrics_question(qualtrics_api_key, modifiedResult, surveyId, unresolveQuestionID)
+  modify_qualtrics_question(qualtrics_api_key, modifiedResult, surveyId, unresolveQuestionID, base_url = base_url)
   message("Updated question: Unresolved List - ", unresolveQuestionID)
   invisible(TRUE)
 }
@@ -166,6 +169,8 @@ update_list_unresolved_monitor_qualtrics <- function(
 #'   `get_monthly_question_shortlist()`.
 #' @param upload_root_folder Root folder for the snapshot, question shortlist,
 #'   unresolved-monitor list, and update log. Defaults to `UPLOAD_ROOT_FOLDER`.
+#' @param base_url HTTPS origin used for all template question requests.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #' @return NULL. Called for side effects (API updates and logging).
 #' @section Error handling:
 #' Stops with clear messages if required helper functions are missing or if
@@ -190,7 +195,8 @@ qualtrics_update_monthly_template_survey <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
   questionShort = NULL,
-  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   # QA backup
   copy_original_QAMonitorFile(new_folder = file.path(upload_root_folder, "CSV", "QATimeshift"))
@@ -215,13 +221,16 @@ qualtrics_update_monthly_template_survey <- function(
         applyEmailLogic = FALSE,
         applyNewAnswer = FALSE,
         DEBUG = TRUE,
-        root_folder = upload_root_folder
+        root_folder = upload_root_folder,
+        base_url = base_url
       )
     }
   )
 
-  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID66", root_folder = upload_root_folder)
-  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID67", root_folder = upload_root_folder)
+  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID66",
+                                          root_folder = upload_root_folder, base_url = base_url)
+  update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID67",
+                                          root_folder = upload_root_folder, base_url = base_url)
 
   write_to_monthly_template_update_log(Sys.Date(), "UpdateMonthlyTemplate", root_folder = upload_root_folder)
 

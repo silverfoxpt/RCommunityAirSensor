@@ -23,6 +23,27 @@ Each mutation raised the limit from one to two in a separate run of `^Qualtrics_
 | M-MQ-F01-01 | `get_monthly_analysts()` | MQ-F01-U01 |
 | M-MQ-F01-02 | `get_monthly_responses_list()` | MQ-F01-U02 |
 
+### MQ-F02 Publication and retry
+
+Each mutation ran separately in a scratch source copy with `^Qualtrics_Monthly_CreateSurvey$` and exited 1 at its intended assertions in MQ-F02-U01. The restored scratch source and working source matched the pre-mutation SHA-256.
+
+| Mutation | Change | Detected behavior |
+| --- | --- | --- |
+| M-MQ-F02-01 | Move the `CreateSurvey` write ahead of activation | May was logged despite the activation error |
+| M-MQ-F02-02 | Accept the returned ID without checking `published` | An unpublished May response completed creation |
+| M-MQ-F02-03 | Bypass the pending file | Retry exported and imported the template again |
+
+### MQ-F03 Question host routing
+
+Each mutation ran in the disposable source tree with the matching unit-file filter and exited 1 on the expected host comparison. Source hashes matched before the mutations and after restoration.
+
+| Mutation | Change | Detecting case |
+| --- | --- | --- |
+| M-MQ-F03-01 | Restore the IAD default on question PUT | MQ-F03-U01 |
+| M-MQ-F03-02 | Hardcode USF on the shared matrix PUT | MQ-F03-U02 |
+| M-MQ-F03-03 | Hardcode USF on the unresolved-question PUT | MQ-F03-U03 |
+| M-MQ-F03-04 | Drop the monthly entry point's override on both unresolved-question updates | MQ-F03-U04 |
+
 ## F-01: canonical-heading sensitivity
 
 Requirement: REQ-F01-001. Source/test baseline: `5a68792acb9af319679542cc443aa478f2139d5b` plus the approved F-01 correction and new canonical-header regressions. Tests use the user-approved headings and hand-specified expected associations.

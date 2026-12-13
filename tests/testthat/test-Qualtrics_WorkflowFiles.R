@@ -111,7 +111,9 @@ test_that("TC-F04-009: survey creation and sending use the same selected root", 
       paste0("SV-created-", created)
     },
     set_qualtrics_survey_active = function(...) invisible(NULL),
-    publish_survey = function(...) invisible(NULL),
+    publish_survey = function(qualtrics_api_key, surveyID) {
+      list(result = list(metadata = list(surveyID = surveyID, published = TRUE)))
+    },
     create_and_add_contact_from_personnel_list = function(key, directory, name, participants, ...) {
       recipients <<- c(recipients, participants$Email)
       "LIST-test"
@@ -144,7 +146,7 @@ test_that("TC-F04-010: weekly template choices and update log share one root", {
   choices <- character()
   local_mocked_bindings(
     get_single_qualtrics_question = function(...) list(result = list()),
-    modify_qualtrics_question = function(key, question, survey, id) {
+    modify_qualtrics_question = function(key, question, survey, id, base_url) {
       choices <<- c(choices, question$Choices[[1L]]$Display)
     },
     .package = "CoAirSensor"
@@ -167,7 +169,7 @@ test_that("TC-F04-011: monthly template uses the selected snapshot, question fil
   choices <- list()
   local_mocked_bindings(
     get_single_qualtrics_question = function(...) list(result = list()),
-    modify_qualtrics_question = function(key, question, survey, id) {
+    modify_qualtrics_question = function(key, question, survey, id, base_url) {
       choices[[id]] <<- question$Choices[[1L]]$Display
     },
     .package = "CoAirSensor"

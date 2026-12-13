@@ -30,6 +30,14 @@ The user confirmed two distinct operations. The update workflow changes the temp
 
 On 2026-12-12, the user confirmed that the separate operations have a required order for each month. First update the hosted template. After a successful update, download it and create the new survey. After creation, send that survey to the analyst. After sending and once the analyst has responded, retrieve the response and question descriptions. After retrieval, generate the report and send it. Logs coordinate the handoffs. Qualtrics response availability is an additional prerequisite for retrieval. [Requirements and gate evidence](REQUIREMENTS.md#monthly-qualtrics-stage-dependencies) · [Test plan](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#monthly-workflow-dependencies)
 
+### Monthly creation completion after publication
+
+On 2026-12-13, the user confirmed that `CreateSurvey` belongs at the end, after publication is confirmed. A per-month pending file preserves the imported survey ID while activation and publication are attempted. The workflow records completion only when the version response identifies that survey and reports it published. [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) · [Qualtrics version response schema](https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/schemas/create-survey-version-response/)
+
+### Qualtrics default datacenter and weekly test evidence
+
+On 2026-12-13, the user confirmed the USF default for Qualtrics and requested that API findings be recorded for the weekly tests. The question helpers use `https://usf.az1.qualtrics.com` by default. Monthly and weekly template updaters accept a `base_url` override and propagate it through their question reads and writes. The weekly test plans link to the shared API findings, response fixtures and live-verification limits. [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) · [Weekly API evidence](EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
+
 ## MQ-F06 QSF file import
 
 On 2026-12-12, the user approved updating the shared uploader to the current Qualtrics file-import API and asked to mark the finding **Need reverify**. The monthly and weekly callers use the same multipart helper. MQ-U01 and MQ-I03 passed offline. Live acceptance of the API-exported QSF, activation, and publication remain to be checked. [Finding](MONTHLY_QUALTRICS/MQ-F06.md) · [Test results](TEST_SUITE/RESULTS.md#monthly-qualtrics-create-request-contract)

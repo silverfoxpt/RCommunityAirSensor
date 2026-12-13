@@ -8,7 +8,8 @@ update_list_unresolved_monitor_qualtrics(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),
   unresolveQuestionID,
-  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -22,6 +23,9 @@ Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID").}
 "QID66").}
 
 \item{root_folder}{Root folder for the unresolved-monitor list. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
+
+\item{base_url}{HTTPS origin used for both reading and updating the question.
+Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 NULL. Called for side effects (API update).

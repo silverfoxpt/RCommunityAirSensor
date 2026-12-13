@@ -12,8 +12,6 @@ Updated 2026-12-13 (America/New_York). The user paused testing until the next se
 
 | Finding | Evidence and remaining decision or check |
 | --- | --- |
-| [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | Source places `CreateSurvey` before activation and publication. Decide how a partial failure should resume and when the sender can proceed. |
-| [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Source shows different default hosts for question reads and writes. The replay modeled successful proxying. Confirm the intended template datacenter and live routing. |
 | [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | MQ-B04 confirmed that the May report retains March marked `Yes` in the active tracker. The June question payloads included only the open April occurrence. The user deferred the tracker correction. |
 | [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The copy probe returned invisible `TRUE`. The help says `NULL`. Decide which return to support. |
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The documented multipart upload passed offline. Confirm that the live API accepts the API-exported QSF, preserves the definition, and activates and publishes the new survey. |
@@ -22,7 +20,7 @@ Updated 2026-12-13 (America/New_York). The user paused testing until the next se
 | [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** The Qualtrics reference and example specify different distribution recipient fields. Confirm the accepted fields for a live whole-list send. |
 | [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced three warnings from parsing mixed question descriptions. Both real PDF renders completed. Review the warnings when findings review resumes. |
 
-MQ-F01 is fixed and verified at the monthly roster and saved response readers. MQ-F02 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [One-analyst validation](MONTHLY_QUALTRICS/MQ-F01.md) · [Creation recovery](MONTHLY_QUALTRICS/MQ-F02.md) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
+MQ-F01, MQ-F02 and MQ-F03 are fixed and unit verified. MQ-F04 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [One-analyst validation](MONTHLY_QUALTRICS/MQ-F01.md) · [Creation recovery](MONTHLY_QUALTRICS/MQ-F02.md) · [Host routing](MONTHLY_QUALTRICS/MQ-F03.md) · [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md)
 
 ## Monthly verification still pending
 
@@ -47,6 +45,8 @@ The approved download behavior includes a clear error for empty Clarity reports 
 ## Open decisions
 
 The discussion queue covers legacy archive files with mixed or repeated IDs, malformed provider payloads, retry and concurrent-writer policies, and downstream QA/QC rules beyond the approved cases. It also records weekly Qualtrics session configuration and month-end link expiry for their later sections. [Open decisions](DECISION_LOG.md#open-decisions-for-later-sessions)
+
+Use the shared API findings when planning the weekly Qualtrics tests. They link to request and response fixtures, provider contracts and pending live checks. [Weekly API evidence](EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
 
 ## Worktree and test commands
 

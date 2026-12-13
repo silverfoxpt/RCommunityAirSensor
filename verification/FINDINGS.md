@@ -11,8 +11,8 @@ The standalone records distinguish source observations, executed probes, and unr
 | Reference | Evidence and consequence |
 | --- | --- |
 | [MQ-F01](MONTHLY_QUALTRICS/MQ-F01.md) | Monthly roster and saved response readers reject multiple analysts with a file-specific error. |
-| [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | The create log precedes activation and publication. Recovery after a failing request needs a decision. |
-| [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Template question GET and PUT target different datacenters by default. The API guide documents possible proxying for token requests. |
+| [MQ-F02](MONTHLY_QUALTRICS/MQ-F02.md) | Monthly creation logs completion after confirmed publication. A retry uses the pending imported ID. The regression passed offline. |
+| [MQ-F03](MONTHLY_QUALTRICS/MQ-F03.md) | Question requests now default to USF, and monthly and weekly template updaters propagate the selected host. The routing units passed offline. |
 | [MQ-F04](MONTHLY_QUALTRICS/MQ-F04.md) | **Confirmed by MQ-B04. Correction deferred.** The current-month report kept the resolved March row in the active tracker. Both June follow-up questions offered only the open April row. |
 | [MQ-F05](MONTHLY_QUALTRICS/MQ-F05.md) | The snapshot helper returned invisible `TRUE` in a scratch probe. Its help documents `NULL`. |
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | **Need reverify.** The shared QSF uploader now uses the documented multipart Import Survey endpoint and passes offline. Confirm that live Qualtrics accepts the API-exported QSF and preserves the survey definition. |

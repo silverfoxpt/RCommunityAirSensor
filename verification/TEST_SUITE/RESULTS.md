@@ -152,6 +152,14 @@ The failing acceptance assertion is retained for the one-row tracker requirement
 
 The offline runner used an isolated source copy, Windows R 4.4.2 and synthetic CSVs. `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_Helper_Secondary$'` passed 14 assertions before the change. The same runner with `^(Qualtrics_Helper_(Main|LogicAndFlow|Secondary)|Qualtrics_UnresolvedMonitor|Helper_Email)$` passed 103 assertions after the change, including 19 in `Qualtrics_Helper_Secondary` and five for the new cases. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. Runs reported the existing Windows locale warnings, and testthat reported it was built under R 4.4.3. Send and report integration replays were outside these runs. [Reader tests](../../tests/testthat/test-Qualtrics_Helper_Secondary.R) · [Mutation results](../MUTATION_REPORT.md#mq-f01-one-analyst-input-validation)
 
+### MQ-F02 Confirmation before monthly creation logging
+
+On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_Helper_(Main|Secondary)$'` passed 60 baseline assertions against `f7ccb87`. The same runner with `^Qualtrics_(Helper_(Main|Secondary)|Monthly_CreateSurvey)$` passed all 77 assertions including the 17 in MQ-F02-U01. The unit case used a scratch pending file, mocked package API helpers, and an in-memory completion log. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. Output included the existing Windows locale warnings and the testthat notice for R 4.4.3. The MQ-I03 integration replay was outside these runs. [Unit test](../../tests/testthat/test-Qualtrics_Monthly_CreateSurvey.R) · [Mutation results](../MUTATION_REPORT.md#mq-f02-publication-and-retry)
+
+### MQ-F03 Qualtrics question routing
+
+On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_(Helper_(Main|LogicAndFlow)|Monthly_UpdateTemplateSurvey)$'` passed 58 baseline assertions. The same runner with `^Qualtrics_(Helper_(Main|LogicAndFlow)|Monthly_(CreateSurvey|UpdateTemplateSurvey))$` passed 81 assertions, including six added assertions across the four host-routing unit cases and the 17 from MQ-F02. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. The runs reported the existing Windows locale warnings and the testthat build-version notice. Monthly and weekly integration replays were outside these runs. [Mutation results](../MUTATION_REPORT.md#mq-f03-question-host-routing) · [Weekly API evidence](../EXTERNAL_INTERFACES.md#qualtrics-api-findings-for-weekly-testing)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

@@ -24,6 +24,8 @@
 #' @param action_label Character action label written to the log. Defaults to `"UpdateWeeklyTemplate"`.
 #' @param log_root_folder Default for `upload_root_folder`. Defaults to `UPLOAD_ROOT_FOLDER`.
 #' @param upload_root_folder Root folder for the personnel and monitor snapshot and the update log.
+#' @param base_url HTTPS origin used for all template question requests.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #' @return NULL. Called for side effects (Qualtrics API updates and logging).
 #' @section Error handling:
 #' Stops with clear messages if the API key or survey ID is missing, if the question and sensor vectors are empty or different lengths, or if any question ID is missing.
@@ -58,7 +60,8 @@ qualtrics_update_weekly_template_survey <- function(
   log_date = Sys.Date(),
   action_label = "UpdateWeeklyTemplate",
   log_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  upload_root_folder = log_root_folder
+  upload_root_folder = log_root_folder,
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   question_ids <- as.character(question_ids)
   sensor_types <- as.character(sensor_types)
@@ -96,7 +99,8 @@ qualtrics_update_weekly_template_survey <- function(
         survey_id,
         question_id,
         sensor_type,
-        root_folder = upload_root_folder
+        root_folder = upload_root_folder,
+        base_url = base_url
       )
     }
   )

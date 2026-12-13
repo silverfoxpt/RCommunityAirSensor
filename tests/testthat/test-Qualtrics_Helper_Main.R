@@ -115,6 +115,28 @@ test_that("MQ-U01: activation and publication target the requested survey", {
   expect_identical(qualtrics_request_json(publication)$Published, TRUE)
 })
 
+test_that("MQ-F03-U01: question requests use the USF default or explicit host", {
+  # White-box, REQ-MQ-010. The user chose USF, and the question API defines the paths.
+  captured <- local_qualtrics_requests(list(result = list(QuestionID = "QID1")))
+  payload <- list(QuestionText = "Check tracking")
+  alternate <- "https://ca1.qualtrics.com"
+
+  get_single_qualtrics_question("token", "SV-test", "QID1")
+  create_new_qualtrics_question("token", payload, "SV-test")
+  modify_qualtrics_question("token", payload, "SV-test", "QID1")
+  get_single_qualtrics_question("token", "SV-test", "QID1", base_url = alternate)
+  create_new_qualtrics_question("token", payload, "SV-test", base_url = alternate)
+  modify_qualtrics_question("token", payload, "SV-test", "QID1", base_url = alternate)
+
+  paths <- c("/API/v3/survey-definitions/SV-test/questions/QID1",
+             "/API/v3/survey-definitions/SV-test/questions",
+             "/API/v3/survey-definitions/SV-test/questions/QID1")
+  expect_identical(vapply(captured$requests, function(req) req$method, character(1)),
+                   rep(c("GET", "POST", "PUT"), 2L))
+  expect_identical(vapply(captured$requests, function(req) as.character(req$url), character(1)),
+                   c(paste0("https://usf.az1.qualtrics.com", paths), paste0(alternate, paths)))
+})
+
 test_that("MQ-U02: mailing-list helpers send their inputs to the selected datacenter", {
   captured <- local_qualtrics_requests(list(result = list(id = "LIST-MAY")))
   host <- "https://ca1.qualtrics.com"

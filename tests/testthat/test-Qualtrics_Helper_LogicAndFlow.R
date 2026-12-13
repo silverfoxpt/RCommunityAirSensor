@@ -41,3 +41,24 @@ test_that("MQ-U03: recipient display logic tests equality and maps a missing add
   expected[["0"]][["0"]]$RightOperand <- "0"
   expect_identical(create_email_logic_qualtrics(NA_character_), expected)
 })
+
+test_that("MQ-F03-U02: the shared matrix helper routes its read and write to the selected host", {
+  # White-box, REQ-MQ-010. A question's GET and PUT use one caller-selected origin.
+  captured <- new.env(parent = emptyenv())
+  local_mocked_bindings(
+    get_single_qualtrics_question = function(qualtrics_api_key, surveyID, questionID, base_url) {
+      captured$read_host <- base_url
+      list(result = list())
+    },
+    generate_ID_and_email_logics_lists_qualtrics = function(...) {
+      list(QuestionRows = "1234, PurpleAir, East", QuestionLogics = list())
+    },
+    modify_qualtrics_question = function(qualtrics_api_key, jsonBody, surveyID, questionID, base_url) {
+      captured$write_host <- base_url
+    },
+    .package = "CoAirSensor"
+  )
+
+  custom_update_matrix_question_qualtrics("token", "SV-test", "QID1", base_url = "https://ca1.qualtrics.com")
+  expect_identical(c(captured$read_host, captured$write_host), rep("https://ca1.qualtrics.com", 2L))
+})

@@ -8,7 +8,7 @@ create_new_qualtrics_question(
   qualtrics_api_key,
   jsonBody,
   surveyID,
-  base_url = "https://iad1.qualtrics.com"
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -18,7 +18,7 @@ create_new_qualtrics_question(
 
 \item{surveyID}{Survey identifier.}
 
-\item{base_url}{Character string for Qualtrics base URL. Defaults to the IAD datacenter used historically.}
+\item{base_url}{HTTPS origin for the Qualtrics datacenter. Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 Parsed JSON response invisibly.

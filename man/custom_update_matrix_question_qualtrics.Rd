@@ -14,7 +14,8 @@ custom_update_matrix_question_qualtrics(
   applyNewAnswer = TRUE,
   answer_choices = c("Yes", "No"),
   DEBUG = FALSE,
-  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  base_url = "https://usf.az1.qualtrics.com"
 )
 }
 \arguments{
@@ -39,6 +40,9 @@ package's Qualtrics helper functions.}
 
 \item{root_folder}{Root folder for the personnel and monitor snapshot.
 Defaults to \code{UPLOAD_ROOT_FOLDER}.}
+
+\item{base_url}{HTTPS origin used for both reading and updating the question.
+Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
 NULL (called for side effects). Invisibly returns NULL on success.

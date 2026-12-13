@@ -427,6 +427,8 @@ custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, 
 #' @param DEBUG Logical. If TRUE, prints a brief update message.
 #' @param root_folder Root folder for the personnel and monitor snapshot.
 #'   Defaults to `UPLOAD_ROOT_FOLDER`.
+#' @param base_url HTTPS origin used for both reading and updating the question.
+#'   Defaults to `https://usf.az1.qualtrics.com`.
 #'
 #' @return NULL (called for side effects). Invisibly returns NULL on success.
 #'
@@ -453,10 +455,11 @@ custom_update_matrix_question_qualtrics <- function(
   applyNewAnswer = TRUE,
   answer_choices = c("Yes", "No"),
   DEBUG = FALSE,
-  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  base_url = "https://usf.az1.qualtrics.com"
 ) {
   # pull current question from qualtrics
-  question <- get_single_qualtrics_question(qualtrics_api_key, surveyID, questionID)
+  question <- get_single_qualtrics_question(qualtrics_api_key, surveyID, questionID, base_url = base_url)
   result <- question$result
 
   # update question
@@ -474,7 +477,7 @@ custom_update_matrix_question_qualtrics <- function(
     )
 
   # push update to qualtrics
-  modify_qualtrics_question(qualtrics_api_key, modifiedResult, surveyID, questionID)
+  modify_qualtrics_question(qualtrics_api_key, modifiedResult, surveyID, questionID, base_url = base_url)
   if (DEBUG) {
     message(paste("Updated question:", questionID))
   }
