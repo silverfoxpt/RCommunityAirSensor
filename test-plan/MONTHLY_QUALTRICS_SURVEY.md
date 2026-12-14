@@ -2,6 +2,8 @@
 
 Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases, integration cases MQ-I01 through MQ-I14, and acceptance cases MQ-B01 through MQ-B03 passed offline. The original MQ-B04 run failed the tracker assertion. The user later confirmed that resolved rows may remain in the issue log and closed MQ-F04. [Unit evidence](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-survey-unit-run) · [MQ-B04 evidence](../verification/TEST_SUITE/RESULTS.md#mq-b04-resolved-issues-leave-the-active-tracker) · [Tracker decision](../verification/DECISION_LOG.md#resolved-rows-in-the-monthly-issue-log)
 
+The final scan at `f53b16c` passed 45 offline unit cases. Current-revision integration replays and pending live checks are tracked in the handoff. [Final monthly scan](../verification/TEST_SUITE/RESULTS.md#monthly-qualtrics-final-scan) · [Pending monthly verification](../verification/SESSION_HANDOFF.md#monthly-verification-still-pending)
+
 ## Order and pause before each integration test
 
 1. Review the existing monthly regressions and establish a fresh offline unit baseline. Finish the helper tests before adding workflow tests. Apply the integration pause to any existing integration case selected for the baseline.

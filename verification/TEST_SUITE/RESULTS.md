@@ -182,6 +182,28 @@ On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qua
 
 An offline `Rscript --vanilla -` check on Windows R 4.4.2 read the three CSV excerpts from the template naming guide. The shortlist excerpt matched the packaged rows. The package's monthly readers parsed the example response and question-description CSVs in a scratch folder. The monitor example yielded device `555901` and answer `Online`. Both follow-up columns described its March `HealthFail`, and the response contained `Yes` and `Reconnected at site`. The mixed question map produced the three expected warnings. The command exited 0 with existing Windows locale warnings. [Template naming guide](../../human_doc/Qualtrics_Monthly_Template_Naming.md) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
 
+### Monthly Qualtrics final scan
+
+On 2026-12-13, the scan used `dev` at `f53b16c`. It checked all 18 numbered integration and acceptance cases against the plan and traceability, including the separately invoked MQ-I14 installed PDF runner, and verified the locations of all nine monthly fix regression IDs. The offline unit run passed 45 cases and 175 assertions across 12 files. The source package built successfully on Windows R 4.4.2. The runner reported the existing locale and testthat build-version warnings. [Monthly plan](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md) · [Traceability](../TRACEABILITY.csv) · [Session handoff](../SESSION_HANDOFF.md)
+
+The run used a disposable copy of the tracked package sources. The three `MonthlyQualtrics_ReviewUnit_*` files contained only the original helper definitions and selected unit cases from the following files. The package build used a separate copy of the tracked files without those temporary case extracts.
+
+| Scratch unit file suffix | Original file | Cases |
+| --- | --- | --- |
+| `Host` | `test-Qualtrics_DistributionHost.R` | TC-F08-001 and TC-F08-002 |
+| `Workbook` | `test-Qualtrics_WorkflowFiles.R` | TC-F20-009 and TC-F20-010 |
+| `TemplatePaths` | `test-Report_TemplatePaths.R` | TC-F18-001 |
+
+```powershell
+$monthlyUnitFilter = '^(Helper_Email|Qualtrics_(Helper_(Main|LogicAndFlow|Secondary)|Monthly_(CreateSurvey|RetrieveSurvey|UpdateTemplateSurvey)|UnresolvedMonitor|WorkbookHeaders)|MonthlyQualtrics_ReviewUnit_(Host|Workbook|TemplatePaths))$'
+Rscript.exe --vanilla verification/F01/run_tests.R $monthlySourceCopy $monthlyUnitFilter
+R.exe CMD build --no-build-vignettes --no-manual $monthlyBuildSource
+```
+
+The documentation scan found that `qualtrics_update_monthly_template_survey()` and `update_list_unresolved_monitor_qualtrics()` still described their success return as `NULL`. Both topics now document `invisible(TRUE)`. A scoped `Rscript --vanilla -` probe stubbed the external and file-operation helpers, observed `list(value = TRUE, visible = FALSE)` from both public entry points, and passed `tools::checkRd()` for both help topics. The refreshed source build and internal Markdown link check passed. [Template update help](../../man/qualtrics_update_monthly_template_survey.Rd) · [Follow-up update help](../../man/update_list_unresolved_monitor_qualtrics.Rd)
+
+The monthly workflow replays, planned integration mutations, and live provider checks were outside this scan. The MQ-I01 replay still accepts the original proxy host alongside USF, so the current routing result comes from the focused unit tests. MQ-I03 and MQ-B04 remain priority reruns for the changed creation guards and tracker assertion. [Pending verification](../SESSION_HANDOFF.md#monthly-verification-still-pending) · [Monthly procedures](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#order-and-pause-before-each-integration-test)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

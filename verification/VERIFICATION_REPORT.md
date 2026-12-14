@@ -6,7 +6,7 @@ The completed offline download section and the Monthly Qualtrics Survey starting
 
 ## Monthly Qualtrics Survey planning and sequence change
 
-On 2026-12-12, the user moved Monthly Qualtrics Survey ahead of instant report and analysis. The test suite creation order is **download (complete for the agreed offline scope) → Monthly Qualtrics Survey → instant report → analysis → Weekly Qualtrics Survey**. Start the monthly section with helper tests. Pause before each monthly integration case to describe the third-party API responses and file access it will simulate, then wait for the user's go-ahead. [User decision](DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses) · [Testing protocol](../TESTING_PROTOCOL.md#13-execution-workflow)
+On 2026-12-12, the user moved Monthly Qualtrics Survey ahead of instant report and analysis. Monthly case development started with helper tests and paused before each integration case for review of third-party responses and file access. On 2026-12-13, the user selected Weekly Qualtrics Survey as the next suite after the monthly handoff. [Monthly procedure decision](DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses) · [Current sequence](DECISION_LOG.md#weekly-qualtrics-suite-next)
 
 Planning basis was `dev` at `f5980bc`. The procedures cover eight White-box helper test groups, fourteen White-box integration cases, and four Black-box acceptance cases informed by the standalone SOP. The current requirement allows resolved rows to remain in the monthly issue log. [Monthly procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md) · [Tracker decision](DECISION_LOG.md#resolved-rows-in-the-monthly-issue-log) · [Traceability](TRACEABILITY.csv) · [Findings](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
 
@@ -99,6 +99,10 @@ MQ-F07 now checks the selected update log for at least one monthly template upda
 ## Monthly Qualtrics template naming guidance
 
 MQ-F11 closed after the user chose to retain the parser behavior and document the exported tags and column formats. An offline check compared the documented shortlist rows with the packaged list and parsed both CSV excerpts using the monthly readers. The expected values and three known warnings were reproduced. [Template naming guide](../human_doc/Qualtrics_Monthly_Template_Naming.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f11-monthly-template-naming-examples)
+
+## Monthly Qualtrics final scan
+
+At `f53b16c`, the focused offline unit run passed 45 cases and 175 assertions across 12 files, and the package source built successfully. All 18 numbered integration and acceptance cases mapped to the plan, tests, and traceability. Those workflow results remain the original executions. The handoff records the priority post-change replays, four planned integration mutations, open live checks, and the weekly starting point. [Execution evidence](TEST_SUITE/RESULTS.md#monthly-qualtrics-final-scan) · [Session handoff](SESSION_HANDOFF.md)
 
 ## Initial investigation and follow-up evidence
 

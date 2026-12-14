@@ -29,7 +29,7 @@ unresolved-monitor list, and update log. Defaults to \code{UPLOAD_ROOT_FOLDER}.}
 Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
-NULL. Called for side effects (API updates and logging).
+\code{invisible(TRUE)} after the template updates and the log write succeed.
 }
 \description{
 High-level workflow to update matrix questions in the monthly Qualtrics
@@ -41,8 +41,8 @@ monitor-tracking workbook, and logs the update.
 \details{
 \strong{Run:}
 \enumerate{
-\item \strong{Validation}: Validates required parameters or reads them from the
-environment.
+\item \strong{Configuration}: Uses the supplied credentials and survey ID or their
+environment defaults.
 \item \strong{QA backup}: Copies the original monitor tracking workbook via
 \code{copy_original_QAMonitorFile()}.
 \item \strong{Shortlist import}: Loads the monthly question shortlist using

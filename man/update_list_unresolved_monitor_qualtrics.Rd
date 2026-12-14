@@ -28,7 +28,7 @@ Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID").}
 Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
-NULL. Called for side effects (API update).
+\code{invisible(TRUE)} after the question update succeeds.
 }
 \description{
 Fetches the existing question payload, constructs rows from the unresolved

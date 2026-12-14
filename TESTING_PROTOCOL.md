@@ -382,7 +382,7 @@ Summarize:
 
 ## 13. Execution workflow
 
-Work through download, Monthly Qualtrics Survey, instant report, analysis, and Weekly Qualtrics Survey in that order. Within each section, finish the unit tests for helper files and functions before adding integration tests for the main workflows. [Sequence decision](verification/DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses)
+The offline download section and the monthly Qualtrics findings review are complete for their recorded scope. The next suite is Weekly Qualtrics Survey, followed by instant report and analysis. Within each section, finish the unit tests for helper files and functions before adding integration tests for the main workflows. [Sequence decision](verification/DECISION_LOG.md#weekly-qualtrics-suite-next) · [Pending monthly verification](verification/SESSION_HANDOFF.md#monthly-verification-still-pending)
 
 Before designing an integration case, check the standalone requirements in `human_doc/`. If the expected project behavior is missing, unclear, or conflicting, ask the user and wait for clarification before writing assertions or running the affected case. Record their decision in the requirements or decision log and cite it in the test plan. Use third-party documentation for the external API contract and mock responses. Record unresolved provider behavior as **Need reverify** in the relevant finding and report the limits of the offline test.
 

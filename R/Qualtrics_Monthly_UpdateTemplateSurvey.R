@@ -80,7 +80,7 @@ copy_original_QAMonitorFile <- function(
 #' @param root_folder Root folder for the unresolved-monitor list. Defaults to `UPLOAD_ROOT_FOLDER`.
 #' @param base_url HTTPS origin used for both reading and updating the question.
 #'   Defaults to `https://usf.az1.qualtrics.com`.
-#' @return NULL. Called for side effects (API update).
+#' @return `invisible(TRUE)` after the question update succeeds.
 #' @details
 #' The function expects helper utilities to exist in the package namespace:
 #' `get_single_qualtrics_question()`, `get_unresolved_monitor_log()`,
@@ -146,8 +146,8 @@ update_list_unresolved_monitor_qualtrics <- function(
 #'
 #' @details
 #' **Run:**
-#' 1. **Validation**: Validates required parameters or reads them from the
-#'    environment.
+#' 1. **Configuration**: Uses the supplied credentials and survey ID or their
+#'    environment defaults.
 #' 2. **QA backup**: Copies the original monitor tracking workbook via
 #'    `copy_original_QAMonitorFile()`.
 #' 3. **Shortlist import**: Loads the monthly question shortlist using
@@ -171,7 +171,7 @@ update_list_unresolved_monitor_qualtrics <- function(
 #'   unresolved-monitor list, and update log. Defaults to `UPLOAD_ROOT_FOLDER`.
 #' @param base_url HTTPS origin used for all template question requests.
 #'   Defaults to `https://usf.az1.qualtrics.com`.
-#' @return NULL. Called for side effects (API updates and logging).
+#' @return `invisible(TRUE)` after the template updates and the log write succeed.
 #' @section Error handling:
 #' Stops with clear messages if required helper functions are missing or if
 #' the question shortlist does not contain required columns.

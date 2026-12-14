@@ -14,6 +14,10 @@ The user also instructed that integration test expectations must start with the 
 
 The user clarified that each pause must provide enough context and a concrete example before asking for approval or a decision. Test pauses explain the intended behavior, mocks, file access, and pass criteria. Inconsistency pauses explain the evidence, expected and observed behavior where known, and consequences of the available choices. Label hypothetical examples explicitly. [Pause guidance](../TESTING_PROTOCOL.md#what-to-explain-when-pausing)
 
+### Weekly Qualtrics suite next
+
+On 2026-12-13, the user requested a final scan of the monthly tests and documentation and a handoff for the next session. Weekly Qualtrics Survey is the next suite. Instant report and analysis remain in the plan for later. Pending monthly replays and live checks carry forward with their existing scope and approval procedure. [Session handoff](SESSION_HANDOFF.md#start-here) · [Current sequence](../TESTING_PROTOCOL.md#13-execution-workflow)
+
 ## Monthly Qualtrics acceptance requirements
 
 On 2026-12-12, the user requested both Black-box and White-box coverage and identified `human_doc/` as a source of standalone requirements. The user confirmed that the monthly workflow has one analyst for now. The original tracker rule called for removal of resolved rows. The subsequent tracker decision supersedes that rule. [Black-box cases](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#black-box-acceptance-cases) · [Tracker decision](#resolved-rows-in-the-monthly-issue-log)
@@ -78,7 +82,7 @@ On 2026-12-13, the user chose to retain the existing monthly question-descriptio
 
 ## Monthly Qualtrics findings review checkpoint
 
-On 2026-12-12, the user asked to start the next session by working through the Monthly Qualtrics Survey findings. At that checkpoint, the offline unit work and integration cases through MQ-I08 were complete for their recorded scope, and MQ-I09 was next after the planned findings review. [Session handoff](SESSION_HANDOFF.md#open-monthly-findings) · [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
+On 2026-12-12, the user asked to start the next session by working through the Monthly Qualtrics Survey findings. At that checkpoint, the offline unit work and integration cases through MQ-I08 were complete for their recorded scope, and MQ-I09 was next after the planned findings review. [Monthly handoff evidence](SESSION_HANDOFF.md#monthly-findings-and-verification) · [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings)
 
 ## Monthly Qualtrics integration resumption
 
