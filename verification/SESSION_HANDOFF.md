@@ -14,10 +14,9 @@ Updated 2026-12-13 (America/New_York). All numbered monthly cases have been run.
 | --- | --- |
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | The monthly and weekly importer uses the current multipart API. Its provider acceptance check is listed under [Live check needed](FINDINGS.md#live-check-needed). |
 | [MQ-F08 follow-up](MONTHLY_QUALTRICS/MQ-F08.md) | The monthly zero-row check is fixed and unit verified. Verify live empty-export behavior and identify the upstream component that checks response availability. The weekly case is queued. |
-| [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** The Qualtrics reference and example specify different distribution recipient fields. Confirm the accepted fields for a live whole-list send. |
-| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced three warnings from parsing mixed question descriptions. Both real PDF renders completed. Review the warnings when findings review resumes. |
+| [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | Whole-list recipient fields are under [Live check needed](FINDINGS.md#live-check-needed) for the user's later review. |
 
-MQ-F01, MQ-F02, MQ-F03, MQ-F07 and MQ-F08 have unit-verified corrections for their approved scope. MQ-F04 is closed as acceptable issue-log behavior. MQ-F05 is closed with a help correction. MQ-F06 is queued for a live check. MQ-F09 is next in the findings review. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings) · [Live check needed](FINDINGS.md#live-check-needed) · [Weekly empty-export case](../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
+MQ-F01, MQ-F02, MQ-F03, MQ-F07 and MQ-F08 have unit-verified corrections for their approved scope. MQ-F04 is closed as acceptable issue-log behavior. MQ-F05 is closed with a help correction. MQ-F06 and MQ-F09 await live checks. MQ-F10 is closed by user decision. Automatic retrieval ends at the deadline, so the Multiple link may stay open. MQ-F11 is closed with the monthly template naming guide. [Findings index](FINDINGS.md#monthly-qualtrics-survey-planning-findings) · [Live check needed](FINDINGS.md#live-check-needed) · [Template naming guide](../human_doc/Qualtrics_Monthly_Template_Naming.md) · [Weekly empty-export case](../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
 
 ## Monthly verification still pending
 

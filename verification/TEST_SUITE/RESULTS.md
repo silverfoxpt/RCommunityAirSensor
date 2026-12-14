@@ -178,6 +178,10 @@ On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qua
 
 On Windows R 4.4.2, `Rscript --vanilla verification/F01/run_tests.R <copy> '^Qualtrics_(Helper_(Main|Secondary)|Monthly_CreateSurvey)$'` passed 89 baseline assertions. The same runner with `^Qualtrics_(Helper_(Main|Secondary)|Monthly_(CreateSurvey|RetrieveSurvey))$` passed all 97 assertions after the change, including eight for MQ-F08-U01. The zero-row client return preserved both scratch CSV hashes and made zero calls to the retrieval logger. A one-row retry wrote both exports and called both retrieval actions. `R CMD build --no-build-vignettes --no-manual <copy>` exited 0. Runs reported existing locale and testthat build-version warnings. Weekly implementation and integration testing remain in the weekly suite. [Unit test](../../tests/testthat/test-Qualtrics_Monthly_RetrieveSurvey.R) · [Mutation results](../MUTATION_REPORT.md#mq-f08-empty-export-guard) · [Weekly case](../../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
 
+### MQ-F11 Monthly template naming examples
+
+An offline `Rscript --vanilla -` check on Windows R 4.4.2 read the three CSV excerpts from the template naming guide. The shortlist excerpt matched the packaged rows. The package's monthly readers parsed the example response and question-description CSVs in a scratch folder. The monitor example yielded device `555901` and answer `Online`. Both follow-up columns described its March `HealthFail`, and the response contained `Yes` and `Reconnected at site`. The mixed question map produced the three expected warnings. The command exited 0 with existing Windows locale warnings. [Template naming guide](../../human_doc/Qualtrics_Monthly_Template_Naming.md) · [MQ-F11](../MONTHLY_QUALTRICS/MQ-F11.md)
+
 ## Production decisions
 
 - ISSUE-01, ISSUE-02 and ISSUE-04 have independently specified corrections. Preserve the timestamp instant, calculate filename dates from the previous calendar month, and send the next UTC month start as the exclusive Clarity endpoint. A Clarity request change will require aligning the recorded POST replay with the correct request contract.

@@ -62,6 +62,8 @@ On 2026-12-12, the user confirmed that the monthly email uses a Qualtrics **Mult
 
 The user confirmed that an accepted distribution request records `SendSurvey` without waiting for delivery. If Qualtrics returns HTTP 500 to the distribution request itself, leave `SendSurvey` absent so a later run can retry. MQ-I04 covers acceptance and MQ-I05 covers rejection. [Distribution case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i04-distribute-the-logged-survey-to-the-analyst) · [HTTP 500 case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i05-distribution-is-rejected)
 
+On 2026-12-13, the user deferred live verification of the required recipient fields for a whole-list send. MQ-F09 is listed under **Live check needed** for their later review. [Live check needed](FINDINGS.md#live-check-needed) · [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md)
+
 The user confirmed that the monthly export uses the standard `RecipientEmail` field and has no backup email column. Use `RecipientEmail` directly to identify the analyst in MQ-I06. [Retrieval case](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i06-retrieve-and-save-the-latest-response-per-analyst) · [Test results](TEST_SUITE/RESULTS.md#monthly-qualtrics-response-retrieval)
 
 ## Failed or unusable monthly response export
@@ -69,6 +71,10 @@ The user confirmed that the monthly export uses the standard `RecipientEmail` fi
 When retrieval asks for the latest response, a failed export or an export without a usable response must produce an error and leave no new `RetrieveResponse` or `RetrieveQuestionDesc` entries. Preserve both prior CSVs and their existing log entries if this happens during a re-fetch. MQ-I07 covers a thrown client error. [MQ-I07 procedure](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i07-retrieve-fails-before-exports)
 
 On 2026-12-13, the user approved the monthly zero-row check and requested recording the equivalent empty-export case for the weekly suite. The check runs immediately after `fetch_survey()`, before reading the question map or writing either CSV or retrieval marker. [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) · [Weekly empty-export case](../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
+
+## Monthly template export naming
+
+On 2026-12-13, the user chose to retain the existing monthly question-description parser and document how to name Qualtrics template tags and columns. The guide covers internal question IDs, report column labels, monitor and issue row formats, and warnings on valid mixed exports. This closes MQ-F11 as a documentation item. [Template naming guide](../human_doc/Qualtrics_Monthly_Template_Naming.md) · [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md)
 
 ## Monthly Qualtrics findings review checkpoint
 

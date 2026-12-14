@@ -18,9 +18,9 @@ The standalone records distinguish source observations, executed probes, and unr
 | [MQ-F06](MONTHLY_QUALTRICS/MQ-F06.md) | The shared QSF uploader uses the multipart Import Survey endpoint and passes offline. [Live check needed](#live-check-needed). |
 | [MQ-F07](MONTHLY_QUALTRICS/MQ-F07.md) | The creation entry point now requires at least one successful template update for the selected month before a new import. |
 | [MQ-F08](MONTHLY_QUALTRICS/MQ-F08.md) | Monthly retrieval now rejects zero-row exports before replacing either CSV or recording retrieval. The equivalent weekly test is queued. |
-| [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | **Need reverify.** Qualtrics' Create Distribution guidance and example disagree about recipient fields. Confirm live acceptance of a whole-list send using the package's recipient payload. |
+| [MQ-F09](MONTHLY_QUALTRICS/MQ-F09.md) | Qualtrics' Create Distribution guidance and example disagree about recipient fields. [Live check needed](#live-check-needed). |
 | [MQ-F10](MONTHLY_QUALTRICS/MQ-F10.md) | **Closed by user decision.** Automatic retrieval ends at the deadline. The Multiple link can stay open because later submissions do not enter saved report inputs unless someone intervenes manually. |
-| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | MQ-I08, MQ-I10 through MQ-I14, MQ-B03 and MQ-B04 reproduced parsing warnings on mixed column maps. Both real PDF cases rendered successfully. The original MQ-B04 tracker assertion was superseded under MQ-F04. |
+| [MQ-F11](MONTHLY_QUALTRICS/MQ-F11.md) | **Closed with operator documentation.** Mixed column maps produced warnings and both real PDF cases rendered successfully. The [template naming guide](../human_doc/Qualtrics_Monthly_Template_Naming.md) explains how to configure and check the exported tags and columns. |
 
 See the [case limitations](../test-plan/MONTHLY_QUALTRICS_SURVEY.md#open-findings-and-coverage-limits) for the affected test scope.
 
@@ -31,6 +31,7 @@ The first MQ-B01 run exposed an unsupported assertion about the new send log row
 | Finding | Live check | Evidence to capture |
 | --- | --- | --- |
 | [MQ-F06 · Qualtrics QSF import](MONTHLY_QUALTRICS/MQ-F06.md#live-reverification) | Export an approved test template using `?format=qsf`, import it through `POST /API/v3/surveys`, and confirm the new survey preserves its questions, choices, and settings. Confirm activation and publication on the new ID. Both monthly and weekly creation use this importer. | Datacenter, request IDs, distinct template and imported survey IDs, and a comparison of their question definitions and settings. |
+| [MQ-F09 · Qualtrics distribution recipient fields](MONTHLY_QUALTRICS/MQ-F09.md) | Deferred for the user's later review. Confirm which recipient fields Qualtrics accepts for a whole-list send using a designated test directory, list, survey, and inbox. | Recipient fields submitted, datacenter, HTTP response and request ID. |
 
 ## Consequential implementation and interface discrepancies
 

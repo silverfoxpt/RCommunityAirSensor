@@ -96,6 +96,10 @@ MQ-F05 closed after the package help documented the snapshot helper's `invisible
 
 MQ-F07 now checks the selected update log for at least one monthly template update in the target calendar month before a new survey import. The focused offline run passed 89 assertions and the source build passed. The regression detected stale-date acceptance, an exactly-one requirement, and a weekly action satisfying the monthly gate. A post-change MQ-I03 replay remains pending. [Finding](MONTHLY_QUALTRICS/MQ-F07.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f07-monthly-template-update-prerequisite)
 
+## Monthly Qualtrics template naming guidance
+
+MQ-F11 closed after the user chose to retain the parser behavior and document the exported tags and column formats. An offline check compared the documented shortlist rows with the packaged list and parsed both CSV excerpts using the monthly readers. The expected values and three known warnings were reproduced. [Template naming guide](../human_doc/Qualtrics_Monthly_Template_Naming.md) · [Execution evidence](TEST_SUITE/RESULTS.md#mq-f11-monthly-template-naming-examples)
+
 ## Initial investigation and follow-up evidence
 
 Initial scope: `TESTING_PROTOCOL.md` step 1, repository investigation only, as requested by the user. During that phase steps 2-13 were not executed and production source/tests were not changed. The user subsequently approved F-01 through F-03, F-04A records-folder propagation, F-05 Clarity Celsius and F-16 test-setup cleanup; bounded implementations/checks are reported below. This is not completion of all protocol steps repository-wide.
