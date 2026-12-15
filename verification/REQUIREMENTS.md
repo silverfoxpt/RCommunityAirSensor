@@ -65,13 +65,13 @@ Implementation: `concentrate_unresolved_monitor_qualtrics()` and nested `add_unr
 
 TC-F02-001 through TC-F02-005 map to this requirement in `tests/testthat/test-Qualtrics_UnresolvedMonitor.R`. MQ-I10 verifies the downstream CSV write with synthetic inputs in a scratch root. [Unit evidence](F02/RESOLUTION.md) · [MQ-I10 evidence](TEST_SUITE/RESULTS.md#mq-i10-current-report-carries-issues-forward)
 
-## REQ-F03-001: incomplete PurpleAir downloads must not complete the month
+## REQ-F03-001: confirmation for incomplete monthly downloads
 
-Authority/confidence: **Verified requirement authority** from the user's explicit 2026-12-10 decision: leave the month incomplete, do not record completion in logs, and print a console error. Any failed daily or hourly sensor request prevents a new month log entry. The error identifies the month and failed sensors/frequencies. Existing log content is unchanged on failure, permitting the same month to retry; a fully successful retry records completion once, and an already completed month retains documented skip behavior. Existing batch continuation and partial/error exports are preserved as an implementation choice minimizing unrelated changes.
+The user's 2026-12-14 request supersedes the [2026-12-10 PurpleAir failure decision](F03/RESOLUTION.md). After all requests finish, an incomplete PurpleAir or Clarity download reports the month and failed sensor or organization IDs with their frequencies. In interactive R, it asks once before writing the archives. `Y` saves the available data and appends the usual `COMPLETED` entry, which causes subsequent runs to skip the month. `N` preserves existing archive files and log rows, allowing a retry.
 
-The existing getter raises errors for empty histories; those remain failures under its present contract. No new empty-history acceptance, incremental-retry, historical-log repair or zero-sensor policy is established. Related prerequisite F-03-A replaces invalid dplyr::nrow with base nrow in the existing log guard so prior log rows do not prevent the approved workflow from executing.
+Non-interactive incomplete runs follow the `N` behavior. An affirmative answer records completion even when every request fails. Successful downloads require no confirmation. PurpleAir empty histories and invalid Clarity reports count as failed requests. [Download guide](../vignettes/download-monthly-data.Rmd#incomplete-downloads)
 
-Implementation: `save_purpleAir_to_csv()` in `R/Download_PurpleAir.R`; existing `get_single_sensor_data_custom()` / `save_aq_to_csv()` classify request errors and preserve exports. TC-F03-001 through TC-F03-005 cover failure/report/retry/success orchestration. TC-F03-006 updates the existing recorded-fixture completion expectation under the user's authority. See [F03/RESOLUTION.md](F03/RESOLUTION.md) for independent oracles and bounded execution evidence.
+TC-F03-001 through TC-F03-005 cover failure reporting, declining, retry, and success for `save_purpleAir_to_csv()`. TC-F03-006 replays accepted PurpleAir results and TC-F03-007 covers confirmation and archive output for `save_clarity_to_csv()`. [Test design](TEST_DESIGN.md#req-f03-001-failure-console-log-and-retry-oracles)
 
 ## REQ-F04-001: explicit records-folder propagation and environment default
 
@@ -169,7 +169,7 @@ Reject `NULL`, zero-row data, and any row with a missing or blank `datasourceId`
 
 ## REQ-IT-005 Clarity completion and measurement preservation
 
-An empty report or a missing datasource ID fails the monthly run before archiving those observations or appending a completion entry. A nonempty Clarity report with identified rows can complete when a tracked sensor has no readings or measurement values are missing or unusual. Archive available readings as supplied, including missing PM2.5 and negative NO₂. Write the existing error CSV for a tracked sensor with zero rows. QA/QC evaluates the available data and flags sensor omissions and measurement abnormalities. [Integration plan](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies)
+An empty report or a missing datasource ID fails that report request and invokes the monthly confirmation rule. A nonempty Clarity report with identified rows can complete when a tracked sensor has no readings or measurement values are missing or unusual. Archive available readings as supplied, including missing PM2.5 and negative NO₂. Write the existing error CSV for a tracked sensor with zero rows when its organization report succeeds. QA/QC evaluates the available data and flags sensor omissions and measurement abnormalities. [Integration plan](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies)
 
 ## REQ-F13-004 Report reference measurements only in the calibrated series
 

@@ -10,8 +10,9 @@
 #' 3. **Time calculation**: Determines the previous month's date range for data extraction
 #' 4. **Retrieve monitor info**: Retrieves sensor information from monitor tracking
 #' 5. **API requests**: Downloads data for each sensor using the PurpleAir API
-#' 6. **File operations**: Creates folder structure and saves CSV files (daily and hourly)
-#' 7. **Logging**: Records completion status to prevent duplicate processing
+#' 6. **Confirmation**: Asks whether to save the available data if any request fails
+#' 7. **File operations**: Creates folder structure and saves CSV files (daily and hourly)
+#' 8. **Logging**: Records completion status to prevent duplicate processing
 #'
 #' **Data processing details:**
 #' - Uses `previous_month_bounds()` to compute timestamps for the previous month
@@ -38,10 +39,12 @@
 #' @section Error handling:
 #' Stops with clear messages if required inputs are missing or file operations fail.
 #' Individual API request errors are reported while the remaining requests continue.
-#' If any request fails, prints an incomplete-month error identifying the failed
-#' sensors and frequencies, retains partial/error CSV exports, and does not append
-#' a completion log entry. Rerun the function to retry the incomplete month.
-#' A month already present in the completion log is not downloaded again.
+#' If any request fails, lists the failed sensor IDs and frequencies and prompts
+#' for confirmation in an interactive R session. Choose `Y` to save successful
+#' downloads and record `COMPLETED` in `PurpleAirLog.csv`. This can mark the
+#' month complete even if no requests succeeded. Choose `N` to leave the
+#' archives and log untouched so the month can be retried. Non-interactive
+#' runs follow the `N` behavior. Later runs skip completed months.
 #'
 #' @examples
 #' \dontrun{
@@ -111,59 +114,51 @@ save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC")
   sensor_owners <- sitesInfo[["Owner"]]
   sensor_shortcode <- sitesInfo[["ShortCode"]]
 
-  # prepare rate-limited getter
+  # Fetch both frequencies before asking whether to save an incomplete month.
   rate <- if (is_testing) purrr::rate_delay(0) else purrr::rate_delay(2)
   slow_get <- purrr::slowly(get_single_sensor_data_custom, rate = rate, quiet = TRUE)
+  fetch_history <- purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE)
+  downloads <- purrr::map(c(Daily = "1440", Hourly = "60"), function(gap) {
+    purrr::map(
+      sensor_ids, fetch_history,
+      neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
+      starting = start_timestamp, ending = end_timestamp, gap = gap, api_key = api_key
+    )
+  })
 
-  # fetch daily data (gap = 1440 -> daily)
-  temp_list_sensors_data <- purrr::map(.x = sensor_ids,
-                                       .f = purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE),
-                                       neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
-                                       starting = start_timestamp,
-                                       ending = end_timestamp,
-                                       gap = "1440",
-                                       api_key = api_key)
-  failed_daily_sensors <- sensor_ids[vapply(temp_list_sensors_data, is.null, logical(1))]
+  failed <- lapply(downloads, function(data) vapply(data, is.null, logical(1)))
+  failed_requests <- c(
+    sprintf("%s (daily)", sensor_ids[failed$Daily]),
+    sprintf("%s (hourly)", sensor_ids[failed$Hourly])
+  )
+  if (length(failed_requests) > 0L) {
+    total_requests <- length(sensor_ids) * length(downloads)
+    message(
+      "PurpleAir download for ", start_of_last_month,
+      " is incomplete. Failed requests: ", paste(failed_requests, collapse = ", "), ". ",
+      total_requests - length(failed_requests), " of ", total_requests, " requests succeeded."
+    )
+    if (!interactive() || !ask_yes_no("Save available PurpleAir data and mark the month complete?")) {
+      message("No CSVs or completion entry were written. Rerun to retry.")
+      return(invisible(NULL))
+    }
+  }
 
   newFolderName <- paste("PurpleAir.", as.character(start_of_last_month), ".", as.character(start_of_current_month), sep = "")
   folderPath <- file.path("CSV", "PurpleAir", newFolderName)
   create_new_folder(folderPath, root_path = root_folder)
 
-  # save daily CSVs
-  purrr::pwalk(.l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
-               .f = save_aq_to_csv,
-               average = "Daily",
-               foldername = file.path(root_folder, folderPath),
-               current_date = current_date)
-
-  # fetch hourly data (gap = 60 -> hourly)
-  temp_list_sensors_data <- purrr::map(.x = sensor_ids,
-                                       .f = purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE),
-                                       neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
-                                       starting = start_timestamp,
-                                       ending = end_timestamp,
-                                       gap = "60",
-                                       api_key = api_key)
-  failed_hourly_sensors <- sensor_ids[vapply(temp_list_sensors_data, is.null, logical(1))]
-
-  # save hourly CSVs
-  purrr::pwalk(.l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
-               .f = save_aq_to_csv,
-               average = "Hourly",
-               foldername = file.path(root_folder, folderPath),
-               current_date = current_date)
-
-  failed_requests <- c(
-    sprintf("%s (daily)", failed_daily_sensors),
-    sprintf("%s (hourly)", failed_hourly_sensors)
-  )
-  if (length(failed_requests) > 0L) {
-    message(
-      "Error: PurpleAir download for ", start_of_last_month,
-      " is incomplete. Failed requests: ", paste(failed_requests, collapse = ", "),
-      ". No completion entry was written to PurpleAirLog.csv. Rerun to retry."
+  # Export successful histories, including when the user accepts an incomplete month.
+  for (average in names(downloads)) {
+    available <- !failed[[average]]
+    purrr::pwalk(
+      list(sensor_ids[available], downloads[[average]][available],
+           sensor_owners[available], sensor_shortcode[available]),
+      save_aq_to_csv,
+      average = average,
+      foldername = file.path(root_folder, folderPath),
+      current_date = current_date
     )
-    return(invisible(NULL))
   }
 
   # append to log to mark completion

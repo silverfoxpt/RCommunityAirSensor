@@ -32,6 +32,16 @@ withr::local_envvar(c(
 
 This vignette shows how to load, inspect, and perform basic QA on one month's archived Clarity and PurpleAir data using the package helper functions. It uses archived CSV exports so the examples are reproducible without API keys.
 
+## Incomplete downloads
+
+If any request fails during `save_clarity_to_csv()` or `save_purpleAir_to_csv()`,
+the function finishes the remaining requests and lists the failures. In an
+interactive R session, enter `Y` to save the available data and mark the month
+`COMPLETED` in the provider's download log. Future runs skip that month, even
+if some or all requests failed. Enter `N` to leave the existing files and log
+as they are so you can rerun the download. Non-interactive runs follow the `N`
+behavior.
+
 ## Prerequisites
 
 - Packages: `dplyr`, `purrr`, `readr` (these are used by the helpers).

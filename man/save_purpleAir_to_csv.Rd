@@ -38,6 +38,7 @@ CSV exports for each sensor, and records a log entry to avoid duplicate runs.
 \item \strong{Time calculation}: Determines the previous month's date range for data extraction
 \item \strong{Retrieve monitor info}: Retrieves sensor information from monitor tracking
 \item \strong{API requests}: Downloads data for each sensor using the PurpleAir API
+\item \strong{Confirmation}: Asks whether to save the available data if any request fails
 \item \strong{File operations}: Creates folder structure and saves CSV files (daily and hourly)
 \item \strong{Logging}: Records completion status to prevent duplicate processing
 }
@@ -62,10 +63,12 @@ root_folder/
 
 Stops with clear messages if required inputs are missing or file operations fail.
 Individual API request errors are reported while the remaining requests continue.
-If any request fails, prints an incomplete-month error identifying the failed
-sensors and frequencies, retains partial/error CSV exports, and does not append
-a completion log entry. Rerun the function to retry the incomplete month.
-A month already present in the completion log is not downloaded again.
+If any request fails, lists the failed sensor IDs and frequencies and prompts
+for confirmation in an interactive R session. Choose \code{Y} to save successful
+downloads and record \code{COMPLETED} in \code{PurpleAirLog.csv}. This can mark the
+month complete even if no requests succeeded. Choose \code{N} to leave the
+archives and log untouched so the month can be retried. Non-interactive
+runs follow the \code{N} behavior. Later runs skip completed months.
 }
 
 \examples{

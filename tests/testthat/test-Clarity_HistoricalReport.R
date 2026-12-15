@@ -118,6 +118,7 @@ test_that("TC-F07-006: malformed and failed status requests identify the retriev
 })
 
 test_that("TC-F07-007: a failed monthly run preserves its completion log and can retry", {
+  local_mocked_bindings(interactive = function() FALSE, .package = "base")
   root <- withr::local_tempdir()
   log <- file.path(root, "CSV", "Exports", "ClarityLog.csv")
   dir.create(dirname(log), recursive = TRUE)
@@ -140,8 +141,8 @@ test_that("TC-F07-007: a failed monthly run preserves its completion log and can
   })
 
   for (attempt in 1:2) {
-    expect_error(save_clarity_to_csv(as.Date("2026-02-02"), root, root, "dummy-key", "hour"),
-                 "REPORT-A failed. Generation rejected", fixed = TRUE)
+    expect_message(save_clarity_to_csv(as.Date("2026-02-02"), root, root, "dummy-key", "hour"),
+                   "REPORT-A failed. Generation rejected", fixed = TRUE)
     expect_identical(readLines(log), existing_rows)
   }
   expect_identical(polls, 2L)

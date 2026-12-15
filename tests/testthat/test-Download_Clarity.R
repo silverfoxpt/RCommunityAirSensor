@@ -85,6 +85,7 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
 test_that("IT-004a: Clarity requests the exclusive next-month UTC boundary", {
   root <- download_replay_root(withr::local_tempdir())
   request_body <- NULL
+  local_mocked_bindings(interactive = function() FALSE, .package = "base")
   local_mocked_bindings(
     req_perform = function(req, ...) {
       request_body <<- req$body$data
@@ -94,7 +95,7 @@ test_that("IT-004a: Clarity requests the exclusive next-month UTC boundary", {
   )
 
   for (period in c("day", "hour")) {
-    expect_error(
+    expect_message(
       save_clarity_to_csv(as.Date("2024-03-02"), root, root, "synthetic", period),
       "Stopped at the synthetic HTTP boundary"
     )
@@ -123,12 +124,14 @@ local_clarity_report_csv <- function(get_csv, .env = parent.frame()) {
   )
 }
 
-# White-box. REQ-IT-005 requires invalid downloads to fail before archiving
-# or recording the month as complete. Only the provider HTTP boundary is mocked.
+# White-box. REQ-IT-005 requires invalid reports to be excluded from the archive.
+# Verify that the monthly run reports the invalid report and that an unattended
+# run leaves the archive and log untouched.
 test_that("IT-005a: empty and unidentified Clarity CSV rows leave the month incomplete", {
   header <- "datasourceId,sourceId,startOfPeriod,endOfPeriod\n"
   payload <- NULL
   local_clarity_report_csv(function() payload)
+  local_mocked_bindings(interactive = function() FALSE, .package = "base")
 
   invalid <- paste0(header,
     "DBBZF7614,NODE-1,2026-04-01T00:00:00Z,2026-04-01T01:00:00Z\n",
@@ -145,9 +148,10 @@ test_that("IT-005a: empty and unidentified Clarity CSV rows leave the month inco
     original <- readBin(log, "raw", n = file.size(log))
     payload <- case$csv
 
-    expect_error(suppressMessages(
-      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic", "hour")
-    ), case$error)
+    expect_message(
+      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic", "hour"),
+      case$error
+    )
     expect_identical(readBin(log, "raw", n = file.size(log)), original)
     archives <- file.path(root, "CSV", c("Clarity", "Clarity-Reference"))
     expect_length(list.files(archives, pattern = "\\.csv$", recursive = TRUE), 0L)
@@ -182,6 +186,84 @@ clarity_tracking_root <- function(root, api_ids, organization_ids) {
   openxlsx::saveWorkbook(workbook, file.path(root, "CAMNMonitorTracking.xlsx"))
   root
 }
+
+# White-box. REQ-F03-001 applies the same monthly decision to Clarity. Fake API
+# reports let the real archive writer handle sensor and reference data.
+test_that("TC-F03-007: Clarity prompts once after all requests and honors Y or N", {
+  requests <- character()
+  local_mocked_bindings(
+    clarity_get_organization_data = function(orgID, clarityKey, averageTime, startT, endT) {
+      requests <<- c(requests, paste(orgID, averageTime))
+      if (fail_all || orgID != "ORG001" || averageTime != "hour") {
+        stop("Simulated report failure")
+      }
+      data.frame(
+        datasourceId = c("D_A", "D_REFERENCE"), sourceId = c("NODE-1", "R-REF"),
+        startOfPeriod = "2026-04-01T00:00:00Z", endOfPeriod = "2026-04-01T01:00:00Z",
+        pm25 = c(12, 24)
+      )
+    },
+    .package = "CoAirSensor"
+  )
+  download <- save_clarity_to_csv
+  mockery::stub(download, "interactive", function() TRUE)
+  mockery::stub(download, "ask_yes_no", function(prompt) {
+    prompts <<- prompts + 1L
+    expect_match(prompt, "mark the month complete", fixed = TRUE)
+    expect_identical(requests, c("ORG001 day", "ORG002 day", "ORG001 hour", "ORG002 hour"))
+    expect_length(list.files(archives, recursive = TRUE), 0L)
+    expect_equal(nrow(utils::read.csv(log)), 0L)
+    answer == "Y"
+  })
+
+  cases <- list(
+    list(answer = "N", fail_all = FALSE),
+    list(answer = "Y", fail_all = FALSE),
+    list(answer = "Y", fail_all = TRUE)
+  )
+  for (case in cases) {
+    answer <- case$answer
+    fail_all <- case$fail_all
+    root <- clarity_tracking_root(withr::local_tempdir(), c("D_A", "D_B"), c("ORG001", "ORG002"))
+    archives <- file.path(root, "CSV", c("Clarity", "Clarity-Reference"))
+    log <- file.path(root, "CSV", "Exports", "ClarityLog.csv")
+    requests <- character()
+    prompts <- 0L
+
+    expect_message(
+      download(as.Date("2026-05-02"), root, root, "synthetic"),
+      "ORG001 \\(daily\\), ORG002 \\(daily\\), .*ORG002 \\(hourly\\)"
+    )
+    expect_identical(prompts, 1L)
+    files <- list.files(archives, pattern = "\\.csv$", full.names = TRUE, recursive = TRUE)
+    if (answer == "N" || fail_all) {
+      expect_length(files, 0L)
+    } else {
+      expect_length(files, 2L)
+      data <- dplyr::bind_rows(lapply(files, function(file) utils::read.csv(file)[c("datasourceId", "pm25")]))
+      data <- dplyr::arrange(data, datasourceId)
+      expect_equal(data, data.frame(datasourceId = c("D_A", "D_REFERENCE"), pm25 = c(12, 24)))
+      expect_true(all(endsWith(files, "_Hourly.csv")))
+    }
+    if (answer == "Y") {
+      expect_identical(utils::read.csv(log), data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED"))
+      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "")
+      expect_identical(prompts, 1L)
+    } else {
+      expect_equal(nrow(utils::read.csv(log)), 0L)
+    }
+  }
+})
+
+# A workbook containing only inactive monitors previously stopped before logging.
+test_that("Clarity leaves the month unlogged when there are no eligible organizations", {
+  root <- clarity_tracking_root(withr::local_tempdir(), "D_A", "")
+  expect_error(
+    save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic"),
+    "No eligible Clarity organizations", fixed = TRUE
+  )
+  expect_equal(nrow(utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv"))), 0L)
+})
 
 test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay out of the archive", {
   root <- clarity_tracking_root(withr::local_tempdir(), c("D_TRACKED", "D_INACTIVE"), c("ORG001", ""))

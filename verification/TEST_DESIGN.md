@@ -72,20 +72,17 @@ The tests have five blocks and 11 assertions, covering nonempty/empty accumulati
 
 ## REQ-F03-001: failure, console, log and retry oracles
 
-Two synthetic sensors (555001/SITE-A, 555002/SITE-B) and a fixed run date 2026-05-02 imply an April target. The initial real log contains a hand-written March COMPLETED entry. API/metadata/validation and CSV-export boundaries are stubbed; the real orchestration, month calculation, log read/check/append and console behavior execute. Expected prior-log bytes, two-row successful log, four requests per full attempt and failed sensor/frequency labels are independent examples based on the approved rule, not generated production outputs.
-
-The request stub throws only for named sensor:frequency pairs and records every attempt. The export stub records successful/error export attempts without exercising scientific logic. Failure checks force the run before comparing log bytes (a lazy-evaluation test-order flaw was corrected without changing expectations). Console assertions require one contextual incomplete summary. A failure-to-success retry must make eight total requests, append one completion row, and then skip another call without requests/log changes.
+The White-box PurpleAir unit cases use two synthetic sensors, 555001 and 555002, and the run date 2026-05-02. The log starts with a March completion row. The stubs record four possible requests per attempt and raise errors for named sensor and frequency pairs. An interactive decline or unattended failure preserves the prior log bytes and records zero export calls. A healthy retry appends exactly one April completion row after four more requests. The next call skips that month.
 
 | Test | Input / pass condition | Defect detected |
 | --- | --- | --- |
-| TC-F03-001 | One daily failure: unchanged log bytes, contextual error, all four request/export attempts | Daily failure ignored or month logged complete |
-| TC-F03-002 | One hourly failure: unchanged log and hourly context | Hourly failure ignored |
-| TC-F03-003 | Failures at both frequencies: preserve earlier month and identify both | Failure aggregation or reporting loses one frequency |
-| TC-F03-004 | Failed attempt then healthy retry then completed skip | False completion suppresses retry, duplicate completion, invalid existing-log guard |
-| TC-F03-005 | All-success attempt produces exact prior+target completion rows | New gate incorrectly suppresses success; invalid existing-log guard |
-| TC-F03-006 | Existing recorded fixture still writes 16 CSVs and error files, but completion log has zero rows | Old completed-despite-request-errors expectation or broken archive behavior |
-
-The existing fixture expectation changed deliberately under explicit user authority; file/name/schema checks were retained. Offline integration uses synthetic temporary config for F-16 and explicitly attached lubridate for F-17, both documented limitations. The untouched full suite remains blocked by F-16. Five new unit cases pass 41 assertions; two recorded-fixture blocks pass 23 assertions. Four isolated mutations check gating, both frequency paths and console reporting. Live services, successful-empty-response policy, zero-sensor policy, historical log cleanup and performance are outside this decision.
+| TC-F03-001 | One daily failure prompts once after four requests. Declining saves nothing. | Daily failure bypasses confirmation |
+| TC-F03-002 | One hourly failure is reported without prompting or writing in an unattended run. | Unattended run accepts incomplete data |
+| TC-F03-003 | Failures at both frequencies produce both labels and one prompt. | Failure reporting drops one frequency |
+| TC-F03-004 | Decline, retry successfully, then skip the completed month. | Premature or duplicate completion |
+| TC-F03-005 | Full success appends one completion row without a prompt. | Prompt or guard blocks a successful archive |
+| TC-F03-006 | Replay seven available and one empty PurpleAir sensor history per frequency. Answer `Y` after checking zero CSVs and rows, then verify 14 CSVs against the provider fixtures and one completion row. | Archives written before approval, failed histories exported, or approval ignored |
+| TC-F03-007 | Return hourly rows for `D_A` and `D_REFERENCE` only, with the other three Clarity requests failing. Confirm all four requests precede the prompt. `N` leaves no CSVs and no log row, `Y` writes the two hourly CSVs and a log row, and `Y` after four failures writes only a log row. | Early exit loses available reports, premature writes, or incorrect completion |
 
 ## REQ-F04-001: A/B records-folder routing oracles
 
@@ -151,7 +148,7 @@ REQ-F07-001 takes the URL policy and console requirements from the user's decisi
 | TC-F07-004 | Fifty pending responses exhaust the polling budget and raise an explicit timeout |
 | TC-F07-005 | A successful job without a download URL, or a file fetch that fails, produces a report-specific error |
 | TC-F07-006 | Invalid status, failed poll request and missing report ID are identified at retrieval |
-| TC-F07-007 | A failed monthly request raises the provider error and preserves the completion log so the next invocation can try again |
+| TC-F07-007 | An unattended monthly run reports the provider failure and preserves the completion log so the next invocation can try again |
 
 The targeted suite passed seven cases and 26 assertions with the correction. It uses local mocks at the HTTP and sleep boundaries, with the retrieval helpers, poller and monthly workflow executed as production code. [F07/RESOLUTION.md](F07/RESOLUTION.md).
 
@@ -361,6 +358,6 @@ The scoped tests use exact ID sets, a fixed UTC clock, literal attachment bytes 
 | UT-006b | REQ-UT-018 | White-box | Pass `NULL` as the direct reference writer's data input. The user requires an error that explains the missing reference data. The filename requires a datasource ID, so the scratch directory must remain empty. This detects a low-level error during ID extraction or an unusable archive file. |
 | UT-006c | REQ-UT-018 | White-box | Pass a zero-row table, a table without the ID column, and tables with missing IDs after a valid first row. Expect the corresponding validation errors and an empty output directory. This detects assuming that the first ID makes every row usable. |
 | UT-005b | REQ-UT-018 | White-box | Feed a header-only frame and a report with a blank ID after a valid row through the historical download helper. Expect distinct errors naming the report. This detects returning invalid data for downstream archive filtering. |
-| IT-005a | REQ-IT-005 | White-box | Run the Clarity monthly entry point through the real report retrieval and CSV parser. A header-only CSV and a CSV with one valid row followed by a missing ID must raise report-specific errors before either archive gains a file. An existing completion log row must remain byte-for-byte intact. This detects filtering an invalid row out and marking the download complete. |
+| IT-005a | REQ-IT-005 | White-box | Run the Clarity monthly entry point unattended through the real report retrieval and CSV parser. A header-only CSV and a CSV with one valid row followed by a missing ID must produce report-specific failure messages. Both archives stay empty and the existing log row stays byte-for-byte intact. This detects filtering an invalid row out and marking the download complete. |
 | IT-004b | REQ-IT-003 | White-box | Run PurpleAir for March 2 and March 31, 2024. The real hourly and daily history queries must include February 1 at midnight UTC and exclude March 1 at midnight UTC. CSV filenames must end the date range on February 29 and the completion log must use February 1. This detects day-of-run dependence or confusing an exclusive request end with an inclusive archive date. [PurpleAir history contract](https://community.purpleair.com/t/loop-api-calls-for-historical-data/4623) |
 | IT-005b | REQ-IT-005 | White-box | A real scratch workbook tracks `D_A` and `D_B`. The synthetic hourly CSV reports two `D_A` observations with PM2.5 values of blank and `8.25` and NO₂ values of `-2.5` and `0`. Run the real download, archive writer, and archive reader. The observations must reload unchanged, the archive must contain a missing-sensor error CSV for `D_B`, and the completion log must record February once. Repeating the request for February must honor the completion entry. This detects rejecting a partial report or stripping QA inputs during ingestion. |

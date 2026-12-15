@@ -45,6 +45,7 @@ to CSV files. It includes duplicate detection to prevent re-processing of data.
 \item \strong{Time calculation}: Determines the previous month's date range for data extraction
 \item \strong{Retrieve monitor info}: Retrieves sensor information from CAMNMonitorTracking.xlsx
 \item \strong{API requests}: Downloads data from Clarity API for each organization ID
+\item \strong{Confirmation}: Asks whether to save the available data if any request fails
 \item \strong{Data processing}: Splits and formats data by sensor and reference stations
 \item \strong{File operations}: Creates folder structure and saves CSV files
 \item \strong{Logging}: Records completion status to prevent duplicate processing
@@ -81,11 +82,19 @@ The function will stop execution with error messages if:
 \item \code{root_folder} is NULL, empty, or the environment variable is not set
 \item \code{clarity_api_key} is NULL, empty, or the environment variable is not set
 \item \code{aggregation_periods} is NULL, empty, contains invalid values, duplicates, or more than 2 periods
-\item Log file cannot be read (file doesn't exist or permission issues)
-\item Monitor tracking file is not accessible
-\item API requests fail or return invalid data
+\item An existing log file cannot be read
+\item Monitor tracking file is inaccessible or contains no eligible Clarity organizations
 \item Directory creation fails due to permissions
 }
+
+Requests that fail or return invalid reports are reported while the remaining
+requests continue. If any request fails, the function lists the affected
+organizations and frequencies and prompts for confirmation in an interactive
+R session. Choose \code{Y} to save available sensor and reference data and record
+\code{COMPLETED} in \code{ClarityLog.csv}. This can mark the month complete even if no
+requests succeeded. Choose \code{N} to leave the archives and log untouched so the
+month can be retried. Non-interactive runs follow the \code{N} behavior. Later
+runs skip completed months.
 }
 
 \examples{

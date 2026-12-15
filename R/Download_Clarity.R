@@ -11,9 +11,10 @@
 #' 3. **Time calculation**: Determines the previous month's date range for data extraction
 #' 4. **Retrieve monitor info**: Retrieves sensor information from CAMNMonitorTracking.xlsx
 #' 5. **API requests**: Downloads data from Clarity API for each organization ID
-#' 6. **Data processing**: Splits and formats data by sensor and reference stations
-#' 7. **File operations**: Creates folder structure and saves CSV files
-#' 8. **Logging**: Records completion status to prevent duplicate processing
+#' 6. **Confirmation**: Asks whether to save the available data if any request fails
+#' 7. **Data processing**: Splits and formats data by sensor and reference stations
+#' 8. **File operations**: Creates folder structure and saves CSV files
+#' 9. **Logging**: Records completion status to prevent duplicate processing
 #'
 #' **Data processing details:**
 #' - Retrieves unique organization IDs from monitor tracking data
@@ -56,10 +57,18 @@
 #' - \code{root_folder} is NULL, empty, or the environment variable is not set
 #' - \code{clarity_api_key} is NULL, empty, or the environment variable is not set
 #' - \code{aggregation_periods} is NULL, empty, contains invalid values, duplicates, or more than 2 periods
-#' - Log file cannot be read (file doesn't exist or permission issues)
-#' - Monitor tracking file is not accessible
-#' - API requests fail or return invalid data
+#' - An existing log file cannot be read
+#' - Monitor tracking file is inaccessible or contains no eligible Clarity organizations
 #' - Directory creation fails due to permissions
+#'
+#' Requests that fail or return invalid reports are reported while the remaining
+#' requests continue. If any request fails, the function lists the affected
+#' organizations and frequencies and prompts for confirmation in an interactive
+#' R session. Choose `Y` to save available sensor and reference data and record
+#' `COMPLETED` in `ClarityLog.csv`. This can mark the month complete even if no
+#' requests succeeded. Choose `N` to leave the archives and log untouched so the
+#' month can be retried. Non-interactive runs follow the `N` behavior. Later
+#' runs skip completed months.
 #'
 #' @examples
 #' \dontrun{
@@ -177,8 +186,38 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
   sensor_shortcode <- sitesInfo[['ShortCode']]
   orgID <- sitesInfo[["OrgID"]]
 
-  # Distinct OrgID
   uniqueOrgID <- unique(orgID)
+  if (length(uniqueOrgID) == 0L) {
+    stop("No eligible Clarity organizations were found in CAMNMonitorTracking.xlsx.", call. = FALSE)
+  }
+
+  # Fetch all organization reports before asking whether to save an incomplete month.
+  get_report <- purrr::possibly(clarity_get_organization_data, otherwise = NULL, quiet = FALSE)
+  reports_by_period <- list()
+  failed_requests <- character()
+  period_names <- c(day = "Daily", hour = "Hourly")
+  for (period in aggregation_periods) {
+    reports <- purrr::map(
+      uniqueOrgID, get_report,
+      clarityKey = clarity_api_key, averageTime = period, startT = start_time_ISO, endT = end_time_ISO
+    )
+    reports_by_period[[period]] <- reports
+    failed_orgs <- uniqueOrgID[vapply(reports, is.null, logical(1))]
+    failed_requests <- c(failed_requests, sprintf("%s (%s)", failed_orgs, tolower(period_names[[period]])))
+  }
+
+  if (length(failed_requests) > 0L) {
+    total_requests <- length(uniqueOrgID) * length(aggregation_periods)
+    message(
+      "Clarity download for ", start_of_last_month,
+      " is incomplete. Failed requests: ", paste(failed_requests, collapse = ", "), ". ",
+      total_requests - length(failed_requests), " of ", total_requests, " requests succeeded."
+    )
+    if (!interactive() || !ask_yes_no("Save available Clarity data and mark the month complete?")) {
+      message("No CSVs or completion entry were written. Rerun to retry.")
+      return(invisible(NULL))
+    }
+  }
 
   # Create folder name
   newFolderName <- paste("Clarity",
@@ -196,15 +235,13 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
 
   # Process data for each aggregation period
   for (period in aggregation_periods) {
-    period_name <- ifelse(period == "day", "Daily",
-                         ifelse(period == "hour", "Hourly", tools::toTitleCase(period)))
-
-    # Get measurements by OrgID
-    clarity_data <- purrr::map(
-      .x = uniqueOrgID,
-      .f = function(x, y) clarity_get_organization_data(x, clarity_api_key, period, start_time_ISO, end_time_ISO)
-    ) %>%
-      dplyr::bind_rows()
+    period_name <- period_names[[period]]
+    reports <- reports_by_period[[period]]
+    available <- !vapply(reports, is.null, logical(1))
+    if (!any(available)) {
+      next
+    }
+    clarity_data <- dplyr::bind_rows(reports[available])
 
     is_listed <- clarity_data$datasourceId %in% listed_ids
     unlisted <- unique(clarity_data$datasourceId[!is_listed])
@@ -226,13 +263,15 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
       purrr::list_flatten()
     clarity_reference_data <- clarity_reference_data[!duplicated(names(clarity_reference_data))]
 
-    # Split CSV file to distinct datasource IDs
-    clarity_data <- split_clarity_data_by_datasource(clarity_data, deviceId) %>%
+    # Preserve missing-sensor markers for successful reports and save any returned
+    # sensor rows, including rows received through another organization.
+    export_sensor <- orgID %in% uniqueOrgID[available] | deviceId %in% clarity_data$datasourceId
+    clarity_data <- split_clarity_data_by_datasource(clarity_data, deviceId[export_sensor]) %>%
       purrr::list_flatten()
 
     # Save sensor data to file
     purrr::pwalk(
-      .l = list(deviceId, clarity_data, sensor_owners, sensor_shortcode),
+      .l = list(deviceId[export_sensor], clarity_data, sensor_owners[export_sensor], sensor_shortcode[export_sensor]),
       .f = save_clarity_aq_to_csv,
       average = period_name,
       foldername = file.path(root_folder, folderPath),

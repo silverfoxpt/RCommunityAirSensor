@@ -10,12 +10,6 @@ expect_purpleair_replay_csv <- function(folder, sensor_id, average, frequency) {
     "fixtures", "api.purpleair.com", "v1", "sensors", sensor_id, history_file
   ))
   expect_equal(fixture$average, average)
-  if (sensor_id == "150464") {
-    expect_length(fixture$data, 0L)
-    expect_identical(actual, data.frame(x = "Error: Empty data! Please recheck!"))
-    return(invisible(NULL))
-  }
-
   expected <- stats::setNames(as.data.frame(fixture$data), fixture$fields)
   # The fixture timestamps are already UTC ISO strings.
   measurements <- setdiff(fixture$fields, "time_stamp")
@@ -27,26 +21,40 @@ expect_purpleair_replay_csv <- function(folder, sensor_id, average, frequency) {
   expect_equal(actual, expected, info = filename)
 }
 
-test_that("TC-F03-006: PurpleAir replay preserves history rows and leaves a failed month incomplete", {
+# White-box. REQ-F03-001 permits archiving only successful requests after approval.
+test_that("TC-F03-006: PurpleAir replay saves only available history and logs an accepted month", {
   root <- download_replay_root(withr::local_tempdir())
   withr::local_options(httptest2.mock.paths = testthat::test_path("fixtures"))
+  log_path <- file.path(root, "CSV", "Exports", "PurpleAirLog.csv")
+  folder <- file.path(root, "CSV", "PurpleAir", "PurpleAir.2026-04-01.2026-04-30")
+  answers <- 0L
+  download <- save_purpleAir_to_csv
+  mockery::stub(download, "interactive", function() TRUE)
+  local_mocked_bindings(
+    readline = function(...) {
+      answers <<- answers + 1L
+      expect_length(list.files(folder), 0L)
+      expect_equal(nrow(utils::read.csv(log_path)), 0L)
+      "Y"
+    },
+    .package = "base"
+  )
   httptest2::with_mock_api(
-    save_purpleAir_to_csv(as.Date("2026-05-02"), root, root, "REDACTED_PURPLEAIR_SAMPLE_KEY",
-                         is_testing = TRUE)
+    download(as.Date("2026-05-02"), root, root, "REDACTED_PURPLEAIR_SAMPLE_KEY", is_testing = TRUE)
   )
 
   # ISSUE-09: compare each sensor and frequency against the recorded response.
-  folder <- file.path(root, "CSV", "PurpleAir", "PurpleAir.2026-04-01.2026-04-30")
-  ids <- c("101281", "150464", "220159", "225211", "225235", "225243", "225839", "225843")
+  ids <- c("101281", "220159", "225211", "225235", "225243", "225839", "225843")
   expect_length(list.files(folder, pattern = "\\.csv$"), 2L * length(ids))
   for (id in ids) {
     expect_purpleair_replay_csv(folder, id, 60L, "Hourly")
     expect_purpleair_replay_csv(folder, id, 1440L, "Daily")
   }
 
-  log <- utils::read.csv(file.path(root, "CSV", "Exports", "PurpleAirLog.csv"))
-  expect_named(log, c("OriginDate", "Complete"))
-  expect_equal(nrow(log), 0L)
+  expect_identical(utils::read.csv(log_path), data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED"))
+  # The completion entry prevents another attempt, even without an API key.
+  save_purpleAir_to_csv(as.Date("2026-05-02"), root, root, "", is_testing = TRUE)
+  expect_identical(answers, 1L)
 })
 
 # White-box. REQ-IT-003 requires the full previous UTC month in the history query.

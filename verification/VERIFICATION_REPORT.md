@@ -341,3 +341,7 @@ On Windows with R 4.4.2, the installed-package coverage run used `covr::package_
 | `R/Helper_File.R` | 163 | 165 |
 
 Engineering decisions for duplicate or mixed-ID legacy archive files and concurrent download runs remain in the test plan. [Unit open policies](../test-plan/UNIT_TEST_PLAN.md#6-air-quality-specific-verification) · [Integration open policies](../test-plan/INTEGRATION_TEST_PLAN.md#6-air-quality-risks-and-open-policies)
+
+### Monthly download confirmation
+
+The 2026-12-14 offline run verified that both downloaders wait for approval before saving an incomplete month and that later runs skip a month logged as complete. Tests covered declined and unattended attempts, accepted partial downloads, and Clarity acceptance after every report request failed. The offline suite and source build passed. Monthly Qualtrics integration cases and live provider calls were outside this verification. Reversing the answer checks in a disposable source copy caused both download test groups to fail. [Test results and scope](TEST_SUITE/RESULTS.md#confirmation-for-incomplete-downloads) · [Mutation results](MUTATION_REPORT.md#monthly-download-confirmation)

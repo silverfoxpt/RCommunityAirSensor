@@ -338,3 +338,7 @@ M-DL-014 temporarily limited missing-ID checks to the first row in `R/Download_H
 ## Clarity measurement preservation
 
 M-DL-015 temporarily clamped negative NO₂ to zero in `R/Download_HelperClarity.R:clarity_download_report_csv`. The isolated run used `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^Download_Clarity$'` and exited 1 at the expected IT-005b assertion. The archive returned `0` in place of `-2.5`. SHA-256 checks confirmed restoration and matched the workspace source. [Mutation log](TEST_SUITE/download-clarity-partial-mutation.log)
+
+## Monthly download confirmation
+
+M-F03-005 and M-F03-006 reversed the interactive answer check in `save_purpleAir_to_csv()` and `save_clarity_to_csv()` in a disposable package copy. The combined run `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^Download_(Clarity|PurpleAir_Failures)$'` exited 1. TC-F03-001 and TC-F03-003 detected PurpleAir exports and a log entry after `N`. TC-F03-007 detected Clarity writes after `N` and missing CSVs after `Y`. SHA-256 checks matched both restored copy files to the working source. [Verification results](TEST_SUITE/RESULTS.md#confirmation-for-incomplete-downloads)
