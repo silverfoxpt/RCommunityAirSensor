@@ -345,3 +345,7 @@ Engineering decisions for duplicate or mixed-ID legacy archive files and concurr
 ### Monthly download confirmation
 
 The 2026-12-14 offline run verified that both downloaders wait for approval before saving an incomplete month and that later runs skip a month logged as complete. Tests covered declined and unattended attempts, accepted partial downloads, and Clarity acceptance after every report request failed. The offline suite and source build passed. Monthly Qualtrics integration cases and live provider calls were outside this verification. Reversing the answer checks in a disposable source copy caused both download test groups to fail. [Test results and scope](TEST_SUITE/RESULTS.md#confirmation-for-incomplete-downloads) · [Mutation results](MUTATION_REPORT.md#monthly-download-confirmation)
+
+### Monthly download automation modes
+
+Both entry points passed offline checks for automatic acceptance and rejection, explicit overrides, manual confirmation, invalid settings, and full downloads under `AUTO_REJECT`. The broader offline run, documentation checks, and source build passed. Reversing the `AUTO_REJECT` decision caused both download workflows to fail their expected archive and log assertions. [Test results and scope](TEST_SUITE/RESULTS.md#monthly-download-automation-modes) · [Mutation result](MUTATION_REPORT.md#monthly-download-automation-modes)

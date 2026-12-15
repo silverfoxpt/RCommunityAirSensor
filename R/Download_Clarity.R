@@ -11,7 +11,7 @@
 #' 3. **Time calculation**: Determines the previous month's date range for data extraction
 #' 4. **Retrieve monitor info**: Retrieves sensor information from CAMNMonitorTracking.xlsx
 #' 5. **API requests**: Downloads data from Clarity API for each organization ID
-#' 6. **Confirmation**: Asks whether to save the available data if any request fails
+#' 6. Uses `automatic_download` to decide whether to save an incomplete download
 #' 7. **Data processing**: Splits and formats data by sensor and reference stations
 #' 8. **File operations**: Creates folder structure and saves CSV files
 #' 9. **Logging**: Records completion status to prevent duplicate processing
@@ -49,6 +49,7 @@
 #' @param aggregation_periods Character vector specifying time aggregation periods for data download.
 #'   Defaults to c("day", "hour"). Must contain one or both of: "day" (24-hour averages) and "hour" (hourly data).
 #'   Cannot be empty, contain duplicates, or have more than 2 periods. Each period generates separate API requests and output files.
+#' @inheritParams save_purpleAir_to_csv
 #'
 #' @return NULL.
 #'
@@ -57,18 +58,18 @@
 #' - \code{root_folder} is NULL, empty, or the environment variable is not set
 #' - \code{clarity_api_key} is NULL, empty, or the environment variable is not set
 #' - \code{aggregation_periods} is NULL, empty, contains invalid values, duplicates, or more than 2 periods
+#' - \code{automatic_download} has an invalid value
 #' - An existing log file cannot be read
 #' - Monitor tracking file is inaccessible or contains no eligible Clarity organizations
 #' - Directory creation fails due to permissions
 #'
 #' Requests that fail or return invalid reports are reported while the remaining
 #' requests continue. If any request fails, the function lists the affected
-#' organizations and frequencies and prompts for confirmation in an interactive
-#' R session. Choose `Y` to save available sensor and reference data and record
-#' `COMPLETED` in `ClarityLog.csv`. This can mark the month complete even if no
-#' requests succeeded. Choose `N` to leave the archives and log untouched so the
-#' month can be retried. Non-interactive runs follow the `N` behavior. Later
-#' runs skip completed months.
+#' organizations and frequencies. Accepting the incomplete download saves
+#' available sensor and reference data and records `COMPLETED` in
+#' `ClarityLog.csv`, even if no requests succeeded. Declining leaves the archives
+#' and log untouched so the month can be retried. Complete downloads are saved
+#' without confirmation. Later runs skip completed months.
 #'
 #' @examples
 #' \dontrun{
@@ -118,8 +119,10 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
                                 root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                 records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                 clarity_api_key = Sys.getenv("CLARITYAPI"),
-                                aggregation_periods = c("day", "hour")
+                                aggregation_periods = c("day", "hour"),
+                                automatic_download = Sys.getenv("AUTOMATIC_DOWNLOAD", unset = "MANUAL")
                         ) {
+  validate_automatic_download(automatic_download)
   current_date <- checked_workflow_date(current_date, timezone = "UTC")
   # Validate required parameters
   if (is.null(root_folder) || root_folder == "") {
@@ -191,7 +194,7 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
     stop("No eligible Clarity organizations were found in CAMNMonitorTracking.xlsx.", call. = FALSE)
   }
 
-  # Fetch all organization reports before asking whether to save an incomplete month.
+  # Fetch all organization reports before deciding whether to save an incomplete month.
   get_report <- purrr::possibly(clarity_get_organization_data, otherwise = NULL, quiet = FALSE)
   reports_by_period <- list()
   failed_requests <- character()
@@ -213,7 +216,10 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
       " is incomplete. Failed requests: ", paste(failed_requests, collapse = ", "), ". ",
       total_requests - length(failed_requests), " of ", total_requests, " requests succeeded."
     )
-    if (!interactive() || !ask_yes_no("Save available Clarity data and mark the month complete?")) {
+    if (!accept_partial_download(
+      automatic_download,
+      interactive() && ask_yes_no("Save available Clarity data and mark the month complete?")
+    )) {
       message("No CSVs or completion entry were written. Rerun to retry.")
       return(invisible(NULL))
     }

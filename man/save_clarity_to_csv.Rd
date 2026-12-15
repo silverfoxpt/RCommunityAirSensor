@@ -9,7 +9,8 @@ save_clarity_to_csv(
   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   clarity_api_key = Sys.getenv("CLARITYAPI"),
-  aggregation_periods = c("day", "hour")
+  aggregation_periods = c("day", "hour"),
+  automatic_download = Sys.getenv("AUTOMATIC_DOWNLOAD", unset = "MANUAL")
 )
 }
 \arguments{
@@ -28,6 +29,13 @@ Defaults to the CLARITYAPI environment variable. Required for API access.}
 \item{aggregation_periods}{Character vector specifying time aggregation periods for data download.
 Defaults to c("day", "hour"). Must contain one or both of: "day" (24-hour averages) and "hour" (hourly data).
 Cannot be empty, contain duplicates, or have more than 2 periods. Each period generates separate API requests and output files.}
+
+\item{automatic_download}{Mode for incomplete downloads. \code{"AUTO_ACCEPT"}
+saves the available data and marks the month complete, \code{"AUTO_REJECT"}
+leaves the archive and log untouched, and \code{"MANUAL"} prompts for Y/N in an
+interactive R session. Non-interactive \code{"MANUAL"} runs follow \code{"AUTO_REJECT"}.
+Defaults to \code{AUTOMATIC_DOWNLOAD}, or \code{"MANUAL"} when that variable is unset.
+Values are case-sensitive and invalid values raise an error before downloading.}
 }
 \value{
 NULL.
@@ -45,7 +53,7 @@ to CSV files. It includes duplicate detection to prevent re-processing of data.
 \item \strong{Time calculation}: Determines the previous month's date range for data extraction
 \item \strong{Retrieve monitor info}: Retrieves sensor information from CAMNMonitorTracking.xlsx
 \item \strong{API requests}: Downloads data from Clarity API for each organization ID
-\item \strong{Confirmation}: Asks whether to save the available data if any request fails
+\item Uses \code{automatic_download} to decide whether to save an incomplete download
 \item \strong{Data processing}: Splits and formats data by sensor and reference stations
 \item \strong{File operations}: Creates folder structure and saves CSV files
 \item \strong{Logging}: Records completion status to prevent duplicate processing
@@ -82,6 +90,7 @@ The function will stop execution with error messages if:
 \item \code{root_folder} is NULL, empty, or the environment variable is not set
 \item \code{clarity_api_key} is NULL, empty, or the environment variable is not set
 \item \code{aggregation_periods} is NULL, empty, contains invalid values, duplicates, or more than 2 periods
+\item \code{automatic_download} has an invalid value
 \item An existing log file cannot be read
 \item Monitor tracking file is inaccessible or contains no eligible Clarity organizations
 \item Directory creation fails due to permissions
@@ -89,12 +98,11 @@ The function will stop execution with error messages if:
 
 Requests that fail or return invalid reports are reported while the remaining
 requests continue. If any request fails, the function lists the affected
-organizations and frequencies and prompts for confirmation in an interactive
-R session. Choose \code{Y} to save available sensor and reference data and record
-\code{COMPLETED} in \code{ClarityLog.csv}. This can mark the month complete even if no
-requests succeeded. Choose \code{N} to leave the archives and log untouched so the
-month can be retried. Non-interactive runs follow the \code{N} behavior. Later
-runs skip completed months.
+organizations and frequencies. Accepting the incomplete download saves
+available sensor and reference data and records \code{COMPLETED} in
+\code{ClarityLog.csv}, even if no requests succeeded. Declining leaves the archives
+and log untouched so the month can be retried. Complete downloads are saved
+without confirmation. Later runs skip completed months.
 }
 
 \examples{

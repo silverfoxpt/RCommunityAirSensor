@@ -9,7 +9,8 @@ save_purpleAir_to_csv(
   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   purpleair_api_key = Sys.getenv("PURPLEAPI"),
-  is_testing = FALSE
+  is_testing = FALSE,
+  automatic_download = Sys.getenv("AUTOMATIC_DOWNLOAD", unset = "MANUAL")
 )
 }
 \arguments{
@@ -22,6 +23,13 @@ save_purpleAir_to_csv(
 \item{purpleair_api_key}{Character string containing the PurpleAir API key. Defaults to \code{Sys.getenv("PURPLEAPI")}.}
 
 \item{is_testing}{Logical flag indicating whether the function is being run in a testing environment. Defaults to \code{FALSE}.}
+
+\item{automatic_download}{Mode for incomplete downloads. \code{"AUTO_ACCEPT"}
+saves the available data and marks the month complete, \code{"AUTO_REJECT"}
+leaves the archive and log untouched, and \code{"MANUAL"} prompts for Y/N in an
+interactive R session. Non-interactive \code{"MANUAL"} runs follow \code{"AUTO_REJECT"}.
+Defaults to \code{AUTOMATIC_DOWNLOAD}, or \code{"MANUAL"} when that variable is unset.
+Values are case-sensitive and invalid values raise an error before downloading.}
 }
 \value{
 NULL (invisible). Called for side effects: creates CSV files and appends to a log.
@@ -38,7 +46,7 @@ CSV exports for each sensor, and records a log entry to avoid duplicate runs.
 \item \strong{Time calculation}: Determines the previous month's date range for data extraction
 \item \strong{Retrieve monitor info}: Retrieves sensor information from monitor tracking
 \item \strong{API requests}: Downloads data for each sensor using the PurpleAir API
-\item \strong{Confirmation}: Asks whether to save the available data if any request fails
+\item Uses \code{automatic_download} to decide whether to save an incomplete download
 \item \strong{File operations}: Creates folder structure and saves CSV files (daily and hourly)
 \item \strong{Logging}: Records completion status to prevent duplicate processing
 }
@@ -63,12 +71,11 @@ root_folder/
 
 Stops with clear messages if required inputs are missing or file operations fail.
 Individual API request errors are reported while the remaining requests continue.
-If any request fails, lists the failed sensor IDs and frequencies and prompts
-for confirmation in an interactive R session. Choose \code{Y} to save successful
-downloads and record \code{COMPLETED} in \code{PurpleAirLog.csv}. This can mark the
-month complete even if no requests succeeded. Choose \code{N} to leave the
-archives and log untouched so the month can be retried. Non-interactive
-runs follow the \code{N} behavior. Later runs skip completed months.
+If any request fails, lists the failed sensor IDs and frequencies. Accepting
+the incomplete download saves successful downloads and records \code{COMPLETED} in
+\code{PurpleAirLog.csv}, even if no requests succeeded. Declining leaves the
+archives and log untouched so the month can be retried. Complete downloads
+are saved without confirmation. Later runs skip completed months.
 }
 
 \examples{

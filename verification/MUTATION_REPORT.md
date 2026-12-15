@@ -342,3 +342,7 @@ M-DL-015 temporarily clamped negative NO₂ to zero in `R/Download_HelperClarity
 ## Monthly download confirmation
 
 M-F03-005 and M-F03-006 reversed the interactive answer check in `save_purpleAir_to_csv()` and `save_clarity_to_csv()` in a disposable package copy. The combined run `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^Download_(Clarity|PurpleAir_Failures)$'` exited 1. TC-F03-001 and TC-F03-003 detected PurpleAir exports and a log entry after `N`. TC-F03-007 detected Clarity writes after `N` and missing CSVs after `Y`. SHA-256 checks matched both restored copy files to the working source. [Verification results](TEST_SUITE/RESULTS.md#confirmation-for-incomplete-downloads)
+
+## Monthly download automation modes
+
+M-F03-007 made `accept_partial_download()` return true for `AUTO_REJECT` in a disposable package copy. `Rscript.exe --vanilla verification/F01/run_tests.R <mutation-copy> '^Download_Mode$'` exited 1. TC-DL-MODE-001 and TC-DL-MODE-002 detected unexpected archive CSVs and completion entries after rejection. The restored copy matched the working source by SHA-256. [Verification results](TEST_SUITE/RESULTS.md#monthly-download-automation-modes)

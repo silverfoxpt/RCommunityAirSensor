@@ -84,6 +84,17 @@ The White-box PurpleAir unit cases use two synthetic sensors, 555001 and 555002,
 | TC-F03-006 | Replay seven available and one empty PurpleAir sensor history per frequency. Answer `Y` after checking zero CSVs and rows, then verify 14 CSVs against the provider fixtures and one completion row. | Archives written before approval, failed histories exported, or approval ignored |
 | TC-F03-007 | Return hourly rows for `D_A` and `D_REFERENCE` only, with the other three Clarity requests failing. Confirm all four requests precede the prompt. `N` leaves no CSVs and no log row, `Y` writes the two hourly CSVs and a log row, and `Y` after four failures writes only a log row. | Early exit loses available reports, premature writes, or incorrect completion |
 
+## REQ-F03-002 Monthly download automation modes
+
+These White-box regressions run both monthly download entry points with one synthetic sensor per provider, a run date of May 2, 2026, and a prior March completion row. Provider stubs return one daily row and can fail the hourly request. The tests record the prompt calls and verify the real archive CSVs and logs against the requested mode.
+
+| Test | Expected result | Defect detected |
+| --- | --- | --- |
+| TC-DL-MODE-001 | Environment `AUTO_REJECT` skips the prompt and writes nothing. Retrying with environment `AUTO_ACCEPT` writes the daily row and one April completion entry without prompting in a non-interactive session. | Ignores the environment setting, prompts during automation, or loses the partial data |
+| TC-DL-MODE-002 | With environment `AUTO_ACCEPT`, an explicit `AUTO_REJECT` leaves the prior log and archive alone. Explicit interactive `MANUAL` prompts once before saving. | Environment takes precedence over the argument or manual confirmation is bypassed |
+| TC-DL-MODE-003 | When both requests succeed, `AUTO_REJECT` writes both CSVs and completes the month. | Reject mode suppresses valid data |
+| TC-DL-MODE-004 | Both entry points reject invalid environment and argument values without provider calls, new CSVs, or a completion row. | Invalid configuration falls through to a valid mode or starts a download |
+
 ## REQ-F04-001: A/B records-folder routing oracles
 
 Hand-specified real XLSX fixtures have canonical headers at row 2 and all three sheets. A has Clarity D_A, PurpleAir 555001, reference R_A/REF-A; B has D_B, 555002, reference R_B/REF-B. Monitor shortcodes match only their own workbook's reference code, so B selection with Co-located subtype detects both the main workbook path and nested reference path. Expected IDs/codes are literal or enumerated independently of production setup. Output folder scaffolding uses existing setup only for arrangement; it does not generate the expected metadata.

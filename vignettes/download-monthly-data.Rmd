@@ -35,12 +35,20 @@ This vignette shows how to load, inspect, and perform basic QA on one month's ar
 ## Incomplete downloads
 
 If any request fails during `save_clarity_to_csv()` or `save_purpleAir_to_csv()`,
-the function finishes the remaining requests and lists the failures. In an
-interactive R session, enter `Y` to save the available data and mark the month
-`COMPLETED` in the provider's download log. Future runs skip that month, even
-if some or all requests failed. Enter `N` to leave the existing files and log
-as they are so you can rerun the download. Non-interactive runs follow the `N`
-behavior.
+the function finishes the remaining requests and lists the failures. Set
+`AUTOMATIC_DOWNLOAD` in your environment, or pass `automatic_download` to
+either function to override it.
+
+| Mode | Action when a request fails |
+| --- | --- |
+| `AUTO_ACCEPT` | Saves available data and marks the month `COMPLETED`. |
+| `AUTO_REJECT` | Leaves the archive and log untouched so the month can be retried. |
+| `MANUAL` | Asks for `Y` or `N` in interactive R. A non-interactive run follows `AUTO_REJECT`. |
+
+The mode defaults to `MANUAL` when `AUTOMATIC_DOWNLOAD` is unset. Use the exact
+spelling and capitalization shown above. `AUTO_ACCEPT` and a manual `Y` mark
+the month complete even if every request failed. Later runs skip completed
+months. All three modes save and log fully successful downloads as usual.
 
 ## Prerequisites
 

@@ -67,11 +67,17 @@ TC-F02-001 through TC-F02-005 map to this requirement in `tests/testthat/test-Qu
 
 ## REQ-F03-001: confirmation for incomplete monthly downloads
 
-The user's 2026-12-14 request supersedes the [2026-12-10 PurpleAir failure decision](F03/RESOLUTION.md). After all requests finish, an incomplete PurpleAir or Clarity download reports the month and failed sensor or organization IDs with their frequencies. In interactive R, it asks once before writing the archives. `Y` saves the available data and appends the usual `COMPLETED` entry, which causes subsequent runs to skip the month. `N` preserves existing archive files and log rows, allowing a retry.
+The user's 2026-12-14 request supersedes the [2026-12-10 PurpleAir failure decision](F03/RESOLUTION.md). After all requests finish, an incomplete PurpleAir or Clarity download reports the month and failed sensor or organization IDs with their frequencies. In `MANUAL` mode, interactive R asks once before writing the archives. `Y` saves the available data and appends the usual `COMPLETED` entry, which causes subsequent runs to skip the month. `N` preserves existing archive files and log rows, allowing a retry.
 
-Non-interactive incomplete runs follow the `N` behavior. An affirmative answer records completion even when every request fails. Successful downloads require no confirmation. PurpleAir empty histories and invalid Clarity reports count as failed requests. [Download guide](../vignettes/download-monthly-data.Rmd#incomplete-downloads)
+Non-interactive `MANUAL` runs follow the `N` behavior. An affirmative answer records completion even when every request fails. Successful downloads require no confirmation. PurpleAir empty histories and invalid Clarity reports count as failed requests. [Download guide](../vignettes/download-monthly-data.Rmd#incomplete-downloads)
 
 TC-F03-001 through TC-F03-005 cover failure reporting, declining, retry, and success for `save_purpleAir_to_csv()`. TC-F03-006 replays accepted PurpleAir results and TC-F03-007 covers confirmation and archive output for `save_clarity_to_csv()`. [Test design](TEST_DESIGN.md#req-f03-001-failure-console-log-and-retry-oracles)
+
+## REQ-F03-002 Monthly download automation modes
+
+The user's automation request adds `automatic_download` to both monthly download functions. The argument defaults to `AUTOMATIC_DOWNLOAD`, with `MANUAL` as the fallback when the variable is unset. The exact accepted values are `AUTO_ACCEPT`, `AUTO_REJECT`, and `MANUAL`. Validation occurs before requests and archive or log writes.
+
+`AUTO_ACCEPT` applies the existing `Y` behavior without prompting. `AUTO_REJECT` applies the existing `N` behavior without prompting. `MANUAL` follows the confirmation rule above. All valid modes save and log complete downloads. An explicit mode overrides the environment for the current call. [Human reference](../human_doc/Monthly_Download_Automation.md) · [Test design](TEST_DESIGN.md#req-f03-002-monthly-download-automation-modes)
 
 ## REQ-F04-001: explicit records-folder propagation and environment default
 

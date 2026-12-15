@@ -10,7 +10,7 @@
 #' 3. **Time calculation**: Determines the previous month's date range for data extraction
 #' 4. **Retrieve monitor info**: Retrieves sensor information from monitor tracking
 #' 5. **API requests**: Downloads data for each sensor using the PurpleAir API
-#' 6. **Confirmation**: Asks whether to save the available data if any request fails
+#' 6. Uses `automatic_download` to decide whether to save an incomplete download
 #' 7. **File operations**: Creates folder structure and saves CSV files (daily and hourly)
 #' 8. **Logging**: Records completion status to prevent duplicate processing
 #'
@@ -33,18 +33,23 @@
 #' @param records_folder Character string specifying the folder path where the monitor tracking Excel file is located. Defaults to `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #' @param purpleair_api_key Character string containing the PurpleAir API key. Defaults to `Sys.getenv("PURPLEAPI")`.
 #' @param is_testing Logical flag indicating whether the function is being run in a testing environment. Defaults to `FALSE`. 
+#' @param automatic_download Mode for incomplete downloads. `"AUTO_ACCEPT"`
+#'   saves the available data and marks the month complete, `"AUTO_REJECT"`
+#'   leaves the archive and log untouched, and `"MANUAL"` prompts for Y/N in an
+#'   interactive R session. Non-interactive `"MANUAL"` runs follow `"AUTO_REJECT"`.
+#'   Defaults to `AUTOMATIC_DOWNLOAD`, or `"MANUAL"` when that variable is unset.
+#'   Values are case-sensitive and invalid values raise an error before downloading.
 #'
 #' @return NULL (invisible). Called for side effects: creates CSV files and appends to a log.
 #'
 #' @section Error handling:
 #' Stops with clear messages if required inputs are missing or file operations fail.
 #' Individual API request errors are reported while the remaining requests continue.
-#' If any request fails, lists the failed sensor IDs and frequencies and prompts
-#' for confirmation in an interactive R session. Choose `Y` to save successful
-#' downloads and record `COMPLETED` in `PurpleAirLog.csv`. This can mark the
-#' month complete even if no requests succeeded. Choose `N` to leave the
-#' archives and log untouched so the month can be retried. Non-interactive
-#' runs follow the `N` behavior. Later runs skip completed months.
+#' If any request fails, lists the failed sensor IDs and frequencies. Accepting
+#' the incomplete download saves successful downloads and records `COMPLETED` in
+#' `PurpleAirLog.csv`, even if no requests succeeded. Declining leaves the
+#' archives and log untouched so the month can be retried. Complete downloads
+#' are saved without confirmation. Later runs skip completed months.
 #'
 #' @examples
 #' \dontrun{
@@ -71,7 +76,9 @@ save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC")
                                   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                   purpleair_api_key = Sys.getenv("PURPLEAPI"),
-                                  is_testing = FALSE) {
+                                  is_testing = FALSE,
+                                  automatic_download = Sys.getenv("AUTOMATIC_DOWNLOAD", unset = "MANUAL")) {
+  validate_automatic_download(automatic_download)
   current_date <- checked_workflow_date(current_date, timezone = "UTC")
   # Validate required parameters
   if (is.null(root_folder) || root_folder == "") {
@@ -114,7 +121,7 @@ save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC")
   sensor_owners <- sitesInfo[["Owner"]]
   sensor_shortcode <- sitesInfo[["ShortCode"]]
 
-  # Fetch both frequencies before asking whether to save an incomplete month.
+  # Fetch both frequencies before deciding whether to save an incomplete month.
   rate <- if (is_testing) purrr::rate_delay(0) else purrr::rate_delay(2)
   slow_get <- purrr::slowly(get_single_sensor_data_custom, rate = rate, quiet = TRUE)
   fetch_history <- purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE)
@@ -138,7 +145,10 @@ save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC")
       " is incomplete. Failed requests: ", paste(failed_requests, collapse = ", "), ". ",
       total_requests - length(failed_requests), " of ", total_requests, " requests succeeded."
     )
-    if (!interactive() || !ask_yes_no("Save available PurpleAir data and mark the month complete?")) {
+    if (!accept_partial_download(
+      automatic_download,
+      interactive() && ask_yes_no("Save available PurpleAir data and mark the month complete?")
+    )) {
       message("No CSVs or completion entry were written. Rerun to retry.")
       return(invisible(NULL))
     }
@@ -148,7 +158,7 @@ save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC")
   folderPath <- file.path("CSV", "PurpleAir", newFolderName)
   create_new_folder(folderPath, root_path = root_folder)
 
-  # Export successful histories, including when the user accepts an incomplete month.
+  # Export successful histories after an incomplete month is accepted.
   for (average in names(downloads)) {
     available <- !failed[[average]]
     purrr::pwalk(

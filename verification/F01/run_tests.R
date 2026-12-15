@@ -3,9 +3,9 @@
 arguments <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(arguments) %in% 1:2, dir.exists(arguments[[1]]))
 
-# Tests must not inherit service credentials or operational root folders.
+# Tests use their own service credentials, root folders and download mode.
 Sys.unsetenv(c(
-  "PURPLEAPI", "CLARITYAPI", "QUALTRICS_API_KEY", "QUALTRICS_BASE_URL",
+  "PURPLEAPI", "CLARITYAPI", "AUTOMATIC_DOWNLOAD", "QUALTRICS_API_KEY", "QUALTRICS_BASE_URL",
   "QUALTRICS_LIBRARY_ID", "QUALTRICS_MESSAGE_ID", "QUALTRICS_REMINDER_MESSAGE_ID",
   "QUALTRICS_MAILINGLIST_ID", "QUALTRICS_DIRECTORY_ID",
   "QUALTRICS_WEEKLY_TEMPLATE_ID", "QUALTRICS_MONTHLY_TEMPLATE_ID",
