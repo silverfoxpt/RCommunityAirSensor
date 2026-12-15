@@ -2,6 +2,17 @@
 
 Initial step-1 status: no mutation testing was performed during repository investigation. The user subsequently approved F-01 through F-03 and F-04A records-folder corrections. Targeted experiments are recorded below; this is not a project-wide mutation score.
 
+## Monthly analysis report output
+
+Each mutation ran against a separate scratch source copy. The expected cases detected each defect through assertions. The original source hashes matched after the runs.
+
+| Mutation | Change | Detecting cases |
+| --- | --- | --- |
+| M-AR-001 | Restore the colour label on a boxplot that maps series to fill. | TC-F13-004 and TC-F13-009 flagged the message in both templates and the missing fill title. |
+| M-AR-002 | Write the reports directly into `Analysis-Report` by dropping the selected month. | TC-F13-013 flagged the output paths at the timezone boundary. |
+| M-AR-003 | Create the analysis folder even when setup receives a negative answer. | TC-AR-001 flagged the unexpected directory. |
+| M-AR-004 | Leave backslashes in the Windows knitr figure path. | TC-F18-003 flagged the unchanged path. |
+
 ## Monthly Qualtrics Survey mutations
 
 Run each mutation in its own temporary source tree with the offline runner on R 4.4.2. Each R run exited 1 at its expected assertion. SHA-256 values confirmed restoration of the scratch sources and preservation of the worktree sources.

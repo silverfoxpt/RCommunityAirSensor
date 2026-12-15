@@ -236,3 +236,9 @@ On an hourly series, a gap exceeding one elapsed hour starts a new run even when
 ## REQ-CLARITY-TRACKING-001 Warn and skip unlisted Clarity datasources
 
 The user approved warning when a returned sensor is absent from the tracking workbook and excluding its data from the archive. The selected workbook supplies recognized monitor and reference IDs. The monthly download can archive valid tracked sensor readings when zero tracked references match. [Decision and verification](CLARITY_TRACKING/RESULTS.md)
+
+## Monthly analysis report output
+
+**REQ-AR-001.** The user's 2026-12-14 request places both analysis reports in `Analysis-Report/YYYY-MM/` in the upload root and calls for a setup prompt. `YYYY-MM` is the selected data month in the report timezone. Setup offers to create the base folder in an accepted `UPLOAD_ROOT_FOLDER`. Rendering creates the destination as needed. The bundled filenames are retained and custom templates supply the output format. [Report help](../man/render_monthly_analysis_reports.Rd) · [Setup help](../man/setup_helper.Rd)
+
+**REQ-AR-002.** Both PDFs render without the reported ggplot2 unknown-label diagnostic. The paired boxplots identify the raw and calibrated series, and the reports retain their charts and measurement cutoff notes. [Verification](VERIFICATION_REPORT.md#monthly-analysis-report-output)

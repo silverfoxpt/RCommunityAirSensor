@@ -37,9 +37,8 @@ folder and bundled fallback as \code{pm25_template_path}.}
 Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} for Eastern time with daylight saving.}
 }
 \value{
-A named list containing the combined analysis data and the render output paths.
-Reports using bundled templates are written to the current working directory.
-Reports using custom templates are written beside their templates.
+An invisible list with the combined analysis \code{data} and the output paths
+\code{pm25_output} and \code{no2_output}.
 }
 \description{
 Loads the monthly Clarity and PurpleAir data, combines them into the report
@@ -51,8 +50,7 @@ structure, and renders the PM2.5 and NO2 analysis templates.
 \item Validates the upload root folder and template paths.
 \item Loads the monthly Clarity, Clarity reference, and PurpleAir CSV exports.
 \item Combines the loaded data with \code{duplicate_data()}.
-\item Renders the PM2.5 analysis report template.
-\item Renders the NO2 analysis report template.
+\item Renders both reports into \code{Analysis-Report/YYYY-MM} under the upload root.
 }
 
 \strong{Data processing details:}
@@ -62,22 +60,30 @@ structure, and renders the PM2.5 and NO2 analysis templates.
 \item The \code{debug_turn_on} flag is forwarded to both report templates.
 }
 
+The output month is selected in \code{timezone}. The renderer creates the output
+folder when needed. It uses the filenames \code{Analysis_TemplatePM2_5} and
+\code{Analysis_TemplateNO2} with the extension selected by each template's output
+format. Both bundled templates produce PDFs.
+
 \strong{File structure:}
 \preformatted{
 upload_root_folder/
-└── CSV/
-    ├── Clarity/
-    │   └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-    ├── Clarity-Reference/
-    │   └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-    └── PurpleAir/
-        └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
+|-- Analysis-Report/
+|   `-- YYYY-MM/
+`-- CSV/
+    |-- Clarity/
+    |   `-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+    |-- Clarity-Reference/
+    |   `-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+    `-- PurpleAir/
+        `-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
 }
 }
 \section{Error handling}{
 
 The function stops with clear messages if the upload root is missing, the report
-templates cannot be found, or the monthly data folders cannot be read.
+templates cannot be found, the monthly data folders cannot be read, or the output
+folder cannot be created.
 }
 
 \examples{

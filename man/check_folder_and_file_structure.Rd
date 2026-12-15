@@ -12,12 +12,11 @@ check_folder_and_file_structure(directory, debug = FALSE)
 \item{debug}{Logical. If TRUE, prints the first missing folder, file, sheet, or column mismatch before returning FALSE.}
 }
 \value{
-Logical. TRUE if the exact folder structure and files exist, FALSE otherwise.
+Logical. TRUE if the required CSV folders and file headers are present, FALSE otherwise.
 }
 \description{
-Checks if the exact standardized folder structure and required CSV files exist
-in the specified directory. All folders and files must exist exactly as
-specified for the function to return TRUE.
+Checks for the standard folders and required file headers under \code{CSV} in the
+specified directory.
 }
 \examples{
 \dontrun{

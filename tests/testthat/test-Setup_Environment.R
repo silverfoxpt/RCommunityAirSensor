@@ -1,12 +1,14 @@
 # REQ-F09-001 and REQ-F09-002: preserve existing settings and collect SMTP sender information.
 f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
-                          replace = character(), fail_rename = FALSE, external_edit = NULL) {
+                          replace = character(), fail_rename = FALSE, external_edit = NULL,
+                          analysis = FALSE) {
   scratch <- withr::local_tempdir()
   path <- file.path(scratch, ".RTestEnviron")
   if (!is.null(original)) writeLines(original, path)
   prompts <- character()
   uploads <- character()
   records <- character()
+  setup_folders <- setup_folder_and_file_structure
   input <- c(
     "Enter your SMTP API key:" = "new-example-key",
     "Enter your SMTP sender email address:" = "new@example.test",
@@ -34,6 +36,7 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
         "Do you want to continue with the setup?" = TRUE,
         "Do you want to use Qualtrics for QA processing?" = qualtrics,
         "Are you using SMTP for sending emails?" = smtp,
+        "Create the Analysis-Report folder under UPLOAD_ROOT_FOLDER now?" = analysis,
         FALSE
       )
     },
@@ -42,12 +45,18 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
       prompts <<- c(prompts, prompt)
       input[[prompt]]
     },
-    setup_folder_and_file_structure = function(path) uploads <<- c(uploads, path),
+    setup_folder_and_file_structure = function(path, ...) {
+      uploads <<- c(uploads, path)
+      suppressMessages(setup_folders(path, ...))
+    },
     setup_excel_file = function(path) records <<- c(records, path),
     .package = "CoAirSensor"
   )
   output <- withr::with_dir(scratch, capture.output(setup_helper(testing = TRUE)))
-  list(lines = readLines(path), prompts = prompts, output = output, uploads = uploads, records = records)
+  upload <- file.path(scratch, "new-output")
+  list(lines = readLines(path), prompts = prompts, output = output, uploads = uploads, records = records,
+       csv_structure = check_folder_and_file_structure(upload),
+       analysis_folder = dir.exists(file.path(upload, "Analysis-Report")))
 }
 
 test_that("TC-F09-001: setup saves only approved replacements", {
@@ -118,4 +127,30 @@ test_that("TC-F09-006: an edit during confirmation is kept", {
     expect_length(c(result$uploads, result$records), 0L)
     expect_match(paste(result$output, collapse = "\n"), "changed during setup", fixed = TRUE)
   }
+})
+
+test_that("TC-AR-001: setup offers to create Analysis-Report in the accepted upload root", {
+  question <- "Create the Analysis-Report folder under UPLOAD_ROOT_FOLDER now?"
+  for (answer in c(TRUE, FALSE)) {
+    result <- f09_run_setup(analysis = answer)
+    expect_true(question %in% result$prompts)
+    expect_true(result$csv_structure)
+    expect_identical(result$analysis_folder, answer)
+  }
+
+  result <- f09_run_setup(c("UPLOAD_ROOT_FOLDER=old-output", "RECORDS_ROOT_FOLDER=new-records"), analysis = TRUE)
+  expect_false(question %in% result$prompts)
+  expect_false(result$analysis_folder)
+})
+
+test_that("TC-AR-002: direct folder setup creates Analysis-Report and preserves earlier reports", {
+  root <- withr::local_tempdir()
+  suppressMessages(setup_folder_and_file_structure(root))
+  month <- file.path(root, "Analysis-Report", "2026-04")
+  expect_true(dir.exists(dirname(month)))
+  dir.create(month, recursive = TRUE)
+  report <- file.path(month, "report.pdf")
+  writeLines("previous report", report)
+  setup_folder_and_file_structure(root)
+  expect_identical(readLines(report), "previous report")
 })

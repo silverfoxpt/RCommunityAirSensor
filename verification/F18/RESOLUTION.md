@@ -2,7 +2,7 @@
 
 The package now installs all six templates from `inst/report-templates/`. Setup can save an existing directory as `REPORT_TEMPLATE_FOLDER`. A file in that directory overrides the bundled file with the same name. Any explicit per-call template path takes priority. Entering a blank path after choosing the setup option resets the setting to use bundled templates. Setup asks before replacing an existing setting. [Decision and original behavior](DISCUSSION.md).
 
-The renderer stages bundled templates in a temporary directory. Instant and Qualtrics reports use their configured output paths. Bundled monthly analysis reports are written to the caller's working directory. Analysis reports using custom templates are written beside those templates.
+The renderer stages bundled templates in a temporary directory. Instant and Qualtrics reports use their configured output paths. Both bundled and custom monthly analysis reports now go into `Analysis-Report/YYYY-MM/` under the upload root. [Monthly analysis report help](../../man/render_monthly_analysis_reports.Rd)
 
 | Check | Result | Evidence |
 | --- | --- | --- |

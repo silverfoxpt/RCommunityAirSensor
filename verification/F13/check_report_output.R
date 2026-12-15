@@ -69,6 +69,7 @@ for (pollutant in c("PM2_5", "NO2")) {
                                             timezone = "America/New_York"))
   markdown <- if (knit_only) file.path(output_dir, basename(output)) else sub("[.]pdf$", ".knit.md", output)
   lines <- readLines(markdown, warn = FALSE)
+  stopifnot(!any(grepl("Ignoring unknown labels", lines, fixed = TRUE)))
   markdown_entries <- grep("^- 2026-04-", lines, value = TRUE)
   # PM2.5 has four daily paired entries plus 65 in each hourly group plot.
   # NO2 has 130 raw and 65 calibrated paired entries, plus 65 in each hourly group plot.

@@ -84,6 +84,7 @@ test_that("TC-F13-004: both templates print the paired boxplot warning list belo
     withr::defer(knitr::opts_chunk$restore(options))
     knitr::opts_chunk$set(fig.path = paste0(fig_dir, "/"))
     output <- knitr::knit(text = lines[chunk_start:chunk_end], quiet = TRUE, envir = data_env)
+    expect_no_match(output, "Ignoring unknown labels", fixed = TRUE)
     expect_match(output, "(?s)!\\[.*\\.png\\).*Readings above 60", perl = TRUE)
     expect_match(output, "2026-04-02T09:00:00Z.*Calibrated.*63")
     expect_match(output, "(?s)!\\[.*\\.png\\).*Readings above 500", perl = TRUE)
@@ -127,6 +128,7 @@ f13_plot_range_input <- function(spacing) {
 test_that("TC-F13-007: the hour-of-day plot keeps statistics above the display maximum", {
   input <- f13_plot_range_input("day")
   plot <- generate_diurnal_boxplot_data(input, "raw", "PM2.5", "Hourly", type = "PM25", timezone = "UTC")
+  expect_null(plot$labels$colour)
   layers <- ggplot2::ggplot_build(plot)
   expect_equal(layers$data[[5L]]$middle, 40)
   expect_equal(layers$data[[6L]]$y, 45)
@@ -147,6 +149,7 @@ test_that("TC-F13-008: the day-of-week plot retains out-of-range readings in its
   plot <- generate_weekly_boxplot_data(
     input, "raw", "NO2", "Weekly", type = "NO2", start_date = as.Date("2026-04-01"), timezone = "UTC"
   )
+  expect_null(plot$labels$colour)
   layers <- ggplot2::ggplot_build(plot)
   expect_equal(layers$data[[5L]]$middle, 40)
   expect_equal(layers$data[[6L]]$y, 45)
@@ -161,6 +164,9 @@ test_that("TC-F13-009: paired boxplots use both full series and list each high r
     type = "PM25", timezone = "UTC"
   )
   layers <- ggplot2::ggplot_build(plot)
+  fill <- layers$plot$scales$get_scales("fill")
+  expect_identical(plot$labels$fill, "Legend")
+  expect_setequal(fill$get_labels(), c("Raw", "Calibrated"))
   expect_equal(sort(layers$data[[1L]]$middle), c(40, 45))
   expect_equal(layers$layout$panel_params[[1L]]$y.range, c(0, 60))
   details <- attr(plot, "analysis_cutoff_details")

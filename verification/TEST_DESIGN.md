@@ -4,6 +4,12 @@ Initial step-1 status: no tests were designed or implemented during repository i
 
 Existing tests and their limitations are inventoried in [TESTS_CONFIGURATION_DATA.md](TESTS_CONFIGURATION_DATA.md). Candidate rules, contradictions, and missing authority are recorded in [REQUIREMENTS.md](REQUIREMENTS.md) and [FINDINGS.md](FINDINGS.md). Only approved requirements receive test/traceability entries here; F-04B archive/upload roots and other findings remain unresolved.
 
+## Monthly analysis report output
+
+The White-box workflow cases use literal destination paths under scratch upload roots. A timestamp of `2026-07-01 04:30 UTC` belongs to July in New York and to June at fixed UTC−05:00. Two explicit templates sharing a basename must produce two distinct filenames for April. An ordinary file at the May destination must survive and stop both renders. Scripted setup covers both answers, a declined root replacement, and a direct rerun with an existing April report. [Requirements](REQUIREMENTS.md#monthly-analysis-report-output) · [Traceability](TRACEABILITY.csv)
+
+The plot cases knit both paired-boxplot chunks and check the result for its figure and cutoff notes without the diagnostic. Helper checks verify the paired fill legend has both series and the hourly and weekday plots have no colour label. The installed smoke case checks that a custom HTML report embeds a plot under a Windows path with spaces and a dotted directory. A separate render from synthetic CSVs and an XLSX workbook checks that both real PDFs contain charts and cutoff notes. [Verification](VERIFICATION_REPORT.md#monthly-analysis-report-output)
+
 ## Monthly Qualtrics Survey design
 
 The [monthly procedures](../test-plan/MONTHLY_QUALTRICS_SURVEY.md) record the fixture inputs, independent oracles and plausible defects for eight White-box helper groups, fourteen White-box integration cases, and four Black-box acceptance cases. The acceptance cases derive review month, eligible sensors, issue dispositions and tracker updates from SOP F1c revision 5 and the user's answers. The other cases use source review to design mocks or fixtures and derive their expected results independently. Each integration case requires its own mock and file-access review. [Requirements](REQUIREMENTS.md#monthly-qualtrics-survey-workflow-contracts) · [Traceability](TRACEABILITY.csv)

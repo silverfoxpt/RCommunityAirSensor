@@ -1,3 +1,19 @@
+#' Create the analysis report directory
+#'
+#' @param upload_root_folder Directory containing the monthly sensor archives.
+#' @param month Optional `YYYY-MM` subfolder. Omit it to create the base directory.
+#' @return The absolute path to the report directory.
+#' @keywords internal
+create_analysis_report_directory <- function(upload_root_folder, month = NULL) {
+  directory <- file.path(upload_root_folder, "Analysis-Report")
+  if (!is.null(month)) directory <- file.path(directory, month)
+  dir.create(directory, recursive = TRUE, showWarnings = FALSE)
+  if (!dir.exists(directory)) {
+    stop("Could not create analysis report folder: ", directory, call. = FALSE)
+  }
+  normalizePath(directory, winslash = "/", mustWork = TRUE)
+}
+
 #' Setup Standard Folder and File Structure
 #'
 #' Creates a standardized folder structure for air sensor data management and
@@ -6,16 +22,22 @@
 #' If CSV files already exist, they will not be overwritten.
 #'
 #' @param directory Character string. The base directory where the folder structure should be created.
+#' @param create_analysis_report_folder Logical. Create `Analysis-Report` directly under
+#'   `directory`. Defaults to `TRUE`. The monthly analysis renderer also creates
+#'   its output folders as needed.
 #' @return NULL (invisible). Function is called for its side effects.
 #' @export
 #' @examples
 #' \dontrun{
 #' setup_folder_and_file_structure("C:/MyProject")
 #' }
-setup_folder_and_file_structure <- function(directory) {
+setup_folder_and_file_structure <- function(directory, create_analysis_report_folder = TRUE) {
   # Validate input
   if (!is.character(directory) || length(directory) != 1) {
     stop("directory must be a single character string")
+  }
+  if (!isTRUE(create_analysis_report_folder) && !isFALSE(create_analysis_report_folder)) {
+    stop("create_analysis_report_folder must be a single logical value", call. = FALSE)
   }
 
   # Define the folder structure
@@ -68,18 +90,19 @@ setup_folder_and_file_structure <- function(directory) {
     }
   }
 
+  if (create_analysis_report_folder) create_analysis_report_directory(directory)
+
   invisible(NULL)
 }
 
 #' Check if Standard Folder and File Structure Exists
 #'
-#' Checks if the exact standardized folder structure and required CSV files exist
-#' in the specified directory. All folders and files must exist exactly as
-#' specified for the function to return TRUE.
+#' Checks for the standard folders and required file headers under `CSV` in the
+#' specified directory.
 #'
 #' @param directory Character string. The base directory to check for the folder structure.
 #' @param debug Logical. If TRUE, prints the first missing folder, file, sheet, or column mismatch before returning FALSE.
-#' @return Logical. TRUE if the exact folder structure and files exist, FALSE otherwise.
+#' @return Logical. TRUE if the required CSV folders and file headers are present, FALSE otherwise.
 #' @export
 #' @examples
 #' \dontrun{

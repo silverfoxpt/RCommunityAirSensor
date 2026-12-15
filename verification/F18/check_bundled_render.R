@@ -38,26 +38,32 @@ check_installed_render <- function() {
     quiet <- TRUE
   }), where = asNamespace("rmarkdown"), print = FALSE)
   on.exit(untrace("render", where = asNamespace("rmarkdown")), add = TRUE)
+  upload <- file.path(work, ".archives", "upload root")
+  dir.create(upload, recursive = TRUE)
+  month_dir <- file.path(upload, "Analysis-Report", "2026-04")
   run_analysis <- function() {
-    reports <- render_monthly_analysis_reports(as.Date("2026-04-01"), upload_root_folder = work,
+    reports <- render_monthly_analysis_reports(as.Date("2026-04-16"), upload_root_folder = upload,
                                                debug_turn_on = FALSE)
     c(reports$pm25_output, reports$no2_output)
   }
   outputs <- run_analysis()
   stopifnot(identical(basename(outputs), sub("[.]Rmd$", ".html", filenames[1:2])),
-            all(file.exists(outputs)), identical(normalizePath(dirname(outputs)), rep(normalizePath(work), 2L)),
+            all(file.exists(outputs)), identical(normalizePath(dirname(outputs)), rep(normalizePath(month_dir), 2L)),
             identical(basename(staged), filenames[1:2]), !any(dir.exists(dirname(staged))))
-  cat("Both bundled analysis templates rendered through Pandoc into the caller's directory.\n")
+  cat("Both bundled analysis templates rendered through Pandoc into Analysis-Report/2026-04.\n")
 
   custom_dir <- file.path(work, "custom templates")
   dir.create(custom_dir)
   custom_pm25 <- file.path(custom_dir, filenames[[1L]])
   writeLines(c("---", "title: Test", 'params:', '  title: ""', "  myData: !r list()",
-               "  debugTurnOn: false", "  start_date: null", "---", "", "CUSTOM-PM25-MARKER"), custom_pm25)
+               "  debugTurnOn: false", "  start_date: null", "---", "", "CUSTOM-PM25-MARKER",
+               "", "```{r}", "plot(1:3)", "```"), custom_pm25)
   withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = custom_dir))
   outputs <- run_analysis()
-  stopifnot(identical(normalizePath(dirname(outputs)), normalizePath(c(custom_dir, work))),
-            any(grepl("CUSTOM-PM25-MARKER", readLines(outputs[[1L]], warn = FALSE), fixed = TRUE)),
+  custom_html <- readLines(outputs[[1L]], warn = FALSE)
+  stopifnot(identical(normalizePath(dirname(outputs)), rep(normalizePath(month_dir), 2L)),
+            any(grepl("CUSTOM-PM25-MARKER", custom_html, fixed = TRUE)),
+            any(grepl('src="data:image/png;base64,', custom_html, fixed = TRUE)),
             identical(normalizePath(staged[[3L]]), normalizePath(custom_pm25)),
             identical(basename(staged[[4L]]), filenames[[2L]]))
   cat("The selected folder supplied PM2.5. NO2 used its bundled fallback.\n")

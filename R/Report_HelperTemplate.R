@@ -31,6 +31,16 @@ render_report_template <- function(template_path, params, output_file = NULL, en
     }
     template_path <- staged
   }
+  if (.Platform$OS.type == "windows") {
+    # Pandoc can interpret backslashes in figure paths as Markdown escapes.
+    figure_path_hook <- knitr::opts_hooks$get("fig.path")
+    knitr::opts_hooks$set(fig.path = function(options) {
+      if (!is.null(figure_path_hook)) options <- figure_path_hook(options)
+      options$fig.path <- chartr("\\", "/", options$fig.path)
+      options
+    })
+    withr::defer(knitr::opts_hooks$set(fig.path = figure_path_hook))
+  }
   rmarkdown::render(template_path, params = params, output_file = output_file,
                     output_dir = output_dir, envir = envir)
 }

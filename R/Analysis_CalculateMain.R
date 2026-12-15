@@ -357,24 +357,30 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #' 1. Validates the upload root folder and template paths.
 #' 2. Loads the monthly Clarity, Clarity reference, and PurpleAir CSV exports.
 #' 3. Combines the loaded data with `duplicate_data()`.
-#' 4. Renders the PM2.5 analysis report template.
-#' 5. Renders the NO2 analysis report template.
+#' 4. Renders both reports into `Analysis-Report/YYYY-MM` under the upload root.
 #'
 #' **Data processing details:**
 #' - Monthly data are read from the Clarity and PurpleAir export folders.
 #' - The combined list is passed to the report templates as `myData`.
 #' - The `debug_turn_on` flag is forwarded to both report templates.
 #'
+#' The output month is selected in `timezone`. The renderer creates the output
+#' folder when needed. It uses the filenames `Analysis_TemplatePM2_5` and
+#' `Analysis_TemplateNO2` with the extension selected by each template's output
+#' format. Both bundled templates produce PDFs.
+#'
 #' **File structure:**
 #' \preformatted{
 #' upload_root_folder/
-#' └── CSV/
-#'     ├── Clarity/
-#'     │   └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-#'     ├── Clarity-Reference/
-#'     │   └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-#'     └── PurpleAir/
-#'         └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
+#' |-- Analysis-Report/
+#' |   `-- YYYY-MM/
+#' `-- CSV/
+#'     |-- Clarity/
+#'     |   `-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+#'     |-- Clarity-Reference/
+#'     |   `-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+#'     `-- PurpleAir/
+#'         `-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
 #' }
 #'
 #' @param start_date_of_month Date or date-like value used to select the target month.
@@ -392,13 +398,13 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #' @param timezone IANA timezone for report dates, grouping and timestamp labels.
 #'   Defaults to fixed UTC-05:00 (`"Etc/GMT+5"`). Use `"America/New_York"` for Eastern time with daylight saving.
 #'
-#' @return A named list containing the combined analysis data and the render output paths.
-#'   Reports using bundled templates are written to the current working directory.
-#'   Reports using custom templates are written beside their templates.
+#' @return An invisible list with the combined analysis `data` and the output paths
+#'   `pm25_output` and `no2_output`.
 #'
 #' @section Error handling:
 #' The function stops with clear messages if the upload root is missing, the report
-#' templates cannot be found, or the monthly data folders cannot be read.
+#' templates cannot be found, the monthly data folders cannot be read, or the output
+#' folder cannot be created.
 #'
 #' @examples
 #' \dontrun{
@@ -453,24 +459,29 @@ render_monthly_analysis_reports <- function(start_date_of_month = Sys.time(),
   )
 
   combined_data <- duplicate_data(c(clarity_data, purple_air_data))
+  month <- format(current_date, "%Y-%m")
+  report_directory <- create_analysis_report_directory(upload_root_folder, month)
+
   pm25_output <- render_report_template(
     pm25_template_path,
     params = report_template_params(pm25_template_path, list(
-      title = paste("PM2.5 Data Analysis for CAMN sensors - Month of ", format(current_date, "%Y-%m"), sep = ""),
+      title = paste0("PM2.5 Data Analysis for CAMN sensors - Month of ", month),
       myData = combined_data,
       debugTurnOn = debug_turn_on,
       start_date = current_date
-    ), timezone)
+    ), timezone),
+    output_file = file.path(report_directory, "Analysis_TemplatePM2_5")
   )
 
   no2_output <- render_report_template(
     no2_template_path,
     params = report_template_params(no2_template_path, list(
-      title = paste("NO2 Data Analysis for CAMN sensors - Month of ", format(current_date, "%Y-%m"), sep = ""),
+      title = paste0("NO2 Data Analysis for CAMN sensors - Month of ", month),
       myData = combined_data,
       debugTurnOn = debug_turn_on,
       start_date = current_date
-    ), timezone)
+    ), timezone),
+    output_file = file.path(report_directory, "Analysis_TemplateNO2")
   )
 
   invisible(list(

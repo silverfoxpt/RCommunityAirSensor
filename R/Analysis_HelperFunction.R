@@ -456,7 +456,7 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
   plot <- ggplot2::ggplot(dataTb, mapping = ggplot2::aes(x = datasourceId, y = y_value)) +
     ggplot2::geom_boxplot() +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = "Short Code", y = renameName, color = "Legend", title = newLabel) +
+    ggplot2::labs(x = "Short Code", y = renameName, title = newLabel) +
     ggplot2::ylim(0, 60) +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
                    legend.position = c(0.8, 0.82),
@@ -524,7 +524,7 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
   plot <- ggplot2::ggplot(dataTb, mapping = ggplot2::aes(x = datasourceId, y = y_value, fill = variable)) +
     ggplot2::geom_boxplot() +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = "Short Code", y = renameName, color = "Legend", title = newLabel) +
+    ggplot2::labs(x = "Short Code", y = renameName, fill = "Legend", title = newLabel) +
     analysis_plot_window() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 55, vjust = 0.5),
                    legend.position = c(0.8, 0.9),
@@ -747,7 +747,7 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = paste0("Time of Day (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
+    ggplot2::labs(x = paste0("Time of Day (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel,
                   caption = annotateInfo$referenceNote) +
     analysis_plot_window() +
     ggplot2::theme_classic() +
@@ -823,7 +823,7 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
                       vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = paste0("Day of Week (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
+    ggplot2::labs(x = paste0("Day of Week (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel,
                   caption = annotateInfo$referenceNote) +
     analysis_plot_window() +
     ggplot2::theme_classic() +

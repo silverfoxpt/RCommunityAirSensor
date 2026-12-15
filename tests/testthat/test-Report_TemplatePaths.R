@@ -85,10 +85,18 @@ test_that("TC-F18-003: bundled reports stage a copy and use writable output path
   withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = ""))
   bundled <- default_report_template("Analysis_TemplatePM2_5.Rmd")
   captured <- NULL
+  original_hooks <- knitr::opts_hooks$get()
+  withr::defer(knitr::opts_hooks$restore(original_hooks))
+  custom_hook <- function(options) {
+    options$fig.width <- 8
+    options
+  }
+  knitr::opts_hooks$set(fig.path = custom_hook)
   local_mocked_bindings(
     render = function(input, params, output_file, output_dir, envir) {
       captured <<- list(input = input, output = output_file, dir = output_dir,
-                       contents = readLines(input, warn = FALSE))
+                       contents = readLines(input, warn = FALSE),
+                       figure_hook = knitr::opts_hooks$get("fig.path"))
       "synthetic output"
     },
     .package = "rmarkdown"
@@ -98,6 +106,11 @@ test_that("TC-F18-003: bundled reports stage a copy and use writable output path
   expect_identical(captured$contents, readLines(bundled, warn = FALSE))
   expect_identical(captured$dir, getwd())
   expect_false(file.exists(captured$input))
+  if (.Platform$OS.type == "windows") {
+    options <- captured$figure_hook(list(fig.path = "D:\\.reports\\upload root\\figure/"))
+    expect_identical(options, list(fig.path = "D:/.reports/upload root/figure/", fig.width = 8))
+  }
+  expect_identical(knitr::opts_hooks$get("fig.path"), custom_hook)
 
   render_report_template(bundled, list(), output_file = "reports/output.pdf")
   expect_identical(captured$output, as.character(fs::path_abs("reports/output.pdf")))
@@ -111,22 +124,41 @@ test_that("TC-F18-003: bundled reports stage a copy and use writable output path
   expect_true(file.exists(custom))
 })
 
-test_that("TC-F18-004: explicit analysis paths bypass the configured default", {
+test_that("TC-F18-004: explicit analysis templates write to the month under the upload root", {
   withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = tempfile("missing-")))
   scratch <- withr::local_tempdir()
-  paths <- file.path(scratch, c("chosen-pm.Rmd", "chosen-no2.Rmd"))
+  withr::local_dir(scratch)
+  dir.create("relative upload root")
+  root <- normalizePath("relative upload root", winslash = "/")
+  template_folders <- file.path(scratch, c("custom PM2.5", "custom NO2"))
+  for (folder in template_folders) dir.create(folder)
+  paths <- file.path(template_folders, "chosen.Rmd")
   for (path in paths) writeLines(c("---", "title: Custom template", "---"), path)
   observed <- character()
   local_mocked_bindings(
     load_data_from_month_clarity = function(...) list(),
     load_data_from_month_purpleAir = function(...) list(),
     duplicate_data = identity,
-    render_report_template = function(template_path, params) {
+    render_report_template = function(template_path, params, output_file = template_path) {
       observed <<- c(observed, template_path)
-      template_path
+      expect_true(dir.exists(dirname(output_file)))
+      paste0(output_file, ".pdf")
     },
     .package = "CoAirSensor"
   )
-  render_monthly_analysis_reports(as.Date("2026-04-01"), scratch, paths[[1L]], paths[[2L]])
+  result <- render_monthly_analysis_reports(as.Date("2026-04-16"), "relative upload root", paths[[1L]], paths[[2L]])
   expect_identical(observed, paths)
+  month <- file.path(root, "Analysis-Report", "2026-04")
+  expect_identical(c(result$pm25_output, result$no2_output),
+                   file.path(month, c("Analysis_TemplatePM2_5.pdf", "Analysis_TemplateNO2.pdf")))
+
+  blocked <- "relative upload root/Analysis-Report/2026-05"
+  dir.create(dirname(blocked), showWarnings = FALSE)
+  writeLines("keep this file", blocked)
+  expect_error(
+    render_monthly_analysis_reports(as.Date("2026-05-01"), "relative upload root", paths[[1L]], paths[[2L]]),
+    "Could not create analysis report folder.*2026-05"
+  )
+  expect_identical(observed, paths)
+  expect_identical(readLines(blocked), "keep this file")
 })

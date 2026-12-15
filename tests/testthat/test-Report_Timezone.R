@@ -78,12 +78,14 @@ test_that("TC-F13-013: analysis forwards the zone to both templates and uses its
     list()
   }
   render_params <- list()
+  output_files <- character()
   mockery::stub(workflow, "load_data_from_month_clarity", loader)
   mockery::stub(workflow, "load_data_from_month_purpleAir", loader)
   mockery::stub(workflow, "duplicate_data", identity)
-  mockery::stub(workflow, "render_report_template", function(input, params) {
+  mockery::stub(workflow, "render_report_template", function(input, params, output_file = input) {
     render_params[[basename(input)]] <<- params
-    "synthetic.pdf"
+    output_files <<- c(output_files, output_file)
+    paste0(output_file, ".pdf")
   })
   boundary <- as.POSIXct("2026-07-01 04:30:00", tz = "UTC")
   workflow(boundary, root, pm25, no2, timezone = "America/New_York")
@@ -92,6 +94,8 @@ test_that("TC-F13-013: analysis forwards the zone to both templates and uses its
   workflow(boundary, root, pm25, no2)
   expect_identical(tail(months, 2L), rep(list(as.Date("2026-06-01")), 2L))
   expect_identical(unname(vapply(render_params, `[[`, character(1L), "timezone")), rep("Etc/GMT+5", 2L))
+  expect_identical(dirname(output_files), file.path(normalizePath(root, winslash = "/"), "Analysis-Report",
+                                                   rep(c("2026-07", "2026-06"), each = 2L)))
   expect_error(workflow(as.Date("2026-07-01"), root, pm25, no2, timezone = "Unknown/Zone"), "timezone must be")
   expect_length(months, 4L)
 })

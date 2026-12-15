@@ -4,6 +4,12 @@ Date: 2026-12-10. Scope: repository investigation only. No finding below is an e
 
 The tables below preserve the original investigation findings. The decision log records the approved fixes for F-01 through F-17, F-19, and F-20, including both parts of F-04. The F-18 templates are bundled. Its README, first-run instructions, and comments are deferred. [Decision log](DECISION_LOG.md).
 
+## Monthly analysis report output
+
+The baseline PM2.5 and NO2 boxplot chunks emitted ggplot2's `Ignoring unknown labels` message into knitted Markdown. The paired plots mapped series to fill while labeling colour. The time-grouped boxplots supplied a colour label without a mapped colour scale. The report workflow also let R Markdown choose the destination from the template path. The regression checks cover the corrected plot output and the month-specific upload destination. [Verification](VERIFICATION_REPORT.md#monthly-analysis-report-output)
+
+The first Windows PDF probe also reproduced missing charts when the output path combined spaces and a dotted directory. Pandoc treated a backslash before the dot as a Markdown escape. The renderer now normalizes Windows figure paths during each render and restores the caller's knitr hook afterward. Both real PDFs and the custom HTML report retained their charts in that layout. [Installed render probe](F18/check_bundled_render.R)
+
 ## Monthly Qualtrics Survey planning findings
 
 The standalone records distinguish source observations, executed probes, and unresolved decisions. The user confirmed one analyst, allowed resolved rows to remain in the issue log, and established a log-based stage order. [Acceptance decisions](DECISION_LOG.md#monthly-qualtrics-acceptance-requirements) · [Tracker decision](DECISION_LOG.md#resolved-rows-in-the-monthly-issue-log) · [Workflow order](DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates)

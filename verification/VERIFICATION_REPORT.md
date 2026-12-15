@@ -4,6 +4,16 @@ Investigation date: 2026-12-10 (America/New_York).
 
 The completed offline download section and the Monthly Qualtrics Survey starting point are in the [session handoff](SESSION_HANDOFF.md).
 
+## Monthly analysis report output
+
+On 2026-12-14, the baseline at `feb93a3` passed the existing source suite, and the new checks reproduced the reported legend text in the knitted PM2.5 and NO2 boxplot sections. The final source suite passed 190 cases and 1,257 assertions with 62 warnings and zero skips. The focused run passed 50 cases and 318 assertions. Four mutations in isolated copies were detected. The runs used R 4.4.2, ggplot2 4.0.3, rmarkdown 2.31 and Pandoc 3.8.3 on Windows. [Test design](TEST_DESIGN.md#monthly-analysis-report-output) · [Mutations](MUTATION_REPORT.md#monthly-analysis-report-output)
+
+The package built and installed in a scratch library. The installed probe confirmed that bundled and custom templates wrote into `Analysis-Report/2026-04/` and the custom HTML report embedded its plot. The PDF probe used actual scratch Clarity, Clarity reference and PurpleAir CSVs and a monitor workbook. PDF.js extracted the report text and confirmed charts, measurement cutoff notes and the absence of the ggplot2 diagnostic in both monthly PDFs. The archived input hashes matched before and after rendering. The PM2.5 and NO2 templates also knitted with their expected 134 and 325 cutoff entries in the separate regression fixture. [Installed probe](F18/check_bundled_render.R) · [Template knit probe](F13/check_report_output.R)
+
+The source checks ran through `testthat::test_local()` with and without the analysis, report routing, setup, records and date filter. The installed checks used `R CMD build --no-build-vignettes`, `R CMD INSTALL`, and both report probes with local Pandoc. The PDF run called `render_monthly_analysis_reports(as.Date("2026-04-16"), ...)` with the installed bundled templates and local pdfTeX. The five updated help topics passed `tools::checkRd()`.
+
+`R CMD check --no-manual --ignore-vignettes --no-tests --no-examples` completed on the final build and baseline `c564449` with one warning and four notes each. The only diagnostic difference was that the final check no longer lists knitr as an unused import.
+
 ## Monthly Qualtrics Survey planning and sequence change
 
 On 2026-12-12, the user moved Monthly Qualtrics Survey ahead of instant report and analysis. Monthly case development started with helper tests and paused before each integration case for review of third-party responses and file access. On 2026-12-13, the user selected Weekly Qualtrics Survey as the next suite after the monthly handoff. [Monthly procedure decision](DECISION_LOG.md#monthly-qualtrics-suite-sequence-and-integration-pauses) · [Current sequence](DECISION_LOG.md#weekly-qualtrics-suite-next)

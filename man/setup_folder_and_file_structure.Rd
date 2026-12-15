@@ -4,10 +4,17 @@
 \alias{setup_folder_and_file_structure}
 \title{Setup Standard Folder and File Structure}
 \usage{
-setup_folder_and_file_structure(directory)
+setup_folder_and_file_structure(
+  directory,
+  create_analysis_report_folder = TRUE
+)
 }
 \arguments{
 \item{directory}{Character string. The base directory where the folder structure should be created.}
+
+\item{create_analysis_report_folder}{Logical. Create \code{Analysis-Report} directly under
+\code{directory}. Defaults to \code{TRUE}. The monthly analysis renderer also creates
+its output folders as needed.}
 }
 \value{
 NULL (invisible). Function is called for its side effects.
