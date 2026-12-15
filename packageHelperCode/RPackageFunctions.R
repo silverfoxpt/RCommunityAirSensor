@@ -9,7 +9,7 @@ library(devtools)
 # Reinstalls
 devtools::load_all(src)
 readRenviron("D:/R/RCommunityAirSensor/.RTestEnviron")
-#devtools::install(src, upgrade = "never")
+devtools::install(src, upgrade = "never")
 
 pkgdown::build_site() # only for building the site
 rmarkdown::render(

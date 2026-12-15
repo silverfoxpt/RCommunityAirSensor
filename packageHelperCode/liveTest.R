@@ -5,4 +5,9 @@ CoAirSensor::check_excel_file("D:/R/Test")
 CoAirSensor::save_clarity_to_csv()
 CoAirSensor::save_purpleAir_to_csv()
 
-# Monthly code here.
+# Instant report
+CoAirSensor::generate_clarity_instant_report()
+CoAirSensor::generate_purple_air_instant_report()
+
+# Analysis - previous month
+CoAirSensor::render_monthly_analysis_reports(start_date_of_month = Sys.time() - months(1))
