@@ -1,64 +1,59 @@
 ---
-output: github_document
+output:
+  github_document:
+    html_preview: false
 ---
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  fig.path = "man/figures/README-",
-  out.width = "100%"
-)
-```
-
 # CoAirSensor
 
-<!-- badges: start -->
-<!-- badges: end -->
-
-The goal of CoAirSensor is to ...
+CoAirSensor downloads and archives Clarity and PurpleAir sensor data and
+generates air quality reports. It also supports Qualtrics workflows for
+monitoring and quality assurance.
 
 ## Installation
 
 Install [R 4.4.2 or later](https://cran.r-project.org/) and download or clone the
-CoAirSensor source. From the repository root, run the following in a terminal
-with `Rscript` available. On Windows, you can also use the full path to
-`Rscript.exe` in your R installation's `bin` directory.
+CoAirSensor source. Open R in the repository root and run the following once to
+install CoAirSensor and its required packages in your usual R library.
 
-```sh
-Rscript --vanilla packageHelperCode/liveTest.R
+```{r install, eval = FALSE}
+install.packages("remotes", repos = "https://cloud.r-project.org")
+remotes::install_local(".", build = FALSE, upgrade = "never",
+                       repos = "https://cloud.r-project.org")
 ```
 
-The script installs CoAirSensor and its required R packages into a fresh
-temporary library. With no `.RTestEnviron` file, it verifies that the package
-loads and stops there. The library lasts until R exits. To keep working in the
-sandbox, start an interactive R session with `--vanilla` in the repository
-root and run `source("packageHelperCode/liveTest.R")`.
+## User demo
 
-### Live downloads and PDF reports
+Run `CoAirSensor::setup_helper()` in your regular R session. Enter the API key
+for each provider you use and set the upload and records folders. Populate
+`CAMNMonitorTracking.xlsx` in the records folder with your monitor information.
+Restart R so it loads the settings from your `.Renviron`.
 
-1. Install [Pandoc 2.8 or later](https://pandoc.org/installing.html) and make it
-   available on `PATH`. RStudio can also supply Pandoc when you run from its
-   console. [Pandoc discovery in R Markdown](https://rmarkdown.rstudio.com/docs/reference/find_pandoc.html)
-2. For the bundled PDF reports, install a LaTeX distribution with `pdflatex`.
-   To install TinyTeX once, run these commands in a regular R session, then
-   restart R. [TinyTeX installation](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
+After installing the report tools below, run the
+[user demo](packageHelperCode/userDemo.R) from the repository root in your
+regular R session.
 
-   ```{r install-tinytex, eval = FALSE}
-   install.packages("tinytex", repos = "https://cloud.r-project.org")
-   tinytex::install_tinytex()
-   ```
+```{r user-demo, eval = FALSE}
+source("packageHelperCode/userDemo.R")
+```
 
-3. From the repository root, use `CoAirSensor::setup_helper(testing = TRUE)` in
-   the interactive sandbox to create `.RTestEnviron` and initialize the folders.
-   Configure `CLARITYAPI`, `PURPLEAPI`, `UPLOAD_ROOT_FOLDER`, and
-   `RECORDS_ROOT_FOLDER`. Populate `CAMNMonitorTracking.xlsx` in the records
-   folder with your project's monitor information. Keep `.RTestEnviron` local
-   because it contains API keys. 
-   
-4. Finally, you can try `liveTest.R` to run the downloads and reports.
+The demo makes live requests for each configured provider, downloads the
+previous complete month, and generates instant reports. With both providers
+configured, it also generates the combined monthly analysis reports. It writes
+the downloads and reports under `UPLOAD_ROOT_FOLDER`.
+
+### PDF report tools
+
+Install [Pandoc 2.8 or later](https://pandoc.org/installing.html) and make it
+available on `PATH`. RStudio can supply Pandoc in its console.
+[Pandoc discovery in R Markdown](https://rmarkdown.rstudio.com/docs/reference/find_pandoc.html)
+
+The bundled PDF templates also require LaTeX. Run `tinytex::install_tinytex()`
+once after installing CoAirSensor and then restart R, or use an existing
+LaTeX installation with `pdflatex` on `PATH`.
+[TinyTeX setup](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
 
 ## Monthly analysis reports
 
@@ -75,27 +70,20 @@ With the bundled templates, April's reports are `Analysis_TemplatePM2_5.pdf` and
 The returned `pm25_output` and `no2_output` give their full paths. Custom
 templates use the same monthly destination and their configured output formats.
 
-## Example
+## Sandbox for developers and reviewers
 
-This is a basic example which shows you how to solve a common problem:
+Run [liveTest.R](packageHelperCode/liveTest.R) from the repository root to
+verify a fresh installation in a temporary R library.
 
-```{r example}
-library(CoAirSensor)
-## basic example code
+```sh
+Rscript --vanilla packageHelperCode/liveTest.R
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
-
-```{r cars}
-summary(cars)
-```
-
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
-
-You can also embed plots, for example:
-
-```{r pressure, echo = FALSE}
-plot(pressure)
-```
-
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+On Windows, you can use the full path to `Rscript.exe` in your R installation's
+`bin` directory. Without `.RTestEnviron`, the script verifies that CoAirSensor
+installs and loads. To run the live checks, start interactive R with
+`--vanilla`, source the script, and run
+`CoAirSensor::setup_helper(testing = TRUE)` to create `.RTestEnviron`. Configure
+both providers and populate the monitor workbook before rerunning the script.
+The live checks require Pandoc 3.14 or later and LaTeX for the bundled PDFs.
+Keep `.RTestEnviron` local because it contains API keys.

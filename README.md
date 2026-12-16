@@ -1,0 +1,90 @@
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+# CoAirSensor
+
+CoAirSensor downloads and archives Clarity and PurpleAir sensor data and
+generates air quality reports. It also supports Qualtrics workflows for
+monitoring and quality assurance.
+
+## Installation
+
+Install [R 4.4.2 or later](https://cran.r-project.org/) and download or
+clone the CoAirSensor source. Open R in the repository root and run the
+following once to install CoAirSensor and its required packages in your
+usual R library.
+
+``` r
+install.packages("remotes", repos = "https://cloud.r-project.org")
+remotes::install_local(".", build = FALSE, upgrade = "never",
+                       repos = "https://cloud.r-project.org")
+```
+
+## User demo
+
+Run `CoAirSensor::setup_helper()` in your regular R session. Enter the
+API key for each provider you use and set the upload and records
+folders. Populate `CAMNMonitorTracking.xlsx` in the records folder with
+your monitor information. Restart R so it loads the settings from your
+`.Renviron`.
+
+After installing the report tools below, run the [user
+demo](packageHelperCode/userDemo.R) from the repository root in your
+regular R session.
+
+``` r
+source("packageHelperCode/userDemo.R")
+```
+
+The demo makes live requests for each configured provider, downloads the
+previous complete month, and generates instant reports. With both
+providers configured, it also generates the combined monthly analysis
+reports. It writes the downloads and reports under `UPLOAD_ROOT_FOLDER`.
+
+### PDF report tools
+
+Install [Pandoc 2.8 or later](https://pandoc.org/installing.html) and
+make it available on `PATH`. RStudio can supply Pandoc in its console.
+[Pandoc discovery in R
+Markdown](https://rmarkdown.rstudio.com/docs/reference/find_pandoc.html)
+
+The bundled PDF templates also require LaTeX. Run
+`tinytex::install_tinytex()` once after installing CoAirSensor and then
+restart R, or use an existing LaTeX installation with `pdflatex` on
+`PATH`. [TinyTeX
+setup](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
+
+## Monthly analysis reports
+
+Run `setup_helper()` and answer yes to the `Analysis-Report` question to
+create the folder in `UPLOAD_ROOT_FOLDER`. The report workflow also
+creates its output folder automatically for each month.
+
+``` r
+reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-01"))
+```
+
+With the bundled templates, April’s reports are
+`Analysis_TemplatePM2_5.pdf` and `Analysis_TemplateNO2.pdf` in
+`UPLOAD_ROOT_FOLDER/Analysis-Report/2026-04/`. The returned
+`pm25_output` and `no2_output` give their full paths. Custom templates
+use the same monthly destination and their configured output formats.
+
+## Sandbox for developers and reviewers
+
+Run [liveTest.R](packageHelperCode/liveTest.R) from the repository root
+to verify a fresh installation in a temporary R library.
+
+``` sh
+Rscript --vanilla packageHelperCode/liveTest.R
+```
+
+On Windows, you can use the full path to `Rscript.exe` in your R
+installation’s `bin` directory. Without `.RTestEnviron`, the script
+verifies that CoAirSensor installs and loads. To run the live checks,
+start interactive R with `--vanilla`, source the script, and run
+`CoAirSensor::setup_helper(testing = TRUE)` to create `.RTestEnviron`.
+Configure both providers and populate the monitor workbook before
+rerunning the script. The live checks require Pandoc 3.14 or later and
+LaTeX for the bundled PDFs. Keep `.RTestEnviron` local because it
+contains API keys.
