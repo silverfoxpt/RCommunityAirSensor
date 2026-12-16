@@ -22,11 +22,43 @@ The goal of CoAirSensor is to ...
 
 ## Installation
 
-You can install the development version of CoAirSensor like so:
+Install [R 4.4.2 or later](https://cran.r-project.org/) and download or clone the
+CoAirSensor source. From the repository root, run the following in a terminal
+with `Rscript` available. On Windows, you can also use the full path to
+`Rscript.exe` in your R installation's `bin` directory.
 
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+```sh
+Rscript --vanilla packageHelperCode/liveTest.R
 ```
+
+The script installs CoAirSensor and its required R packages into a fresh
+temporary library. With no `.RTestEnviron` file, it verifies that the package
+loads and stops there. The library lasts until R exits. To keep working in the
+sandbox, start an interactive R session with `--vanilla` in the repository
+root and run `source("packageHelperCode/liveTest.R")`.
+
+### Live downloads and PDF reports
+
+1. Install [Pandoc 2.8 or later](https://pandoc.org/installing.html) and make it
+   available on `PATH`. RStudio can also supply Pandoc when you run from its
+   console. [Pandoc discovery in R Markdown](https://rmarkdown.rstudio.com/docs/reference/find_pandoc.html)
+2. For the bundled PDF reports, install a LaTeX distribution with `pdflatex`.
+   To install TinyTeX once, run these commands in a regular R session, then
+   restart R. [TinyTeX installation](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
+
+   ```{r install-tinytex, eval = FALSE}
+   install.packages("tinytex", repos = "https://cloud.r-project.org")
+   tinytex::install_tinytex()
+   ```
+
+3. From the repository root, use `CoAirSensor::setup_helper(testing = TRUE)` in
+   the interactive sandbox to create `.RTestEnviron` and initialize the folders.
+   Configure `CLARITYAPI`, `PURPLEAPI`, `UPLOAD_ROOT_FOLDER`, and
+   `RECORDS_ROOT_FOLDER`. Populate `CAMNMonitorTracking.xlsx` in the records
+   folder with your project's monitor information. Keep `.RTestEnviron` local
+   because it contains API keys. 
+   
+4. Finally, you can try `liveTest.R` to run the downloads and reports.
 
 ## Monthly analysis reports
 

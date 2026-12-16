@@ -1,4 +1,8 @@
 # Start R with --vanilla and run from the package root.
+if (!file.exists("DESCRIPTION") || read.dcf("DESCRIPTION", fields = "Package")[[1L]] != "CoAirSensor") {
+  stop("Run liveTest.R from the CoAirSensor package root.", call. = FALSE)
+}
+
 sandbox_lib <- tempfile("CoAirSensor-lib-")
 installer_lib <- tempfile("CoAirSensor-installer-")
 dir.create(sandbox_lib)
@@ -8,21 +12,38 @@ Sys.setenv(R_LIBS = "", R_LIBS_USER = sandbox_lib, R_LIBS_SITE = "NULL")
 .libPaths(c(installer_lib, sandbox_lib), include.site = FALSE)
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 install.packages("pak", lib = installer_lib)
-pak::local_install(lib = sandbox_lib, upgrade = FALSE)
+pak::local_install_deps(lib = sandbox_lib, upgrade = FALSE)
 
 .libPaths(sandbox_lib, include.site = FALSE)
-library(lubridate)
+r <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "R.exe" else "R")
+status <- system2(r, c("CMD", "INSTALL", "-l", shQuote(sandbox_lib), "."))
+if (status != 0L) stop("Could not install CoAirSensor from the package root.")
+loadNamespace("CoAirSensor")
 
-CoAirSensor::check_folder_and_file_structure("D:/R/Test")
-CoAirSensor::check_excel_file("D:/R/Test")
+if (!file.exists(".RTestEnviron")) {
+  message("CoAirSensor is ready. See the README for PDF tools and live-test configuration.")
+} else {
+  readRenviron(".RTestEnviron")
+  required <- c("CLARITYAPI", "PURPLEAPI", "UPLOAD_ROOT_FOLDER", "RECORDS_ROOT_FOLDER")
+  missing <- required[!nzchar(Sys.getenv(required))]
+  if (length(missing)) {
+    stop("Set these variables in .RTestEnviron: ", paste(missing, collapse = ", "), call. = FALSE)
+  }
 
-# Download code here
-CoAirSensor::save_clarity_to_csv()
-CoAirSensor::save_purpleAir_to_csv()
+  if (!rmarkdown::pandoc_available("3.14")) {
+    stop("Install Pandoc 3.14 or later and make it available to R. See the README.", call. = FALSE)
+  }
 
-# Instant report
-CoAirSensor::generate_clarity_instant_report()
-CoAirSensor::generate_purple_air_instant_report()
+  stopifnot(
+    CoAirSensor::check_folder_and_file_structure(Sys.getenv("UPLOAD_ROOT_FOLDER"), debug = TRUE),
+    CoAirSensor::check_excel_file(Sys.getenv("RECORDS_ROOT_FOLDER"), debug = TRUE)
+  )
 
-# Analysis - previous month
-CoAirSensor::render_monthly_analysis_reports(start_date_of_month = Sys.time() - months(1))
+  CoAirSensor::save_clarity_to_csv()
+  CoAirSensor::save_purpleAir_to_csv()
+  CoAirSensor::generate_clarity_instant_report()
+  CoAirSensor::generate_purple_air_instant_report()
+
+  previous_month <- CoAirSensor::previous_month_bounds(as.Date(Sys.time(), tz = "UTC"), date_only = TRUE)
+  CoAirSensor::render_monthly_analysis_reports(start_date_of_month = previous_month$start)
+}
