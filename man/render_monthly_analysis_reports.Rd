@@ -50,7 +50,7 @@ structure, and renders the PM2.5 and NO2 analysis templates.
 \item Validates the upload root folder and template paths.
 \item Loads the monthly Clarity, Clarity reference, and PurpleAir CSV exports.
 \item Combines the loaded data with \code{duplicate_data()}.
-\item Renders both reports into \code{Analysis-Report/YYYY-MM} under the upload root.
+\item Renders both reports into \code{CSV/Analysis-Report/YYYY-MM} under the upload root.
 }
 
 \strong{Data processing details:}
@@ -68,9 +68,9 @@ format. Both bundled templates produce PDFs.
 \strong{File structure:}
 \preformatted{
 upload_root_folder/
-|-- Analysis-Report/
-|   `-- YYYY-MM/
 `-- CSV/
+    |-- Analysis-Report/
+    |   `-- YYYY-MM/
     |-- Clarity/
     |   `-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
     |-- Clarity-Reference/

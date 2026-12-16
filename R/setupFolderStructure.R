@@ -1,11 +1,13 @@
 #' Create the analysis report directory
 #'
+#' Creates `CSV/Analysis-Report` under the upload root.
+#'
 #' @param upload_root_folder Directory containing the monthly sensor archives.
 #' @param month Optional `YYYY-MM` subfolder. Omit it to create the base directory.
 #' @return The absolute path to the report directory.
 #' @keywords internal
 create_analysis_report_directory <- function(upload_root_folder, month = NULL) {
-  directory <- file.path(upload_root_folder, "Analysis-Report")
+  directory <- file.path(upload_root_folder, "CSV", "Analysis-Report")
   if (!is.null(month)) directory <- file.path(directory, month)
   dir.create(directory, recursive = TRUE, showWarnings = FALSE)
   if (!dir.exists(directory)) {
@@ -22,7 +24,7 @@ create_analysis_report_directory <- function(upload_root_folder, month = NULL) {
 #' If CSV files already exist, they will not be overwritten.
 #'
 #' @param directory Character string. The base directory where the folder structure should be created.
-#' @param create_analysis_report_folder Logical. Create `Analysis-Report` directly under
+#' @param create_analysis_report_folder Logical. Create `CSV/Analysis-Report` under
 #'   `directory`. Defaults to `TRUE`. The monthly analysis renderer also creates
 #'   its output folders as needed.
 #' @return NULL (invisible). Function is called for its side effects.

@@ -12,7 +12,7 @@ setup_folder_and_file_structure(
 \arguments{
 \item{directory}{Character string. The base directory where the folder structure should be created.}
 
-\item{create_analysis_report_folder}{Logical. Create \code{Analysis-Report} directly under
+\item{create_analysis_report_folder}{Logical. Create \code{CSV/Analysis-Report} under
 \code{directory}. Defaults to \code{TRUE}. The monthly analysis renderer also creates
 its output folders as needed.}
 }

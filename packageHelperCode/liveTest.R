@@ -30,8 +30,8 @@ if (!file.exists(".RTestEnviron")) {
     stop("Set these variables in .RTestEnviron: ", paste(missing, collapse = ", "), call. = FALSE)
   }
 
-  if (!rmarkdown::pandoc_available("3.14")) {
-    stop("Install Pandoc 3.14 or later and make it available to R. See the README.", call. = FALSE)
+  if (!rmarkdown::pandoc_available("2.8")) {
+    stop("Install Pandoc 2.8 or later and make it available to R. See the README.", call. = FALSE)
   }
 
   stopifnot(
@@ -41,6 +41,7 @@ if (!file.exists(".RTestEnviron")) {
 
   CoAirSensor::save_clarity_to_csv()
   CoAirSensor::save_purpleAir_to_csv()
+  
   CoAirSensor::generate_clarity_instant_report()
   CoAirSensor::generate_purple_air_instant_report()
 

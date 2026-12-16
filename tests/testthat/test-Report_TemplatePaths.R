@@ -124,7 +124,7 @@ test_that("TC-F18-003: bundled reports stage a copy and use writable output path
   expect_true(file.exists(custom))
 })
 
-test_that("TC-F18-004: explicit analysis templates write to the month under the upload root", {
+test_that("TC-F18-004: explicit analysis templates write to CSV/Analysis-Report under the upload root", {
   withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = tempfile("missing-")))
   scratch <- withr::local_tempdir()
   withr::local_dir(scratch)
@@ -148,12 +148,13 @@ test_that("TC-F18-004: explicit analysis templates write to the month under the 
   )
   result <- render_monthly_analysis_reports(as.Date("2026-04-16"), "relative upload root", paths[[1L]], paths[[2L]])
   expect_identical(observed, paths)
-  month <- file.path(root, "Analysis-Report", "2026-04")
+  month <- file.path(root, "CSV", "Analysis-Report", "2026-04")
   expect_identical(c(result$pm25_output, result$no2_output),
                    file.path(month, c("Analysis_TemplatePM2_5.pdf", "Analysis_TemplateNO2.pdf")))
+  expect_false(dir.exists(file.path(root, "Analysis-Report")))
 
-  blocked <- "relative upload root/Analysis-Report/2026-05"
-  dir.create(dirname(blocked), showWarnings = FALSE)
+  blocked <- file.path(dirname(month), "2026-05")
+  dir.create(dirname(blocked), recursive = TRUE, showWarnings = FALSE)
   writeLines("keep this file", blocked)
   expect_error(
     render_monthly_analysis_reports(as.Date("2026-05-01"), "relative upload root", paths[[1L]], paths[[2L]]),

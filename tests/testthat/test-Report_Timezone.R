@@ -94,7 +94,7 @@ test_that("TC-F13-013: analysis forwards the zone to both templates and uses its
   workflow(boundary, root, pm25, no2)
   expect_identical(tail(months, 2L), rep(list(as.Date("2026-06-01")), 2L))
   expect_identical(unname(vapply(render_params, `[[`, character(1L), "timezone")), rep("Etc/GMT+5", 2L))
-  expect_identical(dirname(output_files), file.path(normalizePath(root, winslash = "/"), "Analysis-Report",
+  expect_identical(dirname(output_files), file.path(normalizePath(root, winslash = "/"), "CSV", "Analysis-Report",
                                                    rep(c("2026-07", "2026-06"), each = 2L)))
   expect_error(workflow(as.Date("2026-07-01"), root, pm25, no2, timezone = "Unknown/Zone"), "timezone must be")
   expect_length(months, 4L)

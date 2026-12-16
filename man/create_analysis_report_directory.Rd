@@ -15,6 +15,6 @@ create_analysis_report_directory(upload_root_folder, month = NULL)
 The absolute path to the report directory.
 }
 \description{
-Create the analysis report directory
+Creates \code{CSV/Analysis-Report} under the upload root.
 }
 \keyword{internal}

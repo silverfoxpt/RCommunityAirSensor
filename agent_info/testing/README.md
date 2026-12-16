@@ -256,7 +256,7 @@ Previous label `TC-F18-003`. Requirements [REQ-GEN-018](../requirements/README.m
 
 ### TEST-GEN-864
 
-Explicit paths bypass default lookup and reach both analysis renders.
+Explicit paths bypass default lookup and reach both analysis renders. With a relative upload root, check the exact paths for both reports under `CSV/Analysis-Report/YYYY-MM/`. A file at the month path must prevent rendering and keep its contents.
 
 Previous label `TC-F18-004`. Requirements [REQ-GEN-018](../requirements/README.md#req-gen-018) · [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-GEN-018](../verification/README.md#ver-gen-018). Source [test-Report_TemplatePaths.R](../../tests/testthat/test-Report_TemplatePaths.R). Recorded status. Regression passed. Passed offline White-box regression.
 
@@ -1408,7 +1408,7 @@ Previous label `TC-F13-011`. Requirements [REQ-GEN-213](../requirements/README.m
 
 ### TEST-ANL-773
 
-Analysis forwards the selected timezone to both templates and selects the archive month by the report clock
+Analysis forwards the selected timezone to both templates and selects the archive month by the report clock. Check that both destinations use that month under `CSV/Analysis-Report/`.
 
 Previous label `TC-F13-013`. Requirements [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-013](../verification/README.md#ver-anl-013). Source [test-Report_Timezone.R](../../tests/testthat/test-Report_Timezone.R). Recorded status. Regression passed. Passed offline White-box regression.
 
@@ -1458,7 +1458,7 @@ Previous label `TC-F20-008`. Requirements [REQ-GEN-120](../requirements/README.m
 
 **Configure the analysis report directory during setup.**
 
-Use scripted answers against scratch upload roots. Check offered database-free directory creation for an accepted root, preservation of the prior root on decline, and continuity with an existing April report.
+Use scripted answers against scratch upload roots. Check that setup offers to create `CSV/Analysis-Report` for an accepted root, that the answer controls creation, and that setup skips the offer when the prior root is retained.
 
 Previous label `TC-AR-001`. Requirements [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-021](../verification/README.md#ver-anl-021). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Passed offline White-box regression.
 
@@ -1466,7 +1466,7 @@ Previous label `TC-AR-001`. Requirements [REQ-ANL-201](../requirements/README.md
 
 **Provision the analysis report directory directly.**
 
-Exercise the direct folder setup with a scratch upload root, including a rerun with an existing April report, and verify preservation.
+Exercise the direct folder setup with a scratch upload root. Check that it creates `CSV/Analysis-Report` and preserves an existing April report on rerun.
 
 Previous label `TC-AR-002`. Requirements [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-021](../verification/README.md#ver-anl-021). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Passed offline White-box regression.
 

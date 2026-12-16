@@ -36,7 +36,7 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
         "Do you want to continue with the setup?" = TRUE,
         "Do you want to use Qualtrics for QA processing?" = qualtrics,
         "Are you using SMTP for sending emails?" = smtp,
-        "Create the Analysis-Report folder under UPLOAD_ROOT_FOLDER now?" = analysis,
+        "Create UPLOAD_ROOT_FOLDER/CSV/Analysis-Report now?" = analysis,
         FALSE
       )
     },
@@ -56,7 +56,7 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
   upload <- file.path(scratch, "new-output")
   list(lines = readLines(path), prompts = prompts, output = output, uploads = uploads, records = records,
        csv_structure = check_folder_and_file_structure(upload),
-       analysis_folder = dir.exists(file.path(upload, "Analysis-Report")))
+       analysis_folder = dir.exists(file.path(upload, "CSV", "Analysis-Report")))
 }
 
 test_that("TC-F09-001: setup saves only approved replacements", {
@@ -129,8 +129,8 @@ test_that("TC-F09-006: an edit during confirmation is kept", {
   }
 })
 
-test_that("TC-AR-001: setup offers to create Analysis-Report in the accepted upload root", {
-  question <- "Create the Analysis-Report folder under UPLOAD_ROOT_FOLDER now?"
+test_that("TC-AR-001: setup offers to create CSV/Analysis-Report in the accepted upload root", {
+  question <- "Create UPLOAD_ROOT_FOLDER/CSV/Analysis-Report now?"
   for (answer in c(TRUE, FALSE)) {
     result <- f09_run_setup(analysis = answer)
     expect_true(question %in% result$prompts)
@@ -143,10 +143,10 @@ test_that("TC-AR-001: setup offers to create Analysis-Report in the accepted upl
   expect_false(result$analysis_folder)
 })
 
-test_that("TC-AR-002: direct folder setup creates Analysis-Report and preserves earlier reports", {
+test_that("TC-AR-002: direct folder setup creates CSV/Analysis-Report and preserves earlier reports", {
   root <- withr::local_tempdir()
   suppressMessages(setup_folder_and_file_structure(root))
-  month <- file.path(root, "Analysis-Report", "2026-04")
+  month <- file.path(root, "CSV", "Analysis-Report", "2026-04")
   expect_true(dir.exists(dirname(month)))
   dir.create(month, recursive = TRUE)
   report <- file.path(month, "report.pdf")

@@ -402,7 +402,7 @@ Legacy alias `REQ-F15-002`. Mapped cases [TEST-ANL-109](../testing/README.md#tes
 
 ### REQ-ANL-201
 
-**Report destination. User-approved.** Write both PDFs to `Analysis-Report/YYYY-MM/` under the selected upload root. Use the data month in the report timezone. Setup offers to create the base folder and rendering creates the month directory as needed. Keep bundled filenames and honor custom template output formats. [DOC-ANL-001](../documentation/README.md#doc-anl-001)
+**Report destination. User-approved.** Write both PDFs to `CSV/Analysis-Report/YYYY-MM/` under the selected upload root. Use the data month in the report timezone. Setup offers to create the base folder and rendering creates the month directory as needed. Keep bundled filenames and honor custom template output formats. [DOC-ANL-001](../documentation/README.md#doc-anl-001)
 
 Legacy alias `REQ-AR-001`. Mapped cases [TEST-ANL-773](../testing/README.md#test-anl-773) · [TEST-ANL-971](../testing/README.md#test-anl-971) · [TEST-ANL-972](../testing/README.md#test-anl-972) · [TEST-GEN-864](../testing/README.md#test-gen-864).
 

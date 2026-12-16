@@ -357,7 +357,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #' 1. Validates the upload root folder and template paths.
 #' 2. Loads the monthly Clarity, Clarity reference, and PurpleAir CSV exports.
 #' 3. Combines the loaded data with `duplicate_data()`.
-#' 4. Renders both reports into `Analysis-Report/YYYY-MM` under the upload root.
+#' 4. Renders both reports into `CSV/Analysis-Report/YYYY-MM` under the upload root.
 #'
 #' **Data processing details:**
 #' - Monthly data are read from the Clarity and PurpleAir export folders.
@@ -372,9 +372,9 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #' **File structure:**
 #' \preformatted{
 #' upload_root_folder/
-#' |-- Analysis-Report/
-#' |   `-- YYYY-MM/
 #' `-- CSV/
+#'     |-- Analysis-Report/
+#'     |   `-- YYYY-MM/
 #'     |-- Clarity/
 #'     |   `-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
 #'     |-- Clarity-Reference/

@@ -56,9 +56,9 @@ setup](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
 
 ## Monthly analysis reports
 
-Run `setup_helper()` and answer yes to the `Analysis-Report` question to
-create the folder in `UPLOAD_ROOT_FOLDER`. The report workflow also
-creates its output folder automatically for each month.
+Run `setup_helper()` and answer yes when prompted to create
+`UPLOAD_ROOT_FOLDER/CSV/Analysis-Report`. The report workflow creates
+the monthly output folder automatically.
 
 ``` r
 reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-01"))
@@ -66,7 +66,7 @@ reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-01"))
 
 With the bundled templates, April’s reports are
 `Analysis_TemplatePM2_5.pdf` and `Analysis_TemplateNO2.pdf` in
-`UPLOAD_ROOT_FOLDER/Analysis-Report/2026-04/`. The returned
+`UPLOAD_ROOT_FOLDER/CSV/Analysis-Report/2026-04/`. The returned
 `pm25_output` and `no2_output` give their full paths. Custom templates
 use the same monthly destination and their configured output formats.
 

@@ -62,7 +62,7 @@ Download logs use `OriginDate,Complete`. Qualtrics monthly and weekly logs use `
 
 ### DOC-ANL-001
 
-**Inputs and outputs.** Load daily and hourly archives and associate readings by device ID. Build series with and without PurpleAir, reference, co-located and park subsets. Render the PM2.5 and NO₂ reports under `Analysis-Report/YYYY-MM/` for the data month in the report timezone. [REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-313](../requirements/README.md#req-anl-313) · [Analysis renderer](../../R/Analysis_CalculateMain.R) · [Analysis helpers](../../R/Analysis_HelperFunction.R)
+**Inputs and outputs.** Load daily and hourly archives and associate readings by device ID. Build series with and without PurpleAir, reference, co-located and park subsets. Render the PM2.5 and NO₂ reports under `CSV/Analysis-Report/YYYY-MM/` in the selected upload root for the data month in the report timezone. [REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-313](../requirements/README.md#req-anl-313) · [Analysis renderer](../../R/Analysis_CalculateMain.R) · [Analysis helpers](../../R/Analysis_HelperFunction.R)
 
 ### DOC-ANL-002
 

@@ -106,7 +106,7 @@ save_setup_environment <- function(env_file, values, defaults) {
 #'   Folder and workbook setup use the paths accepted during the run.
 #'
 #'   After accepting `UPLOAD_ROOT_FOLDER`, setup asks whether to create
-#'   `Analysis-Report` directly under it. Monthly analysis reports use a `YYYY-MM`
+#'   `CSV/Analysis-Report` under it. Monthly analysis reports use a `YYYY-MM`
 #'   subfolder and create their destination when needed.
 #'
 #'   Report templates are bundled with the package. To customize them, put your
@@ -301,7 +301,7 @@ setup_helper <- function(testing = FALSE) {
 
   # Create folder structure for UPLOAD_ROOT_FOLDER
   if ("UPLOAD_ROOT_FOLDER" %in% accepted) {
-    create_analysis_folder <- ask_yes_no("Create the Analysis-Report folder under UPLOAD_ROOT_FOLDER now?")
+    create_analysis_folder <- ask_yes_no("Create UPLOAD_ROOT_FOLDER/CSV/Analysis-Report now?")
     cat("Creating folder structure in UPLOAD_ROOT_FOLDER...\n")
     tryCatch({
       setup_folder_and_file_structure(upload_root, create_analysis_report_folder = create_analysis_folder)

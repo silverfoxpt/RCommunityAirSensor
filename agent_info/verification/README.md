@@ -688,6 +688,14 @@ The isolated mutation leaving backslashes in the figure prefix was detected. The
 
 **Provenance.** `verification/MUTATION_REPORT.md` under Monthly analysis report output, `verification/VERIFICATION_REPORT.md`, and `verification/F18/check_bundled_render.R`.
 
+### VER-ANL-023
+
+**Monthly analysis reports under `CSV`**
+
+On 2026-12-16, the updated destination and setup regressions failed nine assertions against `9ac1bb9`. With the fix, the eight focused test files passed 50 cases and 319 assertions with 38 warnings and no skips. The runner used R 4.6.2 and excluded the unused `mailR` import from the scratch copies because Java was unavailable. [BUG-ANL-023](../known_bugs_and_findings/README.md#bug-anl-023) · [REQ-ANL-201](../requirements/README.md#req-anl-201) · [TEST-GEN-864](../testing/README.md#test-gen-864) · [TEST-ANL-773](../testing/README.md#test-anl-773) · [TEST-ANL-971](../testing/README.md#test-anl-971) · [TEST-ANL-972](../testing/README.md#test-anl-972)
+
+The production renderer and both bundled templates wrote PDFs to `CSV/Analysis-Report/2026-11/` using the synthetic data from the historical `verification/F13/check_report_output.R` fixture, shifted to November. Both returned paths and PDF headers matched. The successful render used Pandoc 3.14 and TinyTeX outside the sandbox after the sandboxed run hit an AppData path error. All four updated help topics passed `tools::checkRd()`.
+
 ## instant_report
 
 ### VER-INR-005

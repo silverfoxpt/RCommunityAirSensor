@@ -232,11 +232,15 @@ Analysis and both instant reports accept `timezone`, with fixed UTC−05 as the 
 
 ### BUG-ANL-021
 
-**Resolved. Monthly analysis figures knit cleanly and land in the selected month folder.** Paired plots mapped series to fill while labeling colour, and time-grouped plots supplied a colour label without a corresponding scale. The original templates wrote ggplot2's unknown-label message into knitted output. The original renderer also derived its output destination from the template. Both reports now use `Analysis-Report/YYYY-MM/` under the selected upload root and label the plots accurately. Setup offers to prepare the base folder. Synthetic report replays checked the destination, labels, charts, and out-of-range notes. [VER-ANL-021](../verification/README.md#ver-anl-021) · [BUG-ANL-022](#bug-anl-022) [REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-ANL-202](../requirements/README.md#req-anl-202) · [TEST-ANL-971](../testing/README.md#test-anl-971) · [TEST-ANL-972](../testing/README.md#test-anl-972)
+**Resolved. Monthly analysis figures knit cleanly and land in the selected month folder.** Paired plots mapped series to fill while labeling colour, and time-grouped plots supplied a colour label without a corresponding scale. The original templates wrote ggplot2's unknown-label message into knitted output. The original renderer also derived its output destination from the template. The fix placed both reports in a dedicated month folder under the selected upload root and corrected the plot labels. Setup offers to prepare the base folder. Synthetic report replays checked the destination, labels, charts, and out-of-range notes. [VER-ANL-021](../verification/README.md#ver-anl-021) · [BUG-ANL-022](#bug-anl-022) · [BUG-ANL-023](#bug-anl-023) · [REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-ANL-202](../requirements/README.md#req-anl-202) · [TEST-ANL-971](../testing/README.md#test-anl-971) · [TEST-ANL-972](../testing/README.md#test-anl-972)
 
 ### BUG-ANL-022
 
 **Resolved for the tested Windows render path.** The first PDF probe lost charts where a path combined spaces with a dotted directory. Pandoc interpreted a backslash before the dot as a Markdown escape. The renderer now normalizes Windows figure paths during rendering and restores the caller's knitr hook afterward. Both real PDFs and a custom HTML report retained their charts in the affected layout. [VER-ANL-022](../verification/README.md#ver-anl-022) · [BUG-GEN-018](#bug-gen-018) [REQ-ANL-202](../requirements/README.md#req-anl-202)
+
+### BUG-ANL-023
+
+**Resolved. Monthly analysis reports belong under `CSV`.** The November 2026 NO₂ report went into `Analysis-Report/2026-11/` directly under the upload root. Setup and rendering now use `CSV/Analysis-Report/`, and rendering creates the month subfolder. [REQ-ANL-201](../requirements/README.md#req-anl-201) · [VER-ANL-023](../verification/README.md#ver-anl-023)
 
 ## instant_report
 

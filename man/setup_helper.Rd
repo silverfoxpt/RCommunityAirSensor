@@ -24,7 +24,7 @@ existing value. Skipped settings and existing defaults are preserved.
 Folder and workbook setup use the paths accepted during the run.
 
 After accepting \code{UPLOAD_ROOT_FOLDER}, setup asks whether to create
-\code{Analysis-Report} directly under it. Monthly analysis reports use a \code{YYYY-MM}
+\code{CSV/Analysis-Report} under it. Monthly analysis reports use a \code{YYYY-MM}
 subfolder and create their destination when needed.
 
 Report templates are bundled with the package. To customize them, put your
