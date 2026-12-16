@@ -6,3 +6,5 @@
 ^pkgdown$
 ^\.positai$
 ^\.claude$
+^AGENT\.md$
+^agent_info$

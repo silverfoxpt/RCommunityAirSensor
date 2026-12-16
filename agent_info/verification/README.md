@@ -1,0 +1,755 @@
+# Verification
+
+[Agent information index](../README.md) · [Tests](../testing/README.md) · [Findings](../known_bugs_and_findings/README.md) · [Requirements](../requirements/README.md)
+
+Results are scoped to the baseline, fixtures, and run described in each entry. Historical paths in `Provenance` refer to the commit and retrieval instructions in [INFO-GEN-003](<../other information/README.md#info-gen-003>). Test IDs identify cases. The historical traceability table retains the individual requirement, fixture, and run mappings.
+
+## general_instruction_and_info
+
+### VER-GEN-301
+
+**Repository investigation and execution environment**
+
+On 2026-12-10, initial inspection of `dev` at `5a68792` covered source and Git history, package metadata, templates, help, project documents, workbook schemas, fixture structure and public API references. The tracked diff was clean. R 4.4.2 on Windows UCRT parsed 31 source files and exited 0. The locale was `C`, timezone `America/New_York`, and startup emitted four `C.UTF-8` locale warnings. Local inventory matched all 42 Imports/Suggests entries (41 unique packages, `tibble` listed twice). Versions include testthat 3.2.3, httr2 1.1.2, httptest2 1.2.2, lubridate 1.9.4, qualtRics 3.2.0, and rmarkdown 2.31. Base `%||%` and `months()` were inspected without loading package code. Initial metadata quoting and stderr handling were corrected before the successful parse. The initial stage measured syntax and documentary evidence. Functional runs started after the user approved specific follow-ups.
+
+For offline reproduction, start from a disposable copy of tracked package inputs under `DESCRIPTION`, `NAMESPACE`, `LICENSE`, `R`, `man`, `tests`, `inst`, and `data-raw` as applicable. Use [TEST-GEN-903](../testing/README.md#test-gen-903) with the recorded fixtures and synthetic credentials. On the recorded Windows environment the executable was outside PATH. For older runs the commands below refer to the historical script in the provenance, copied to the scratch directory.
+
+```powershell
+Rscript.exe --vanilla $scratchRunner $scratchSource $testFilter
+R.exe CMD build --no-build-vignettes --no-manual $scratchSource
+```
+
+Omit the filter argument for the ordinary suite, subject to the monthly per-case procedure under [VER-MQL-304](#ver-mql-304). The runner uses `testthat::test_local(path = ..., reporter = "summary", stop_on_failure = TRUE)`. Published run counts below include assertions or cases as labeled. Mutations were applied to isolated copies and restoration was checked against SHA-256 where recorded. Provider responses were replayed or mocked. Provider compatibility and actual delivery require the separately recorded live checks.
+
+**Provenance.** `verification/REPOSITORY_INVESTIGATION.md`, `verification/EXECUTION_LOG.md`, `verification/VERIFICATION_REPORT.md`, `verification/ENVIRONMENT.txt`, `verification/SOURCE_PARSE.txt`, `verification/BASE_SYMBOLS.txt`, `verification/INSTALLED_PACKAGES.csv`, `verification/DEPENDENCIES.csv`, warnings in `verification/{ENVIRONMENT,R_STARTUP,SYMBOL}_WARNINGS.txt`, `verification/F01/run_tests.R`, `verification/TRACEABILITY.csv`, and the analysis methods in `verification/{DOCUMENTATION_EVIDENCE,EXTERNAL_INTERFACES,SOURCE_WORKFLOWS,TESTS_CONFIGURATION_DATA}.md`.
+
+### VER-GEN-004
+
+**Explicit records folder and shared Qualtrics upload root**
+
+[REQ-GEN-004](../requirements/README.md#req-gen-004) · [REQ-GEN-104](../requirements/README.md#req-gen-104)
+
+[BUG-GEN-004](../known_bugs_and_findings/README.md#bug-gen-004) · [TEST-GEN-581](../testing/README.md#test-gen-581), [TEST-GEN-582](../testing/README.md#test-gen-582), [TEST-DNL-583](../testing/README.md#test-dnl-583), [TEST-DNL-584](../testing/README.md#test-dnl-584), [TEST-ANL-585](../testing/README.md#test-anl-585), [TEST-ANL-586](../testing/README.md#test-anl-586), [TEST-INR-587](../testing/README.md#test-inr-587), [TEST-DNL-588](../testing/README.md#test-dnl-588), [TEST-MQL-589](../testing/README.md#test-mql-589), [TEST-WQL-590](../testing/README.md#test-wql-590), [TEST-MQL-591](../testing/README.md#test-mql-591).
+
+At `dcc6e167`, a two-workbook reproduction validated explicit root B but selected sensor `555001` from environment root A. After correction the same reproduction selected B's `555002`, and eight cases (44 assertions) passed. Eight isolated mutations detected dropped overrides or leaked environment state. The build and both recorded replays passed in the scratch copy. The ordinary before and after suites had the same two private-file setup errors later resolved by [VER-DNL-016](#ver-dnl-016). The original report tests stopped after the metadata boundary. A later check at `dd2bd86` reproduced diverging Qualtrics roots and verified explicit and omitted upload roots across the six public workflows alongside the workbook and gap regressions in [VER-GEN-020](#ver-gen-020) and [VER-INR-014](#ver-inr-014). The upload mutation read the weekly snapshot from the environment root while logging to the explicit root and was detected by [TEST-WQL-590](../testing/README.md#test-wql-590).
+
+**Provenance.** `verification/F04/` contains the example, script, output, commands, before and after suites, eight mutation logs, hashes, and package/help checks. The later run is in `verification/review-fixes-*.log` and `verification/MUTATION_REPORT.md` under Workbook rows, upload roots, and hourly gaps.
+
+### VER-GEN-009
+
+**Setup persistence and SMTP sender**
+
+[REQ-GEN-009](../requirements/README.md#req-gen-009) · [REQ-GEN-109](../requirements/README.md#req-gen-109)
+
+[BUG-GEN-009](../known_bugs_and_findings/README.md#bug-gen-009) · [TEST-GEN-681](../testing/README.md#test-gen-681) through [TEST-GEN-686](../testing/README.md#test-gen-686).
+
+At `fcd621e` the new tests reproduced discarded settings, absent prompts, and unsafe saves. Six cases (27 assertions) passed after the fix. Four mutations detected replacement after declining, omission of the sender, prompts for pre-existing generated settings, and missing concurrent-edit protection. The final suite and regenerated setup help passed. Setup used synthetic files and mocked provisioning.
+
+**Provenance.** `verification/F09/` contains `show_setup_file_write.R`, example output, `run_mutations.R`, individual mutation logs, hashes, suite logs, and help checks.
+
+### VER-GEN-015
+
+**PurpleAir sensor indexes and calibrated citation**
+
+[REQ-GEN-015](../requirements/README.md#req-gen-015) · [REQ-ANL-115](../requirements/README.md#req-anl-115)
+
+[BUG-GEN-015](../known_bugs_and_findings/README.md#bug-gen-015) · [TEST-GEN-801](../testing/README.md#test-gen-801), [TEST-DNL-802](../testing/README.md#test-dnl-802), [TEST-INR-803](../testing/README.md#test-inr-803), [TEST-ANL-804](../testing/README.md#test-anl-804).
+
+Three regressions failed at `31e9f3c` and passed after the fix (15 assertions). Synthetic workbook and archive data accepted four-, five-, and six-digit IDs and rejected seven digits. The instant report matched full IDs. Three mutations reproduced restrictive ID lengths or prefix matching. The full suite and three regenerated help topics passed. The SOP v5 check used `officer`; the prior v4 hash matched. Both analysis templates knitted, with the ALT-CF3 note and links in the calibrated section's HTML and LaTeX. That PDF attempt stopped at a local TinyTeX AppData path. Later full analysis PDF evidence is in [VER-ANL-021](#ver-anl-021).
+
+**Provenance.** `verification/F15/` contains the ID probes and logs, `sop-v5-check.txt`, `check_sop_revision.R`, `alt-report-knit.log`, and `alt-report-render.log`.
+
+### VER-GEN-017
+
+**Fresh-session dependencies and minimum R**
+
+[REQ-GEN-017](../requirements/README.md#req-gen-017) · [REQ-GEN-117](../requirements/README.md#req-gen-117)
+
+[BUG-GEN-017](../known_bugs_and_findings/README.md#bug-gen-017) · [TEST-GEN-841](../testing/README.md#test-gen-841) through [TEST-GEN-846](../testing/README.md#test-gen-846).
+
+The clean installed baseline reproduced unavailable month, CSV-writer, and formula bindings. With R started using `--vanilla --default-packages=NULL`, corrected installed probes verified one intercepted Qualtrics POST, all three archive filenames, and successful standard-library calls. Both instant templates returned the expected colors, and the monthly Qualtrics and both analytical templates knitted. The installed-function/chunk audit found zero unresolved calls, bare numeric `months()` calls, undeclared namespaces, or missing exports. At the user-selected minimum R 4.4.2, the dependency check covered 748 declarations across 138 runtime and 13 additional test/development dependencies, with no missing versions or conflicts. Corrected install, build, and full suite passed with existing warnings. The final scratch sources used tracked files after the first private-config-containing copies were discarded.
+
+**Provenance.** `verification/F17/RESOLUTION.md` has the exact flags and invocations for `check_clean_session.R`, `check_report_dependencies.R`, `audit_dependencies.R`, `check_dependency_versions.R`, and `check_r_version_metadata.R`. Corresponding logs are in `verification/F17/`.
+
+### VER-GEN-018
+
+**Installed report templates and overrides**
+
+[REQ-GEN-018](../requirements/README.md#req-gen-018)
+
+[BUG-GEN-018](../known_bugs_and_findings/README.md#bug-gen-018) · [TEST-GEN-861](../testing/README.md#test-gen-861) through [TEST-GEN-864](../testing/README.md#test-gen-864), [TEST-ANL-865](../testing/README.md#test-anl-865).
+
+At `1bc9fd9` all six installed defaults failed outside the checkout. The corrected installed package resolved all six and passed four regressions with 23 assertions. The override-disabling mutation was detected. The isolated install rendered both analysis templates through Pandoc. A custom PM2.5 template took precedence while NO2 fell back to its bundled file. Installed template inventory and hashes were preserved. The help checks and full source suite passed. For installed monthly PDF evidence see [VER-MQL-324](#ver-mql-324). For the later analysis destination and PDF checks see [VER-ANL-021](#ver-anl-021).
+
+**Provenance.** `verification/F18/` contains build/install/help/suite logs, `check_installed_templates.R`, `check_bundled_render.R`, and `extract_pdf_text.mjs`. `verification/F18/RESOLUTION.md` specifies the scratch library and Pandoc arguments.
+
+### VER-GEN-019
+
+**SMTP2GO payloads and processing failures**
+
+[REQ-GEN-019](../requirements/README.md#req-gen-019) · [REQ-GEN-119](../requirements/README.md#req-gen-119)
+
+[BUG-GEN-019](../known_bugs_and_findings/README.md#bug-gen-019) · [TEST-GEN-881](../testing/README.md#test-gen-881), [TEST-GEN-882](../testing/README.md#test-gen-882), [TEST-GEN-883](../testing/README.md#test-gen-883).
+
+Captured HTTP bodies from both actual helpers exposed scalar and nested recipients at `f39e3cf`. The corrected checks passed 19 assertions for single, multiple, and named recipients. A normalization mutation failed the JSON assertions. At `349d8ce`, synthetic HTTP 200 responses exposed missing processing errors. Scratch logs for both weekly and monthly reports confirmed that partial and complete rejection preserved logs and full acceptance appended `SendReport`. The corrected helper suite passed 23 assertions, and two isolated mutations omitting failure count or details were detected. Full suites, builds, and updated helper help passed as recorded.
+
+**Provenance.** `verification/F19/` contains both reproducible probes, payload and processing outputs, mutation logs, and baseline and final runs.
+
+### VER-GEN-020
+
+**Email log, selected dates and workbook extent**
+
+[REQ-GEN-020](../requirements/README.md#req-gen-020) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [REQ-GEN-220](../requirements/README.md#req-gen-220)
+
+[BUG-GEN-020](../known_bugs_and_findings/README.md#bug-gen-020) · [TEST-MQL-901](../testing/README.md#test-mql-901) through [TEST-MQL-905](../testing/README.md#test-mql-905), [TEST-DNL-906](../testing/README.md#test-dnl-906), [TEST-GEN-907](../testing/README.md#test-gen-907), [TEST-ANL-908](../testing/README.md#test-anl-908), [TEST-GEN-909](../testing/README.md#test-gen-909), [TEST-GEN-910](../testing/README.md#test-gen-910).
+
+At `3843cfd` the new scratch regressions reproduced logging on PDF-only runs and failure to reject unconfirmed sends. Both corrected cases passed (20 assertions). A zero-success mutation failed. Recorded checks exercised later successful email and duplicate suppression with local SMTP responses. At `c8f31cf`, five date regressions first exposed missing defaults and guards, then passed with the corrected full suite and build. A historical-report mutation that used today's workbook instead of the selected one was detected. Scratch logs, archived CSVs, a real workbook, and intercepted external calls checked date routing before external requests.
+
+At `dd2bd86`, seven combined workbook, upload root and hourly-gap regressions passed after the fixes, including row 101 and a lone text ID at row 1101. Four isolated mutations were detected and restored by SHA-256 comparison, including the row cap and workbook type-inference limit. Full suite, 11 help checks, build and scratch install passed. The earlier comparison probe also recorded existing asterisk and Appendix B behavior.
+
+**Provenance.** `verification/F20/`, `verification/review-fixes-*.log`, `verification/remaining-findings-probe.log`, `verification/check_remaining_findings.R`, and the corresponding sections in `verification/{EXECUTION_LOG,MUTATION_REPORT,VERIFICATION_REPORT}.md`.
+
+### VER-GEN-302
+
+**Baseline suite assertion fixes**
+
+[BUG-GEN-106](../known_bugs_and_findings/README.md#bug-gen-106), [BUG-DNL-107](../known_bugs_and_findings/README.md#bug-dnl-107), [BUG-GEN-108](../known_bugs_and_findings/README.md#bug-gen-108), [BUG-DNL-109](../known_bugs_and_findings/README.md#bug-dnl-109), [BUG-DNL-111](../known_bugs_and_findings/README.md#bug-dnl-111), [BUG-DNL-112](../known_bugs_and_findings/README.md#bug-dnl-112).
+
+The full baseline at `3eb42ed` passed with warnings. Strengthened checks for metadata association, credential timing, exact attachment bytes, and device/time/value replay associations passed. A scoped credential test also passed with dummy keys preloaded. The revised suite exposed six assertions across five regression cases on unchanged R source. Mutations repeating the first shortcode, replacing the attachment bytes, and changing one archived PurpleAir measurement each failed its intended assertion. The three copies were restored and hash-checked. Later corrections are recorded in [VER-DNL-301](#ver-dnl-301) and [VER-DNL-305](#ver-dnl-305).
+
+**Provenance.** `verification/TEST_SUITE/{RESULTS.md,baseline.log,focused.log,full.log,configured-keys.log,mutations.log}` and `verification/MUTATION_REPORT.md` under Test suite assertion fixes.
+
+## download
+
+### VER-DNL-003
+
+**Incomplete download diagnostics and confirmation**
+
+[REQ-DNL-003](../requirements/README.md#req-dnl-003)
+
+[BUG-DNL-003](../known_bugs_and_findings/README.md#bug-dnl-003) · [TEST-DNL-561](../testing/README.md#test-dnl-561) through [TEST-DNL-567](../testing/README.md#test-dnl-567).
+
+At `3a0a2a53`, the earlier implementation first exposed an invalid namespace guard, then false completion, missing summary, and suppressed retries. Five corrected cases passed 41 assertions, and the recorded replay passed 23 with an isolated synthetic DCF and separate lubridate attachment. Four mutations detected a bypassed gate, discarded daily/hourly failures, and missing console output. The historical broader suite retained the two setup errors later resolved by [VER-DNL-016](#ver-dnl-016).
+
+The later 2026-12-14 run at baseline `e6f0704` verified `Y` before writes, `N` and unattended declines, and skip behavior for completed months. PurpleAir retained 14 successful histories and logged after `Y`. Clarity retained two available hourly CSVs after `Y`, preserved archives and log after `N`, and logged an accepted all-failed month without CSVs. The 33-context offline run, build and both help checks passed. The run excluded four contexts with monthly Qualtrics integration cases. Reversed answer checks in each provider caused intended failures. See [VER-DNL-306](#ver-dnl-306) for subsequent mode checks.
+
+**Provenance.** `verification/F03/` includes baseline, regressions, replay, docs, build, and mutation/hash records. Later commands/results appear in `verification/{MUTATION_REPORT,VERIFICATION_REPORT}.md` and `verification/TEST_SUITE/RESULTS.md` under incomplete-download confirmation.
+
+### VER-DNL-007
+
+**Clarity historical report diagnostics**
+
+[REQ-DNL-007](../requirements/README.md#req-dnl-007)
+
+[BUG-DNL-007](../known_bugs_and_findings/README.md#bug-dnl-007) · [TEST-DNL-641](../testing/README.md#test-dnl-641) through [TEST-DNL-647](../testing/README.md#test-dnl-647).
+
+At `cf59390`, regressions exposed missing messages and error detail. Seven cases (26 assertions) passed after correction, including monthly failure and retry. Mocked reports covered invalid status, URL selection plus warning for multiple links, provider failure detail, and exhaustion after 50 polls. All three mutations were detected via URL warning, timeout error and provider reason checks. Three help topics and the full suite passed. Provider failure/retry was exercised with a temporary log.
+
+**Provenance.** `verification/F07/` contains `show_historical_retrieval.R`, `run_mutations.R`, examples, logs, hash and documentation checks.
+
+### VER-DNL-016
+
+**Private configuration test setup**
+
+[REQ-DNL-016](../requirements/README.md#req-dnl-016)
+
+[BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016) · [TEST-DNL-821](../testing/README.md#test-dnl-821), [TEST-DNL-822](../testing/README.md#test-dnl-822).
+
+At `c0234492`, the same tracked-only scratch suite exited 1 with exactly two file-level `read.dcf()` errors before removing the unused reads, and exited 0 afterward with both recorded provider workflows. The replay required no synthetic DCF or extra runner attachment. The before/after result isolates setup sensitivity.
+
+**Provenance.** `verification/F16/{RESOLUTION.md,baseline-suite.log,after-suite.log,FINAL_FILE_HASHES.csv}`.
+
+### VER-DNL-023
+
+**PurpleAir completion-log guard**
+
+[BUG-DNL-023](../known_bugs_and_findings/README.md#bug-dnl-023) · [VER-DNL-003](#ver-dnl-003).
+
+The first independent failure/retry run produced five runtime errors at `dplyr::nrow`. Substituting the base `nrow()` resolved the prerequisite and allowed the later incomplete-month behavior to be tested. The earliest namespace errors were recorded separately from the behavioral mutation results. A lazy message helper was forced before comparing the log in subsequent runs.
+
+**Provenance.** `verification/F03/RESOLUTION.md`, `verification/F03/original-log-guard-error.log`, `verification/F03/regression-before-lazy-check.log`, and `verification/F03/regression-before.log`.
+
+### VER-DNL-024
+
+**Clarity export datasource validation**
+
+[REQ-DNL-318](../requirements/README.md#req-dnl-318) · [REQ-DNL-405](../requirements/README.md#req-dnl-405)
+
+[BUG-DNL-024](../known_bugs_and_findings/README.md#bug-dnl-024) · [TEST-DNL-352](../testing/README.md#test-dnl-352), [TEST-DNL-362](../testing/README.md#test-dnl-362), [TEST-DNL-363](../testing/README.md#test-dnl-363), [TEST-DNL-451](../testing/README.md#test-dnl-451), [TEST-DNL-442](../testing/README.md#test-dnl-442).
+
+The offline probe reproduced a missing-ID reference filename. The NULL regression first failed with a `slice()` error, then passed with a clear error and empty output directory. Empty returns, missing columns, `NA`, and blank or later-row missing IDs were verified after correction. The replay used the real parser, preserved completion-log bytes and wrote no archives for invalid CSVs. A first-row-only mutation failed the subsequent-row and no-output checks. Early/late March PurpleAir calendar replay passed, as did the full offline suite and Clarity help checks.
+
+**Provenance.** `verification/TEST_SUITE/RESULTS.md` under Clarity download validation, `verification/TEST_SUITE/download-reference-*.log`, `verification/TEST_SUITE/download-purpleair-calendar.log`, `verification/TEST_SUITE/download-final-full.log`, and the Clarity datasource mutation in `verification/MUTATION_REPORT.md`.
+
+### VER-DNL-301
+
+**Calendar, time and replay baseline**
+
+[REQ-DNL-302](../requirements/README.md#req-dnl-302) · [REQ-DNL-305](../requirements/README.md#req-dnl-305) · [REQ-DNL-403](../requirements/README.md#req-dnl-403)
+
+[BUG-DNL-101](../known_bugs_and_findings/README.md#bug-dnl-101), [BUG-DNL-102](../known_bugs_and_findings/README.md#bug-dnl-102), [BUG-DNL-104](../known_bugs_and_findings/README.md#bug-dnl-104) · [TEST-DNL-002](../testing/README.md#test-dnl-002), [TEST-DNL-321](../testing/README.md#test-dnl-321), [TEST-DNL-322](../testing/README.md#test-dnl-322), [TEST-DNL-006](../testing/README.md#test-dnl-006), [TEST-DNL-008](../testing/README.md#test-dnl-008), [TEST-DNL-441](../testing/README.md#test-dnl-441), [TEST-DNL-442](../testing/README.md#test-dnl-442).
+
+The tracked-only baseline at `c18f0a6` exited 1 with five expected failures. The winter UTC timestamp was shifted five hours; late-March archive names lacked February's first day; both Clarity frequencies used one second before the exclusive month end. Corrected runs preserved repeated-hour UTC instants, produced both filename date formats for leap February, and used `2024-03-01T00:00:00Z` as the exclusive end. Both recorded replays and later ordinary full suite passed. The corrected Clarity POST/poll fixture metadata uses the updated bounds and preserves the recorded readings. Two regenerated time topics passed UTF-8 help checks.
+
+**Provenance.** `verification/TEST_SUITE/download-{baseline,time-before,time-help,helpers-after,regressions-after,approved-fixes-full}.log`, `verification/TEST_SUITE/RESULTS.md`, and `verification/VERIFICATION_REPORT.md` under Download suite baseline.
+
+### VER-DNL-302
+
+**PurpleAir status and both provider helper contracts**
+
+[REQ-DNL-307](../requirements/README.md#req-dnl-307)
+
+[BUG-DNL-113](../known_bugs_and_findings/README.md#bug-dnl-113) · [TEST-DNL-351](../testing/README.md#test-dnl-351), [TEST-DNL-371](../testing/README.md#test-dnl-371), [TEST-DNL-372](../testing/README.md#test-dnl-372), [TEST-DNL-373](../testing/README.md#test-dnl-373).
+
+The independent status test failed before HTTP when httr2 received multiple IDs. Numeric/character vectors and the prejoined control were checked by a probe. After comma serialization the Black-box response and White-box request checks passed. A dropped-ID mutation failed only the targeted wire-format assertion. Separate focused runs passed the actual Clarity single-datasource POST and PurpleAir history URL/parser. History observation associations were matched by UTC timestamps so reply order could vary.
+
+**Provenance.** `verification/TEST_SUITE/download-status-*.log`, `verification/TEST_SUITE/download-history-helper-after.log`, `verification/TEST_SUITE/download-clarity-post.log`, and `verification/TEST_SUITE/RESULTS.md` under Status correction and further download helper coverage.
+
+### VER-DNL-303
+
+**Valid partial Clarity data and QA/QC preservation**
+
+[REQ-DNL-405](../requirements/README.md#req-dnl-405)
+
+[TEST-DNL-452](../testing/README.md#test-dnl-452) · [VER-DNL-024](#ver-dnl-024).
+
+The actual downloader and archive reader preserved missing PM2.5 and negative NO₂, recorded the error file for the absent tracked monitor, logged completion once, and skipped a repeat. Focused and ordinary full suites passed. The archive-value assertion rejected an isolated clamp from `-2.5` to zero.
+
+**Provenance.** `verification/TEST_SUITE/download-clarity-partial-{focused,full,mutation}.log` and the Clarity measurement preservation section of `verification/MUTATION_REPORT.md`.
+
+### VER-DNL-304
+
+**Installed download line coverage**
+
+Used `covr::package_coverage(<isolated-source-copy>, type = "tests", quiet = TRUE)` and `covr::tally_coverage(..., by = "line")` with covr 3.6.4 on R 4.4.2. The six files covered 635 of 668 instrumented lines. By file, `Download_Clarity.R` 92/101, `Download_PurpleAir.R` 75/78, `Download_HelperClarity.R` 146/162, `Download_HelperPurpleAir.R` 95/98, `Helper_Time.R` 64/64, and `Helper_File.R` 163/165.
+
+**Provenance.** `verification/TEST_SUITE/download-coverage.log` and `verification/VERIFICATION_REPORT.md` under Download source coverage.
+
+### VER-DNL-305
+
+**Unlisted Clarity datasources**
+
+[REQ-DNL-200](../requirements/README.md#req-dnl-200)
+
+[BUG-DNL-103](../known_bugs_and_findings/README.md#bug-dnl-103) · [TEST-DNL-951](../testing/README.md#test-dnl-951), [TEST-DNL-952](../testing/README.md#test-dnl-952), [TEST-DNL-647](../testing/README.md#test-dnl-647).
+
+At `9e32317` new workbook and splitter cases exposed the no-match paths. The corrected replay warned once per frequency about the two unlisted IDs and kept eligible tracked device and reference files exact. A valid sensor batch with no tracked reference match still archived the sensor data, left the reference directory empty, and wrote one April completion. The focused and full runs verified those results and the failure/retry case; five pre-existing calendar/time assertions remained until [VER-DNL-301](#ver-dnl-301). Both updated help pages passed.
+
+**Provenance.** `verification/CLARITY_TRACKING/{RESULTS.md,before.log,focused.log,full.log,final.log}`.
+
+### VER-DNL-306
+
+**Monthly download automation modes**
+
+[REQ-DNL-103](../requirements/README.md#req-dnl-103)
+
+[TEST-DNL-961](../testing/README.md#test-dnl-961) through [TEST-DNL-964](../testing/README.md#test-dnl-964) · [VER-DNL-003](#ver-dnl-003).
+
+At `82ad770`, the existing download suite passed. The updated focused run included both provider entry points, records routing and workflow dates. It verified automatic accept/reject, explicit overrides, manual confirmation, invalid settings, and valid full writes in `AUTO_REJECT`. The broader run passed 34 offline test groups using the same monthly exclusions as the confirmation run. Both regenerated help pages and source build passed. A mutation that accepted under `AUTO_REJECT` failed both workflows' archive/log assertions and was restored with matching SHA-256.
+
+**Provenance.** `verification/{MUTATION_REPORT,VERIFICATION_REPORT}.md` and `verification/TEST_SUITE/RESULTS.md` under Monthly download automation modes. The focused filter was `^(Download_|Clarity_HistoricalReport$|Records_Folder$|Workflow_Dates$)`.
+
+## monthly_qualtrics
+
+### VER-MQL-001
+
+**Canonical workbook headings**
+
+[REQ-MQL-001](../requirements/README.md#req-mql-001)
+
+[BUG-MQL-001](../known_bugs_and_findings/README.md#bug-mql-001) · [TEST-MQL-521](../testing/README.md#test-mql-521), [TEST-MQL-522](../testing/README.md#test-mql-522), [TEST-MQL-523](../testing/README.md#test-mql-523).
+
+At `5a68792`, three new tests failed at the original readers. All three passed with the five heading substitutions. Five isolated reversions to metadata, location, personnel, and shortcode headings failed the intended cases. Restored source, tests and both shared R files matched the worktree hashes and the scratch source built. Both full suites retained the same two unrelated private-file errors until [VER-DNL-016](#ver-dnl-016).
+
+**Provenance.** `verification/F01/` contains comparison logs, `MUTATIONS.csv`, five mutation logs, `RESTORATION_HASHES.txt` and the runner.
+
+### VER-MQL-002
+
+**Preserve recorded unresolved issues**
+
+[REQ-MQL-002](../requirements/README.md#req-mql-002)
+
+[BUG-MQL-002](../known_bugs_and_findings/README.md#bug-mql-002) · [TEST-MQL-541](../testing/README.md#test-mql-541) through [TEST-MQL-545](../testing/README.md#test-mql-545).
+
+At `923b0f7`, a synthetic issue returned NULL. Independent tests reproduced ten failing assertions and one positive control. After correction the example retained a row and all five cases (11 assertions) passed. Both mutations, an empty-category return and replacement instead of append, were detected and restored. The restored scratch source built. The ordinary broader suite retained the two private-file errors later resolved by [VER-DNL-016](#ver-dnl-016).
+
+**Provenance.** `verification/F02/` contains the minimal example and output, commands, focused and full runs, two mutations and restoration hashes.
+
+### VER-MQL-008
+
+**Survey distribution host and weekly reminder lookup**
+
+[REQ-MQL-008](../requirements/README.md#req-mql-008)
+
+[BUG-MQL-008](../known_bugs_and_findings/README.md#bug-mql-008) · [TEST-MQL-661](../testing/README.md#test-mql-661) through [TEST-MQL-664](../testing/README.md#test-mql-664), [TEST-WQL-665](../testing/README.md#test-wql-665).
+
+At `b93c703`, five new cases exposed lost host arguments and the weekly reminder's row lookup. After correction 11 assertions passed for actual captured default and alternate request destinations and selected weekly rows. Four host/lookup mutations were detected. Five help topics and the full suite passed. These captures used mocked HTTP, dummy credentials and synthetic contacts.
+
+**Provenance.** `verification/F08/` contains `show_distribution_host.R`, original and corrected request captures, `run_mutations.R`, hashes, suite and help logs.
+
+### VER-MQL-201
+
+**One-analyst roster and export validation**
+
+[REQ-MQL-204](../requirements/README.md#req-mql-204)
+
+[BUG-MQL-201](../known_bugs_and_findings/README.md#bug-mql-201) · [TEST-MQL-256](../testing/README.md#test-mql-256), [TEST-MQL-257](../testing/README.md#test-mql-257).
+
+The pre-change reader filter passed 14 assertions. The corrected focused offline run passed 103, including five new assertions for the two readers. Both one-to-two-reader-limit mutations were detected and the build passed. Send and report integrations were outside this run.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F01.md` and matching entries in `verification/TEST_SUITE/RESULTS.md` and `verification/MUTATION_REPORT.md`.
+
+### VER-MQL-202
+
+**Publication confirmation and pending import retry**
+
+[REQ-MQL-202](../requirements/README.md#req-mql-202)
+
+[BUG-MQL-202](../known_bugs_and_findings/README.md#bug-mql-202) · [TEST-MQL-261](../testing/README.md#test-mql-261).
+
+At `f7ccb87` the baseline helper run passed 60 assertions. Corrected focused run passed 77, including 17 for activation failure, publication failure, unpublished/wrong-survey responses, pending retry, and final logging. Three mutations detected premature logging, ignored publication status, and repeated import. Build passed. The post-change integration rerun remains pending under [VER-MQL-304](#ver-mql-304).
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F02.md` and matching entries in `verification/TEST_SUITE/RESULTS.md` and `verification/MUTATION_REPORT.md`.
+
+### VER-MQL-203
+
+**Qualtrics question request host**
+
+[REQ-MQL-210](../requirements/README.md#req-mql-210)
+
+[BUG-MQL-203](../known_bugs_and_findings/README.md#bug-mql-203) · [TEST-MQL-266](../testing/README.md#test-mql-266) through [TEST-MQL-269](../testing/README.md#test-mql-269).
+
+The baseline focused run passed 58 assertions and the corrected run passed 81, including six new host assertions and the publication regression. All four route mutations failed as intended and the source built. The template integration replay still accepts the original proxy host as well as USF. Unit checks establish the verified default and override behavior.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F03.md`, `verification/TEST_SUITE/RESULTS.md`, `verification/MUTATION_REPORT.md`, and `verification/EXTERNAL_INTERFACES.md` under Weekly API findings.
+
+### VER-MQL-204
+
+**Resolved issue log assertion**
+
+[REQ-MQL-208](../requirements/README.md#req-mql-208)
+
+[BUG-MQL-204](../known_bugs_and_findings/README.md#bug-mql-204) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [VER-MQL-334](#ver-mql-334).
+
+The revised assertion passed an isolated evaluation against the original captured rows, rows in reverse order, and the April-only control. It rejected a missing April issue, an incorrectly open March issue, and a duplicate April issue. The original PDF and replay outputs were retained, and a full updated run remains pending.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F04.md`, `verification/TEST_SUITE/RESULTS.md` under Revised tracker assertion, and `verification/TEST_SUITE/monthly-qualtrics-mq-b04.log`.
+
+### VER-MQL-205
+
+**Snapshot helper documented return**
+
+[BUG-MQL-205](../known_bugs_and_findings/README.md#bug-mql-205) · [TEST-MQL-205](../testing/README.md#test-mql-205).
+
+`tools::parse_Rd()` and `tools::checkRd()` verified the documented return. The offline synthetic workbook probe created `CAMNMonitorTracking_2026-05-01.xlsx` with a matching source hash and returned `list(value = TRUE, visible = FALSE)` under `withVisible()`.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F05.md`, `verification/TEST_SUITE/monthly-qualtrics-snapshot-return.log`, and `verification/TEST_SUITE/RESULTS.md`.
+
+### VER-MQL-206
+
+**Multipart QSF import request**
+
+[REQ-MQL-202](../requirements/README.md#req-mql-202)
+
+[BUG-MQL-206](../known_bugs_and_findings/README.md#bug-mql-206) · [VER-MQL-313](#ver-mql-313).
+
+The shared import helper passed 43 assertions, source build and a captured production request probe for the multipart `Import Survey` call. Offline creation replay accepted the updated contract. Acceptance by Qualtrics of an API-exported QSF and its own subsequent activation/publication remains a user-deferred live check.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F06.md`, `verification/MONTHLY_QUALTRICS/check-mq-i03-create-contract.R`, and `verification/TEST_SUITE/monthly-qualtrics-qsf-import-{build,unit}.log`.
+
+### VER-MQL-207
+
+**Monthly template update prerequisite**
+
+[REQ-MQL-209](../requirements/README.md#req-mql-209)
+
+[BUG-MQL-207](../known_bugs_and_findings/README.md#bug-mql-207) · [TEST-MQL-286](../testing/README.md#test-mql-286).
+
+The focused offline run passed 79 baseline and 89 corrected assertions. The ten new assertions checked missing, empty and stale selected logs and one or two valid May markers. Three mutants allowing stale dates, requiring exactly one update, or accepting the weekly action were detected. The build passed. The creation integration rerun remains pending under [VER-MQL-304](#ver-mql-304).
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F07.md` and matching entries in `verification/TEST_SUITE/RESULTS.md` and `verification/MUTATION_REPORT.md`.
+
+### VER-MQL-208
+
+**Empty response export guard**
+
+[REQ-MQL-404](../requirements/README.md#req-mql-404)
+
+[BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [TEST-MQL-291](../testing/README.md#test-mql-291).
+
+The offline run passed 89 baseline and 97 corrected assertions. Zero returned rows preserved both CSV hashes and produced no retrieval actions. A one-row retry wrote both exports and logged both actions. Mutations bypassing the empty guard or rejecting the valid retry were detected. The build passed. Live client behavior and the upstream scheduler response check remain pending under [VER-MQL-304](#ver-mql-304).
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F08.md` and matching entries in `verification/TEST_SUITE/RESULTS.md` and `verification/MUTATION_REPORT.md`.
+
+### VER-MQL-209
+
+**Whole-list recipient compatibility**
+
+[REQ-MQL-203](../requirements/README.md#req-mql-203)
+
+[BUG-MQL-209](../known_bugs_and_findings/README.md#bug-mql-209) · [VER-MQL-314](#ver-mql-314).
+
+The offline replay confirmed use of the mailing list ID across calls and the handling of mocked acceptance. The provider's Create Distribution prose/form examples differ on `contactId` and `directoryId`. The user deferred the live check of accepted whole-list fields.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F09.md` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics distribution replay.
+
+### VER-MQL-210
+
+**Monthly retrieval deadline and Multiple link**
+
+[REQ-MQL-203](../requirements/README.md#req-mql-203) · [REQ-MQL-404](../requirements/README.md#req-mql-404)
+
+[BUG-MQL-210](../known_bugs_and_findings/README.md#bug-mql-210) · [VER-MQL-314](#ver-mql-314) · [VER-MQL-331](#ver-mql-331).
+
+Monthly distribution replays verified the Multiple link and correct invitation period. The user confirmed that the link can stay open after scheduled retrieval ends. The deadline policy is a user decision and the replay concerns captured request construction.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F10.md`, `verification/TEST_SUITE/RESULTS.md`, and `verification/DECISION_LOG.md` under Monthly invitation and repeat submissions.
+
+### VER-MQL-211
+
+**Template naming examples and parser warnings**
+
+[BUG-MQL-211](../known_bugs_and_findings/README.md#bug-mql-211) · [VER-MQL-318](#ver-mql-318).
+
+The offline probe matched the documented shortlist rows to packaged rows and parsed both example export CSVs. The monitor example produced device `555901` and answer `Online`. Both follow-up columns described the March `HealthFail`; response values included `Yes` and `Reconnected at site`. The check reproduced the three recorded mixed-description warnings. The user retained parser behavior and documented the naming formats.
+
+**Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F11.md` and `verification/TEST_SUITE/RESULTS.md` under Monthly Qualtrics template naming examples.
+
+### VER-MQL-301
+
+**Original helper unit run, coverage and mutations**
+
+[TEST-MQL-201](../testing/README.md#test-mql-201) through [TEST-MQL-208](../testing/README.md#test-mql-208).
+
+On a Windows R 4.4.2 scratch source copy at `f5980bc`, 18 existing unit cases and then 34 combined cases across nine contexts passed, including 16 new cases. The source built successfully. Initial scratch-file setup failed on a UTF-8 BOM and the correctly encoded retry passed. Mixed helper/workflow files were copied into case-only scratch files. Installed line coverage was 347/709 across Helper Main (78/257), Logic and Flow (35/132), Secondary (144/205), Monthly Template Update (38/63) and Helper Email (52/52). The denominator includes unselected workflow and Qualtrics paths.
+
+Three isolated mutations were detected and source hashes matched after restoration. [TEST-MQL-203](../testing/README.md#test-mql-203) caught forced replacement changing answer IDs/order, [TEST-MQL-204](../testing/README.md#test-mql-204) caught selecting an old response pointer, and [TEST-MQL-206](../testing/README.md#test-mql-206) caught a plain answer falsely becoming an unresolved issue.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-unit-*.log`, `verification/TEST_SUITE/monthly-qualtrics-mutation-*.log`, and `verification/TEST_SUITE/RESULTS.md` under Monthly Qualtrics Survey unit run.
+
+### VER-MQL-304
+
+**Final unit scan and pending checks**
+
+On 2026-12-13 at `f53b16c`, 45 unit cases with 175 assertions across 12 contexts passed, and the isolated source package built on Windows R 4.4.2. The scan confirmed mappings for all 18 numbered integration and acceptance cases. Independent probes aligned two monthly template-update help topics with `invisible(TRUE)`; both passed `checkRd()`. Existing locale and testthat build-version warnings remained. The selected host, workbook and template-path units were extracted unchanged from files that also contain workflow cases.
+
+The original individual results are [VER-MQL-311](#ver-mql-311) through [VER-MQL-324](#ver-mql-324) and [VER-MQL-331](#ver-mql-331) through [VER-MQL-334](#ver-mql-334). A full mixed rerun remains pending under the monthly testing procedure and user approvals. Prioritize [TEST-MQL-223](../testing/README.md#test-mql-223) after both publication and update gates changed, [TEST-MQL-244](../testing/README.md#test-mql-244) after the revised issue-log assertion, and explicit default-host verification if rerunning [TEST-MQL-221](../testing/README.md#test-mql-221). Four proposed integration mutations are pending review. They cover host propagation ([TEST-MQL-224](../testing/README.md#test-mql-224)), latest response ([TEST-MQL-226](../testing/README.md#test-mql-226)), unresolved preservation ([TEST-MQL-230](../testing/README.md#test-mql-230)), and premature send logging ([TEST-MQL-232](../testing/README.md#test-mql-232)). Provider checks remain in [VER-MQL-206](#ver-mql-206), [VER-MQL-209](#ver-mql-209), and [VER-MQL-208](#ver-mql-208).
+
+**Provenance.** `verification/SESSION_HANDOFF.md`, `verification/TRACEABILITY.csv`, `verification/TEST_SUITE/RESULTS.md` under Monthly Qualtrics final scan, `verification/MUTATION_REPORT.md` under Monthly Qualtrics Survey mutations, and history at `f53b16c` with the traceability and suite inputs.
+
+### VER-MQL-311
+
+**Template update**
+
+[REQ-MQL-201](../requirements/README.md#req-mql-201) · [REQ-MQL-210](../requirements/README.md#req-mql-210)
+
+[TEST-MQL-221](../testing/README.md#test-mql-221) passed 20 assertions for the three question GET/PUT pairs, workbook/CSV handoffs, and completion logging with synthetic responses. See [VER-MQL-203](#ver-mql-203) for the stricter default-host evidence.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i01.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics question replay.
+
+### VER-MQL-312
+
+**Template update failure**
+
+[REQ-MQL-201](../requirements/README.md#req-mql-201)
+
+[TEST-MQL-222](../testing/README.md#test-mql-222) passed six assertions for a 503 on the second update. The case stopped before QID67, retained the copied snapshot, and preserved existing logs and imports.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i02.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics question replay.
+
+### VER-MQL-313
+
+**Creation sequence**
+
+[REQ-MQL-202](../requirements/README.md#req-mql-202) · [REQ-MQL-209](../requirements/README.md#req-mql-209)
+
+[TEST-MQL-223](../testing/README.md#test-mql-223) passed 15 assertions for QSF export/import, activation, publication and creation-log behavior on repeat. Current gates are independently covered by [VER-MQL-202](#ver-mql-202) and [VER-MQL-207](#ver-mql-207). Live QSF acceptance remains in [VER-MQL-206](#ver-mql-206).
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i03.log`, `verification/TEST_SUITE/monthly-qualtrics-mq-i03-contract-probe.log`, and `verification/EXTERNAL_INTERFACES.md` under Qualtrics create contract.
+
+### VER-MQL-314
+
+**Distribution acceptance**
+
+[REQ-MQL-203](../requirements/README.md#req-mql-203) · [REQ-MQL-008](../requirements/README.md#req-mql-008)
+
+[TEST-MQL-224](../testing/README.md#test-mql-224) passed 14 offline assertions for the May survey, selected analyst roster, Multiple link, one `SendSurvey` after accepted request, and duplicate suppression. Whole-list field compatibility remains under [VER-MQL-209](#ver-mql-209).
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i04.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics distribution replay.
+
+### VER-MQL-315
+
+**Distribution rejection**
+
+[REQ-MQL-203](../requirements/README.md#req-mql-203)
+
+[TEST-MQL-225](../testing/README.md#test-mql-225) passed six assertions after a mocked HTTP 500. The surfaced error preserved roster and log bytes, leaving the send eligible to retry.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i05.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics rejection replay.
+
+### VER-MQL-316
+
+**Latest response retrieval**
+
+[REQ-MQL-404](../requirements/README.md#req-mql-404)
+
+[TEST-MQL-226](../testing/README.md#test-mql-226) passed nine assertions. Three unsorted submissions were reduced to the latest by `RecipientEmail`. April survey selection came from the explicit root, both log pointers and question descriptions were written, and decoy files were preserved.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i06.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics response replay.
+
+### VER-MQL-317
+
+**Retrieval export failure**
+
+[REQ-MQL-404](../requirements/README.md#req-mql-404)
+
+[TEST-MQL-227](../testing/README.md#test-mql-227) passed six assertions. The export error reached the caller and both saved CSVs and the monthly log stayed byte-identical. See [VER-MQL-208](#ver-mql-208) for the separate empty-client-return case.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i07.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics export failure replay.
+
+### VER-MQL-318
+
+**Historical report data**
+
+[REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-GEN-120](../requirements/README.md#req-gen-120)
+
+[TEST-MQL-228](../testing/README.md#test-mql-228) passed 11 assertions. The April response and workbook selected the correct analyst and attached the March issue's resolution and note. The stub produced the expected scratch report. The tracker and decoys were preserved; the monthly log gained only retrieval pointers. Three mixed-description warnings were reproduced under [VER-MQL-211](#ver-mql-211).
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i08.log` and `verification/TEST_SUITE/RESULTS.md`.
+
+### VER-MQL-319
+
+**Missing historical descriptions**
+
+[REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-GEN-120](../requirements/README.md#req-gen-120)
+
+[TEST-MQL-229](../testing/README.md#test-mql-229) passed five assertions. The selected root lacked the named April CSV even though the default root contained it. An error reached the caller before any external, submission or render call. Both scratch roots preserved file inventories and hashes.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i09.log` and `verification/TEST_SUITE/RESULTS.md`.
+
+### VER-MQL-320
+
+**Current report issue carry-forward**
+
+[REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-002](../requirements/README.md#req-mql-002)
+
+[TEST-MQL-230](../testing/README.md#test-mql-230) passed eight assertions. The May report preserved the open April `TrackingFail` for `555901` and added a May `HealthFail` for `555902`. One stub report was written with zero external calls. The log hashes matched and the three parser warnings were reproduced.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i10.log` and `verification/TEST_SUITE/RESULTS.md`.
+
+### VER-MQL-321
+
+**Confirmed submission and repeat**
+
+[REQ-GEN-020](../requirements/README.md#req-gen-020) · [REQ-GEN-120](../requirements/README.md#req-gen-120)
+
+[TEST-MQL-231](../testing/README.md#test-mql-231) passed 20 assertions. One intercepted SMTP2GO request had expected recipients and attachment. The April log gained one `SendReport` after acceptance. A repeat with the workbook removed preserved the output and log and caused zero additional submission/render calls.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i11.log` and `verification/EXTERNAL_INTERFACES.md` under SMTP2GO acceptance replay.
+
+### VER-MQL-322
+
+**SMTP HTTP 200 without confirmed submission**
+
+[REQ-GEN-119](../requirements/README.md#req-gen-119) · [REQ-GEN-020](../requirements/README.md#req-gen-020)
+
+[TEST-MQL-232](../testing/README.md#test-mql-232) passed ten assertions. The first response surfaced partial rejection, and retry reached submission but surfaced zero success as missing acceptance. Both attempts preserved log and tracker. Each render reproduced the recorded parser warnings.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i12.log` and `verification/EXTERNAL_INTERFACES.md` under SMTP2GO failure replay.
+
+### VER-MQL-323
+
+**Render failure prevents email**
+
+[REQ-GEN-020](../requirements/README.md#req-gen-020) · [REQ-MQL-209](../requirements/README.md#req-mql-209)
+
+[TEST-MQL-233](../testing/README.md#test-mql-233) passed six assertions. A render error surfaced before an output or submission was produced. Scratch inventory and monthly log were unchanged.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i13.log` and `verification/TEST_SUITE/RESULTS.md`.
+
+### VER-MQL-324
+
+**Installed April PDF**
+
+[REQ-GEN-018](../requirements/README.md#req-gen-018) · [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-GEN-120](../requirements/README.md#req-gen-120)
+
+[TEST-MQL-234](../testing/README.md#test-mql-234) passed 13 assertions at worktree baseline `6f1e64d`. The installed bundled template generated a 152,007-byte PDF with MD5 `0bdae56c615a412c2a039df905643f6e`. PDF.js extracted the April 2026 subtitle, both device IDs and both site codes. Inputs, tracker, log, and installed template hashes matched, with zero external calls. A failed first render was reproduced at a Windows short path; spelling out the full path in `TMPDIR`, `TMP`, and `TEMP` let both renders finish. The run used R 4.4.2, rmarkdown 2.31, Pandoc 3.8.3, pdfTeX 1.40.26, Deno 2.4.5, and PDF.js 2.8.335. The toolchain setup and invocation in the original results specify the local PDF.js module and scratch read permission.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-i14.log`, `verification/TEST_SUITE/RESULTS.md` under Render the installed monthly template locally, and `verification/F18/{check_bundled_render.R,extract_pdf_text.mjs}`.
+
+### VER-MQL-331
+
+**Invitation cycle**
+
+[REQ-MQL-205](../requirements/README.md#req-mql-205) · [REQ-MQL-203](../requirements/README.md#req-mql-203)
+
+[BUG-MQL-212](../known_bugs_and_findings/README.md#bug-mql-212)
+
+[TEST-MQL-241](../testing/README.md#test-mql-241) passed nine assertions. The May 4 invitation named `05-2026`, pointed to the May survey reviewing April readings and appended one May `SendSurvey`. The initial case exposed an unsupported assertion about `SaveData`, which was replaced by the documented log marker check.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-b01.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics invitation replay.
+
+### VER-MQL-332
+
+**Eligible PurpleAir checklist**
+
+[REQ-MQL-206](../requirements/README.md#req-mql-206) · [REQ-MQL-209](../requirements/README.md#req-mql-209)
+
+[TEST-MQL-242](../testing/README.md#test-mql-242) passed 16 assertions. Captured checklists listed public `1234` and `654321` once each; private `34567` was absent when present in the workbook. Both runs wrote matching May snapshots and one update marker after the calls.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-b02.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics checklist replay.
+
+### VER-MQL-333
+
+**Response and issue note association**
+
+[REQ-MQL-207](../requirements/README.md#req-mql-207) · [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-404](../requirements/README.md#req-mql-404)
+
+[TEST-MQL-243](../testing/README.md#test-mql-243) passed nine assertions. The real May response and description files yielded the March `Yes` and maintenance note and both April `No` answers with their own notes. The collector preserved files and tracker.
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-b03.log` and `verification/EXTERNAL_INTERFACES.md` under Qualtrics issue review replay.
+
+### VER-MQL-334
+
+**Resolved issues and next survey**
+
+[REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-209](../requirements/README.md#req-mql-209)
+
+[TEST-MQL-244](../testing/README.md#test-mql-244) passed nine assertions and failed the original tracker expectation. It rendered a May PDF, and both June follow-up questions offered only the open April issue. The tracker retained the March resolved row. The user confirmed that retention is allowed. The revised assertion-only evaluation passed under [VER-MQL-204](#ver-mql-204). The full updated workflow remains pending under [VER-MQL-304](#ver-mql-304), with the same full-path PDF toolchain as [VER-MQL-324](#ver-mql-324).
+
+**Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-b04.log`, `verification/TEST_SUITE/RESULTS.md` under the acceptance and revised assertion entries, and `verification/SESSION_HANDOFF.md` under Monthly verification still pending.
+
+## weekly_qualtrics
+
+### VER-WQL-301
+
+**Weekly suite handoff and existing shared checks**
+
+The 2026-12-13 handoff selects weekly Qualtrics as the next planned suite. Review weekly authority for period, roster, link expiry and creation/retry gates before using monthly expectations. Carry forward host, selected upload root and confirmed-send regressions in [VER-MQL-008](#ver-mql-008), [VER-GEN-004](#ver-gen-004), and [VER-GEN-020](#ver-gen-020). Reusable fixture contracts cover shared matrix/JSON questions, multipart QSF import, invitation requests, latest responses and SMTP2GO acceptance. The weekly empty-export plan calls for pre-seeded CSVs/log, a zero-row re-fetch and a valid retry. The user approved using the caller's configuration and having callers configure an alternate account before retrieval. Correction and verification remain pending for [REQ-WQL-409](../requirements/README.md#req-wql-409) and [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105). The planned weekly workflow suite has no execution result in the handoff.
+
+**Provenance.** `verification/SESSION_HANDOFF.md` under Start here and Weekly cases to carry forward, `verification/EXTERNAL_INTERFACES.md` under Qualtrics API findings for weekly testing, and `verification/TRACEABILITY.csv`.
+
+## analysis_report
+
+### VER-ANL-012
+
+**EPA 24-hour reference and NO₂ hourly labels**
+
+[REQ-ANL-012](../requirements/README.md#req-anl-012)
+
+[BUG-ANL-012](../known_bugs_and_findings/README.md#bug-anl-012) · [TEST-ANL-741](../testing/README.md#test-anl-741) through [TEST-ANL-745](../testing/README.md#test-anl-745).
+
+At `1039005`, tests exposed stale labels and a missing reference caption. Five cases and 23 assertions then passed across the four plots and NO₂ table. PDF extraction from a 3.25-inch hourly plot verified the 35 µg/m³ annotation and reference-only caption. All five label, caption, placement, and table-argument mutations were detected. The annotation help and full suite passed.
+
+**Provenance.** `verification/F12/` contains the before and after probes, mutation runs and restoration hashes, `pdf-check.txt`, regenerated help and suite runs.
+
+### VER-ANL-013
+
+**Table cutoff, plot display range, timezone and calibrated references**
+
+[REQ-ANL-013](../requirements/README.md#req-anl-013) · [REQ-ANL-113](../requirements/README.md#req-anl-113) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-313](../requirements/README.md#req-anl-313)
+
+[BUG-ANL-013](../known_bugs_and_findings/README.md#bug-anl-013) · [TEST-ANL-761](../testing/README.md#test-anl-761) through [TEST-ANL-771](../testing/README.md#test-anl-771), [TEST-INR-772](../testing/README.md#test-inr-772), [TEST-ANL-773](../testing/README.md#test-anl-773), [TEST-INR-774](../testing/README.md#test-inr-774), [TEST-GEN-775](../testing/README.md#test-gen-775), [TEST-INR-776](../testing/README.md#test-inr-776), [TEST-ANL-777](../testing/README.md#test-anl-777) through [TEST-ANL-780](../testing/README.md#test-anl-780).
+
+| Scope | Recorded result |
+| --- | --- |
+| Table cutoff | Six focused cases at baseline `d737d26` with the correction, three detected mutations, and both synthetic PM2.5 and NO₂ PDFs rendered. The knitted sources included all 130 and 322 expected entries. Equality at 500 and the timestamped figure lists were checked. |
+| Plot display | Nine focused cases at `147e8dc` with the correction. For 10, 20, 30 and 90 µg/m³, the displayed limits were 0–60, median 25, mean 37.5, with a timestamped list containing 90. Both PDFs rendered and the knits contained all 134 and 325 expected entries. Four mutations covered the statistics before clipping, equality at 60, figure details, and the 500 boundary. |
+| Timezone | Seven cases covered fixed UTC−05, Eastern daylight time, date/hour grouping, local month request boundaries and both instant report entry points. Both analysis templates knitted with converted timestamps. Three isolated mutations and 11 help checks passed. |
+| Calibrated references | Four targeted cases at `639761c` with the correction covered absent raw fields, named legend labels and an empty raw table. Both templates knitted with genuine series warnings and no raw reference values. Three isolated mutations were detected and restored. |
+
+All four final suites passed with recorded warnings. The archived driver selects mutations with its mode flags, such as `--plot-range`. `check_report_output.R` takes the scratch source and local Pandoc directory. See [VER-ANL-021](#ver-anl-021) for the later installed outputs and comparison build checks.
+
+**Provenance.** `verification/F13/` contains the four phases with commands, example `.txt` output, `check_report_output.R`, mutation driver/logs and before, after, knit, PDF and help results. `verification/MUTATION_REPORT.md` lists each change and detecting case.
+
+### VER-ANL-021
+
+**Monthly analysis output and installation**
+
+[REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-ANL-202](../requirements/README.md#req-anl-202)
+
+[BUG-ANL-021](../known_bugs_and_findings/README.md#bug-anl-021) · [TEST-ANL-764](../testing/README.md#test-anl-764), [TEST-ANL-769](../testing/README.md#test-anl-769), [TEST-ANL-773](../testing/README.md#test-anl-773), [TEST-ANL-971](../testing/README.md#test-anl-971), [TEST-GEN-863](../testing/README.md#test-gen-863).
+
+On 2026-12-14, baseline `feb93a3` passed its suite and the new checks reproduced the diagnostic in knitted PM2.5 and NO₂ boxplot sections. The final source suite passed 190 cases and 1,257 assertions with 62 warnings and zero skips. The focused run passed 50 cases and 318 assertions. Four isolated mutations were detected and restored. They covered the wrong legend aesthetic, removal of the selected-month output destination, provisioning after a declined setup prompt, and unsanitized Windows knitr figure paths.
+
+The scratch package built and installed, and both bundled and custom analysis outputs landed in `Analysis-Report/2026-04/`; the custom HTML embedded its plot. The installed PDF run called `render_monthly_analysis_reports(as.Date("2026-04-16"), ...)` using real scratch sensor/reference CSVs and a monitor workbook. PDF.js confirmed charts, cutoff notes and absence of the reported diagnostic in both PDFs. Archive input hashes matched before and after. A separate fixture knitted the expected 134 and 325 cutoff entries. Five help topics passed `checkRd()`. The recorded comparison `R CMD check --no-manual --ignore-vignettes --no-tests --no-examples` found the same one warning and four notes at final and baseline `c564449`; final check no longer listed knitr as unused. Tools included R 4.4.2, ggplot2 4.0.3, rmarkdown 2.31, Pandoc 3.8.3, and local pdfTeX.
+
+**Provenance.** `verification/VERIFICATION_REPORT.md`, `verification/TEST_DESIGN.md`, `verification/REQUIREMENTS.md`, and `verification/MUTATION_REPORT.md` sections Monthly analysis report output, `verification/F18/{check_bundled_render.R,extract_pdf_text.mjs}`, `verification/F13/check_report_output.R`, and corresponding traceability rows.
+
+### VER-ANL-022
+
+**Windows knitr figure paths**
+
+[REQ-ANL-202](../requirements/README.md#req-anl-202)
+
+[BUG-ANL-022](../known_bugs_and_findings/README.md#bug-anl-022) · [TEST-GEN-863](../testing/README.md#test-gen-863) · [VER-ANL-021](#ver-anl-021).
+
+The isolated mutation leaving backslashes in the figure prefix was detected. The installed custom template embedded its plot with the corrected path. The installed monthly Qualtrics PDF's separate Windows short-path behavior is recorded under [VER-MQL-324](#ver-mql-324).
+
+**Provenance.** `verification/MUTATION_REPORT.md` under Monthly analysis report output, `verification/VERIFICATION_REPORT.md`, and `verification/F18/check_bundled_render.R`.
+
+## instant_report
+
+### VER-INR-005
+
+**Clarity Celsius screening and display**
+
+[REQ-INR-005](../requirements/README.md#req-inr-005)
+
+[BUG-INR-005](../known_bugs_and_findings/README.md#bug-inr-005) · [TEST-INR-601](../testing/README.md#test-inr-601) through [TEST-INR-604](../testing/README.md#test-inr-604).
+
+Four cases and ten assertions passed after correcting the threshold and plot labeling. Independent synthetic values used the 140°F to 60°C conversion and exact cutoff behavior. All four isolated cutoff, equality, label and range mutations were detected. The source-template case and full suite passed without skips in the source copy.
+
+**Provenance.** `verification/F05/` contains source-copy and baseline manifests, `run_mutations.R`, regression and docs logs, per-mutation results and restoration hashes.
+
+### VER-INR-006
+
+**Clarity internal humidity spike screening**
+
+[REQ-INR-006](../requirements/README.md#req-inr-006)
+
+[BUG-INR-006](../known_bugs_and_findings/README.md#bug-inr-006) · [TEST-INR-621](../testing/README.md#test-inr-621), [TEST-INR-622](../testing/README.md#test-inr-622), [TEST-INR-623](../testing/README.md#test-inr-623).
+
+At `1415381`, original behavior failed two assertions. Corrected screening passed three cases and four assertions for the documented cutoff of 101%, override and strict comparison. The synthetic summary changed from four default outliers to two; none qualified with cutoff 102%. Both isolated mutations were detected and the full suite passed with existing warnings. The summary portion ran in isolation.
+
+**Provenance.** `verification/F06/` includes `show_humidity_spikes.R`, before/after outputs, two isolated mutation logs and restored-source hashes.
+
+### VER-INR-010
+
+**Exactly 75 percent completeness**
+
+[REQ-INR-010](../requirements/README.md#req-inr-010)
+
+[BUG-INR-010](../known_bugs_and_findings/README.md#bug-inr-010) · [TEST-INR-701](../testing/README.md#test-inr-701) through [TEST-INR-704](../testing/README.md#test-inr-704).
+
+At `3d694e4`, four new failures showed wrong boundary and mixed-issue colors. The corrected templates used yellow for missingness alone at 540 covered hours of 720 and red at 539 for both recent and archived tables for both providers. Four mutations were detected and the full suite passed. Synthetic checks inspected actual `flextable` background styles before PDF rendering.
+
+**Provenance.** `verification/F10/` contains `show_completeness_colors.R`, before/after outputs, four mutation logs and restored-source verification.
+
+### VER-INR-011
+
+**Approved anomaly rules recorded in SOP v4**
+
+[REQ-INR-011](../requirements/README.md#req-inr-011)
+
+[BUG-INR-011](../known_bugs_and_findings/README.md#bug-inr-011).
+
+The XML comparison confirmed changes limited to the revision header, two revision-record paragraphs and six rule paragraphs. Both documents loaded in `officer` and produced 134 summary rows each with the same metadata warning. The synthetic helper probe confirmed the approved 95% total-reading boundary, strictly more than 12 elapsed hours for prolonged readings, and greater than 100 µg/m³ spike cutoff. Both cube-unit superscripts remained in the SOP.
+
+**Provenance.** `verification/F11/{DISCUSSION.md,RESOLUTION.md,show_anomaly_rules.R,example-run.txt,sop-v4-check.txt}`.
+
+### VER-INR-014
+
+**Distinct covered hours and prolonged-run gaps**
+
+[REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-114](../requirements/README.md#req-inr-114)
+
+[BUG-INR-014](../known_bugs_and_findings/README.md#bug-inr-014) · [TEST-INR-781](../testing/README.md#test-inr-781) through [TEST-INR-787](../testing/README.md#test-inr-787).
+
+At `8f29371`, synthetic duplicates inflated coverage and missing bounds exposed errors. Corrected distinct-hour checks passed across both provider helpers and report workflows. The examples produced `Miss: 25.00 %` at the expected boundary and 99.87% missing for one valid March hour out of 744. The recorded April replay audit found zero ordinary-sensor duplicates. Four isolated mutations covered repeat counting, exclusive month end, off-hour rows, and missing values. Full suite and both help topics passed. Later gap checks verified an unobserved hour splits a flat run, duration is strict, and present rows with missing values can still form a run. The gap mutation was detected and restored, as recorded in [VER-GEN-020](#ver-gen-020).
+
+**Provenance.** `verification/F14/`, including `audit_recorded_hours.R`, `recorded-hours-audit.txt`, `show_archive_completeness.R`, both example outputs, mutation driver, `gap-before.log`, documentation checks, and `verification/review-fixes-*.log`.
+
+## miscellaneous
+
+Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

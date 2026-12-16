@@ -1,7 +1,0 @@
-# MQ-F07 Template-update prerequisite is absent from the create entry point
-
-**Status. Fixed and unit verified.** The user confirmed that at least one successful update for the selected calendar month is required before a new survey import. [User decision](../DECISION_LOG.md#monthly-template-update-required-before-creation) · [Execution evidence](../TEST_SUITE/RESULTS.md#mq-f07-monthly-template-update-prerequisite)
-
-Previously the creation function checked for a duplicate survey and proceeded to export the hosted template. For example, a May creation could import the last version of the template even when the only recorded monthly update was on April 30. The update function records `UpdateMonthlyTemplate` with the actual update date after the workbook and question operations. [Update logger](../../R/Qualtrics_Monthly_UpdateTemplateSurvey.R#L235)
-
-Before a new import, the creation function reads `QualtricsUpdateLog.csv` from the selected upload root. It matches the action and calendar month, so May 2 and May 17 both qualify for a May survey. An April update, a May update in a different year, or a weekly update in May cannot satisfy the gate. Missing evidence stops creation before any Qualtrics call. The gate applies to new imports. Completion of an existing pending import uses its saved survey ID. [Create guard](../../R/Qualtrics_Monthly_CreateSurvey.R#L104) · [Stage requirements](../REQUIREMENTS.md#monthly-qualtrics-stage-dependencies) · [MQ-I03 plan](../../test-plan/MONTHLY_QUALTRICS_SURVEY.md#mq-i03-create-activate-and-publish-the-monthly-survey)

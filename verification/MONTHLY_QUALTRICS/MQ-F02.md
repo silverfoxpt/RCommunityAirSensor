@@ -1,7 +1,0 @@
-# MQ-F02 Creation log precedes activation and publication
-
-**Status. Fixed and unit verified.** The user confirmed that the monthly creation log records `CreateSurvey` after confirmed publication. The marker controls repeat creation and eligibility for distribution. [Decision](../DECISION_LOG.md#monthly-creation-completion-after-publication) · [Execution evidence](../TEST_SUITE/RESULTS.md#mq-f02-confirmation-before-monthly-creation-logging)
-
-Previously the code appended `CreateSurvey` immediately after cloning. A later failure could leave that marker in place, suppressing a retry while allowing the send workflow to proceed. [Send guard](../../R/Qualtrics_Monthly_SendSurvey.R#L90)
-
-After import, the workflow stores the new survey ID in a per-month pending file under `CSV/Exports`. Activation or publication failure leaves the ID available for retry. Once the version response identifies that survey and reports `published = true`, the workflow appends `CreateSurvey` and removes the pending file. The unit case exercised the failure and retry sequence with synthetic responses. The MQ-I03 replay and live publication were outside the fix verification. [Creation workflow](../../R/Qualtrics_Monthly_CreateSurvey.R#L95) · [Version response](https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/schemas/create-survey-version-response/) · [Unit test](../../tests/testthat/test-Qualtrics_Monthly_CreateSurvey.R)

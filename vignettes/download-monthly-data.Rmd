@@ -53,7 +53,7 @@ months. All three modes save and log fully successful downloads as usual.
 ## Prerequisites
 
 - Packages: `dplyr`, `purrr`, `readr` (these are used by the helpers).
-- Environment variables (only needed for live API runs): `CLARITYAPI`, `PURPLEAIRKEY`, `UPLOAD_ROOT_FOLDER`, `RECORDS_ROOT_FOLDER`.
+- Environment variables: `CLARITYAPI` and `PURPLEAPI` for live API access, and `UPLOAD_ROOT_FOLDER` and `RECORDS_ROOT_FOLDER` for the upload and records folders.
 
 ## Example month (reproducible)
 

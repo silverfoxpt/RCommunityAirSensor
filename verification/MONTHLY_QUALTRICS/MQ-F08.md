@@ -1,9 +1,0 @@
-# MQ-F08 Response availability gate needs verification
-
-**Status. Monthly zero-row check fixed and unit verified.** Live client behavior and the upstream response availability gate remain **Need reverify**. The equivalent weekly case is recorded for the later suite. [User decision](../DECISION_LOG.md#failed-or-unusable-monthly-response-export) · [Execution evidence](../TEST_SUITE/RESULTS.md#mq-f08-empty-monthly-response-export) · [Weekly empty-export case](../../test-plan/INTEGRATION_TEST_PLAN.md#weekly-empty-response-export)
-
-The user confirmed that retrieval occurs after the survey is sent and once the analyst has responded. If a retrieval attempt fails or returns no usable response, it should raise an error, preserve the existing files and pointers, and leave no new retrieval entries. [Workflow order](../DECISION_LOG.md#monthly-qualtrics-workflow-order-and-log-gates) · [Failure decision](../DECISION_LOG.md#failed-or-unusable-monthly-response-export)
-
-Previously, the monthly entry point sorted and deduplicated the result and then wrote the two CSVs and retrieval actions. A zero-row result with the expected columns and question map could replace April's saved response with a header-only file. The new guard raises an error naming the month and survey immediately after the fetch. [Retrieval guard](../../R/Qualtrics_Monthly_RetrieveSurvey.R#L101)
-
-MQ-I07 verified preservation when the client throws. MQ-F08-U01 used a returned zero-row table at the client boundary and verified that the guard stops before reading question descriptions, overwriting either CSV, or writing a retrieval entry. A later one-row result saves normally. [MQ-I07 results](../TEST_SUITE/RESULTS.md#monthly-qualtrics-response-retrieval) · [Unit test](../../tests/testthat/test-Qualtrics_Monthly_RetrieveSurvey.R)
