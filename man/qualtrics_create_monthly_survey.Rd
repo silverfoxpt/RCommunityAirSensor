@@ -21,14 +21,14 @@ qualtrics_create_monthly_survey(
 \item{template_id}{Character. Qualtrics QSF template id. Defaults to
 \code{Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID")}.}
 
-\item{directory_id}{Character. (Optional) Qualtrics directory id. Defaults
-to \code{Sys.getenv("QUALTRICS_DIRECTORY_ID")}.}
+\item{directory_id}{Character. Compatibility argument. Configure the
+directory in \code{qualtrics_send_monthly_survey()}.}
 
-\item{library_id}{Character. (Optional) Qualtrics library id. Defaults to
-\code{Sys.getenv("QUALTRICS_LIBRARY_ID")}.}
+\item{library_id}{Character. Compatibility argument. Configure the
+message library in \code{qualtrics_send_monthly_survey()}.}
 
-\item{message_id}{Character. (Optional) Qualtrics message id. Defaults to
-\code{Sys.getenv("QUALTRICS_MESSAGE_ID")}.}
+\item{message_id}{Character. Compatibility argument. Configure the
+message in \code{qualtrics_send_monthly_survey()}.}
 
 \item{current_date}{Date. Reference date to derive the target month. Defaults
 to \code{Sys.Date()}.}
@@ -56,7 +56,7 @@ exists in the monthly log to avoid duplicate creation
 and requires at least one successful \code{UpdateMonthlyTemplate} entry in
 that calendar month before a new import.
 \item \strong{Survey import}: Imports the QSF template and saves the new survey ID
-in a per-month pending file under \verb{CSV/Exports}. A retry reuses that ID.
+in a per-month pending file under \code{CSV/Exports}. A retry reuses that ID.
 \item \strong{Activation and publication}: Activates the survey and confirms publication
 \item \strong{Logging}: Records \code{CreateSurvey} after publication and removes the pending file
 }
@@ -77,7 +77,7 @@ raise informative errors on failure.
 
 \examples{
 \dontrun{
-# Typical usage (requires QUALTRICS_* environment variables to be set):
+# Configure QUALTRICS_API_KEY and QUALTRICS_MONTHLY_TEMPLATE_ID first.
 qualtrics_create_monthly_survey()
 }
 

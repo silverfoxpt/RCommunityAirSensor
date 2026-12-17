@@ -41,7 +41,7 @@ For example, [TEST-DNL-372](#test-dnl-372) is a white-box unit regression for Pu
 
 **Air-quality coverage.** Check UTC archive periods separately from timezones applied to reports. Test exact timestamps and offsets, daylight-saving changes, inclusive starts, exclusive ends, irregular sampling, duplicate/out-of-order observations and aggregation. Verify provider units and field meaning, calibration, QA flags, missing values versus zero, downtime, and treatment of negative or unusual readings under the documented policy. Test denominators, threshold equality, small samples, summary statistics and justified tolerances. Verify ID and metadata association, joins and schemas across raw, archived and reported data. Exercise provider pagination, limits and errors where relevant, partial data, retry, idempotence, partial file writes and interrupted reports.
 
-Offline download and monthly findings work reached the recorded scope. Continue with Weekly Qualtrics Survey, then instant reports and analysis. Review the linked handoff for the latest execution status and remaining live checks. Finish the appropriate helper tests before workflow integration. [INFO-GEN-002](<../other information/README.md#info-gen-002>) [TEST-WQL-110](#test-wql-110) [VER-MQL-304](../verification/README.md#ver-mql-304)
+The user confirmed ordinary live downloads and monthly Qualtrics operations. Review the handoff for remaining verification. Continue with Weekly Qualtrics Survey, then instant reports and analysis. Finish the appropriate helper tests before workflow integration. [INFO-GEN-002](<../other information/README.md#info-gen-002>) · [TEST-WQL-110](#test-wql-110) · [VER-DNL-307](../verification/README.md#ver-dnl-307) · [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-GEN-903
 
@@ -678,7 +678,7 @@ The header regressions use real temporary XLSX files with hand-written row-2 hea
 
 Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases, integration cases TEST-MQL-221 through TEST-MQL-234, and acceptance cases TEST-MQL-241 through TEST-MQL-243 passed offline. The original TEST-MQL-244 run failed the tracker assertion. The user later confirmed that resolved rows may remain in the issue log and closed BUG-MQL-204. [VER-MQL-301](../verification/README.md#ver-mql-301) · [VER-MQL-334](../verification/README.md#ver-mql-334) · [REQ-MQL-208](../requirements/README.md#req-mql-208)
 
-The final scan at `f53b16c` passed 45 offline unit cases. Current-revision integration replays and pending live checks are tracked in the handoff. [VER-MQL-304](../verification/README.md#ver-mql-304) · [INFO-GEN-002](<../other information/README.md#info-gen-002>)
+The scan at `f53b16c` passed 45 offline unit cases. The later user confirmation covers the normal live monthly API workflow. The handoff tracks current integration replays and remaining empty-response checks. [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [INFO-MQL-001](<../other information/README.md#info-mql-001>)
 
 **Order and pause before each integration test.**
 
@@ -710,7 +710,7 @@ Use the template naming guide to check synthetic question tags, exported headers
 
 Source review informed the unit and integration designs. The acceptance cases use the standalone SOP and public interfaces to define what the analyst can observe. Use the documented inputs and provider interfaces when preparing those cases. If source review informs a new choice of inputs, setup or assertions, apply the White-box criterion to that test. Confirm expected behavior with the user when the requirements leave a material question open. [TEST-GEN-901](#test-gen-901)
 
-**Current scope.** The one-analyst scope is confirmed. The next-survey tracker rules allow prior resolved entries in the log and require only open entries in follow-up questions. Unanswered statuses, repeated new flags, ties in response timestamps, retry after partial remote writes, concurrency, and live response-availability detection still need specific evidence or decisions. Manual intervention can load late responses after automatic retrieval ends. Retain live validation of the whole-list recipient fields, routing, and provider export polling as pending. Apply the individually approved case selection in [TEST-GEN-903](#test-gen-903), including reruns and mutations. [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [BUG-MQL-209](../known_bugs_and_findings/README.md#bug-mql-209) · [BUG-MQL-210](../known_bugs_and_findings/README.md#bug-mql-210) · [VER-MQL-304](../verification/README.md#ver-mql-304).
+**Current scope.** The one-analyst scope is confirmed. The next-survey tracker rules allow prior resolved entries in the log and require only open entries in follow-up questions. Unanswered statuses, repeated flags, tied response timestamps, partial remote writes, concurrency, and live handling before an analyst has responded still need evidence or decisions. Manual intervention can load late responses after automatic retrieval ends. The user's ordinary live run supports monthly workflow compatibility in their setup. Keep the request assertions and no-response regressions, and apply the per-case procedure to integration reruns and mutations. [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 **Mutation targets.** Check that an isolated source change dropping a prior issue is detected by [TEST-MQL-230](#test-mql-230), disregarding the selected host by [TEST-MQL-224](#test-mql-224), retaining the oldest response by [TEST-MQL-226](#test-mql-226), and logging before SMTP acceptance by [TEST-MQL-232](#test-mql-232). Restore the original files after each exercise.
 
@@ -858,9 +858,9 @@ White-box integration. Previous label `MQ-I02`. Requirements [REQ-MQL-201](../re
 
 **Create, activate and publish the monthly survey.**
 
-- **Status.** Passed offline with 15 assertions after the switch to multipart Import Survey. Live compatibility of the API-exported QSF remains **Need reverify**. [VER-MQL-313](../verification/README.md#ver-mql-313) · [BUG-MQL-206](../known_bugs_and_findings/README.md#bug-mql-206)
+- **Status.** Passed offline with 15 assertions after the switch to multipart Import Survey. The user subsequently confirmed ordinary live monthly API operation. The integration rerun after the gate and publication changes remains separately tracked. [VER-MQL-313](../verification/README.md#ver-mql-313) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [VER-MQL-304](../verification/README.md#ver-mql-304)
 - **Intended workflow.** Download the current hosted template as QSF and import that definition as a new survey for the month. The separate template updater can change questions on the hosted survey. During creation the source survey is read-only. The fresh survey ID lets each month's responses accumulate separately. [REQ-MQL-202](../requirements/README.md#req-mql-202)
-- **API mock for the file-upload case.** Supply the current hosted QSF with a distinctive question and setting through the documented export route. Inspect the monthly `name` and the QSF `file` part with type `application/vnd.qualtrics.survey.qsf` in the multipart `POST /API/v3/surveys`. Check that the downloaded definition is preserved in the upload and return the new survey ID in `result.id`. Replay activation and publication for the new ID. Limit calls to the export, import, activation and publication. Live import acceptance of QSF fetched through the API remains unverified. [Get Survey](https://www.postman.com/qualtrics-public-apis/qualtrics-public-workspace/http-request/20176414-ce74866c-0ec2-4e65-a3d7-c1b57a8784f0) · [Import Survey](https://developer-docs.qualtrics.com/docs/public-api/surveys/import-survey/) · [Create Survey Version](https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/create-survey-version/)
+- **API mock for the file-upload case.** Supply the current hosted QSF with a distinctive question and setting through the documented export route. Inspect the monthly `name` and the QSF `file` part with type `application/vnd.qualtrics.survey.qsf` in the multipart `POST /API/v3/surveys`. Check that the downloaded definition is preserved in the upload and return the new survey ID in `result.id`. Replay activation and publication for the new ID. Limit calls to the export, import, activation and publication. [Get Survey](https://www.postman.com/qualtrics-public-apis/qualtrics-public-workspace/http-request/20176414-ce74866c-0ec2-4e65-a3d7-c1b57a8784f0) · [Import Survey](https://developer-docs.qualtrics.com/docs/public-api/surveys/import-survey/) · [Create Survey Version](https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/create-survey-version/)
 - **File access.** Use a temporary `.qsf` for the exported definition and real scratch exports logs. Seed a successful May `UpdateMonthlyTemplate` in B's `QualtricsUpdateLog.csv`, an April `CreateSurvey` in B's `QualtricsMonthlyLog.csv`, and a May `CreateSurvey` in decoy root A. Supply the hosted template's current definition through the API mock.
 - **Expected.** The May update marker satisfies the prerequisite for a new import. The new survey is named for `2026-05-01` and carries the questions and settings from the downloaded template. The only call targeting the template ID is the export. Activation and publication target the imported survey ID. B records one May `CreateSurvey` for that ID. The update and decoy logs retain their original bytes. A same-month repeat leaves the monthly log and request counts intact. TEST-MQL-286 separately checks missing, stale, single and multiple markers. [Create workflow](../../man/qualtrics_create_monthly_survey.Rd) · [BUG-MQL-207](../known_bugs_and_findings/README.md#bug-mql-207)
 
@@ -871,7 +871,7 @@ White-box integration. Previous label `MQ-I03`. Requirements [REQ-MQL-202](../re
 **Distribute the logged survey to the analyst.**
 
 - **Status.** Passed offline with 14 assertions. The user confirmed a Multiple link for repeat submissions and that `SendSurvey` marks submission of the distribution request. [REQ-MQL-203](../requirements/README.md#req-mql-203) · [VER-MQL-314](../verification/README.md#ver-mql-314)
-- **API mock.** Intercept requests to `https://ca1.qualtrics.com`. Return HTTP 200 with synthetic IDs in `result.id` for the directory mailing-list POST, the contact POST under that list, and `POST /API/v3/distributions`. Bypass the 30-second contact propagation wait. Reject unexpected calls locally. The distribution response represents API acceptance. Check actual provider requirements for recipients separately under BUG-MQL-209. [VER-MQL-314](../verification/README.md#ver-mql-314)
+- **API mock.** Intercept requests to `https://ca1.qualtrics.com`. Return HTTP 200 with synthetic IDs in `result.id` for the directory mailing-list POST, the contact POST under that list, and `POST /API/v3/distributions`. Bypass the 30-second contact propagation wait. Reject unexpected calls locally. The distribution response represents API acceptance. The user's live monthly result supports whole-list distribution for their setup. [VER-MQL-314](../verification/README.md#ver-mql-314) · [VER-MQL-336](../verification/README.md#ver-mql-336)
 - **File access.** Read scratch root B's `CSV/Exports/QualtricsMonthlyLog.csv` with distinct April and May `CreateSurvey` IDs and its `CSV/Imports/MainPersonnel.csv` with one analyst and one maintainer. Give decoy root A different IDs and addresses. Exercise the real log writer in B and compare the hashes of both rosters and the decoy monthly log.
 - **Expected.** Use the selected host for all requests and add only the analyst from B. The distribution uses the new list, the test library and message IDs, the May survey ID, and `surveyLink.type = Multiple`. The log has its original contents when the distribution is submitted, then records one May `SendSurvey`. A same-month repeat makes no additional calls or writes. [REQ-MQL-203](../requirements/README.md#req-mql-203) · [REQ-GEN-104](../requirements/README.md#req-gen-104) · [BUG-MQL-008](../known_bugs_and_findings/README.md#bug-mql-008)
 
@@ -1074,7 +1074,7 @@ White-box unit regression. Previous label `MQ-F01-U02`. Requirements [REQ-MQL-20
 
 **Log monthly creation after confirmed publication.**
 
-Fail publication after a synthetic import and activation. Keep the imported ID pending and leave CreateSurvey absent. Retry with that ID, log completion only after publication, and suppress a repeated run.
+Fail activation after a synthetic import. Keep the imported ID pending and leave `CreateSurvey` absent. Clear the successful template-update marker in the scratch log. Retry with the saved ID through failed and unconfirmed publication, log completion only after confirmed publication, and suppress a repeated run. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 White-box unit regression. Previous label `MQ-F02-U01`. Requirements [REQ-MQL-202](../requirements/README.md#req-mql-202) · [REQ-MQL-209](../requirements/README.md#req-mql-209). Related records [VER-MQL-202](../verification/README.md#ver-mql-202). Source [test-Qualtrics_Monthly_CreateSurvey.R](../../tests/testthat/test-Qualtrics_Monthly_CreateSurvey.R). Recorded status. Passed offline White-box unit.
 
@@ -1114,7 +1114,7 @@ White-box unit regression. Previous label `MQ-F03-U04`. Requirements [REQ-MQL-21
 
 **Require a successful update before new monthly import.**
 
-A missing or wrong-month update marker stops a new import before provider calls. A current-month marker permits import. A pending imported ID can continue completion.
+A missing or wrong-month update marker stops a new import before provider calls. One or more current-month markers permit import. [TEST-MQL-261](#test-mql-261) checks that a pending ID can finish without another update marker.
 
 White-box unit regression. Previous label `MQ-F07-U01`. Requirements [REQ-MQL-202](../requirements/README.md#req-mql-202) · [REQ-MQL-209](../requirements/README.md#req-mql-209). Related records [VER-MQL-207](../verification/README.md#ver-mql-207). Source [test-Qualtrics_Monthly_CreateSurvey.R](../../tests/testthat/test-Qualtrics_Monthly_CreateSurvey.R). Recorded status. Passed offline White-box unit.
 
@@ -1122,7 +1122,7 @@ White-box unit regression. Previous label `MQ-F07-U01`. Requirements [REQ-MQL-20
 
 **Preserve saved monthly files on an empty response export.**
 
-Return a zero-row table with the expected response columns and question map. Expect an error, equal hashes for both saved exports, and zero logger calls. A one-row retry writes both markers.
+Return a zero-row table with the expected response columns and question map. Expect an error, no column-map extraction, equal hashes for both saved exports, and zero logger calls. A one-row retry calls the extraction stub and writes both CSVs and markers. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 White-box unit regression. Previous label `MQ-F08-U01`. Requirements [REQ-MQL-404](../requirements/README.md#req-mql-404). Related records [VER-MQL-208](../verification/README.md#ver-mql-208). Source [test-Qualtrics_Monthly_RetrieveSurvey.R](../../tests/testthat/test-Qualtrics_Monthly_RetrieveSurvey.R). Recorded status. Passed offline White-box unit.
 
@@ -1130,49 +1130,49 @@ White-box unit regression. Previous label `MQ-F08-U01`. Requirements [REQ-MQL-40
 
 Qualtrics metadata reader returns exact public valid device/site triples from canonical headings. Detects old `Data sharing setting` lookup, wrong row/association.
 
-Previous label `TC-F01-001`. Requirements [REQ-MQL-001](../requirements/README.md#req-mql-001). Related records [VER-MQL-001](../verification/README.md#ver-mql-001). Source [test-Qualtrics_WorkbookHeaders.R](../../tests/testthat/test-Qualtrics_WorkbookHeaders.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F01-001`. Requirements [REQ-MQL-001](../requirements/README.md#req-mql-001). Related records [VER-MQL-001](../verification/README.md#ver-mql-001). Source [test-Qualtrics_WorkbookHeaders.R](../../tests/testthat/test-Qualtrics_WorkbookHeaders.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-522
 
 Snapshot monitor reader returns the same hand-written triples. Detects old `Location short code` or `Data sharing setting` lookup.
 
-Previous label `TC-F01-002`. Requirements [REQ-MQL-001](../requirements/README.md#req-mql-001). Related records [VER-MQL-001](../verification/README.md#ver-mql-001). Source [test-Qualtrics_WorkbookHeaders.R](../../tests/testthat/test-Qualtrics_WorkbookHeaders.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F01-002`. Requirements [REQ-MQL-001](../requirements/README.md#req-mql-001). Related records [VER-MQL-001](../verification/README.md#ver-mql-001). Source [test-Qualtrics_WorkbookHeaders.R](../../tests/testthat/test-Qualtrics_WorkbookHeaders.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-523
 
 Snapshot personnel reader returns exact names, emails, site codes and name parts. Detects old `Host contact person` or `Short code` lookup.
 
-Previous label `TC-F01-003`. Requirements [REQ-MQL-001](../requirements/README.md#req-mql-001). Related records [VER-MQL-001](../verification/README.md#ver-mql-001). Source [test-Qualtrics_WorkbookHeaders.R](../../tests/testthat/test-Qualtrics_WorkbookHeaders.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F01-003`. Requirements [REQ-MQL-001](../requirements/README.md#req-mql-001). Related records [VER-MQL-001](../verification/README.md#ver-mql-001). Source [test-Qualtrics_WorkbookHeaders.R](../../tests/testthat/test-Qualtrics_WorkbookHeaders.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-541
 
 All categories clear: output identical to the two incoming records. Detects empty category clears carried-forward rows/statuses.
 
-Previous label `TC-F02-001`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F02-001`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-542
 
 One PA tracking issue and empty incoming table: exactly one hand-specified record survives. Detects later empty category erases the new issue.
 
-Previous label `TC-F02-002`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F02-002`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-543
 
 Each of the six categories alone: exact incoming two rows plus its one expected new row. Detects gaps before/after append clear earlier records or lose new rows; wrong ID/site/reason association.
 
-Previous label `TC-F02-003`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F02-003`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-544
 
 All six categories: exact incoming two rows plus six expected rows. Detects replacement instead of append; earlier categories lost.
 
-Previous label `TC-F02-004`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F02-004`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-545
 
 No observations: incoming table unchanged, including zero-row schema. Detects nULL output or loss of carried-forward rows/schema.
 
-Previous label `TC-F02-005`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed; broader suite blocked by BUG-DNL-016.
+Previous label `TC-F02-005`. Requirements [REQ-MQL-002](../requirements/README.md#req-mql-002). Related records [VER-MQL-002](../verification/README.md#ver-mql-002). Source [test-Qualtrics_UnresolvedMonitor.R](../../tests/testthat/test-Qualtrics_UnresolvedMonitor.R). Recorded status. Regression passed. The original broader run encountered a fixture setup issue later fixed in [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016). The current unit recheck passed. [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 ### TEST-MQL-589
 

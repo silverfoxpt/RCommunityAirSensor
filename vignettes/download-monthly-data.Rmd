@@ -11,26 +11,23 @@ vignette: >
 knitr::opts_chunk$set(echo = TRUE, message = TRUE, warning = TRUE)
 library(CoAirSensor)
 
-# set temp directory
-temp_test_root_folder <- withr::local_tempdir()
-
-# copy extdata file into the temp folder to not muddle the original extdata
-test_data_path <- system.file("extdata", package = "CoAirSensor")
-file.copy(from = test_data_path,
-          to = temp_test_root_folder,
-          recursive = TRUE,
-          copy.mode = TRUE)
-
-withr::local_envvar(c(
-  UPLOAD_ROOT_FOLDER = file.path(temp_test_root_folder, "extdata"),
-  RECORDS_ROOT_FOLDER = file.path(temp_test_root_folder, "extdata"),
-  CLARITYAPI = "REDACTED_CLARITY_SAMPLE_KEY"
-))
+example_records <- system.file("extdata", package = "CoAirSensor", mustWork = TRUE)
 ```
 
-## TL;DR
+## Set up a monthly download
 
-This vignette shows how to load, inspect, and perform basic QA on one month's archived Clarity and PurpleAir data using the package helper functions. It uses archived CSV exports so the examples are reproducible without API keys.
+Run `setup_helper()` to set `UPLOAD_ROOT_FOLDER` and `RECORDS_ROOT_FOLDER`,
+then populate `CAMNMonitorTracking.xlsx` in the records folder. Set
+`CLARITYAPI` for Clarity and `PURPLEAPI` for PurpleAir. The monthly download
+functions use the previous UTC calendar month relative to `current_date` and
+write the archive CSVs under `UPLOAD_ROOT_FOLDER`.
+
+The following live calls request May 2026 by using a June reference date.
+
+```{r live-download, eval=FALSE}
+save_clarity_to_csv(current_date = as.Date("2026-06-01"))
+save_purpleAir_to_csv(current_date = as.Date("2026-06-01"))
+```
 
 ## Incomplete downloads
 
@@ -50,40 +47,25 @@ spelling and capitalization shown above. `AUTO_ACCEPT` and a manual `Y` mark
 the month complete even if every request failed. Later runs skip completed
 months. All three modes save and log fully successful downloads as usual.
 
-## Prerequisites
+## Inspect the tracking workbook offline
 
-- Packages: `dplyr`, `purrr`, `readr` (these are used by the helpers).
-- Environment variables: `CLARITYAPI` and `PURPLEAPI` for live API access, and `UPLOAD_ROOT_FOLDER` and `RECORDS_ROOT_FOLDER` for the upload and records folders.
+The following examples read monitor metadata from the workbook bundled in
+`extdata`. They run without API keys. The package's HTTP fixtures are used by
+the automated download tests.
 
-## Example month (reproducible)
-
-We'll use a fixed example month for reproducibility. Change `example_month` to a different date to operate on another month.
-
-```{r example-month, error=TRUE}
-example_month <- as.Date("2026-05-01")
-example_month
-```
-
-## Load archived data
-
-Data for this sample offline run is taken in the folder `/extdata`. APIs called are saved inside `httptest2` test cassettes.
-Let's take a look at our Clarity sensors:
-
-```{r load-clarity-metadata, error=TRUE}
+```{r load-clarity-metadata}
 clarity_sensors <- read_monitor_info_from_monitor_tracking(
-  type = "Clarity"
+  type = "Clarity", records_folder = example_records
 )
 clarity_sensors
 ```
 
-And Purple Air sensors:
+Read the PurpleAir metadata from the same workbook.
 
-```{r load-purpleair-metadata, error=TRUE}
+```{r load-purpleair-metadata}
 purple_air_sensors <- read_monitor_info_from_monitor_tracking(
-  type = "PurpleAir"
+  type = "PurpleAir", records_folder = example_records
 )
 purple_air_sensors
 ```
-
-These sensor's information is stored inside the "CAMNMonitorTracking.xlsx" file; which are generated when you called `setup_helper()`.
 

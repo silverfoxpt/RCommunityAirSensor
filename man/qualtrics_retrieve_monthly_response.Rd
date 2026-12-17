@@ -19,7 +19,8 @@ Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 \code{Sys.getenv("QUALTRICS_API_KEY")}.}
 
 \item{surveyId}{Character or NULL. If provided, this survey id will be used
-instead of looking it up from the monthly log.}
+instead of looking it up from the monthly log. The selected month still
+requires a \code{SendSurvey} log entry.}
 
 \item{current_date}{Date. Date used to determine the target month. Defaults
 to \code{Sys.Date()}.}
@@ -37,9 +38,10 @@ question description file to the specified upload folder.
 \strong{Run:}
 \enumerate{
 \item Validates required parameters and environment values
-\item Determines the start of the current month from \code{current_date}
+\item Uses \code{current_date} to select a month with a \code{SendSurvey} log entry
 \item Looks up the survey id from the monthly log unless \code{surveyId} is provided
-\item Retrieves survey responses via the \code{qualtRics} package
+\item Configures \code{qualtRics} for \code{usf.az1.qualtrics.com} with the supplied key
+and retrieves the survey responses
 \item Keeps only the latest response per \code{RecipientEmail}
 \item Writes response and question description CSVs to the upload folder
 }

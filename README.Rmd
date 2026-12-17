@@ -81,9 +81,17 @@ Rscript --vanilla packageHelperCode/liveTest.R
 
 On Windows, you can use the full path to `Rscript.exe` in your R installation's
 `bin` directory. Without `.RTestEnviron`, the script verifies that CoAirSensor
-installs and loads. To run the live checks, start interactive R with
-`--vanilla`, source the script, and run
-`CoAirSensor::setup_helper(testing = TRUE)` to create `.RTestEnviron`. Configure
-both providers and populate the monitor workbook before rerunning the script.
-The live checks require Pandoc 3.14 or later and LaTeX for the bundled PDFs.
-Keep `.RTestEnviron` local because it contains API keys.
+installs and loads. Create `.RTestEnviron` with
+`CoAirSensor::setup_helper(testing = TRUE)` in interactive R. Keep the file
+local because it contains API keys.
+
+With `.RTestEnviron` present, the script makes live calls. The download and
+PDF steps use both sensor API keys, the configured folders and the monitor
+workbook. The script checks for Pandoc 2.8 or later, and the PDFs also require
+LaTeX.
+
+Run the monthly Qualtrics commands in two stages for a new survey. Configure
+the test Qualtrics account and roster, then run the update, create and send
+commands. After the analyst submits a response, run retrieval and PDF
+generation. The final `send_email = TRUE` call sends the QA report using the
+configured SMTP2GO settings and recipients.

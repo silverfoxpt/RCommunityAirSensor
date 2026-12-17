@@ -1,5 +1,5 @@
 test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses", {
-  # White-box, REQ-IT-004. The user requires an error and preservation of
+  # White-box, REQ-MQL-404. The user requires an error and preservation of
   # both April exports and their log entries when the response table is empty.
   root <- withr::local_tempdir()
   export_dir <- file.path(root, "CSV", "Qualtrics", "Monthly")
@@ -59,6 +59,7 @@ test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses",
   fetched <- valid_response
   attr(fetched, "column_map") <- question_map
   expect_identical(retrieve_april(), list(main = response_path, question_desc = questions_path))
+  expect_identical(calls, c(rep("fetch SV_MQApril2026", 2L), "column map"))
   expect_identical(utils::read.csv(response_path)$Q1, "Online")
   expect_identical(utils::read.csv(questions_path), question_map)
   expect_identical(logged_retrievals, c("RetrieveResponse", "RetrieveQuestionDesc"))

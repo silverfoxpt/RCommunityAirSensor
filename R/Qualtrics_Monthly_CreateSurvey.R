@@ -27,12 +27,12 @@
 #'   `Sys.getenv("QUALTRICS_API_KEY")`.
 #' @param template_id Character. Qualtrics QSF template id. Defaults to
 #'   `Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID")`.
-#' @param directory_id Character. (Optional) Qualtrics directory id. Defaults
-#'   to `Sys.getenv("QUALTRICS_DIRECTORY_ID")`.
-#' @param library_id Character. (Optional) Qualtrics library id. Defaults to
-#'   `Sys.getenv("QUALTRICS_LIBRARY_ID")`.
-#' @param message_id Character. (Optional) Qualtrics message id. Defaults to
-#'   `Sys.getenv("QUALTRICS_MESSAGE_ID")`.
+#' @param directory_id Character. Compatibility argument. Configure the
+#'   directory in `qualtrics_send_monthly_survey()`.
+#' @param library_id Character. Compatibility argument. Configure the
+#'   message library in `qualtrics_send_monthly_survey()`.
+#' @param message_id Character. Compatibility argument. Configure the
+#'   message in `qualtrics_send_monthly_survey()`.
 #' @param current_date Date. Reference date to derive the target month. Defaults
 #'   to `Sys.Date()`.
 #' @param upload_root_folder Root folder for the monthly and template-update logs.
@@ -50,7 +50,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Typical usage (requires QUALTRICS_* environment variables to be set):
+#' # Configure QUALTRICS_API_KEY and QUALTRICS_MONTHLY_TEMPLATE_ID first.
 #' qualtrics_create_monthly_survey()
 #' }
 #'

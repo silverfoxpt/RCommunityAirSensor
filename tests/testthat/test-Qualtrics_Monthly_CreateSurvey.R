@@ -1,11 +1,11 @@
 test_that("MQ-F02-U01: monthly creation completes only after confirmed publication", {
-  # White-box, REQ-MQ-002. The user requires publication before CreateSurvey.
+  # White-box, REQ-MQL-202. The user requires publication before CreateSurvey.
   # The Qualtrics Create Survey Version response identifies the published survey.
   root <- withr::local_tempdir()
   exports <- file.path(root, "CSV", "Exports")
   dir.create(exports, recursive = TRUE)
-  writeLines(c("OriginDate,Action", "2026-05-02,UpdateMonthlyTemplate"),
-             file.path(exports, "QualtricsUpdateLog.csv"))
+  update_log <- file.path(exports, "QualtricsUpdateLog.csv")
+  writeLines(c("OriginDate,Action", "2026-05-02,UpdateMonthlyTemplate"), update_log)
   month <- as.Date("2026-05-01")
   survey_id <- "SV_MQMayNew2026"
   template_id <- "SV_MQTemplate2026"
@@ -53,6 +53,8 @@ test_that("MQ-F02-U01: monthly creation completes only after confirmed publicati
   published <- paste("publish", survey_id)
   expect_identical(calls, c(paste("export", template_id), "import", activated))
 
+  # The update marker gates a new import. A saved pending ID can still finish.
+  writeLines("OriginDate,Action", update_log)
   step <- "publication fails"
   expect_error(create_may(), "Publication failed", fixed = TRUE)
   expect_identical(log, original_log)
@@ -78,7 +80,7 @@ test_that("MQ-F02-U01: monthly creation completes only after confirmed publicati
 })
 
 test_that("MQ-F07-U01: a new monthly import requires at least one update in the selected month", {
-  # White-box, REQ-MQ-009. The user's prerequisite is a successful monthly
+  # White-box, REQ-MQL-209. The user's prerequisite is a successful monthly
   # update in the target calendar month. Weekly updates and other months do not qualify.
   root <- withr::local_tempdir()
   decoy <- withr::local_tempdir()

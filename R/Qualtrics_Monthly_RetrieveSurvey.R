@@ -7,9 +7,10 @@
  #' @details
  #' **Run:**
  #' 1. Validates required parameters and environment values
- #' 2. Determines the start of the current month from `current_date`
+ #' 2. Uses `current_date` to select a month with a `SendSurvey` log entry
  #' 3. Looks up the survey id from the monthly log unless `surveyId` is provided
- #' 4. Retrieves survey responses via the `qualtRics` package
+ #' 4. Configures `qualtRics` for `usf.az1.qualtrics.com` with the supplied key
+ #'    and retrieves the survey responses
  #' 5. Keeps only the latest response per `RecipientEmail`
  #' 6. Writes response and question description CSVs to the upload folder
  #'
@@ -22,7 +23,8 @@
  #' @param qualtrics_api_key Character. API key for Qualtrics. Defaults to
  #'   `Sys.getenv("QUALTRICS_API_KEY")`.
  #' @param surveyId Character or NULL. If provided, this survey id will be used
- #'   instead of looking it up from the monthly log.
+ #'   instead of looking it up from the monthly log. The selected month still
+ #'   requires a `SendSurvey` log entry.
  #' @param current_date Date. Date used to determine the target month. Defaults
  #'   to `Sys.Date()`.
  #'
