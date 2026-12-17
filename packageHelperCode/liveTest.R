@@ -47,6 +47,17 @@ if (!file.exists(".RTestEnviron")) {
 
   previous_month <- CoAirSensor::previous_month_bounds(as.Date(Sys.time(), tz = "UTC"), date_only = TRUE)
   CoAirSensor::render_monthly_analysis_reports(start_date_of_month = previous_month$start)
+
+  # Test monthly runs
+  CoAirSensor::qualtrics_update_monthly_template_survey()
+  CoAirSensor::qualtrics_create_monthly_survey()
+  CoAirSensor::qualtrics_send_monthly_survey()
+
+  # Run after filling out survey
+  CoAirSensor::qualtrics_retrieve_monthly_response()
+  CoAirSensor::qualtrics_generate_monthly_report()
+
+  CoAirSensor::qualtrics_generate_monthly_report(send_email = TRUE)
 }
 
 # RERUN
