@@ -266,6 +266,10 @@ Analysis and both instant reports accept `timezone`, with fixed UTC−05 as the 
 
 Both provider helpers split repeated-value runs when a timestamp gap exceeds one hour. A recorded hourly `NA` may still be part of a run. The default threshold remains strictly more than 12 elapsed hours. The user retained the full-calendar-month completeness denominator for partial-month deployments. [VER-INR-014](../verification/README.md#ver-inr-014) · [BUG-INR-011](#bug-inr-011) · [BUG-ANL-013](#bug-anl-013) [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-114](../requirements/README.md#req-inr-114) · [TEST-INR-781](../testing/README.md#test-inr-781) · [TEST-INR-786](../testing/README.md#test-inr-786) · [TEST-INR-787](../testing/README.md#test-inr-787)
 
+### BUG-INR-015
+
+**Resolved. An unmapped Clarity device made the Device ID column too wide.** The user reported that `A6GWT63H, DeviceID not fetchable` took disproportionate width in the instant PDF's alarm-history table and pushed `Communication` into `Internal Sensors`. Both Clarity status tables sized their columns using the full fallback label. The bundled template now inserts two line breaks before sizing and reduces the Device ID cell's right padding so `not fetchable` fits on one line. The PDF replay confirmed all three lines and restored clearance between the alarm headers. [REQ-INR-318](../requirements/README.md#req-inr-318) · [TEST-INR-804](../testing/README.md#test-inr-804) · [VER-INR-015](../verification/README.md#ver-inr-015)
+
 ## miscellaneous
 
 The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks. The deferred release-documentation finding is [BUG-GEN-018](#bug-gen-018).

@@ -486,6 +486,10 @@ Legacy alias `REQ-UT-009`. Mapped cases [TEST-INR-012](../testing/README.md#test
 
 Legacy alias `REQ-UT-017`.
 
+### REQ-INR-318
+
+**Clarity status table legibility. User-approved.** Keep the unmapped device's hardware ID and `DeviceID not fetchable` message readable in the Device ID column. The label may occupy three lines. Adjacent column headings and values must have room to read without overlap. The supplied alarm-history screenshot and requested correction define the layout requirement. SOP v5, section C step 6, identifies table 1.1 as the reference for suspicious alarms. [BUG-INR-015](../known_bugs_and_findings/README.md#bug-inr-015) · [TEST-INR-804](../testing/README.md#test-inr-804)
+
 ## miscellaneous
 
 ### REQ-MSC-001

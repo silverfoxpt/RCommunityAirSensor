@@ -134,7 +134,11 @@ generate_scatter_plot_data <- function(data, columnName, renameName, newLabel, t
 
 # 1. Current sensors' status
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
-choosenData <- params$myData$StatusCheck %>%
+# Wrap the lookup message before sizing both status tables.
+status_data <- params$myData$StatusCheck %>%
+  dplyr::mutate(DeviceID = sub(", DeviceID not fetchable$", ",\nDeviceID\nnot fetchable", DeviceID))
+
+choosenData <- status_data %>%
   dplyr::select(DeviceID, ShortCode, lastReadingReceivedAt, `Device Online`,
                 overallStatus,
                 signalLevel,
@@ -145,6 +149,7 @@ choosenData <- params$myData$StatusCheck %>%
 
 tb <- flextable::flextable(choosenData) %>%
   FitFlextableToPage() %>%
+  flextable::padding(j = "Device ID", padding.right = 0) %>%
   flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
   flextable::bg(j = "Device Online", bg = "#80EF80", i = ~ `Device Online` == "Yes") %>%
   flextable::bg(j = "Device Online", bg = "#FAA0A0", i = ~ `Device Online` == "No") %>%
@@ -160,13 +165,14 @@ tb
 
 # 1.1. History of sensors' alarms - past month
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
-choosenData <- params$myData$StatusCheck %>%
+choosenData <- status_data %>%
   dplyr::select(DeviceID, ShortCode,
                 Power, Communication, `Internal Sensors`, `Accessory Modules`, `Activity`) %>%
   dplyr::rename(`Device ID` = DeviceID, Code = ShortCode)
 
 tb <- flextable::flextable(choosenData) %>%
   FitFlextableToPage() %>%
+  flextable::padding(j = "Device ID", padding.right = 0) %>%
   flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
   flextable::bg(j = "Power", bg = "#FAA0A0", i = ~ `Power` == "ALARMS") %>%
   flextable::bg(j = "Communication", bg = "#FAA0A0", i = ~ `Communication` == "ALARMS") %>%

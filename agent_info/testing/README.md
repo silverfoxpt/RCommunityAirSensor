@@ -1660,6 +1660,10 @@ An instant report finds the archived daily and hourly files only for the matchin
 
 Previous label `TC-F15-003`. Requirements [REQ-GEN-015](../requirements/README.md#req-gen-015). Related records [VER-GEN-015](../verification/README.md#ver-gen-015). Source [test-PurpleAir_IDRange.R](../../tests/testthat/test-PurpleAir_IDRange.R). Recorded status. Regression passed.
 
+### TEST-INR-804
+
+**Clarity status table layout.** White-box integration regression for the bundled template and `flextable`. Pass synthetic `StatusCheck` data with an ordinary device ID and the reported `A6GWT63H, DeviceID not fetchable` label through the current-status and alarm-history chunks. Require the three intended lines and the intact ordinary ID. Compared to the same tables with only ordinary IDs, allow up to 15% growth in the Device ID width and require at least 90% of each other column's width as portable regression thresholds. A separate PDF acceptance replay checks that all three lines fit before Code and that `Communication` ends before `Internal Sensors` starts. Both checks use synthetic inputs. [Test code](../../tests/testthat/test-Report_ClarityStatusLayout.R) · [PDF replay](../verification/BUG-INR-015.R) · [REQ-INR-318](../requirements/README.md#req-inr-318) · [BUG-INR-015](../known_bugs_and_findings/README.md#bug-inr-015) · [VER-INR-015](../verification/README.md#ver-inr-015)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

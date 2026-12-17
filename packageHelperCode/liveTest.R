@@ -41,7 +41,7 @@ if (!file.exists(".RTestEnviron")) {
 
   CoAirSensor::save_clarity_to_csv()
   CoAirSensor::save_purpleAir_to_csv()
-  
+
   CoAirSensor::generate_clarity_instant_report()
   CoAirSensor::generate_purple_air_instant_report()
 

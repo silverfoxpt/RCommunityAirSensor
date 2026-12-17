@@ -758,6 +758,25 @@ At `8f29371`, synthetic duplicates inflated coverage and missing bounds exposed 
 
 **Provenance.** `verification/F14/`, including `audit_recorded_hours.R`, `recorded-hours-audit.txt`, `show_archive_completeness.R`, both example outputs, mutation driver, `gap-before.log`, documentation checks, and `verification/review-fixes-*.log`.
 
+### VER-INR-015
+
+**Clarity Device ID width and alarm-header clearance.** Tested December 16, 2026 in disposable copies of `c576cac` with the regression added, then with the template fix. The runner cleared service credentials and used synthetic status and archive values. Runtime was Windows R 4.6.2, testthat 3.3.2, flextable 0.10.5, rmarkdown 2.32, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29 and pdftools 3.9.1. The R libraries and a portable JDK for `mailR` were provisioned in the scratch directory.
+
+| Check | Baseline | Corrected |
+| --- | --- | --- |
+| Focused regression | Six failed assertions covering both status tables | Nine passed assertions |
+| PDF gap from the end of `Communication` to the start of `Internal Sensors` | 7 points of overlap | 6 points of clearance |
+| PDF distance between the left edges of the Device ID and Code cells in alarm history | 140 points | 76 points |
+| Alarm history fallback text | Two lines, the first containing the hardware ID and `DeviceID` | Three lines containing `A6GWT63H,`, `DeviceID` and `not fetchable` |
+
+The corrected current-status PDF table also showed the three lines, with 74 points between the two column starts. The replay checked that the entire label stays inside the Device ID column and compared template hashes before and after rendering. A trial with the two line breaks and default padding cleared the headers but broke `not fetchable` across lines. Reducing the Device ID right padding after sizing kept that phrase together. The installed package reproduced the same positions outside the checkout.
+
+The isolated mutation replaced the display transformation with direct use of `StatusCheck`. It was detected by all six layout assertions across the two tables. The restored template matched SHA-256 `f95e76fcf0820af5ba5b52dada8206452254d0b360f6045640b8afd50e519700`. The matching and ordinary-ID paths are covered by the assertions. R package line coverage excludes the R Markdown chunks.
+
+The adjacent report and helper test files passed before and after. The wider offline run passed **124 cases and 851 assertions across 25 files**, with 37 warnings in the analysis plot and report timezone tests and zero failures, errors or skips among the selected cases. The file selection excluded Qualtrics and mixed workflow-date files, including cases subject to [TEST-MQL-990](../testing/README.md#test-mql-990). The work used fixtures and mock boundaries throughout. `R CMD build --no-build-vignettes --no-manual` succeeded. `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes` completed with the same two warnings and four notes on baseline and corrected builds. The warnings cover filename portability and missing documentation, and the notes cover hidden files, package metadata, dependencies and visible bindings.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityStatusLayout$`. With the PDF toolchain and `pdftools` installed, run `Rscript --vanilla agent_info/verification/BUG-INR-015.R <source-directory> <output.pdf>`. Use `installed` in place of the directory to use a package from the active R library. [PDF replay script](BUG-INR-015.R) · [REQ-INR-318](../requirements/README.md#req-inr-318) · [TEST-INR-804](../testing/README.md#test-inr-804) · [BUG-INR-015](../known_bugs_and_findings/README.md#bug-inr-015)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
