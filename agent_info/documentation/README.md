@@ -78,6 +78,10 @@ Download logs use `OriginDate,Complete`. Qualtrics monthly and weekly logs use `
 
 **SOP and draft QA.** Review public sensors in the first week with deployment and maintenance context, inspect archive integrity and carry issues forward. PurpleAir confidence of at least 70% is high. Clarity's status uses signal bars and flags battery below 30% for charging. Analysts use anomaly flags in context. The draft describes duplicate and missing timestamps and prolonged flat runs. SOP v4 records the approved spike units and trend threshold. [DOC-GEN-001](#doc-gen-001) · [REQ-INR-005](../requirements/README.md#req-inr-005) · [REQ-INR-006](../requirements/README.md#req-inr-006) · [REQ-INR-011](../requirements/README.md#req-inr-011) · [REQ-INR-317](../requirements/README.md#req-inr-317)
 
+### DOC-INR-003
+
+**Clarity archive completeness table layout.** Section 3.1 displays the tracking Device ID and ShortCode beside the archive coverage fields. The bundled template sizes ID and Code from their content, then fits Time and the eight measurement columns into the remaining page width. The table keeps its green, yellow and red coverage colors. The PDF replay measures the distance from each code to the next cell's colored fill to detect clipping that text extraction alone can miss. [REQ-INR-319](../requirements/README.md#req-inr-319) · [TEST-INR-805](../testing/README.md#test-inr-805) · [VER-INR-016](../verification/README.md#ver-inr-016)
+
 ## miscellaneous
 
 ### DOC-MSC-001

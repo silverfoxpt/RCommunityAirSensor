@@ -1664,6 +1664,10 @@ Previous label `TC-F15-003`. Requirements [REQ-GEN-015](../requirements/README.m
 
 **Clarity status table layout.** White-box integration regression for the bundled template and `flextable`. Pass synthetic `StatusCheck` data with an ordinary device ID and the reported `A6GWT63H, DeviceID not fetchable` label through the current-status and alarm-history chunks. Require the three intended lines and the intact ordinary ID. Compared to the same tables with only ordinary IDs, allow up to 15% growth in the Device ID width and require at least 90% of each other column's width as portable regression thresholds. A separate PDF acceptance replay checks that all three lines fit before Code and that `Communication` ends before `Internal Sensors` starts. Both checks use synthetic inputs. [Test code](../../tests/testthat/test-Report_ClarityStatusLayout.R) · [PDF replay](../verification/BUG-INR-015.R) · [REQ-INR-318](../requirements/README.md#req-inr-318) · [BUG-INR-015](../known_bugs_and_findings/README.md#bug-inr-015) · [VER-INR-015](../verification/README.md#ver-inr-015)
 
+### TEST-INR-805
+
+**Clarity archive completeness column widths.** White-box integration regression for the bundled section 3.1 table and a rendered PDF acceptance replay. Use synthetic tracking codes with green `Full`, yellow missing-only and red `Null` cells. Verify the exact codes and status colors, enough width for the Code heading and values, a positive gap before Time and a table within the printable page. Check the colored cell edges in the rendered PDF because the PDF text layer can include letters covered by a neighboring fill. Include a wider synthetic code to exercise sizing from the data. [Test code](../../tests/testthat/test-Report_ClarityCompletenessLayout.R) · [PDF replay](../verification/BUG-INR-016.R) · [REQ-INR-319](../requirements/README.md#req-inr-319) · [BUG-INR-016](../known_bugs_and_findings/README.md#bug-inr-016) · [VER-INR-016](../verification/README.md#ver-inr-016)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

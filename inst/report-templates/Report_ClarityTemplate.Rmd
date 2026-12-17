@@ -15,9 +15,13 @@ header-includes:
 ---
 
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
-FitFlextableToPage <- function(ft, pgwidth = 6.5){
+FitFlextableToPage <- function(ft, pgwidth = 6.5, keep_widths = character()) {
   ft_out <- ft %>% flextable::autofit()
-  ft_out <- flextable::width(ft_out, width = dim(ft_out)$widths * pgwidth / (flextable::flextable_dim(ft_out)$widths))
+  widths <- dim(ft_out)$widths
+  resize <- !names(widths) %in% keep_widths
+  remaining <- pgwidth - sum(widths[!resize])
+  widths[resize] <- widths[resize] * remaining / sum(widths[resize])
+  ft_out <- flextable::width(ft_out, width = widths)
   ft_out <- ft_out %>% flextable::paginate(init = FALSE, hdr_ftr = TRUE)
   return(ft_out)
 }
@@ -243,8 +247,8 @@ choosenData <- params$myData$CompleteCheck %>%
   dplyr::rename(ID = sensor_index, Code = ShortCode)
 
 tb <- flextable::flextable(choosenData) %>%
-  FitFlextableToPage(pgwidth = 6.3) %>%
-  flextable::width(j = "ID", width = 1) %>%
+  flextable::padding(padding.left = 2, padding.right = 2, part = "all") %>%
+  FitFlextableToPage(pgwidth = 6.6, keep_widths = c("ID", "Code")) %>%
   flextable::set_table_properties(opts_pdf = list(tabcolsep = 2)) %>%
   colorColumn("Time", missing_prefix = "Miss:", no_problem_text = "Full") %>%
   colorColumn("PM25 Raw", missing_prefix = "Miss:", no_problem_text = "Full") %>%

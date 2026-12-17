@@ -777,6 +777,26 @@ The adjacent report and helper test files passed before and after. The wider off
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityStatusLayout$`. With the PDF toolchain and `pdftools` installed, run `Rscript --vanilla agent_info/verification/BUG-INR-015.R <source-directory> <output.pdf>`. Use `installed` in place of the directory to use a package from the active R library. [PDF replay script](BUG-INR-015.R) · [REQ-INR-318](../requirements/README.md#req-inr-318) · [TEST-INR-804](../testing/README.md#test-inr-804) · [BUG-INR-015](../known_bugs_and_findings/README.md#bug-inr-015)
 
+### VER-INR-016
+
+**Clarity Code column in archive completeness PDFs.** Tested December 16, 2026 in disposable copies of `0ccf81e` with synthetic `CompleteCheck` rows. The regression found two baseline failures. Code received 0.40 inches against its 0.73-inch content width, and the LaTeX table measured 7.369 inches against a printable width of 7.319 inches. The corrected table passed all five assertions for width, page fit, tracking codes, Time values and Time colors.
+
+The section 3.1 PDF replay used the bundled LaTeX settings and measured the rasterized Time-cell edge against the PDF text coordinates. Positive gaps represent clearance. Negative gaps represent background fill covering the site code.
+
+| PDF measurement in points | Baseline | Corrected |
+| --- | ---: | ---: |
+| Code to Time header gap | 6 | 29 |
+| `MNM` to green Time fill | -1 | 26 |
+| `JWP` to green Time fill | 3 | 30 |
+| `THC` to yellow Time fill | 3 | 30 |
+| `WMWM` to red Time fill | -15 | 12 |
+
+An isolated mutation let Code scale with the measurement columns again. [TEST-INR-805](../testing/README.md#test-inr-805) caught the drop to 0.37 inches against the corrected style's 0.62-inch content width. Restoration matched SHA-256 `35982370de24316d0a7768e9ce68f7c6befb933708b6b9d5005f3a8a10052f2d`. The earlier Clarity status layout, completeness color and arithmetic, timezone and template-path regressions also passed. The timezone tests emitted eight existing ggplot2 deprecation warnings.
+
+The wider offline suite passed **125 cases and 856 assertions across 26 files**, with zero failures, errors or skips and 37 warnings in analysis plot and report timezone tests. Qualtrics and mixed workflow-date files were outside this run, including cases subject to [TEST-MQL-990](../testing/README.md#test-mql-990). `R CMD build --no-build-vignettes --no-manual` succeeded. `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes` finished with the same two warnings and four notes as [VER-INR-015](#ver-inr-015). The installed package reproduced the corrected gaps outside the checkout. The installed full report also passed the earlier Device ID PDF replay.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityCompletenessLayout$`. Run `Rscript --vanilla agent_info/verification/BUG-INR-016.R <source-directory-or-installed> <output.pdf>` for the PDF replay. The replay uses `pdftools` for the text coordinates and pixel colors. It ran with Windows R 4.6.2, testthat 3.3.2, flextable 0.10.5, rmarkdown 2.32, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29 and pdftools 3.9.1. [PDF replay script](BUG-INR-016.R) · [REQ-INR-319](../requirements/README.md#req-inr-319) · [BUG-INR-016](../known_bugs_and_findings/README.md#bug-inr-016) · [DOC-INR-003](../documentation/README.md#doc-inr-003)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

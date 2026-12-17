@@ -48,3 +48,13 @@ if (!file.exists(".RTestEnviron")) {
   previous_month <- CoAirSensor::previous_month_bounds(as.Date(Sys.time(), tz = "UTC"), date_only = TRUE)
   CoAirSensor::render_monthly_analysis_reports(start_date_of_month = previous_month$start)
 }
+
+# RERUN
+if (isNamespaceLoaded("CoAirSensor")) {
+  unloadNamespace("CoAirSensor")
+}
+
+status <- system2(r, c("CMD", "INSTALL", "-l", shQuote(sandbox_lib), "."))
+stopifnot(status == 0L)
+
+loadNamespace("CoAirSensor", lib.loc = sandbox_lib)

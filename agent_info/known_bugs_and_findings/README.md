@@ -270,6 +270,10 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 **Resolved. An unmapped Clarity device made the Device ID column too wide.** The user reported that `A6GWT63H, DeviceID not fetchable` took disproportionate width in the instant PDF's alarm-history table and pushed `Communication` into `Internal Sensors`. Both Clarity status tables sized their columns using the full fallback label. The bundled template now inserts two line breaks before sizing and reduces the Device ID cell's right padding so `not fetchable` fits on one line. The PDF replay confirmed all three lines and restored clearance between the alarm headers. [REQ-INR-318](../requirements/README.md#req-inr-318) · [TEST-INR-804](../testing/README.md#test-inr-804) · [VER-INR-015](../verification/README.md#ver-inr-015)
 
+### BUG-INR-016
+
+**Resolved. The Clarity archive completeness table clipped the Code column.** In the reported PDF, the `Code` and `Time` headings touched and the colored Time cells covered the right side of site codes such as `JWP`. Section 3.1 previously scaled every column and widened ID afterward, leaving Code too narrow and risking a table wider than the printable area. The template now sizes ID and Code first, then scales Time and the measurement columns within the remaining width. The PDF replay confirmed clearance between each site code and the colored Time cells. [REQ-INR-319](../requirements/README.md#req-inr-319) · [TEST-INR-805](../testing/README.md#test-inr-805) · [DOC-INR-003](../documentation/README.md#doc-inr-003) · [VER-INR-016](../verification/README.md#ver-inr-016)
+
 ## miscellaneous
 
 The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks. The deferred release-documentation finding is [BUG-GEN-018](#bug-gen-018).
