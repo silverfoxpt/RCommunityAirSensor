@@ -356,6 +356,10 @@ Legacy alias `REQ-UT-015`. Mapped cases [TEST-MQL-018](../testing/README.md#test
 
 Legacy alias `REQ-IT-004`. Mapped cases [TEST-MQL-226](../testing/README.md#test-mql-226) · [TEST-MQL-227](../testing/README.md#test-mql-227) · [TEST-MQL-228](../testing/README.md#test-mql-228) · [TEST-MQL-243](../testing/README.md#test-mql-243) · [TEST-MQL-291](../testing/README.md#test-mql-291) · [TEST-WQL-110](../testing/README.md#test-wql-110).
 
+### REQ-MQL-405
+
+**Monthly QA PDF layout. User-approved.** Keep monthly Data QA table text within the cell boundaries and the printable page. Use compact cell padding and thin separators. Preserve the report sections, tracking identifiers, answers, notes and status highlights. The supplied December 2026 PDF establishes the layout defect, including the Clarity health table on pages 6 and 7. [BUG-MQL-213](../known_bugs_and_findings/README.md#bug-mql-213) · [TEST-MQL-991](../testing/README.md#test-mql-991)
+
 ## weekly_qualtrics
 
 ### REQ-WQL-322

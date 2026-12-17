@@ -1240,6 +1240,10 @@ A current period with no responses returns quietly. An earlier period without re
 
 Previous label `TC-F20-005`. Requirements [REQ-GEN-120](../requirements/README.md#req-gen-120). Related records [VER-GEN-020](../verification/README.md#ver-gen-020). Source [test-Workflow_Dates.R](../../tests/testthat/test-Workflow_Dates.R). Recorded status. Offline regression passed.
 
+### TEST-MQL-991
+
+**Monthly QA PDF table layout.** White-box unit regression for the report template with prebuilt synthetic report data. Evaluate the template's 16 tables and require page fit, compact padding and thin rules. The Clarity health fixture keeps the literal IDs, tracking codes, signal answers and a starred warning. The follow-up fixture keeps the notes and both resolution colors. The standalone PDF replay measures the right margin, text inset and clearance before dividers. It renders directly from the template with synthetic parameters. [Test code](../../tests/testthat/test-Report_MonthlyQALayout.R) · [PDF replay](../verification/BUG-MQL-213.R) · [REQ-MQL-405](../requirements/README.md#req-mql-405) · [BUG-MQL-213](../known_bugs_and_findings/README.md#bug-mql-213) · [VER-MQL-335](../verification/README.md#ver-mql-335)
+
 ## weekly_qualtrics
 
 Follow the recorded weekly handoff and apply the caller-owned credentials rule. The weekly month-end expiry date still needs a decision. Design the zero-row retrieval replay using both previously saved CSVs and log entries, then attempt a valid retry. Reuse SMTP response oracles where the weekly report observes the same acceptance rule. [INFO-GEN-002](<../other information/README.md#info-gen-002>) · [VER-WQL-301](../verification/README.md#ver-wql-301) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [BUG-MQL-110](../known_bugs_and_findings/README.md#bug-mql-110)

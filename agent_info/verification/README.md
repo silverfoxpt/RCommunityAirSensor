@@ -619,6 +619,26 @@ The original individual results are [VER-MQL-311](#ver-mql-311) through [VER-MQL
 
 **Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-b04.log`, `verification/TEST_SUITE/RESULTS.md` under the acceptance and revised assertion entries, and `verification/SESSION_HANDOFF.md` under Monthly verification still pending.
 
+### VER-MQL-335
+
+**Monthly QA PDF cell fit, padding and rules.** Inspected the supplied `DataQAReport - 2026-12-01.pdf` as layout evidence. The attached PDF uses 612-point-wide Letter pages. Text on pages 6 and 7 extended to 590 points, beyond the template's approximately 569-point right margin. The page 6 raster showed ID, Code and other text being covered by neighboring cells. The repository record retains measurements and replays the defect using synthetic data.
+
+Ran the template unit test in disposable copies of `643bf43` and the corrected source. The baseline failed nine assertions covering fixed layout, page width, padding, rule thickness and available width for identifiers. The corrected template passed 16 assertions across its 16 tables. The original 20-point padding was reproduced by one isolated mutation and detected by two assertions. A separate mutation removed the identifier width reservation and failed the identifier fit assertion. Both restorations matched SHA-256 `3fbcc43f1e2d0ffca26652f6629f60ee29340ab83da1e94f7183cbf4451f1e3b`.
+
+| Synthetic PDF measurement | Baseline | Corrected |
+| --- | ---: | ---: |
+| Rightmost text position (points) | 592 | 569 |
+| Clarity health ID inset from the left margin (points) | 21.5 | 4.5 |
+| Space from the ID text to the next divider (points) | 0.5 | 17.5 |
+| Space from the Code text to the next divider (points) | -17.5 | 12.5 |
+| Pages for the same inputs | 4 | 3 |
+
+The negative gap measures text that extended beyond the divider. The replay uses prebuilt synthetic report parameters and renders the full bundled template directly. Monthly workflow integration cases and live operations were outside the run. [TEST-MQL-990](../testing/README.md#test-mql-990)
+
+The wider offline run passed 126 cases and 872 assertions across 27 files with 37 plot and timezone warnings and zero failures, errors or skips. It selected files outside the Qualtrics workflows and mixed workflow-date tests, including the pure monthly template regression. The package build succeeded. `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes` reported the same two warnings and four notes as [VER-INR-016](#ver-inr-016). The installed template reproduced the corrected PDF measurements outside the checkout.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_MonthlyQALayout$`. Render and check the PDF with `Rscript --vanilla agent_info/verification/BUG-MQL-213.R <source-directory-or-installed> <output.pdf>`. The run used Windows R 4.6.2, testthat 3.3.2, flextable 0.10.5, rmarkdown 2.32, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29 and pdftools 3.9.1. [PDF replay script](BUG-MQL-213.R) · [BUG-MQL-213](../known_bugs_and_findings/README.md#bug-mql-213) · [TEST-MQL-991](../testing/README.md#test-mql-991) · [DOC-MQL-004](../documentation/README.md#doc-mql-004)
+
 ## weekly_qualtrics
 
 ### VER-WQL-301

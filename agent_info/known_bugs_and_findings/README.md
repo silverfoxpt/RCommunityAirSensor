@@ -208,6 +208,10 @@ The deferred check uses a designated test directory, list, survey and inbox to e
 
 Legacy alias `ISSUE-10`.
 
+### BUG-MQL-213
+
+**Resolved. Monthly QA report cells clipped text and left excessive space around it.** In the December 2026 PDF, the Clarity health table on pages 6 and 7 had right-shifted text inside cells, clipped IDs and short codes, and a humidity heading that reached 590 points on a Letter page with a 569-point right margin. The monthly template combined 20-point padding with widths that could grow after the initial page fit. It now uses three-point padding and thinner rules, and reserves the identifier widths before distributing the available space. The synthetic PDF replay confirmed clearance at the cell dividers and within the page margin. [REQ-MQL-405](../requirements/README.md#req-mql-405) · [TEST-MQL-991](../testing/README.md#test-mql-991) · [DOC-MQL-004](../documentation/README.md#doc-mql-004) · [VER-MQL-335](../verification/README.md#ver-mql-335)
+
 ## weekly_qualtrics
 
 Shared findings cover the upload root, distribution and template question routing, QSF import, and report submission. [BUG-GEN-004](#bug-gen-004) · [BUG-GEN-019](#bug-gen-019) · [BUG-GEN-020](#bug-gen-020) · [BUG-MQL-008](#bug-mql-008) · [BUG-MQL-203](#bug-mql-203) · [BUG-MQL-206](#bug-mql-206)

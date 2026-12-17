@@ -15,12 +15,31 @@ header-includes:
 ---
 
 ```{r echo = FALSE}
-# Hack-y function for autofitting tables - Hopefully RMarkdown fix it in the future :'D
-FitFlextableToPage <- function(ft, pgwidth = 6.5){
-  ft_out <- ft %>% flextable::autofit()
-  ft_out <- flextable::width(ft_out, width = dim(ft_out)$widths * pgwidth /(flextable::flextable_dim(ft_out)$widths))
-  ft_out <- ft_out %>% flextable::paginate(init = FALSE, hdr_ftr = TRUE)
-  return(ft_out)
+flextable::set_flextable_defaults(
+  fonts_ignore = TRUE,
+  font.size = 10,
+  theme_fun = flextable::theme_vanilla,
+  padding = 3,
+  border.width = 0.5,
+  background.color = "white",
+  table_align = "left",
+  tabcolsep = 2,
+  float = "none"
+)
+
+small_border <- officer::fp_border(color = "gray", width = 0.5)
+
+FitFlextableToPage <- function(ft, keep_widths = character(), pgwidth = 6.5) {
+  ft <- flextable::autofit(ft)
+  widths <- dim(ft)$widths
+  resize <- !names(widths) %in% keep_widths
+  # Give long answers room to wrap without starving neighboring columns.
+  flexible_widths <- pmin(widths[resize], 2.5)
+  remaining <- pgwidth - sum(widths[!resize])
+  widths[resize] <- flexible_widths * remaining / sum(flexible_widths)
+  ft %>%
+    flextable::width(width = widths) %>%
+    flextable::paginate(init = FALSE, hdr_ftr = TRUE)
 }
 
 CheckNotEmptyString <- function(x) {
@@ -54,11 +73,7 @@ CreateMonthlyDisplayTable <- function(QuestionMainCode, SensorMainCode, isNoteTa
   }
   
   tb <- flextable::flextable(pInfo) %>%
-    #flextable::set_table_properties(layout = "autofit") %>%
-    #flextable::border_inner_h(part = "all", border = small_border) %>%
-    flextable::border_inner_v(part = "all", border = small_border) 
-  
-  #tb <- tb %>% fontsize(j = 1, size = 10)
+    flextable::border_inner_v(part = "all", border = small_border)
   
   for (col in pColumnName) {
     highlight_rows <- grepl("\\*", pInfo[[col]])
@@ -70,16 +85,7 @@ CreateMonthlyDisplayTable <- function(QuestionMainCode, SensorMainCode, isNoteTa
     tb <- tb %>% flextable::set_header_labels(`Tracking Summary` = "Tracking Follow-up Needed")
   }
   
-  tb <- FitFlextableToPage(tb)
-
-  # Change font sizes & widths
-  tb <- tb %>% flextable::width(j = 1, width = 1)
-  if (isNoteTable) {
-    tb <- tb %>% flextable::width(j = 2, width = 1)
-    tb <- tb %>% flextable::width(j = 3, width = 4)
-  }
-  
-  tb
+  FitFlextableToPage(tb, keep_widths = c("ID", "Code"))
 }
 ```
 
@@ -89,26 +95,11 @@ CreateMonthlyDisplayTable <- function(QuestionMainCode, SensorMainCode, isNoteTa
 pInfo <- params$myData$PersonnelInfo %>%
   dplyr::select(FirstName, LastName, Email, Submitted, Role) 
 
-flextable::set_flextable_defaults(
-  fonts_ignore = T,
-  font.size = 10, 
-  theme_fun = flextable::theme_vanilla,
-  padding = 20,
-  background.color = "white",
-  opts_pdf = list(
-    float = list(
-      "wrap-r"
-    )
-  )
-)
-
-small_border <- officer::fp_border(color="gray", width = 1)
 flextable::flextable(pInfo) %>%
-  flextable::set_table_properties(layout = "autofit") %>%
+  FitFlextableToPage(keep_widths = "Email") %>%
   flextable::bg(i = ~ Submitted == "Yes", j = "Submitted", bg = "lightgreen") %>%
   flextable::bg(i = ~ Submitted == "No", j = "Submitted", bg = "#fb6768") %>%
-  #flextable::border_inner_h(part = "all", border = small_border) %>%
-  flextable::border_inner_v(part = "all", border = small_border) 
+  flextable::border_inner_v(part = "all", border = small_border)
 ```
 
 ## 1.2.1. Summary of Purple Air sensor check
@@ -146,11 +137,8 @@ paMerger <- purpleTrackingSummary %>%
   dplyr::rename(`Tracking Follow-up Needed` = `Tracking Summary`) # Based on Dr. Stuart modifications
 
 tb <- flextable::flextable(paMerger) %>%
-  #flextable::set_table_properties(layout = "autofit") %>%
-  #flextable::border_inner_h(part = "all", border = small_border) %>%
-  FitFlextableToPage() %>%
-  flextable::border_inner_v(part = "all", border = small_border) %>%
-  flextable::width(j = 2, width = 1.5)
+  FitFlextableToPage(keep_widths = "ID") %>%
+  flextable::border_inner_v(part = "all", border = small_border)
 
 for (col in colnames(paMerger)) {
   highlight_rows <- grepl("\\*", paMerger[[col]])
@@ -194,11 +182,8 @@ clMerger <- clarityTrackingSummary %>%
   dplyr::rename(`Tracking Follow-up Needed` = `Tracking Summary`) # Based on Dr. Stuart modifications
 
 tb <- flextable::flextable(clMerger) %>%
-  #flextable::set_table_properties(layout = "autofit") %>%
-  #flextable::border_inner_h(part = "all", border = small_border) %>%
-  FitFlextableToPage() %>%
-  flextable::border_inner_v(part = "all", border = small_border) %>%
-  flextable::width(j = 2, width = 1.5)
+  FitFlextableToPage(keep_widths = "ID") %>%
+  flextable::border_inner_v(part = "all", border = small_border)
 
 for (col in colnames(clMerger)) {
   highlight_rows <- grepl("\\*", clMerger[[col]])
@@ -289,35 +274,10 @@ pInfo <- params$myData$UnresolvedNotes %>%
   dplyr::mutate(OriginDate = paste(lubridate::month(OriginDate), lubridate::year(OriginDate), sep = "-")) %>% 
   dplyr::rename(Date = OriginDate, ID = DeviceID, Site = SiteName) # Move to RMD for formatting
 
-flextable::set_flextable_defaults(
-  fonts_ignore = T,
-  font.size = 10, 
-  theme_fun = flextable::theme_vanilla,
-  padding = 20,
-  background.color = "white",
-  opts_pdf = list(
-    float = list(
-      "wrap-r"
-    )
-  )
-)
-
-small_border <- officer::fp_border(color="gray", width = 1)
-tb <- flextable::flextable(pInfo) %>%
-  #flextable::set_table_properties(layout = "autofit") %>%
+flextable::flextable(pInfo) %>%
+  FitFlextableToPage(keep_widths = c("Date", "ID", "Reason", "Resolved")) %>%
   flextable::bg(i = ~ Resolved == "Yes", j = "Resolved", bg = "lightgreen") %>%
   flextable::bg(i = ~ Resolved == "No", j = "Resolved", bg = "#fb6768") %>%
-  #flextable::border_inner_h(part = "all", border = small_border) %>%
-  flextable::border_inner_v(part = "all", border = small_border) 
-
-tb <- tb %>%
-  flextable::width(j = 1, width = 0.6) %>%
-  flextable::width(j = 2, width = 1) %>%
-  flextable::width(j = 3, width = 0.75) %>%
-  flextable::width(j = 4, width = 1.3) %>%
-  flextable::width(j = 5, width = 0.65) %>%
-  flextable::width(j = 6, width = 2.6)
-
-tb
+  flextable::border_inner_v(part = "all", border = small_border)
 ```
 
