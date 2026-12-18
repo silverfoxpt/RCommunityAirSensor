@@ -854,6 +854,12 @@ SHA-256 restoration checks passed after each mutation. The mutated and restored 
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityArchiveCompleteness$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The test reads the scratch workbook and archive CSVs through the package readers, mocks provider replies, and executes the bundled section 3.1 setup and table code with the workflow's captured parameters. The evidence covers the Clarity table in memory. [TEST-INR-107](../testing/README.md#test-inr-107) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-010](../requirements/README.md#req-inr-010)
 
+### VER-INR-022
+
+**PurpleAir archive coverage and section 3.1 colors.** In a disposable copy of `56fdb3b` plus the approved PurpleAir case, the offline run passed 18 assertions with zero failures, errors, test warnings, or skips. Each workflow call submitted one batched status request for `12345,123456` and one hourly history request per sensor, using `2026-03-01T05:00:00Z` to the exclusive `2026-04-01T04:00:00Z` bound for `America/New_York`. The archive retained 744 expected March UTC hours. Section 3.1 showed `Miss: 25.00 %` in yellow `#FFEE8C` for `12345` (558 hours of `pm2.5_atm`) and `Miss: 25.13 %` in red `#FAA0A0` for `123456` (557 hours). The Timestamp column separately counted the valid hour with an `NA` PM2.5 measurement. Both percentages and colors held after reversing archive rows and adding a duplicate.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_PurpleAirArchiveCompleteness$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The real workbook and archive readers used scratch files. Synthetic status and history responses fed the workflow, and the test evaluated the bundled section 3.1 code in memory using the captured render parameters. [TEST-INR-107](../testing/README.md#test-inr-107) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-010](../requirements/README.md#req-inr-010)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
