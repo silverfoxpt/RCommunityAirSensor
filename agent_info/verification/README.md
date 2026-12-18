@@ -874,6 +874,12 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_PurpleAirTimezone$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at startup. The workflow read a temporary tracking workbook and archive CSV, used synthetic provider replies, and captured render inputs. The test evaluated the bundled status table and Appendix A PM2.5 plot code in memory. [TEST-INR-108](../testing/README.md#test-inr-108) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
 
+### VER-INR-025
+
+**Clarity Appendix B archive sampling.** In a disposable copy of `d564bc9` plus the approved test and template comment corrections, the offline case passed 28 assertions with zero failures, errors, test warnings, or skips. Seeds `101` and `202` produced different five-row selections from the eight archived rows for `DTEST001`. Both tables included all three archived rows for `DTEST002`. Every row matched its archive device, converted timestamp, and eight measurement fields. The small archive's `2026-03-08T07:00:00Z` row displayed `2026-03-08T03:00:00-04:00`. A source diff verified the changes to the two templates consisted of their sampling comments.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityAppendixB$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The workflow read a scratch workbook and two archive CSVs, used synthetic provider replies, and passed its captured parameters to the bundled Appendix B code in memory. [TEST-INR-808](../testing/README.md#test-inr-808) · [BUG-INR-020](../known_bugs_and_findings/README.md#bug-inr-020) · [REQ-GEN-220](../requirements/README.md#req-gen-220)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

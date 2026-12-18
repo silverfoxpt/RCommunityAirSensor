@@ -286,6 +286,10 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 **Resolved. Clarity Table 3 accepted archives with missing measurement headers.** The daily and hourly checks required only calibrated PM2.5 and NO₂ along with raw temperature and humidity. The workflow regression confirmed that a file missing any of the four other required fields received `Normal`. The generator now requires raw and calibrated PM2.5, NO₂, temperature, and humidity for each frequency. All eight incomplete files received `Missing` after the fix, and the two complete files received `Normal`. This finding was first recorded in [BUG-INR-018](#bug-inr-018). [REQ-INR-308](../requirements/README.md#req-inr-308) · [TEST-INR-807](../testing/README.md#test-inr-807) · [VER-INR-020](../verification/README.md#ver-inr-020) · [Clarity header lists](../../R/Report_GenerateClarity.R#L250)
 
+### BUG-INR-020
+
+**Resolved. Appendix B source comments described ten rows.** The Clarity and PurpleAir templates already used `sample_n(size = min(5, nrow(x)))` for the approved limit of five rows per sensor. The user confirmed both comments should describe the five-row limit. The Clarity integration test verified the existing sampling behavior with distinct archive sizes and two fixed random seeds. [REQ-GEN-220](../requirements/README.md#req-gen-220) · [TEST-INR-808](../testing/README.md#test-inr-808) · [VER-INR-025](../verification/README.md#ver-inr-025) · [Clarity comment](../../inst/report-templates/Report_ClarityTemplate.Rmd#L326) · [PurpleAir comment](../../inst/report-templates/Report_PurpleAirTemplate.Rmd#L271)
+
 ## miscellaneous
 
 The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks. The deferred release-documentation finding is [BUG-GEN-018](#bug-gen-018).

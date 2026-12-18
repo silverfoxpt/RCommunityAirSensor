@@ -1686,6 +1686,12 @@ The baseline failed on the daily header result for sensor `123456`. All eight as
 
 The baseline failed the eight assertions for incomplete files. All 17 assertions passed after the fix. [Test code](../../tests/testthat/test-Report_GenerateClarity.R) · [VER-INR-020](../verification/README.md#ver-inr-020)
 
+### TEST-INR-808
+
+**Clarity Appendix B samples up to five archive rows per sensor.** Offline integration regression through the public Clarity report generator and the bundled Appendix B table code. Use a local tracking workbook, March hourly files with eight rows for `DTEST001` and three for `DTEST002`, and synthetic status and history. Evaluate the captured report input twice with scoped seeds `101` and `202`. Each table must have five distinct rows from the larger archive and all three rows from the smaller archive. Verify each selected sensor, timestamp, and set of measurements against the source row, including Eastern daylight-time conversion. The larger archive's selections must differ between the two seeds. [REQ-GEN-220](../requirements/README.md#req-gen-220) · [BUG-INR-020](../known_bugs_and_findings/README.md#bug-inr-020)
+
+The approved offline case passed all 28 assertions. [Test code](../../tests/testthat/test-Report_ClarityAppendixB.R) · [VER-INR-025](../verification/README.md#ver-inr-025)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

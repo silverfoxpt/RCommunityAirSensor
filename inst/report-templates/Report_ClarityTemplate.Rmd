@@ -323,7 +323,7 @@ archive_data_sample <- purrr::map2(
       # Check if 'startOfPeriod' column exists
       if (!"startOfPeriod" %in% colnames(x)) return()
       
-      # Select 10 random rows or all rows if less than 10
+      # Select up to five random rows for this sensor.
       sampled_x <- x %>%
         dplyr::sample_n(size = min(5, nrow(x))) %>%
         dplyr::select(

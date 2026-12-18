@@ -86,7 +86,7 @@ Legacy alias `REQ-F13-003`. Mapped cases [TEST-ANL-770](../testing/README.md#tes
 
 **Workbook extent and report rules. User-approved.** Read supported columns from row 2 headers through the last occupied row, with type inference across the range. A literal asterisk in an answer remains the abnormal marker. Instant report Appendix B samples up to five rows per sensor from the archive on each render. [VER-GEN-020](../verification/README.md#ver-gen-020)
 
-Legacy alias `REQ-F20-003`. Mapped cases [TEST-GEN-003](../testing/README.md#test-gen-003) · [TEST-GEN-909](../testing/README.md#test-gen-909) · [TEST-GEN-910](../testing/README.md#test-gen-910) · [TEST-MQL-205](../testing/README.md#test-mql-205) · [TEST-MQL-206](../testing/README.md#test-mql-206) · [TEST-MQL-230](../testing/README.md#test-mql-230).
+Legacy alias `REQ-F20-003`. Mapped cases [TEST-GEN-003](../testing/README.md#test-gen-003) · [TEST-GEN-909](../testing/README.md#test-gen-909) · [TEST-GEN-910](../testing/README.md#test-gen-910) · [TEST-MQL-205](../testing/README.md#test-mql-205) · [TEST-MQL-206](../testing/README.md#test-mql-206) · [TEST-MQL-230](../testing/README.md#test-mql-230) · [TEST-INR-808](../testing/README.md#test-inr-808).
 
 ### REQ-GEN-301
 
