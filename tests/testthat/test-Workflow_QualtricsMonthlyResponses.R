@@ -1,7 +1,8 @@
 test_that("MQ-I06: monthly retrieval saves the latest response for the standard recipient email", {
   selected_root <- withr::local_tempdir()
   default_root <- withr::local_tempdir()
-  withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root)
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root,
+                     QUALTRICS_API_KEY = "monthly-mock-token", QUALTRICS_BASE_URL = "monthly.example.test")
   for (root in c(selected_root, default_root)) {
     dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
   }
@@ -51,16 +52,10 @@ test_that("MQ-I06: monthly retrieval saves the latest response for the standard 
   )
   attr(responses, "column_map") <- question_map
 
-  token <- "monthly-mock-token"
   calls <- character()
-  credential_args <- NULL
   fetch_args <- NULL
   local_mocked_bindings(
-    qualtrics_api_credentials = function(api_key, base_url, install) {
-      calls <<- c(calls, "credentials")
-      credential_args <<- list(api_key = api_key, base_url = base_url, install = install)
-      invisible(NULL)
-    },
+    qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
     fetch_survey = function(surveyID, verbose) {
       calls <<- c(calls, "fetch")
       fetch_args <<- list(surveyID = surveyID, verbose = verbose)
@@ -69,11 +64,10 @@ test_that("MQ-I06: monthly retrieval saves the latest response for the standard 
     .package = "qualtRics"
   )
 
-  result <- qualtrics_retrieve_monthly_response(upload_root_folder = selected_root, qualtrics_api_key = token,
+  result <- qualtrics_retrieve_monthly_response(upload_root_folder = selected_root,
                                                current_date = as.Date("2026-04-18"))
 
-  expect_identical(calls, c("credentials", "fetch"))
-  expect_identical(credential_args, list(api_key = token, base_url = "usf.az1.qualtrics.com", install = FALSE))
+  expect_identical(calls, "fetch")
   expect_identical(fetch_args, list(surveyID = april_survey, verbose = FALSE))
   selected_exports <- file.path(selected_root, "CSV", "Qualtrics", "Monthly")
   response_path <- file.path(selected_exports, response_name)
@@ -93,6 +87,7 @@ test_that("MQ-I06: monthly retrieval saves the latest response for the standard 
 })
 
 test_that("MQ-I07: a failed response export preserves the prior monthly exports and log", {
+  withr::local_envvar(QUALTRICS_API_KEY = "monthly-mock-token", QUALTRICS_BASE_URL = "monthly.example.test")
   root <- withr::local_tempdir()
   log_dir <- file.path(root, "CSV", "Exports")
   export_dir <- file.path(root, "CSV", "Qualtrics", "Monthly")
@@ -116,15 +111,10 @@ test_that("MQ-I07: a failed response export preserves the prior monthly exports 
   paths <- list.files(root, recursive = TRUE, full.names = TRUE)
   original_hashes <- tools::md5sum(paths)
   calls <- character()
-  install_credentials <- NULL
   fetched_survey <- NULL
   export_error <- "Qualtrics failed to return a progress ID for your download request"
   local_mocked_bindings(
-    qualtrics_api_credentials = function(api_key, base_url, install) {
-      calls <<- c(calls, "credentials")
-      install_credentials <<- install
-      invisible(NULL)
-    },
+    qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
     fetch_survey = function(surveyID, verbose) {
       calls <<- c(calls, "fetch")
       fetched_survey <<- surveyID
@@ -134,18 +124,18 @@ test_that("MQ-I07: a failed response export preserves the prior monthly exports 
   )
 
   expect_error(
-    qualtrics_retrieve_monthly_response(upload_root_folder = root, qualtrics_api_key = "monthly-mock-token",
+    qualtrics_retrieve_monthly_response(upload_root_folder = root,
                                        current_date = as.Date("2026-04-18")),
     export_error, class = "rlang_error"
   )
-  expect_identical(calls, c("credentials", "fetch"))
-  expect_identical(install_credentials, FALSE)
+  expect_identical(calls, "fetch")
   expect_identical(fetched_survey, april_survey)
   expect_identical(list.files(root, recursive = TRUE, full.names = TRUE), paths)
   expect_identical(tools::md5sum(paths), original_hashes)
 })
 
 test_that("MQ-I08: the historical report uses the newly retrieved April data", {
+  withr::local_envvar(QUALTRICS_API_KEY = "monthly-mock-token", QUALTRICS_BASE_URL = "monthly.example.test")
   selected_root <- withr::local_tempdir()
   default_root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root, REPORT_TEMPLATE_FOLDER = "")
@@ -217,10 +207,7 @@ test_that("MQ-I08: the historical report uses the newly retrieved April data", {
   )
   calls <- character()
   local_mocked_bindings(
-    qualtrics_api_credentials = function(api_key, base_url, install) {
-      calls <<- c(calls, "credentials")
-      invisible(NULL)
-    },
+    qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
     fetch_survey = function(surveyID, verbose) {
       calls <<- c(calls, surveyID)
       response
@@ -239,11 +226,10 @@ test_that("MQ-I08: the historical report uses the newly retrieved April data", {
   )
 
   april_date <- as.Date("2026-04-18")
-  qualtrics_retrieve_monthly_response(upload_root_folder = selected_root, qualtrics_api_key = "monthly-mock-token",
-                                     current_date = april_date)
+  qualtrics_retrieve_monthly_response(upload_root_folder = selected_root, current_date = april_date)
   qualtrics_generate_monthly_report(upload_root_folder = selected_root, send_email = FALSE, current_date = april_date)
 
-  expect_identical(calls, c("credentials", april_survey))
+  expect_identical(calls, april_survey)
   expect_length(rendering, 1L)
   report_path <- file.path(export_dir, "Reports", "DataQAReport - 2026-04-01.pdf")
   expect_identical(rendering[[1L]]$path, report_path)

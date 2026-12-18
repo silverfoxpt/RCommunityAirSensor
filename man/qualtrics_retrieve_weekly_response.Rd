@@ -6,19 +6,13 @@
 \usage{
 qualtrics_retrieve_weekly_response(
   current_date = Sys.Date(),
-  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
-  qualtrics_base_url = "usf.az1.qualtrics.com"
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 )
 }
 \arguments{
 \item{current_date}{Date used to determine the start of the week. Defaults to \code{Sys.Date()}.}
 
 \item{upload_root_folder}{Character path to root upload folder. Defaults to the \code{UPLOAD_ROOT_FOLDER} environment variable.}
-
-\item{qualtrics_api_key}{Character API key for Qualtrics. Defaults to the \code{QUALTRICS_API_KEY} environment variable.}
-
-\item{qualtrics_base_url}{Character base URL for Qualtrics API. Defaults to "usf.az1.qualtrics.com".}
 }
 \value{
 NULL (called for side effects: files written and weekly log updated).
@@ -43,6 +37,10 @@ and records the retrieval in the weekly action log.
 \item Record actions in the weekly action log
 }
 
+During package setup, \code{\link[=setup_helper]{setup_helper()}} saves \code{QUALTRICS_API_KEY} and
+\code{QUALTRICS_BASE_URL}. Restart R after setup to load the saved settings.
+Retrieval uses and preserves both settings.
+
 \strong{Data processing details:}
 \itemize{
 \item When multiple RecipientEmail columns exist, only the first is kept and
@@ -54,10 +52,7 @@ the remaining RecipientEmail columns are removed.
 
 The function stops with an informative message if the \code{upload_root_folder} does
 not exist, if the weekly log cannot be read, or if the survey id cannot be
-located for the given week. The function does not attempt to set Qualtrics
-credentials; credentials should be configured by the user (for example using
-\code{qualtRics::qualtrics_api_credentials()} or by setting the appropriate
-environment variables) before calling this function.
+located for the given week.
 }
 
 \examples{

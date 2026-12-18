@@ -208,13 +208,17 @@ Legacy alias `ISSUE-10`.
 
 **Resolved. Monthly QA report cells clipped text and left excessive space around it.** In the December 2026 PDF, the Clarity health table on pages 6 and 7 had right-shifted text inside cells, clipped IDs and short codes, and a humidity heading that reached 590 points on a Letter page with a 569-point right margin. The monthly template combined 20-point padding with widths that could grow after the initial page fit. It now uses three-point padding and thinner rules, and reserves the identifier widths before distributing the available space. The synthetic PDF replay confirmed clearance at the cell dividers and within the page margin. [REQ-MQL-405](../requirements/README.md#req-mql-405) · [TEST-MQL-991](../testing/README.md#test-mql-991) · [DOC-MQL-004](../documentation/README.md#doc-mql-004) · [VER-MQL-335](../verification/README.md#ver-mql-335)
 
+### BUG-MQL-214
+
+**Monthly retrieval changed session credentials through client setup. Corrected and unit-verified.** The original workflow passed its key argument and the fixed USF host to `qualtRics::qualtrics_api_credentials(install = FALSE)` before fetching. An isolated call in qualtRics 3.3.0 changed the synthetic caller key and host to the supplied values. Monthly retrieval now uses the caller's configured session. The four existing integration cases that retrieve data have updated credential fixtures and await individual replay approval. [REQ-MQL-406](../requirements/README.md#req-mql-406) · [TEST-MQL-992](../testing/README.md#test-mql-992) · [VER-MQL-337](../verification/README.md#ver-mql-337) · [BUG-WQL-105](#bug-wql-105)
+
 ## weekly_qualtrics
 
 Shared findings cover the upload root, distribution and template question routing, QSF import, and report submission. [BUG-GEN-004](#bug-gen-004) · [BUG-GEN-019](#bug-gen-019) · [BUG-GEN-020](#bug-gen-020) · [BUG-MQL-008](#bug-mql-008) · [BUG-MQL-203](#bug-mql-203) · [BUG-MQL-206](#bug-mql-206)
 
 ### BUG-WQL-105
 
-**Weekly response retrieval changes session credentials and host. Status open.** The implementation sets `QUALTRICS_API_KEY` and `QUALTRICS_BASE_URL` before fetching and has no cleanup. Subsequent requests can inherit the values after success or error. The user confirmed that the caller configures the account, key and host before retrieval and that the workflow must preserve those session values. Required by [REQ-WQL-409](../requirements/README.md#req-wql-409). Planned test [TEST-WQL-110](../testing/README.md#test-wql-110) covers success and error after capturing which caller settings the fetch received. [Retrieval implementation](../../R/Qualtrics_Weekly_RetrieveSurvey.R) [Retrieval contract](../../man/qualtrics_retrieve_weekly_response.Rd)
+**Weekly response retrieval changed session credentials and host. Corrected and unit-verified.** The original implementation set `QUALTRICS_API_KEY` and `QUALTRICS_BASE_URL` before fetching. A default call overrode the host. An explicit call overrode both settings, and they persisted after success or error. Weekly retrieval now uses the caller's configured session. The obsolete credential arguments were removed after checking repository callers. [REQ-WQL-409](../requirements/README.md#req-wql-409) · [TEST-WQL-666](../testing/README.md#test-wql-666) · [VER-WQL-302](../verification/README.md#ver-wql-302) · [Retrieval contract](../../man/qualtrics_retrieve_weekly_response.Rd)
 
 Legacy alias `ISSUE-05`.
 

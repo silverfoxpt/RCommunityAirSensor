@@ -360,6 +360,10 @@ Legacy alias `REQ-IT-004`. Mapped cases [TEST-MQL-226](../testing/README.md#test
 
 **Monthly QA PDF layout. User-approved.** Keep monthly Data QA table text within the cell boundaries and the printable page. Use compact cell padding and thin separators. Preserve the report sections, tracking identifiers, answers, notes and status highlights. The supplied December 2026 PDF establishes the layout defect, including the Clarity health table on pages 6 and 7. [BUG-MQL-213](../known_bugs_and_findings/README.md#bug-mql-213) · [TEST-MQL-991](../testing/README.md#test-mql-991)
 
+### REQ-MQL-406
+
+**Caller-owned credentials. User-approved.** Monthly retrieval reads the session's configured Qualtrics API key and base URL and preserves both settings. Setup owns credential configuration. The retrieval entry point takes the upload root, survey ID and date. [BUG-MQL-214](../known_bugs_and_findings/README.md#bug-mql-214) · [TEST-MQL-992](../testing/README.md#test-mql-992) · [REQ-WQL-409](#req-wql-409)
+
 ## weekly_qualtrics
 
 ### REQ-WQL-322
@@ -370,7 +374,7 @@ Legacy alias `REQ-UT-022`.
 
 ### REQ-WQL-409
 
-**Caller-owned credentials. User-approved December 15, 2026.** Weekly retrieval uses the session's preconfigured Qualtrics credentials and base URL and leaves them unchanged on success or failure. The caller configures the desired account before retrieval. If the session is configured for account A, passing arguments for account B must not switch the active account to B. The change in expected behavior is recorded for the weekly suite. Implementation and verification are pending. [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [TEST-WQL-110](../testing/README.md#test-wql-110)
+**Caller-owned credentials. User-approved December 15, 2026.** Weekly retrieval uses the session's preconfigured Qualtrics credentials and base URL and leaves them unchanged on success or failure. The caller configures the desired account before retrieval. The retrieval entry point takes the date and upload root. The unit regression passed. The retrieval-to-report replay remains planned. [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [TEST-WQL-666](../testing/README.md#test-wql-666) · [TEST-WQL-110](../testing/README.md#test-wql-110)
 
 Legacy alias `REQ-IT-009`.
 

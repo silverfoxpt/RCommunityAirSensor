@@ -6,7 +6,6 @@
 \usage{
 qualtrics_retrieve_monthly_response(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = NULL,
   current_date = Sys.Date()
 )
@@ -14,9 +13,6 @@ qualtrics_retrieve_monthly_response(
 \arguments{
 \item{upload_root_folder}{Character. Root folder where CSV files will be saved.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
-
-\item{qualtrics_api_key}{Character. API key for Qualtrics. Defaults to
-\code{Sys.getenv("QUALTRICS_API_KEY")}.}
 
 \item{surveyId}{Character or NULL. If provided, this survey id will be used
 instead of looking it up from the monthly log. The selected month still
@@ -40,11 +36,14 @@ question description file to the specified upload folder.
 \item Validates required parameters and environment values
 \item Uses \code{current_date} to select a month with a \code{SendSurvey} log entry
 \item Looks up the survey id from the monthly log unless \code{surveyId} is provided
-\item Configures \code{qualtRics} for \code{usf.az1.qualtrics.com} with the supplied key
-and retrieves the survey responses
+\item Retrieves the survey responses using the caller's Qualtrics configuration
 \item Keeps only the latest response per \code{RecipientEmail}
 \item Writes response and question description CSVs to the upload folder
 }
+
+During package setup, \code{\link[=setup_helper]{setup_helper()}} saves \code{QUALTRICS_API_KEY} and
+\code{QUALTRICS_BASE_URL}. Restart R after setup to load the saved settings.
+Retrieval uses and preserves both settings.
 
 \strong{Data processing details:}
 \itemize{
@@ -54,8 +53,8 @@ and the first \code{RecipientEmail} column is used.
 }
 \section{Error handling}{
 
-The function stops with a clear message if \code{upload_root_folder} or
-\code{qualtrics_api_key} is missing or empty. If the export returns no response
+The function stops with a clear message if \code{upload_root_folder} or the
+session's \code{QUALTRICS_API_KEY} is missing or empty. If the export returns no response
 rows, it raises an error before writing either CSV or recording retrieval.
 It assumes helper functions used
 below (e.g. \code{get_monthly_log}, \code{get_first_save_data_from_monthly_log},
@@ -65,10 +64,7 @@ the package and will error if they are not available.
 
 \examples{
 \dontrun{
-qualtrics_retrieve_monthly_response(
-  upload_root_folder = "C:/project/uploads",
-  qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY")
-)
+qualtrics_retrieve_monthly_response(upload_root_folder = "C:/project/uploads")
 }
 
 }

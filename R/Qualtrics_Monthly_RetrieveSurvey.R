@@ -9,10 +9,13 @@
  #' 1. Validates required parameters and environment values
  #' 2. Uses `current_date` to select a month with a `SendSurvey` log entry
  #' 3. Looks up the survey id from the monthly log unless `surveyId` is provided
- #' 4. Configures `qualtRics` for `usf.az1.qualtrics.com` with the supplied key
- #'    and retrieves the survey responses
+ #' 4. Retrieves the survey responses using the caller's Qualtrics configuration
  #' 5. Keeps only the latest response per `RecipientEmail`
  #' 6. Writes response and question description CSVs to the upload folder
+ #'
+ #' During package setup, [setup_helper()] saves `QUALTRICS_API_KEY` and
+ #' `QUALTRICS_BASE_URL`. Restart R after setup to load the saved settings.
+ #' Retrieval uses and preserves both settings.
  #'
  #' **Data processing details:**
  #' - If multiple `RecipientEmail*` columns are present, extra columns are removed
@@ -20,8 +23,6 @@
  #'
  #' @param upload_root_folder Character. Root folder where CSV files will be saved.
  #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
- #' @param qualtrics_api_key Character. API key for Qualtrics. Defaults to
- #'   `Sys.getenv("QUALTRICS_API_KEY")`.
  #' @param surveyId Character or NULL. If provided, this survey id will be used
  #'   instead of looking it up from the monthly log. The selected month still
  #'   requires a `SendSurvey` log entry.
@@ -32,8 +33,8 @@
  #'   returned invisibly on early exit (e.g. when survey has not been sent).
  #'
  #' @section Error handling:
- #' The function stops with a clear message if `upload_root_folder` or
- #' `qualtrics_api_key` is missing or empty. If the export returns no response
+ #' The function stops with a clear message if `upload_root_folder` or the
+ #' session's `QUALTRICS_API_KEY` is missing or empty. If the export returns no response
  #' rows, it raises an error before writing either CSV or recording retrieval.
  #' It assumes helper functions used
  #' below (e.g. `get_monthly_log`, `get_first_save_data_from_monthly_log`,
@@ -42,10 +43,7 @@
  #'
  #' @examples
  #' \dontrun{
- #' qualtrics_retrieve_monthly_response(
- #'   upload_root_folder = "C:/project/uploads",
- #'   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY")
- #' )
+ #' qualtrics_retrieve_monthly_response(upload_root_folder = "C:/project/uploads")
  #' }
  #'
  #' @seealso `get_monthly_log`, `write_to_monthly_log`
@@ -62,7 +60,6 @@
  #' @concept addCheckSetupFolder:true
  qualtrics_retrieve_monthly_response <- function(
    upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
    surveyId = NULL,
    current_date = Sys.Date()
  ) {
@@ -71,8 +68,8 @@
    if (is.null(upload_root_folder) || identical(upload_root_folder, "") ) {
      stop("`upload_root_folder` must be provided or set via UPLOAD_ROOT_FOLDER env var")
    }
-   if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "")) {
-     stop("`qualtrics_api_key` must be provided or set via QUALTRICS_API_KEY env var")
+   if (!nzchar(Sys.getenv("QUALTRICS_API_KEY"))) {
+     stop("Set QUALTRICS_API_KEY in the R session before retrieving monthly responses.", call. = FALSE)
    }
 
    start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
@@ -92,11 +89,6 @@
    if (length(surveyId) != 1L || is.na(surveyId) || !nzchar(surveyId)) {
      stop("No survey ID found for the month starting ", start_of_current_month, call. = FALSE)
    }
-
-   # Set up qualtrics credentials for the request (no package install).
-   qualtRics::qualtrics_api_credentials(api_key = qualtrics_api_key,
-                                        base_url = "usf.az1.qualtrics.com",
-                                        install = FALSE)
 
    # Fetch survey responses
    mySurveyResponse <- qualtRics::fetch_survey(surveyID = surveyId, verbose = FALSE)

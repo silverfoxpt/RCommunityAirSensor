@@ -1,6 +1,7 @@
 test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses", {
   # White-box, REQ-MQL-404. The user requires an error and preservation of
   # both April exports and their log entries when the response table is empty.
+  withr::local_envvar(QUALTRICS_API_KEY = "mock-token", QUALTRICS_BASE_URL = "caller.example.test")
   root <- withr::local_tempdir()
   export_dir <- file.path(root, "CSV", "Qualtrics", "Monthly")
   dir.create(export_dir, recursive = TRUE)
@@ -36,7 +37,7 @@ test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses",
   attr(fetched, "column_map") <- question_map
   calls <- character()
   local_mocked_bindings(
-    qualtrics_api_credentials = function(...) invisible(NULL),
+    qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
     fetch_survey = function(surveyID, verbose) {
       calls <<- c(calls, paste("fetch", surveyID))
       fetched
@@ -49,7 +50,7 @@ test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses",
   )
 
   retrieve_april <- function() {
-    qualtrics_retrieve_monthly_response(root, "mock-token", current_date = as.Date("2026-04-18"))
+    qualtrics_retrieve_monthly_response(root, current_date = as.Date("2026-04-18"))
   }
   expect_error(retrieve_april(), "no responses for monthly survey SV_MQApril2026.*2026-04-01")
   expect_identical(calls, "fetch SV_MQApril2026")
@@ -63,4 +64,40 @@ test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses",
   expect_identical(utils::read.csv(response_path)$Q1, "Online")
   expect_identical(utils::read.csv(questions_path), question_map)
   expect_identical(logged_retrievals, c("RetrieveResponse", "RetrieveQuestionDesc"))
+})
+
+test_that("monthly retrieval uses and preserves caller-owned Qualtrics settings", {
+  caller_settings <- c(
+    QUALTRICS_API_KEY = "caller-token",
+    QUALTRICS_BASE_URL = "caller.example.test"
+  )
+  withr::local_envvar(caller_settings)
+  local_mocked_bindings(
+    checked_workflow_date = identity,
+    get_monthly_log = function(...) data.frame(),
+    check_not_exist_in_log = function(...) FALSE,
+    .package = "CoAirSensor"
+  )
+  local_mocked_bindings(
+    qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
+    fetch_survey = function(surveyID, verbose) {
+      expect_identical(surveyID, "SV_monthly")
+      expect_identical(Sys.getenv(names(caller_settings)), caller_settings)
+      stop("synthetic fetch error", call. = FALSE)
+    },
+    .package = "qualtRics"
+  )
+
+  retrieve <- function() {
+    qualtrics_retrieve_monthly_response(
+      upload_root_folder = tempdir(), surveyId = "SV_monthly", current_date = as.Date("2026-04-18")
+    )
+  }
+  expect_false("qualtrics_api_key" %in% names(formals(qualtrics_retrieve_monthly_response)))
+  expect_error(retrieve(), "synthetic fetch error", fixed = TRUE)
+  expect_identical(Sys.getenv(names(caller_settings)), caller_settings)
+
+  withr::with_envvar(c(QUALTRICS_API_KEY = NA_character_), {
+    expect_error(retrieve(), "QUALTRICS_API_KEY", fixed = TRUE)
+  })
 })

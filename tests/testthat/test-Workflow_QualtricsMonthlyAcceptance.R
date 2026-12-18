@@ -192,7 +192,8 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
   # REQ-MQ-007. SOP F1c v5, section D, requires a separate disposition
   # and note for each occurrence, including the earlier resolved issue.
   root <- withr::local_tempdir()
-  withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), TZ = "UTC")
+  withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), TZ = "UTC",
+                     QUALTRICS_API_KEY = "monthly-issue-mock-token", QUALTRICS_BASE_URL = "monthly.example.test")
   review_date <- as.Date("2026-05-18")
   local_mocked_bindings(Sys.Date = function() review_date, .package = "base")
   csv <- file.path(root, "CSV")
@@ -253,13 +254,8 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
   )
 
   calls <- character()
-  install_credentials <- NULL
   local_mocked_bindings(
-    qualtrics_api_credentials = function(api_key, base_url, install) {
-      calls <<- c(calls, "credentials")
-      install_credentials <<- install
-      invisible(NULL)
-    },
+    qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
     fetch_survey = function(surveyID, verbose) {
       calls <<- c(calls, surveyID)
       response
@@ -273,8 +269,7 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
   exports <- file.path(csv, "Qualtrics", "Monthly")
   response_name <- "Qualtrics_Monthly_Response_monthOf_2026-05-01.csv"
   questions_name <- "QuestionDescription_monthOf_2026-05-01.csv"
-  saved <- qualtrics_retrieve_monthly_response(upload_root_folder = root, current_date = review_date,
-                                              qualtrics_api_key = "monthly-issue-mock-token")
+  saved <- qualtrics_retrieve_monthly_response(upload_root_folder = root, current_date = review_date)
   expect_identical(saved, list(main = file.path(exports, response_name), question_desc = file.path(exports, questions_name)))
   expect_setequal(list.files(exports), c(response_name, questions_name))
   expect_identical(utils::read.csv(monthly_log), rbind(initial_entries, data.frame(
@@ -284,8 +279,7 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
 
   saved_hashes <- tools::md5sum(list.files(root, recursive = TRUE, full.names = TRUE))
   report <- qualtrics_concentrate_monthly_data_from_responses(upload_root_folder = root, current_date = review_date)
-  expect_identical(calls, c("credentials", survey_id))
-  expect_identical(install_credentials, FALSE)
+  expect_identical(calls, survey_id)
   expect_identical(report$RawResponses$ResponseId, "R_MQMayIssueReview")
   expected <- tibble::tibble(
     OriginDate = c("2026-03-01", "2026-04-01", "2026-04-01"), DeviceID = "1234",

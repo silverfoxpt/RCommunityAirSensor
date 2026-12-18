@@ -125,6 +125,10 @@ The full baseline at `3eb42ed` passed with warnings. Strengthened checks for met
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) without a file filter in a disposable source copy. Use a UTF-8 locale, local Pandoc and pdfLaTeX on `PATH`, and set `tinytex.install_packages = FALSE` and `tinytex.tlmgr.path` to the local `tlmgr`. The run used Windows R 4.6.2, testthat 3.3.2, dplyr 1.2.1, ggplot2 4.0.5, flextable 0.10.5, rmarkdown 2.32, mockery 0.4.5, httptest2 1.2.2, Pandoc 3.14, and TeX Live 2026 pdfTeX 1.40.29.
 
+### VER-GEN-304
+
+**Removal of obsolete Qualtrics retrieval arguments.** The repository caller scan found the old arguments only in the credential compatibility unit cases. The workflows and scripts already supplied only the remaining arguments. After removing the API key argument from both retrieval functions and the base URL argument from weekly retrieval, the [VER-MQL-337](#ver-mql-337) unit selection passed 27 cases and 118 assertions across six files with zero failures, errors, warnings or skips. Both regenerated help topics passed `tools::checkRd()`. The updated unit cases verify the signatures and caller-owned session settings. [TEST-MQL-992](../testing/README.md#test-mql-992) · [TEST-WQL-666](../testing/README.md#test-wql-666)
+
 ## download
 
 ### VER-DNL-003
@@ -653,6 +657,12 @@ The wider offline run passed 126 cases and 872 assertions across 27 files with 3
 
 **User-confirmed live monthly Qualtrics workflow.** The user reported that ordinary monthly creation, distribution and retrieval worked in their setup. The live no-response export and the scheduler's response-availability check remain open. The monthly handoff tracks those items and the remaining focused replays. [INFO-MQL-001](<../other information/README.md#info-mql-001>) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-MQL-304](#ver-mql-304)
 
+### VER-MQL-337
+
+**Monthly retrieval credential regression.** On `d649d16` plus the new unit case, [TEST-MQL-992](../testing/README.md#test-mql-992) stopped at the unexpected credential-setup guard before reaching the mocked fetch. With the correction, the monthly credential and empty-export cases passed all 14 assertions. The focused run passed 27 cases and 120 assertions across six files with zero failures, errors, warnings or skips. Windows R 4.6.2 and testthat 3.3.2 used the local dependencies from [VER-WQL-302](#ver-wql-302). The regenerated monthly help passed `tools::checkRd()`.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with the filter `^(Qualtrics_(Monthly|Weekly)_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The updated fixtures for [TEST-MQL-226](../testing/README.md#test-mql-226), [TEST-MQL-227](../testing/README.md#test-mql-227), [TEST-MQL-228](../testing/README.md#test-mql-228), and [TEST-MQL-243](../testing/README.md#test-mql-243) passed R parsing. Their integration replays await individual review.
+
 ## weekly_qualtrics
 
 ### VER-WQL-301
@@ -662,6 +672,12 @@ The wider offline run passed 126 cases and 872 assertions across 27 files with 3
 The 2026-12-13 handoff selects weekly Qualtrics as the next planned suite. Review weekly authority for period, roster, link expiry and creation/retry gates before using monthly expectations. Carry forward host, selected upload root and confirmed-send regressions in [VER-MQL-008](#ver-mql-008), [VER-GEN-004](#ver-gen-004), and [VER-GEN-020](#ver-gen-020). Reusable fixture contracts cover shared matrix/JSON questions, multipart QSF import, invitation requests, latest responses and SMTP2GO acceptance. The weekly empty-export plan calls for pre-seeded CSVs/log, a zero-row re-fetch and a valid retry. The user approved using the caller's configuration and having callers configure an alternate account before retrieval. Correction and verification remain pending for [REQ-WQL-409](../requirements/README.md#req-wql-409) and [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105). The planned weekly workflow suite has no execution result in the handoff.
 
 **Provenance.** `verification/SESSION_HANDOFF.md` under Start here and Weekly cases to carry forward, `verification/EXTERNAL_INTERFACES.md` under Qualtrics API findings for weekly testing, and `verification/TRACEABILITY.csv`.
+
+### VER-WQL-302
+
+**Weekly retrieval credential regression.** On `d649d16` plus the new unit case, [TEST-WQL-666](../testing/README.md#test-wql-666) produced six assertion failures for session settings during and after the default, explicit-success and explicit-error calls. With the correction it passed all 12 assertions. The combined unit run passed 25 cases and 106 assertions across five files with zero failures, errors, warnings or skips. Windows R 4.6.2 and testthat 3.3.2 used local dependencies and a JDK for `mailR`. The regenerated help passed `tools::checkRd()`.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with the filter `^(Qualtrics_Weekly_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The mock fetch and write operations leave live services and saved workflow files outside the run. [TEST-WQL-110](../testing/README.md#test-wql-110) remains planned.
 
 ## analysis_report
 

@@ -18,6 +18,10 @@
 #' 8. Save responses and question descriptions to CSV
 #' 9. Record actions in the weekly action log
 #'
+#' During package setup, [setup_helper()] saves `QUALTRICS_API_KEY` and
+#' `QUALTRICS_BASE_URL`. Restart R after setup to load the saved settings.
+#' Retrieval uses and preserves both settings.
+#'
 #' **Data processing details:**
 #' - When multiple RecipientEmail columns exist, only the first is kept and
 #'   the remaining RecipientEmail columns are removed.
@@ -25,18 +29,13 @@
 #'
 #' @param current_date Date used to determine the start of the week. Defaults to `Sys.Date()`.
 #' @param upload_root_folder Character path to root upload folder. Defaults to the `UPLOAD_ROOT_FOLDER` environment variable.
-#' @param qualtrics_api_key Character API key for Qualtrics. Defaults to the `QUALTRICS_API_KEY` environment variable.
-#' @param qualtrics_base_url Character base URL for Qualtrics API. Defaults to "usf.az1.qualtrics.com".
 #'
 #' @return NULL (called for side effects: files written and weekly log updated).
 #'
 #' @section Error handling:
 #' The function stops with an informative message if the `upload_root_folder` does
 #' not exist, if the weekly log cannot be read, or if the survey id cannot be
-#' located for the given week. The function does not attempt to set Qualtrics
-#' credentials; credentials should be configured by the user (for example using
-#' `qualtRics::qualtrics_api_credentials()` or by setting the appropriate
-#' environment variables) before calling this function.
+#' located for the given week.
 #'
 #' @examples
 #' \dontrun{
@@ -60,9 +59,7 @@
 #' @concept addCheckSetupFolder:true
 qualtrics_retrieve_weekly_response <- function(
   current_date = Sys.Date(),
-  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
-  qualtrics_base_url = "usf.az1.qualtrics.com"
+  upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
   current_date <- checked_workflow_date(current_date)
   # Validate inputs
@@ -91,16 +88,6 @@ qualtrics_retrieve_weekly_response <- function(
   surveyId <- get_first_save_data_from_weekly_log(logfile, start_of_current_week, "CreateSurvey")
   if (length(surveyId) != 1L || is.na(surveyId) || !nzchar(surveyId)) {
     stop("No survey id found in weekly log for the week starting ", as.character(start_of_current_week))
-  }
-
-  # NOTE: This function does not set Qualtrics credentials. The user should
-  # configure credentials externally (e.g. via qualtRics::qualtrics_api_credentials()).
-  # If api key/base url provided, set environment variables for qualtRics
-  if (!is.null(qualtrics_api_key) && nzchar(qualtrics_api_key)) {
-    Sys.setenv(QUALTRICS_API_KEY = qualtrics_api_key)
-  }
-  if (!is.null(qualtrics_base_url) && nzchar(qualtrics_base_url)) {
-    Sys.setenv(QUALTRICS_BASE_URL = qualtrics_base_url)
   }
 
   # fetch survey
