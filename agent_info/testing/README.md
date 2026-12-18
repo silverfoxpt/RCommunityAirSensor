@@ -1704,6 +1704,12 @@ The approved offline case passed all 22 assertions. [Test code](../../tests/test
 
 The approved case passed and produced a two-page PDF. [Acceptance script](../verification/TEST-INR-810.R) · [VER-INR-027](../verification/README.md#ver-inr-027)
 
+### TEST-INR-811
+
+**PurpleAir Instant Report PDF at the default output path.** Offline acceptance case through `generate_purple_air_instant_report()` and its normal renderer. With April 2, 2026 as the reference date in `America/New_York`, use a temporary tracking workbook for `123456` at `LAB1`, real March daily and hourly CSVs, and synthetic status and history. Require a readable `CSV/Instant-Report/2026-04/Status of Purple Air sensors - 2026-04-02.pdf` with the full sensor ID and site code, QA and archived completeness sections, both appendices, and `2026-03-08T03:00:00-04:00` in the Appendix B Time column. Verify before and after hashes for the workbook, archive files, and bundled template. [REQ-INR-320](../requirements/README.md#req-inr-320) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
+
+The approved case passed and produced a two-page PDF. [Acceptance script](../verification/TEST-INR-811.R) · [VER-INR-028](../verification/README.md#ver-inr-028)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

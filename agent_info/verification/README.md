@@ -892,6 +892,12 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run `Rscript --vanilla agent_info/verification/TEST-INR-810.R <source-directory> <scratch-parent>` with `pkgload`, `testthat`, and `pdftools` installed and Pandoc and pdfLaTeX available on `PATH`. The Windows run used R 4.6.2, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29, and pdftools 3.9.1. The AppData TinyTeX path failed under the session's path restrictions. The passing run used a local copy of TinyTeX, and the verification script used `tlmgr` on `PATH` to direct the rendering driver to that distribution. R startup reported four locale warnings. [Acceptance script](TEST-INR-810.R) · [TEST-INR-810](../testing/README.md#test-inr-810) · [REQ-INR-320](../requirements/README.md#req-inr-320)
 
+### VER-INR-028
+
+**PurpleAir default PDF acceptance.** On December 18, 2026, the approved case in a disposable copy of `5989b01` produced a readable two-page PDF at `CSV/Instant-Report/2026-04/Status of Purple Air sensors - 2026-04-02.pdf` under the scratch upload root. The PDF contained `123456`, `LAB1`, the QA and archived completeness sections, and both appendices. The Appendix B Time column displayed `2026-03-08T03:00:00-04:00` for the March 8 `07:00Z` archive hour. The workbook, both CSVs, and bundled template matched their pre-render hashes. The status and history stubs received one request each for the expected sensor and history bounds.
+
+**Reproduce.** Run `Rscript --vanilla agent_info/verification/TEST-INR-811.R <source-directory> <scratch-parent>` with `pkgload`, `testthat`, and `pdftools` installed and Pandoc and pdfLaTeX on `PATH`. The Windows run used R 4.6.2, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29, and pdftools 3.9.1. It reused the local TinyTeX copy from [VER-INR-027](#ver-inr-027). R startup reported four locale warnings. [Acceptance script](TEST-INR-811.R) · [TEST-INR-811](../testing/README.md#test-inr-811) · [REQ-INR-320](../requirements/README.md#req-inr-320)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
