@@ -1300,6 +1300,8 @@ Run `render_monthly_analysis_reports()` with real Clarity, Clarity reference, an
 
 Integration plan. Previous label `IT-009`. Requirements [REQ-GEN-004](../requirements/README.md#req-gen-004) · [REQ-ANL-012](../requirements/README.md#req-anl-012) · [REQ-ANL-313](../requirements/README.md#req-anl-313) · [REQ-ANL-115](../requirements/README.md#req-anl-115).
 
+Passed offline as a white-box integration and report acceptance case. It checks the template summaries and plots against literal expected readings and renders both bundled PDFs through the public workflow. The case also checks the approved hourly PurpleAir raw field name. [REQ-ANL-409](../requirements/README.md#req-anl-409) · [Replay script](../verification/TEST-ANL-109.R) · [VER-ANL-026](../verification/README.md#ver-anl-026)
+
 ### TEST-ANL-585
 
 Both real monthly loaders return B metadata/reference identities. Detects analysis drops records argument or mixes references.

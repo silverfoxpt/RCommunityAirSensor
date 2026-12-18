@@ -728,6 +728,14 @@ The production renderer and both bundled templates wrote PDFs to `CSV/Analysis-R
 
 **Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Analysis_CalculateMain$` for the unit regression. Add `CalculateMain` to the focused filter from [VER-ANL-024](#ver-anl-024) for the wider run under the same runtime and package versions. The test uses a scratch archive directory and stubbed file discovery, archive reads and metadata. The documentation check used `tools::parse_Rd(..., encoding = "UTF-8")`. The archive-to-PDF integration case has a separate review.
 
+### VER-ANL-026
+
+**Monthly archive-to-PDF integration.** On December 18, 2026, the replay at `82adcbe` used 16 synthetic archive CSVs across March and April and two tracking workbooks. The April renderer used the explicit workbook, preserved the expected device IDs, sites, timestamps and row counts, and exposed the corrected hourly PurpleAir raw field. The daily Clarity raw PM2.5 readings `0, 10, 20` yielded a median of `10`. The hourly raw NO₂ table counted two readings with a median of `27.5`, and the PDF listed `501 ppb` at `2026-04-04T12:00:00Z`. The reference appeared in calibrated results, and Pandoc confirmed the ALT-CF3 claim, `pm2.5_alt`, and both links in the opening calibrated statistics paragraph. [TEST-ANL-109](../testing/README.md#test-anl-109) · [Replay script](TEST-ANL-109.R)
+
+Both PDFs landed under `CSV/Analysis-Report/2026-04/`. PM2.5 had six pages and NO₂ had five. Each paired-plot page showed the chart and cutoff notes, and text extraction confirmed the averaging labels. All 20 input hashes matched after rendering. The replay used real files and rendering with zero provider calls or mocks.
+
+**Reproduce.** Run `Rscript --vanilla agent_info/verification/TEST-ANL-109.R <source-directory> <scratch-parent>` with a UTF-8 locale, local Pandoc and pdfLaTeX on `PATH`, and the package dependencies, `pkgload`, `pdftools`, and testthat installed. The final run used Windows R 4.6.2, Pandoc 3.14, pdfTeX 1.40.29 from the disposable TeX Live 2026 distribution, pdftools 3.9.1, and `LC_ALL=English_United States.UTF-8`. The first render exposed a mixed-separator path assertion, which was corrected by normalizing both paths. The `C` locale displayed a literal microgram placeholder in one chart axis. The UTF-8 replay showed the proper unit, and the replay now checks for that placeholder. Poppler reported local font lookup messages during raster previews. The reviewed pages displayed both charts and their units.
+
 ## instant_report
 
 ### VER-INR-005
