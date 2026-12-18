@@ -677,7 +677,13 @@ The 2026-12-13 handoff selects weekly Qualtrics as the next planned suite. Revie
 
 **Weekly retrieval credential regression.** On `d649d16` plus the new unit case, [TEST-WQL-666](../testing/README.md#test-wql-666) produced six assertion failures for session settings during and after the default, explicit-success and explicit-error calls. With the correction it passed all 12 assertions. The combined unit run passed 25 cases and 106 assertions across five files with zero failures, errors, warnings or skips. Windows R 4.6.2 and testthat 3.3.2 used local dependencies and a JDK for `mailR`. The regenerated help passed `tools::checkRd()`.
 
-**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with the filter `^(Qualtrics_Weekly_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The mock fetch and write operations leave live services and saved workflow files outside the run. [TEST-WQL-110](../testing/README.md#test-wql-110) remains planned.
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with the filter `^(Qualtrics_Weekly_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The mock fetch and write operations leave live services and saved workflow files outside the run. The later [TEST-WQL-110](../testing/README.md#test-wql-110) integration replay is recorded in [VER-WQL-303](#ver-wql-303).
+
+### VER-WQL-303
+
+**Weekly retrieval through report inputs.** [TEST-WQL-110](../testing/README.md#test-wql-110) passed all 15 assertions at `523caf2` plus the new integration case, with zero failures, errors, warnings or skips. The replay used Windows R 4.6.2 and testthat 3.3.2. A mocked three-row export for the week of March 29, 2026 retained Alex's 11:00 UTC response and Blair's 10:00 UTC response, wrote both files and log pointers in the selected root, and associated the answers with the two monitors in the April workbook snapshot. A simulated export error preserved the session settings and both CSVs and the log. The decoy root's file list and hashes matched the originals. The report identified the missing question-description file before rendering. Both the CSV operations and `extract_colmap()` ran with their package implementations.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with the file filter `^Workflow_QualtricsWeeklyResponses$` at the revision containing only this case in that file. For an isolated replay after additional cases are added, stage this case alone in the disposable source copy. The client, render, email and external HTTP boundaries were mocked. The replay provides local evidence for saved report inputs. [TEST-WQL-111](../testing/README.md#test-wql-111) covers the distinct zero-row export and remains planned.
 
 ## analysis_report
 
