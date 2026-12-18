@@ -265,7 +265,7 @@ archive_data_sample <- purrr::map2(
   .y = names(params$myData$ArchivedData$Hourly),
   .f = \(x, y) {
     
-    # Check if 'startOfPeriod' column exists
+    # Check that the time_stamp column exists.
     if (!"time_stamp" %in% colnames(x)) return()
     
     # Select up to five random rows for this sensor.

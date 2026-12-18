@@ -880,6 +880,12 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityAppendixB$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The workflow read a scratch workbook and two archive CSVs, used synthetic provider replies, and passed its captured parameters to the bundled Appendix B code in memory. [TEST-INR-808](../testing/README.md#test-inr-808) · [BUG-INR-020](../known_bugs_and_findings/README.md#bug-inr-020) · [REQ-GEN-220](../requirements/README.md#req-gen-220)
 
+### VER-INR-026
+
+**PurpleAir Appendix B archive sampling.** In a disposable copy of `3e9cc17` plus the approved test and timestamp comment correction, the offline case passed 22 assertions with zero failures, errors, test warnings, or skips. Seeds `101` and `202` produced different five-row selections from the eight archived rows for `12345`. Both tables included all three rows for `123456`, including its `2026-03-08T07:00:00Z` row displayed as `2026-03-08T03:00:00-04:00`. Every selected row matched its full source ID, `time_stamp` converted to the report timezone, raw and calibrated PM2.5, temperature, and humidity. A source diff verified the template edit consisted of the comment beside the `time_stamp` guard.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_PurpleAirAppendixB$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The real workbook and archive readers used temporary files, the provider stubs returned synthetic replies, and the bundled Appendix B code ran in memory with the captured render parameters. [TEST-INR-809](../testing/README.md#test-inr-809) · [BUG-INR-021](../known_bugs_and_findings/README.md#bug-inr-021) · [REQ-GEN-220](../requirements/README.md#req-gen-220)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

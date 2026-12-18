@@ -1692,6 +1692,12 @@ The baseline failed the eight assertions for incomplete files. All 17 assertions
 
 The approved offline case passed all 28 assertions. [Test code](../../tests/testthat/test-Report_ClarityAppendixB.R) · [VER-INR-025](../verification/README.md#ver-inr-025)
 
+### TEST-INR-809
+
+**PurpleAir Appendix B samples up to five archive rows per sensor.** Offline integration regression through the public PurpleAir report generator and the bundled Appendix B table code. Use a temporary workbook and March hourly CSVs with eight rows for `12345` and three for `123456`. Mock one batched status request and one hourly history request per sensor with values distinct from the archive. Evaluate the captured report inputs with seeds `101` and `202`. Each table must keep both full sensor IDs, five distinct rows from the larger archive, all three from the smaller archive, and the correct timestamp, raw and calibrated PM2.5, temperature, and humidity for every selected row. Both seeds must yield different selections from the larger archive. [REQ-GEN-220](../requirements/README.md#req-gen-220) · [BUG-INR-021](../known_bugs_and_findings/README.md#bug-inr-021)
+
+The approved offline case passed all 22 assertions. [Test code](../../tests/testthat/test-Report_PurpleAirAppendixB.R) · [VER-INR-026](../verification/README.md#ver-inr-026)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

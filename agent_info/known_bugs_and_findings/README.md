@@ -290,6 +290,10 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 **Resolved. Appendix B source comments described ten rows.** The Clarity and PurpleAir templates already used `sample_n(size = min(5, nrow(x)))` for the approved limit of five rows per sensor. The user confirmed both comments should describe the five-row limit. The Clarity integration test verified the existing sampling behavior with distinct archive sizes and two fixed random seeds. [REQ-GEN-220](../requirements/README.md#req-gen-220) · [TEST-INR-808](../testing/README.md#test-inr-808) · [VER-INR-025](../verification/README.md#ver-inr-025) · [Clarity comment](../../inst/report-templates/Report_ClarityTemplate.Rmd#L326) · [PurpleAir comment](../../inst/report-templates/Report_PurpleAirTemplate.Rmd#L271)
 
+### BUG-INR-021
+
+**Resolved. The PurpleAir Appendix B timestamp comment named the wrong column.** The guard checks `time_stamp`, and the table uses that field for its Time column. The user approved correcting the adjacent comment to name `time_stamp`. The sampling test verified that the original archive instants appear in the selected report timezone. [PurpleAir guard](../../inst/report-templates/Report_PurpleAirTemplate.Rmd#L268) · [TEST-INR-809](../testing/README.md#test-inr-809) · [VER-INR-026](../verification/README.md#ver-inr-026)
+
 ## miscellaneous
 
 The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks. The deferred release-documentation finding is [BUG-GEN-018](#bug-gen-018).
