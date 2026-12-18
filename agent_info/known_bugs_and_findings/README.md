@@ -284,7 +284,7 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 ### BUG-INR-019
 
-**Open. Clarity Table 3 checks four of the eight required measurement headers per frequency.** The generator supplies calibrated PM2.5 and NO₂ along with raw temperature and humidity. Source inspection shows that an otherwise complete hourly archive can pass the header check without `pm2_5ConcMass1HourMean.raw`. The user confirmed the eight-field requirement on December 17, 2026. This finding was first recorded in [BUG-INR-018](#bug-inr-018) and is awaiting its own workflow test approval. [REQ-INR-308](../requirements/README.md#req-inr-308) · [Clarity header list](../../R/Report_GenerateClarity.R#L250)
+**Resolved. Clarity Table 3 accepted archives with missing measurement headers.** The daily and hourly checks required only calibrated PM2.5 and NO₂ along with raw temperature and humidity. The workflow regression confirmed that a file missing any of the four other required fields received `Normal`. The generator now requires raw and calibrated PM2.5, NO₂, temperature, and humidity for each frequency. All eight incomplete files received `Missing` after the fix, and the two complete files received `Normal`. This finding was first recorded in [BUG-INR-018](#bug-inr-018). [REQ-INR-308](../requirements/README.md#req-inr-308) · [TEST-INR-807](../testing/README.md#test-inr-807) · [VER-INR-020](../verification/README.md#ver-inr-020) · [Clarity header lists](../../R/Report_GenerateClarity.R#L250)
 
 ## miscellaneous
 

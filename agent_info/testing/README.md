@@ -1680,6 +1680,12 @@ Previous label `TC-F15-003`. Requirements [REQ-GEN-015](../requirements/README.m
 
 The baseline failed on the daily header result for sensor `123456`. All eight assertions passed after the generator required both headers. [Test code](../../tests/testthat/test-Report_GeneratePurpleAir.R) · [VER-INR-019](../verification/README.md#ver-inr-019)
 
+### TEST-INR-807
+
+**Clarity Table 3 requires all eight measurement headers per frequency.** Offline integration regression through `generate_clarity_instant_report()` with a real temporary tracking workbook and ten March archive CSVs. One sensor has both complete files. For each of the other four sensors, both files omit exactly one of raw PM2.5, raw NO₂, calibrated temperature, or calibrated humidity. Assert the five device IDs and site codes, `Exist` for all files, `Normal` for the complete files, and `Missing` for each single omission. Mock one organization status request with five device statuses and one history request with one hourly reading per sensor. Capture `params$myData$ArchiveCheck` at the render boundary. [REQ-INR-308](../requirements/README.md#req-inr-308) · [BUG-INR-019](../known_bugs_and_findings/README.md#bug-inr-019)
+
+The baseline failed the eight assertions for incomplete files. All 17 assertions passed after the fix. [Test code](../../tests/testthat/test-Report_GenerateClarity.R) · [VER-INR-020](../verification/README.md#ver-inr-020)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

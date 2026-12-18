@@ -478,7 +478,7 @@ Legacy alias `REQ-F14-002`. Mapped cases [TEST-INR-010](../testing/README.md#tes
 
 **Instant Report Table 3 archive headers. User-confirmed December 17, 2026.** For both daily and hourly archives, PurpleAir requires `time_stamp` and `sensor_index` along with humidity, temperature, and all three PM2.5 fields. Clarity requires the raw and calibrated forms of PM2.5, NO₂, temperature, and humidity for each frequency, along with the documented metadata fields. [SOP v6](<../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v6 Full Automation.docx>) · [BUG-INR-018](../known_bugs_and_findings/README.md#bug-inr-018) · [BUG-INR-019](../known_bugs_and_findings/README.md#bug-inr-019)
 
-Legacy alias `REQ-UT-008`. Mapped cases [TEST-INR-011](../testing/README.md#test-inr-011) · [TEST-INR-012](../testing/README.md#test-inr-012) · [TEST-INR-806](../testing/README.md#test-inr-806).
+Legacy alias `REQ-UT-008`. Mapped cases [TEST-INR-011](../testing/README.md#test-inr-011) · [TEST-INR-012](../testing/README.md#test-inr-012) · [TEST-INR-806](../testing/README.md#test-inr-806) · [TEST-INR-807](../testing/README.md#test-inr-807).
 
 ### REQ-INR-309
 

@@ -250,14 +250,18 @@ generate_clarity_instant_report <- function(
   daily_fields <- c(
     "datasourceId", "sourceId", "sourceType", "outputFrequency", "startOfPeriod",
     "endOfPeriod", "locationLatitude", "locationLongitude",
-    "pm2_5ConcMass24HourMean.value", "no2Conc24HourMean.value",
-    "temperatureInternal24HourMean.raw", "relHumidInternal24HourMean.raw"
+    "pm2_5ConcMass24HourMean.raw", "pm2_5ConcMass24HourMean.value",
+    "no2Conc24HourMean.raw", "no2Conc24HourMean.value",
+    "temperatureInternal24HourMean.raw", "temperatureInternal24HourMean.value",
+    "relHumidInternal24HourMean.raw", "relHumidInternal24HourMean.value"
   )
   hourly_fields <- c(
     "datasourceId", "sourceId", "sourceType", "outputFrequency", "startOfPeriod",
     "endOfPeriod", "locationLatitude", "locationLongitude",
-    "pm2_5ConcMass1HourMean.value", "no2Conc1HourMean.value",
-    "temperatureInternal1HourMean.raw", "relHumidInternal1HourMean.raw"
+    "pm2_5ConcMass1HourMean.raw", "pm2_5ConcMass1HourMean.value",
+    "no2Conc1HourMean.raw", "no2Conc1HourMean.value",
+    "temperatureInternal1HourMean.raw", "temperatureInternal1HourMean.value",
+    "relHumidInternal1HourMean.raw", "relHumidInternal1HourMean.value"
   )
 
   archive_test <- tibble::tibble(DeviceID = device_id) %>%

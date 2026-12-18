@@ -842,6 +842,12 @@ SHA-256 restoration checks passed after each mutation. The mutated and restored 
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_GeneratePurpleAir$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1. Four locale warnings appeared at R startup. The real tracking workbook and archive CSVs were temporary, provider replies were synthetic, and the render stub captured Table 3 data without producing a PDF. [TEST-INR-806](../testing/README.md#test-inr-806) · [BUG-INR-018](../known_bugs_and_findings/README.md#bug-inr-018) · [REQ-INR-308](../requirements/README.md#req-inr-308)
 
+### VER-INR-020
+
+**Clarity Table 3 daily and hourly measurement headers.** The user approved the offline reproduction, the fix after confirmation, and regression testing. In an isolated copy of `03bfc1d` plus the test, nine assertions passed and eight failed. Every incomplete file received `Normal`, with one failure per omitted header and frequency. The two complete files also received `Normal`, and all ten files received `Exist` labels. Adding the four missing measurements to each frequency's header list changed all eight incomplete results to `Missing`. The unchanged integration test then passed all 17 assertions. The selected completeness, Clarity QA, and humidity units passed 11 cases and 53 assertions. The runs reported zero errors, test warnings, or skips.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_GenerateClarity$` for the integration test or `^(Archive_Completeness|Report_HelperClarity|Clarity_Humidity)$` for the unit cases. The Windows runs used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1. Four locale warnings appeared at R startup. The integration test used temporary local files and synthetic provider replies. The render stub captured Table 3 data in memory. [TEST-INR-807](../testing/README.md#test-inr-807) · [BUG-INR-019](../known_bugs_and_findings/README.md#bug-inr-019) · [REQ-INR-308](../requirements/README.md#req-inr-308)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
