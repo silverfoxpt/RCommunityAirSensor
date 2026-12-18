@@ -476,7 +476,9 @@ Legacy alias `REQ-F14-002`. Mapped cases [TEST-INR-010](../testing/README.md#tes
 
 **Headers and expected timestamps. Documented.** Check required provider headers and report missing expected timestamps under the helper contracts. Use the grid rules in [REQ-INR-014](#req-inr-014) for archived completeness.
 
-Legacy alias `REQ-UT-008`. Mapped cases [TEST-INR-011](../testing/README.md#test-inr-011) · [TEST-INR-012](../testing/README.md#test-inr-012).
+**Instant Report Table 3 archive headers. User-confirmed December 17, 2026.** For both daily and hourly archives, PurpleAir requires `time_stamp` and `sensor_index` along with humidity, temperature, and all three PM2.5 fields. Clarity requires the raw and calibrated forms of PM2.5, NO₂, temperature, and humidity for each frequency, along with the documented metadata fields. [SOP v6](<../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v6 Full Automation.docx>) · [BUG-INR-018](../known_bugs_and_findings/README.md#bug-inr-018) · [BUG-INR-019](../known_bugs_and_findings/README.md#bug-inr-019)
+
+Legacy alias `REQ-UT-008`. Mapped cases [TEST-INR-011](../testing/README.md#test-inr-011) · [TEST-INR-012](../testing/README.md#test-inr-012) · [TEST-INR-806](../testing/README.md#test-inr-806).
 
 ### REQ-INR-309
 
@@ -497,6 +499,10 @@ Legacy alias `REQ-UT-017`.
 ### REQ-INR-319
 
 **Clarity archive completeness table legibility. User-approved.** Display the Code heading and complete tracking short codes in section 3.1 of the instant PDF. Leave space before the Time heading and its colored cells. Keep all completeness fields and their status colors visible within the page. The user's screenshot shows the overlap this requirement addresses. [BUG-INR-016](../known_bugs_and_findings/README.md#bug-inr-016) · [TEST-INR-805](../testing/README.md#test-inr-805)
+
+### REQ-INR-320
+
+**Instant Report output folder. User-confirmed December 17, 2026.** Save both providers' default PDFs under `CSV/Instant-Report/YYYY-MM` in the upload root. The folder month follows the reference date used in the report filename. [BUG-INR-017](../known_bugs_and_findings/README.md#bug-inr-017) · [Clarity help](../../man/generate_clarity_instant_report.Rd) · [PurpleAir help](../../man/generate_purple_air_instant_report.Rd)
 
 ## miscellaneous
 

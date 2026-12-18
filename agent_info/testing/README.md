@@ -1478,13 +1478,15 @@ Previous label `TC-AR-002`. Requirements [REQ-ANL-201](../requirements/README.md
 
 Timezone and completeness tests distinguish a UTC archive calendar from the local report request window. Check exact DST boundary instants, per-field expected hours, duplicates and zero values, and the 75% completeness boundary. Distinguish missing observations from a consecutive run of recorded missing values. [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-INR-010](../requirements/README.md#req-inr-010) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-114](../requirements/README.md#req-inr-114)
 
+**Approval before each integration test.** Before preparing or running an Instant Report integration case, provide the test ID, the entry point and relevant code, a concrete example with expected results, each mocked call and response, and the files the test reads or writes. End the turn with that review in the chat and wait for the user's approval for that case. Use the same pause for decisions on bugs, findings, and inconsistencies, with evidence and an example of the affected behavior. [TEST-GEN-901](#test-gen-901) · [INFO-INR-001](<../other information/README.md#info-inr-001>)
+
 ### TEST-INR-009
 
 **Archive completeness arithmetic.**
 
 Call `check_archive_field_completeness()` directly with four expected UTC hours. Three distinct covered hours gives `Miss: 25.00 %`. Repeat an existing timestamp, permute rows and add an off-grid or next-period timestamp. None changes coverage. Replace a missing value with zero at the missing hour to get `Full`. Test an absent field versus an empty measured series, malformed timestamps and invalid grid inputs as defined. This detects naive row counts, duplicate inflation and incorrect treatment of zero. [BUG-INR-014](../known_bugs_and_findings/README.md#bug-inr-014)
 
-Unit plan. Previous label `UT-009`. Requirements [REQ-INR-014](../requirements/README.md#req-inr-014).
+White-box unit regression for the distinct-hour denominator and row permutation. Previous label `UT-009`. [Test code](../../tests/testthat/test-Archive_Completeness.R) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [VER-INR-018](../verification/README.md#ver-inr-018)
 
 ### TEST-INR-010
 
@@ -1492,7 +1494,7 @@ Unit plan. Previous label `UT-009`. Requirements [REQ-INR-014](../requirements/R
 
 Call `find_prolonged_hourly_runs()` directly with typed hourly timestamps. A constant run covering hours `0` through `12` lasts 12 hours and does not qualify. Hours `0` through `13` lasts 13 hours and qualifies. A gap above one hour splits a run even when values match. Test matching observed `NA` values under the documented run behavior and include separate zero and ordinary equal-value cases. This detects substituting a record count for elapsed hours or bridging gaps. [REQ-INR-114](../requirements/README.md#req-inr-114)
 
-Unit plan. Previous label `UT-010`. Requirements [REQ-INR-114](../requirements/README.md#req-inr-114).
+White-box unit regression for elapsed duration, exact run start and end, and recorded NA handling. Previous label `UT-010`. [Test code](../../tests/testthat/test-Report_ProlongedSequences.R) · [REQ-INR-114](../requirements/README.md#req-inr-114) · [VER-INR-018](../verification/README.md#ver-inr-018)
 
 ### TEST-INR-011
 
@@ -1500,7 +1502,7 @@ Unit plan. Previous label `UT-010`. Requirements [REQ-INR-114](../requirements/R
 
 Test `test_sensor_malfunction_result_report_clarity()`, `test_full_headers_report_clarity()` and the archive coverage adapter with small frames and distinct device IDs. Use `60, 61` °C, `101, 102` percent for raw internal humidity, and `100, 101` for PM2.5. Expect only the higher member of each pair to be flagged. For 20 ascending readings, 19 increase over a preceding reading, or exactly 95%. Repeating the last value yields 18 increases out of 20 and no flag. An interior missing value removes the two affected comparisons while the denominator remains 20. Check missing columns, out-of-order and duplicate instants, and exact missing hours. This detects inclusive spike cutoffs, a wrong trend denominator or reading the wrong sensor. [SOP revision 5](<../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v5 Full Automation.docx>) · [BUG-INR-005](../known_bugs_and_findings/README.md#bug-inr-005) · [BUG-INR-006](../known_bugs_and_findings/README.md#bug-inr-006)
 
-Unit plan. Previous label `UT-011`. Requirements [REQ-INR-005](../requirements/README.md#req-inr-005) · [REQ-INR-006](../requirements/README.md#req-inr-006) · [REQ-INR-011](../requirements/README.md#req-inr-011) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-308](../requirements/README.md#req-inr-308).
+Black-box unit cases for documented provider QA and header contracts, plus a white-box regression for sensor selection by exact ID. Previous label `UT-011`. [Test code](../../tests/testthat/test-Report_HelperClarity.R) · [REQ-INR-005](../requirements/README.md#req-inr-005) · [REQ-INR-006](../requirements/README.md#req-inr-006) · [REQ-INR-011](../requirements/README.md#req-inr-011) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-308](../requirements/README.md#req-inr-308) · [VER-INR-018](../verification/README.md#ver-inr-018)
 
 ### TEST-INR-012
 
@@ -1508,7 +1510,7 @@ Unit plan. Previous label `UT-011`. Requirements [REQ-INR-005](../requirements/R
 
 Apply the approved PM2.5, trend and prolonged-run examples to `test_sensor_malfunction_result_report_purpleAir()` with epoch inputs. Use the PurpleAir help for its own temperature and humidity thresholds. Add a small daily or hourly grid for `test_full_timestamp_range_report_purpleAir()` with a known missing instant and duplicate. Check both logical and missing-count outputs. Exercise exact headers and the per-sensor archive adapter. This detects the wrong timestamp representation, a provider-inappropriate unit or a duplicate counted as a new timestamp. [PurpleAir QA help](../../man/test_sensor_malfunction_result_report_purpleAir.Rd) · [Range helper](../../man/test_full_timestamp_range_report_purpleAir.Rd)
 
-Unit plan. Previous label `UT-012`. Requirements [REQ-INR-011](../requirements/README.md#req-inr-011) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-114](../requirements/README.md#req-inr-114) · [REQ-INR-308](../requirements/README.md#req-inr-308) · [REQ-INR-309](../requirements/README.md#req-inr-309).
+Black-box unit cases for documented provider QA, timestamp coverage and header contracts, plus a white-box regression for sensor selection by exact ID. Previous label `UT-012`. [Test code](../../tests/testthat/test-Report_HelperPurpleAir.R) · [REQ-INR-011](../requirements/README.md#req-inr-011) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-114](../requirements/README.md#req-inr-114) · [REQ-INR-308](../requirements/README.md#req-inr-308) · [REQ-INR-309](../requirements/README.md#req-inr-309) · [VER-INR-018](../verification/README.md#ver-inr-018)
 
 ### TEST-INR-107
 
@@ -1671,6 +1673,12 @@ Previous label `TC-F15-003`. Requirements [REQ-GEN-015](../requirements/README.m
 ### TEST-INR-805
 
 **Clarity archive completeness column widths.** White-box integration regression for the bundled section 3.1 table and a rendered PDF acceptance replay. Use synthetic tracking codes with green `Full`, yellow missing-only and red `Null` cells. Verify the exact codes and status colors, enough width for the Code heading and values, a positive gap before Time and a table within the printable page. Check the colored cell edges in the rendered PDF because the PDF text layer can include letters covered by a neighboring fill. Include a wider synthetic code to exercise sizing from the data. [Test code](../../tests/testthat/test-Report_ClarityCompletenessLayout.R) · [PDF replay](../verification/BUG-INR-016.R) · [REQ-INR-319](../requirements/README.md#req-inr-319) · [BUG-INR-016](../known_bugs_and_findings/README.md#bug-inr-016) · [VER-INR-016](../verification/README.md#ver-inr-016)
+
+### TEST-INR-806
+
+**PurpleAir archive headers reach Instant Report Table 3.** Offline integration regression for `generate_purple_air_instant_report()` and the real archive and workbook readers. Write March archive CSVs with complete headers for sensor `12345`, and omit `sensor_index` from the daily file and `time_stamp` from the hourly file for sensor `123456`. With a reference date of April 2, 2026, both files should be labeled `Exist` for each sensor. The complete sensor should have `Normal` in both header cells, while the two incomplete files should show `Missing`. Verify the exact sensor IDs and request counts. Return synthetic status and history from the provider stubs and capture `params$myData$ArchiveTest` at the render boundary. [REQ-INR-308](../requirements/README.md#req-inr-308) · [BUG-INR-018](../known_bugs_and_findings/README.md#bug-inr-018)
+
+The baseline failed on the daily header result for sensor `123456`. All eight assertions passed after the generator required both headers. [Test code](../../tests/testthat/test-Report_GeneratePurpleAir.R) · [VER-INR-019](../verification/README.md#ver-inr-019)
 
 ## miscellaneous
 

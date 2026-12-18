@@ -46,3 +46,32 @@ test_that("TC-F14-004: an absent source field and an empty measured series remai
     expect_identical(check("TEST", "pm25", list(), 4L), "Null")
   }
 })
+
+test_that("TEST-INR-009: archive coverage is invariant to row order and duplicate readings", {
+  readings <- data.frame(
+    timestamp = c(f14_expected_hours, f14_expected_hours[2L], "invalid",
+                  "2026-04-30T22:30:00Z", "2026-05-01T00:00:00Z"),
+    pm25 = c(12, 8, NA, 5, 8, 12, 9, 9)
+  )
+  coverage <- function(data) {
+    check_archive_field_completeness(data, "pm25", "timestamp", 4L, f14_expected_hours[1L])
+  }
+
+  expect_identical(coverage(readings), "Miss: 25.00 %")
+  expect_identical(coverage(readings[c(8L, 3L, 7L, 4L, 6L, 2L, 5L, 1L), ]), "Miss: 25.00 %")
+  expect_identical(coverage(rbind(readings, readings[2L, ])), "Miss: 25.00 %")
+
+  readings$pm25[3L] <- 0
+  expect_identical(coverage(readings), "Full")
+
+  for (invalid_count in c(0, 2.5)) {
+    expect_error(
+      check_archive_field_completeness(readings, "pm25", "timestamp", invalid_count, f14_expected_hours[1L]),
+      "positive whole number"
+    )
+  }
+  expect_error(
+    check_archive_field_completeness(readings, "pm25", "timestamp", 4L, "2026-04-30T20:30:00Z"),
+    "first expected UTC hour"
+  )
+})

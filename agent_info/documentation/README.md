@@ -10,6 +10,8 @@ This registry maps agent documentation to package interfaces and standalone sour
 
 The historical inspection extracted Word `word/document.xml` paragraphs, counting every `w:p`, and the 18-page PDF with `pdftotext -layout`. Source hashes, paragraph references and comparison tables are in `verification/DOCUMENTATION_EVIDENCE.md` at the archive commit. Some PDF glyphs were unreliable. Graphics, embedded objects and document revisions were outside the extraction. The manuscript's March 2026 pilot describes 23 Clarity and eight PurpleAir sensors, including a 29.9% battery case, a pollution-event outlier and relocated or private monitors. [INFO-GEN-003](<../other information/README.md#info-gen-003>)
 
+Revision 6 corrects the default Instant Report folder in preparation step 3. [SOP v6](<../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v6 Full Automation.docx>) · [BUG-INR-017](../known_bugs_and_findings/README.md#bug-inr-017)
+
 ### DOC-GEN-002
 
 **Setup and local schemas.** `RECORDS_ROOT_FOLDER` selects the source tracking workbook. `UPLOAD_ROOT_FOLDER` holds archives, logs, roster and question files, snapshots and outputs. Setup creates the workbook sheets and CSV headers. Monitor metadata includes device/API identifiers, organization, location, sharing and owner. The reference sheet carries datasource IDs, site shortcodes and collection flags. The hosts sheet maps shortcodes to contact details. These associations determine survey matrix rows and report joins. [REQ-GEN-004](../requirements/README.md#req-gen-004) · [REQ-GEN-104](../requirements/README.md#req-gen-104) · [REQ-GEN-220](../requirements/README.md#req-gen-220) · [Setup helpers](../../R/setupFolderStructure.R) · [Metadata helpers](../../R/Helper_File.R)

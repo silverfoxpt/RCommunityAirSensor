@@ -274,6 +274,18 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 **Resolved. The Clarity archive completeness table clipped the Code column.** In the reported PDF, the `Code` and `Time` headings touched and the colored Time cells covered the right side of site codes such as `JWP`. Section 3.1 previously scaled every column and widened ID afterward, leaving Code too narrow and risking a table wider than the printable area. The template now sizes ID and Code first, then scales Time and the measurement columns within the remaining width. The PDF replay confirmed clearance between each site code and the colored Time cells. [REQ-INR-319](../requirements/README.md#req-inr-319) · [TEST-INR-805](../testing/README.md#test-inr-805) · [DOC-INR-003](../documentation/README.md#doc-inr-003) · [VER-INR-016](../verification/README.md#ver-inr-016)
 
+### BUG-INR-017
+
+**Resolved in SOP v6. SOP v5 pointed operators to the wrong Instant Report folder.** Preparation step 3 used `CSV/InstantReport/<Year-month>`. The user confirmed on December 17, 2026 that both reports belong in `CSV/Instant-Report/YYYY-MM` under the upload root. SOP v6 corrects the path and records the correction in its revision history. [REQ-INR-320](../requirements/README.md#req-inr-320) · [VER-INR-017](../verification/README.md#ver-inr-017) · [SOP v6](<../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v6 Full Automation.docx>)
+
+### BUG-INR-018
+
+**Resolved. PurpleAir Table 3 accepted a CSV missing `sensor_index`.** The shared daily and hourly header list contained only the five measurement fields. The archive reader already dropped files without `time_stamp`. The generator now requires both `time_stamp` and `sensor_index` alongside the measurement fields. In the offline regression, sensor `123456`'s daily header result changed from `Normal` to `Missing`, and all eight assertions passed. The related Clarity finding is tracked in [BUG-INR-019](#bug-inr-019). [REQ-INR-308](../requirements/README.md#req-inr-308) · [TEST-INR-806](../testing/README.md#test-inr-806) · [VER-INR-019](../verification/README.md#ver-inr-019) · [PurpleAir header list](../../R/Report_GeneratePurpleAir.R#L237)
+
+### BUG-INR-019
+
+**Open. Clarity Table 3 checks four of the eight required measurement headers per frequency.** The generator supplies calibrated PM2.5 and NO₂ along with raw temperature and humidity. Source inspection shows that an otherwise complete hourly archive can pass the header check without `pm2_5ConcMass1HourMean.raw`. The user confirmed the eight-field requirement on December 17, 2026. This finding was first recorded in [BUG-INR-018](#bug-inr-018) and is awaiting its own workflow test approval. [REQ-INR-308](../requirements/README.md#req-inr-308) · [Clarity header list](../../R/Report_GenerateClarity.R#L250)
+
 ## miscellaneous
 
 The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks. The deferred release-documentation finding is [BUG-GEN-018](#bug-gen-018).

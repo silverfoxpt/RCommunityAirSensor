@@ -36,3 +36,16 @@ test_that("TC-F14-007: each continuous flat run is assessed against the elapsed-
     expect_identical(result$prolonged_sequences$duration_hours, 13)
   }
 })
+
+test_that("TEST-INR-010: the shared flat-run helper uses elapsed hours within each run", {
+  start <- as.POSIXct("2026-04-01 00:00:00", tz = "UTC")
+  timestamps <- start + c(0:12, 14:27) * 3600
+
+  for (reading in c(7, 0, NA_real_)) {
+    runs <- find_prolonged_hourly_runs(rep(reading, length(timestamps)), timestamps, 12)
+    expect_identical(runs$length, 14L)
+    expect_identical(runs$duration_hours, 13)
+    expect_identical(format(runs$start_time, "%Y-%m-%d %H:%M", tz = "UTC"), "2026-04-01 14:00")
+    expect_identical(format(runs$end_time, "%Y-%m-%d %H:%M", tz = "UTC"), "2026-04-02 03:00")
+  }
+})

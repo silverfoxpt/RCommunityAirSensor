@@ -817,6 +817,31 @@ The wider offline suite passed **125 cases and 856 assertions across 26 files**,
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityCompletenessLayout$`. Run `Rscript --vanilla agent_info/verification/BUG-INR-016.R <source-directory-or-installed> <output.pdf>` for the PDF replay. The replay uses `pdftools` for the text coordinates and pixel colors. It ran with Windows R 4.6.2, testthat 3.3.2, flextable 0.10.5, rmarkdown 2.32, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29 and pdftools 3.9.1. [PDF replay script](BUG-INR-016.R) · [REQ-INR-319](../requirements/README.md#req-inr-319) · [BUG-INR-016](../known_bugs_and_findings/README.md#bug-inr-016) · [DOC-INR-003](../documentation/README.md#doc-inr-003)
 
+### VER-INR-017
+
+**SOP v6 output folder correction.** On December 17, 2026, a ZIP-part comparison verified that only the Word body and primary page header changed between v5 and v6. The paragraph comparison found the new revision-history entry and corrected folder in preparation step 3. The page header displays revision 6 and `12/17/26`. SOP v5 retained SHA-256 `062badea382cac6f99e85e404b83eb31bdffc26c1d992740192afdae86b3539c`. On Windows R 4.6.2, `officer::read_docx()` and `docx_summary()` parsed 128 body rows for v5 and 130 for v6. Both versions emitted the same three Word metadata and comments relationship warnings. [BUG-INR-017](../known_bugs_and_findings/README.md#bug-inr-017) · [REQ-INR-320](../requirements/README.md#req-inr-320) · [SOP v6](<../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v6 Full Automation.docx>)
+
+### VER-INR-018
+
+**Offline Instant Report helper suite.** On December 17, 2026, the unit baseline at `9b233fd` passed 21 cases and 74 assertions. With the new cases, the unit suite passed 30 cases and 141 assertions, with zero failures, errors, test warnings, or skips. Both runs used Windows R 4.6.2, testthat 3.3.2, and dplyr 1.2.1. Four locale warnings occurred at R startup. The baseline selected archive completeness, prolonged runs, Clarity humidity, the three Clarity temperature helper cases, and date/time helpers. The updated run added the Clarity and PurpleAir report-helper files.
+
+| Isolated mutation | Detecting cases | Failed assertions in the new case |
+| --- | --- | ---: |
+| Count duplicate archive hours in `check_archive_field_completeness()` | [TEST-INR-009](../testing/README.md#test-inr-009) and `TC-F14-001` | 3 |
+| Let flat runs bridge a gap in `find_prolonged_hourly_runs()` | [TEST-INR-010](../testing/README.md#test-inr-010), `TC-F14-006`, and `TC-F14-007` | 9 |
+| Exclude the threshold equality in the Clarity trend check | [TEST-INR-011](../testing/README.md#test-inr-011) | 4 |
+| Exclude the threshold equality in the PurpleAir trend check | [TEST-INR-012](../testing/README.md#test-inr-012) | 4 |
+
+SHA-256 restoration checks passed after each mutation. The mutated and restored files were in the disposable copy.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^(Archive_Completeness|Report_ProlongedSequences|Report_HelperClarity|Report_HelperPurpleAir|Clarity_Humidity|Clarity_Temperature|Helper_Time)$`. Stage `TC-F05-001` through `TC-F05-003` with their helpers in the disposable copy's Clarity temperature file so the filter selects only the approved unit cases.
+
+### VER-INR-019
+
+**PurpleAir Table 3 required headers.** The user approved the offline case and its rerun with the fix. In an isolated copy of `9b233fd` plus the regression, seven assertions passed and one failed. Sensor `123456`'s daily file lacked `sensor_index` and received `Normal` instead of `Missing`. After adding `time_stamp` and `sensor_index` to the shared required header list, the same regression passed all eight assertions, with zero errors, test warnings, or skips. Both incomplete files had `Exist` labels and `Missing` header results, and the complete sensor received `Normal` for both frequencies.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_GeneratePurpleAir$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1. Four locale warnings appeared at R startup. The real tracking workbook and archive CSVs were temporary, provider replies were synthetic, and the render stub captured Table 3 data without producing a PDF. [TEST-INR-806](../testing/README.md#test-inr-806) · [BUG-INR-018](../known_bugs_and_findings/README.md#bug-inr-018) · [REQ-INR-308](../requirements/README.md#req-inr-308)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

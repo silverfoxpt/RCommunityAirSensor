@@ -234,7 +234,7 @@ generate_purple_air_instant_report <- function(
     }
   )
 
-  fields <- c("temperature", "humidity", "pm2.5_alt", "pm2.5_atm", "pm2.5_cf_1")
+  fields <- c("time_stamp", "sensor_index", "temperature", "humidity", "pm2.5_alt", "pm2.5_atm", "pm2.5_cf_1")
   daily_archive_ids <- purpleair_id_from_filename(archived$DailyLabel$Filename)
   hourly_archive_ids <- purpleair_id_from_filename(archived$HourlyLabel$Filename)
 
