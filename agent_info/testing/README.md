@@ -1710,6 +1710,12 @@ The approved case passed and produced a two-page PDF. [Acceptance script](../ver
 
 The approved case passed and produced a two-page PDF. [Acceptance script](../verification/TEST-INR-811.R) · [VER-INR-028](../verification/README.md#ver-inr-028)
 
+### TEST-INR-812
+
+**Instant Report date and archive validation.** Shared offline integration case for the Clarity and PurpleAir public generators. Supply a valid temporary workbook and one readable April hourly archive for each provider. A malformed date, a future date, and an April 2, 2026 reference date with no March archive each produce their specific error. Count any calls to provider status, history, or the renderer. Compare the temporary file and directory inventory and workbook, CSV, and log hashes after each attempt. All six attempts must stop with zero provider or renderer calls and an identical scratch snapshot. [REQ-GEN-120](../requirements/README.md#req-gen-120) · [TEST-GEN-907](#test-gen-907)
+
+The approved offline case passed all 21 assertions. [Test code](../../tests/testthat/test-Report_InstantDateGuards.R) · [VER-INR-029](../verification/README.md#ver-inr-029)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).

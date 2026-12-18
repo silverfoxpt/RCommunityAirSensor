@@ -898,6 +898,12 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run `Rscript --vanilla agent_info/verification/TEST-INR-811.R <source-directory> <scratch-parent>` with `pkgload`, `testthat`, and `pdftools` installed and Pandoc and pdfLaTeX on `PATH`. The Windows run used R 4.6.2, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29, and pdftools 3.9.1. It reused the local TinyTeX copy from [VER-INR-027](#ver-inr-027). R startup reported four locale warnings. [Acceptance script](TEST-INR-811.R) · [TEST-INR-811](../testing/README.md#test-inr-811) · [REQ-INR-320](../requirements/README.md#req-inr-320)
 
+### VER-INR-029
+
+**Clarity and PurpleAir early exit on invalid dates and missing archives.** In a disposable copy of `22d973c` plus the approved case, the offline run passed 21 assertions with zero failures, errors, test warnings, or skips. The production readers loaded both April CSVs. Each generator rejected `not-a-date`, April 2, 2099, and April 2, 2026 when the March archive was absent. Provider and renderer call counts stayed at zero across all six attempts. After each attempt, the temporary file and directory list and all input hashes matched the baseline. [TEST-INR-812](../testing/README.md#test-inr-812) · [REQ-GEN-120](../requirements/README.md#req-gen-120)
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_InstantDateGuards$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. Provider and renderer stubs counted calls and raised local errors if reached. [Test code](../../tests/testthat/test-Report_InstantDateGuards.R)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
