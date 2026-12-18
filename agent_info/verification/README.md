@@ -736,6 +736,14 @@ Both PDFs landed under `CSV/Analysis-Report/2026-04/`. PM2.5 had six pages and N
 
 **Reproduce.** Run `Rscript --vanilla agent_info/verification/TEST-ANL-109.R <source-directory> <scratch-parent>` with a UTF-8 locale, local Pandoc and pdfLaTeX on `PATH`, and the package dependencies, `pkgload`, `pdftools`, and testthat installed. The final run used Windows R 4.6.2, Pandoc 3.14, pdfTeX 1.40.29 from the disposable TeX Live 2026 distribution, pdftools 3.9.1, and `LC_ALL=English_United States.UTF-8`. The first render exposed a mixed-separator path assertion, which was corrected by normalizing both paths. The `C` locale displayed a literal microgram placeholder in one chart axis. The UTF-8 replay showed the proper unit, and the replay now checks for that placeholder. Poppler reported local font lookup messages during raster previews. The reviewed pages displayed both charts and their units.
 
+### VER-ANL-027
+
+**Installed Analysis Report templates.** On December 18, 2026, `eee8771` built and installed in a disposable R library. A fresh R session outside the checkout resolved all six bundled templates inside that installation. With the default configuration, the April fixture produced a six-page PM2.5 PDF and a five-page NO₂ PDF. With a folder containing only a PM2.5 override, the renderer produced self-contained PM2.5 HTML with the override marker, `DTEST001` readings `0, 10, 20`, and an embedded plot. The bundled fallback produced a five-page NO₂ PDF. Both scenarios wrote under their own `CSV/Analysis-Report/2026-04/` directories. [TEST-ANL-865](../testing/README.md#test-anl-865) · [Replay script](TEST-ANL-865.R)
+
+The render trace confirmed each bundled input was staged from its installed template and the custom input came from the configured folder. All six installed template hashes, the installed template inventory, and all 18 scratch input hashes matched after rendering. The three PDFs contained their expected statistics sections and charts. Pandoc emitted a MathJax command-line option deprecation warning during the HTML render.
+
+**Reproduce.** Build with `R CMD build --no-build-vignettes --no-manual <source-directory>` and install the tarball with `R CMD INSTALL --library=<scratch-library> <tarball>`. Run `Rscript --vanilla agent_info/verification/TEST-ANL-865.R <scratch-library> <ANL-109-fixture> <scratch-parent>` using the fixture directory from [VER-ANL-026](#ver-anl-026), a UTF-8 locale, and local Pandoc and pdfLaTeX on `PATH`. The replay used Windows R 4.6.2, rmarkdown 2.32, Pandoc 3.14, pdfTeX 1.40.29, and pdftools 3.9.1.
+
 ## instant_report
 
 ### VER-INR-005

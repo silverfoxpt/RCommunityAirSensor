@@ -1456,6 +1456,8 @@ A scratch installation supplies all six templates. The analysis smoke test rende
 
 Previous label `TC-F18-005`. Requirements [REQ-GEN-018](../requirements/README.md#req-gen-018) · [REQ-ANL-202](../requirements/README.md#req-anl-202). Related records [VER-GEN-018](../verification/README.md#ver-gen-018). Relevant test code [test-Report_TemplatePaths.R](../../tests/testthat/test-Report_TemplatePaths.R). Recorded status. Installed package check passed. Passed Windows unit and installed render checks.
 
+The replay at `eee8771` passed with an actual scratch installation and synthetic April archives from `TEST-ANL-109`. It rendered two bundled PDFs, then a configured PM2.5 HTML override with a plot and the bundled NO₂ fallback PDF. A passive render trace checked the template paths and hashes. [Replay script](../verification/TEST-ANL-865.R) · [VER-ANL-027](../verification/README.md#ver-anl-027)
+
 ### TEST-ANL-908
 
 An omitted monthly analysis date selects the present month in the reporting timezone for both loaders.
