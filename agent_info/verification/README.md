@@ -860,6 +860,14 @@ SHA-256 restoration checks passed after each mutation. The mutated and restored 
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_PurpleAirArchiveCompleteness$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The real workbook and archive readers used scratch files. Synthetic status and history responses fed the workflow, and the test evaluated the bundled section 3.1 code in memory using the captured render parameters. [TEST-INR-107](../testing/README.md#test-inr-107) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-010](../requirements/README.md#req-inr-010)
 
+### VER-INR-023
+
+**Clarity report timezone and raw measurements.** In a disposable copy of `25bf1a7` plus the approved Clarity case, the offline test passed 26 assertions with zero failures, errors, test warnings, or skips. With an April 2 reference date, both requests started at `2026-03-01T05:00:00Z`. `America/New_York` ended at `2026-04-01T04:00:00Z` and the default fixed UTC−05 clock ended at `2026-04-01T05:00:00Z`, both exclusive. The same two March 8 UTC readings plotted at `01:00 −05:00` and `03:00 −04:00` in New York, and at `01:00 −05:00` and `02:00 −05:00` in the fixed zone.
+
+The control sensor's 60 °C and 101% RH produced no outlier flags. The second sensor had one flag per field for 61 °C and 102% RH. Both original series reached the renderer, and the built temperature plot kept its two Celsius values. The user accepted the fixed humidity plot range. This test verifies humidity QA and the raw humidity values in the renderer input. [REQ-INR-005](../requirements/README.md#req-inr-005) · [REQ-INR-006](../requirements/README.md#req-inr-006)
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityTimezoneMeasurements$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at startup. The workflow read a temporary workbook and two archive CSVs, used synthetic status and history, and captured render inputs. The test evaluated the bundled Appendix A temperature plot code in memory. [TEST-INR-108](../testing/README.md#test-inr-108) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

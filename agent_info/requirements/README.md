@@ -446,6 +446,8 @@ Legacy alias `REQ-F05-001`. Mapped cases [TEST-INR-011](../testing/README.md#tes
 
 **Clarity internal humidity. User-approved.** Treat `relHumidInternal1HourMean.raw` as hourly humidity. Flag it only above the default of 101% or its explicit `humidity_threshold` override. [VER-INR-006](../verification/README.md#ver-inr-006)
 
+The user accepted the fixed 0–101% Appendix A humidity plot range. Readings above that display range still reach QA and the report data. [Clarity template](../../inst/report-templates/Report_ClarityTemplate.Rmd#L54) · [VER-INR-023](../verification/README.md#ver-inr-023)
+
 Legacy alias `REQ-F06-001`. Mapped cases [TEST-INR-011](../testing/README.md#test-inr-011) · [TEST-INR-108](../testing/README.md#test-inr-108) · [TEST-INR-621](../testing/README.md#test-inr-621) · [TEST-INR-622](../testing/README.md#test-inr-622) · [TEST-INR-623](../testing/README.md#test-inr-623).
 
 ### REQ-INR-010
