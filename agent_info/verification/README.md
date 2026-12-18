@@ -868,6 +868,12 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityTimezoneMeasurements$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at startup. The workflow read a temporary workbook and two archive CSVs, used synthetic status and history, and captured render inputs. The test evaluated the bundled Appendix A temperature plot code in memory. [TEST-INR-108](../testing/README.md#test-inr-108) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
 
+### VER-INR-024
+
+**PurpleAir report clock, status table, and PM2.5 plot.** In a disposable copy of `fb5f94c` plus the approved PurpleAir case, the offline test passed 24 assertions with zero failures, errors, test warnings, or skips. With an April 2 reference date, both history requests for `123456` started at `2026-03-01T05:00:00Z`. The exclusive end was `2026-04-01T04:00:00Z` in `America/New_York` and `2026-04-01T05:00:00Z` with the default fixed UTC−05 clock. The status table displayed the same UTC last-seen instant as `2026-03-31T23:45:00-04:00` and `2026-03-31T22:45:00-05:00`, respectively. The March 8 plot showed `01:00 −05:00` and `03:00 −04:00` in New York, and `01:00 −05:00` and `02:00 −05:00` in the fixed zone. The built plot used `pm2.5_alt` values `10` and `18`. The renderer inputs also preserved the separate `pm2.5_atm` values `12` and `19`.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_PurpleAirTimezone$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at startup. The workflow read a temporary tracking workbook and archive CSV, used synthetic provider replies, and captured render inputs. The test evaluated the bundled status table and Appendix A PM2.5 plot code in memory. [TEST-INR-108](../testing/README.md#test-inr-108) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
