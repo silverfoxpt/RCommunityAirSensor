@@ -1290,6 +1290,8 @@ Cover assembly helpers, plot data, descriptive tables and warning/label helpers 
 
 Unit plan. Previous label `UT-013`. Requirements [REQ-ANL-310](../requirements/README.md#req-anl-310) · [REQ-ANL-012](../requirements/README.md#req-anl-012) · [REQ-ANL-013](../requirements/README.md#req-anl-013) · [REQ-ANL-113](../requirements/README.md#req-anl-113) · [REQ-ANL-313](../requirements/README.md#req-anl-313).
 
+The white-box helper run checked group membership and reading alignment for both frequencies and the sparse table's count, minimum, median and maximum. The table fixture also includes `500.01` for a reading just above the inclusion boundary. [Assembly tests](../../tests/testthat/test-Analysis_HelperFunction.R) · [Cutoff tests](../../tests/testthat/test-Analysis_TableCutoff.R) · [VER-ANL-024](../verification/README.md#ver-anl-024)
+
 ### TEST-ANL-109
 
 **Monthly archive to analysis reports.**
@@ -1473,6 +1475,14 @@ Previous label `TC-AR-001`. Requirements [REQ-ANL-201](../requirements/README.md
 Exercise the direct folder setup with a scratch upload root. Check that it creates `CSV/Analysis-Report` and preserves an existing April report on rerun.
 
 Previous label `TC-AR-002`. Requirements [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-021](../verification/README.md#ver-anl-021). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Passed offline White-box regression.
+
+### TEST-ANL-973
+
+**Site order and device alignment.** A white-box unit regression checks the literal metadata, daily and hourly order for a fixture containing the priority sites, a reference, two monitor types and park and non-park sites. Reversing input groups yields the same result. Distinct readings at both frequencies detect swapped devices or frequency lists. [REQ-ANL-408](../requirements/README.md#req-anl-408) · [BUG-ANL-024](../known_bugs_and_findings/README.md#bug-anl-024) · [Test source](../../tests/testthat/test-Analysis_HelperFunction.R) · [VER-ANL-024](../verification/README.md#ver-anl-024)
+
+### TEST-ANL-974
+
+**PurpleAir frequency-specific column names.** A white-box unit regression calls the public monthly PurpleAir loader with stubbed archive and metadata readers. For daily `pm2.5_atm = 8` and `pm2.5_alt = 7`, expect the 24-hour names. For hourly `pm2.5_atm = 13` and `pm2.5_alt = 11`, expect the one-hour names. Check each output row and the retained source columns exactly. [REQ-ANL-409](../requirements/README.md#req-anl-409) · [BUG-ANL-025](../known_bugs_and_findings/README.md#bug-anl-025) · [Test source](../../tests/testthat/test-Analysis_CalculateMain.R) · [VER-ANL-025](../verification/README.md#ver-anl-025)
 
 ## instant_report
 

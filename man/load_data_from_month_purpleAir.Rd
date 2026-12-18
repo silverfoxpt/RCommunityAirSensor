@@ -37,7 +37,7 @@ names, and returns the data structures used by the analysis reports.
 \item Validates the upload root folder input.
 \item Calculates the monthly folder name from the supplied date.
 \item Reads daily and hourly PurpleAir CSV files.
-\item Rewrites the value column names used by the report templates.
+\item Adds PM2.5 columns for the report templates.
 \item Loads monitor metadata for the PurpleAir sensors.
 }
 
@@ -46,6 +46,10 @@ names, and returns the data structures used by the analysis reports.
 \item Datasource IDs are parsed from the four- to six-digit sensor indexes in filenames.
 \item Files are kept only when a \code{time_stamp} column exists.
 \item The returned lists are named by the parsed datasource ID.
+\item Daily rows retain \code{pm2.5_atm} and \code{pm2.5_alt} and copy them to
+\code{pm2_5ConcMass24HourMean.raw} and \code{pm2_5ConcMass24HourMean.value}, respectively.
+\item Hourly rows retain the same source columns and copy them to
+\code{pm2_5ConcMass1HourMean.raw} and \code{pm2_5ConcMass1HourMean.value}, respectively.
 \item The metadata table is filtered to the loaded device IDs before returning.
 }
 

@@ -17,8 +17,9 @@ combine_and_sort(day_list, hour_list, info_list)
 A list with entries \code{Day}, \code{Hour}, and \code{Info}.
 }
 \description{
-Compact helper to combine multiple lists/tibbles and return a list
-with Day, Hour and Info elements ordered by device id.
+Combine daily data, hourly data, and site metadata. Sort the metadata using
+the site priorities in \code{\link[=sort_combined_info]{sort_combined_info()}}. Match the daily and hourly
+data by \code{DeviceID} and return them in the same order as the metadata.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

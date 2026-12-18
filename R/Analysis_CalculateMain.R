@@ -232,13 +232,17 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
 #' 1. Validates the upload root folder input.
 #' 2. Calculates the monthly folder name from the supplied date.
 #' 3. Reads daily and hourly PurpleAir CSV files.
-#' 4. Rewrites the value column names used by the report templates.
+#' 4. Adds PM2.5 columns for the report templates.
 #' 5. Loads monitor metadata for the PurpleAir sensors.
 #'
 #' **Data processing details:**
 #' - Datasource IDs are parsed from the four- to six-digit sensor indexes in filenames.
 #' - Files are kept only when a `time_stamp` column exists.
 #' - The returned lists are named by the parsed datasource ID.
+#' - Daily rows retain `pm2.5_atm` and `pm2.5_alt` and copy them to
+#'   `pm2_5ConcMass24HourMean.raw` and `pm2_5ConcMass24HourMean.value`, respectively.
+#' - Hourly rows retain the same source columns and copy them to
+#'   `pm2_5ConcMass1HourMean.raw` and `pm2_5ConcMass1HourMean.value`, respectively.
 #' - The metadata table is filtered to the loaded device IDs before returning.
 #'
 #' **File structure:**
@@ -329,7 +333,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
       dplyr::mutate(
         x,
         pm2_5ConcMass1HourMean.value = pm2.5_alt,
-        pm2_5ConcMass24HourMean.raw = pm2.5_atm
+        pm2_5ConcMass1HourMean.raw = pm2.5_atm
       )
     }
   )

@@ -9,11 +9,12 @@ f13_observations <- function() {
 
 test_that("TC-F13-001: the cutoff still includes 500 in the table", {
   table <- generate_descriptive_stats_table(
-    list("TEST-A" = data.frame(raw = c(10, 500, 500.01, 610, NA_real_))), "raw", "Raw",
+    list("TEST-A" = data.frame(raw = c(0, 10, 20, NA_real_, 500, 500.01, 610))), "raw", "Raw",
     data.frame(DeviceID = "TEST-A", ShortCode = "TEST", Type = "Sensor")
   )
-  expect_equal(table$body$dataset$Count, 2)
-  expect_equal(table$body$dataset$Median, 255)
+  expect_equal(table$body$dataset$Count, 4)
+  expect_equal(table$body$dataset$Minimum, 0)
+  expect_equal(table$body$dataset$Median, 15)
   expect_equal(table$body$dataset$Maximum, 500)
 })
 

@@ -716,6 +716,18 @@ On 2026-12-16, the updated destination and setup regressions failed nine asserti
 
 The production renderer and both bundled templates wrote PDFs to `CSV/Analysis-Report/2026-11/` using the synthetic data from the historical `verification/F13/check_report_output.R` fixture, shifted to November. Both returned paths and PDF headers matched. The successful render used Pandoc 3.14 and TinyTeX outside the sandbox after the sandboxed run hit an AppData path error. All four updated help topics passed `tools::checkRd()`.
 
+### VER-ANL-024
+
+**Offline Analysis Report helper results.** At `9eb6b5c`, the unit baseline passed 27 cases and 112 assertions across five files. With the new assembly cases and the strengthened cutoff fixture, the run passed 29 cases and 150 assertions across six files. Both runs recorded 29 ggplot2 warnings and zero failures, errors or skips. The warnings were 27 deprecations and two notices about missing plot data. The isolated ordering probe at baseline and after the documentation update returned `Z900, A100` for the metadata and both reading lists. The updated help passed `tools::checkRd()` after roxygen2 8.1.2 regenerated the topic. [BUG-ANL-024](../known_bugs_and_findings/README.md#bug-anl-024) · [TEST-ANL-013](../testing/README.md#test-anl-013) · [TEST-ANL-973](../testing/README.md#test-anl-973)
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^(Analysis_(AveragingLabels|HelperFunction|ReferenceSeries|TableCutoff)|Helper_Time|Report_Timezone)$` in a disposable source copy. Omit `TC-F13-004` and `TC-F13-019` and retain only `TC-F13-010` and `TC-F13-011` from the timezone file to reproduce the helper selection. The baseline also omits `Analysis_HelperFunction`. The runs used Windows R 4.6.2, testthat 3.3.2, dplyr 1.2.1, ggplot2 4.0.5, flextable 0.10.5, rmarkdown 2.32 and `LC_ALL=C`. `TEST-ANL-109` awaits review.
+
+### VER-ANL-025
+
+**PurpleAir hourly raw field name.** On the `9eb6b5c` loader, the unit case passed the daily assertion and failed the hourly assertion at the raw column name. With the rename, both assertions passed. The focused helper selection passed 30 cases and 152 assertions across seven files with 29 existing ggplot2 warnings and zero failures, errors or skips. The regenerated loader help passed `tools::checkRd()` using UTF-8 input. [REQ-ANL-409](../requirements/README.md#req-anl-409) · [BUG-ANL-025](../known_bugs_and_findings/README.md#bug-anl-025) · [TEST-ANL-974](../testing/README.md#test-anl-974)
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Analysis_CalculateMain$` for the unit regression. Add `CalculateMain` to the focused filter from [VER-ANL-024](#ver-anl-024) for the wider run under the same runtime and package versions. The test uses a scratch archive directory and stubbed file discovery, archive reads and metadata. The documentation check used `tools::parse_Rd(..., encoding = "UTF-8")`. The archive-to-PDF integration case has a separate review.
+
 ## instant_report
 
 ### VER-INR-005

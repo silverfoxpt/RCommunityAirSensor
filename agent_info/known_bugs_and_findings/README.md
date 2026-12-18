@@ -242,6 +242,14 @@ Analysis and both instant reports accept `timezone`, with fixed UTC−05 as the 
 
 **Resolved. Monthly analysis reports belong under `CSV`.** The November 2026 NO₂ report went into `Analysis-Report/2026-11/` directly under the upload root. Setup and rendering now use `CSV/Analysis-Report/`, and rendering creates the month subfolder. [REQ-ANL-201](../requirements/README.md#req-anl-201) · [VER-ANL-023](../verification/README.md#ver-anl-023)
 
+### BUG-ANL-024
+
+**Resolved. Combined data help described the wrong sort order.** The `combine_and_sort()` help said the results were ordered by device ID. In a synthetic case `Z900` at `MNR` preceded `A100` at `AAA` in metadata and both sets of readings. The user confirmed that site priorities determine the order. The help now describes that order and the device-ID matching, and a regression checks both. [REQ-ANL-408](../requirements/README.md#req-anl-408) · [TEST-ANL-973](../testing/README.md#test-anl-973) · [VER-ANL-024](../verification/README.md#ver-anl-024)
+
+### BUG-ANL-025
+
+**Resolved. Hourly PurpleAir raw PM2.5 had a 24-hour field name.** The hourly loader copied `pm2.5_atm` into `pm2_5ConcMass24HourMean.raw`. The repository scan found that bundled plots consume the hourly calibrated field and use the 24-hour raw field for daily data. The user approved a direct rename to `pm2_5ConcMass1HourMean.raw` in the hourly output. The loader help now specifies the output names for both frequencies. [REQ-ANL-409](../requirements/README.md#req-anl-409) · [TEST-ANL-974](../testing/README.md#test-anl-974) · [VER-ANL-025](../verification/README.md#ver-anl-025)
+
 ## instant_report
 
 ### BUG-INR-005

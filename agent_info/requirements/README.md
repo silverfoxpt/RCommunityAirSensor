@@ -434,6 +434,14 @@ Legacy alias `REQ-F13-004`. Mapped cases [TEST-ANL-013](../testing/README.md#tes
 
 Legacy alias `REQ-IT-007`.
 
+### REQ-ANL-408
+
+**Combined report ordering. User-approved.** Apply the project site priorities in `sort_combined_info()` to the monitor metadata. Use `DeviceID` to match daily and hourly readings and return them in the same order as the sorted metadata. [BUG-ANL-024](../known_bugs_and_findings/README.md#bug-anl-024) · [TEST-ANL-973](../testing/README.md#test-anl-973)
+
+### REQ-ANL-409
+
+**PurpleAir analysis field names. User-approved.** Use `pm2_5ConcMass1HourMean.raw` for hourly `pm2.5_atm` and `pm2_5ConcMass24HourMean.raw` for daily `pm2.5_atm`. Use the corresponding `.value` names for `pm2.5_alt`. Retain the source columns. Apply the hourly rename directly. [BUG-ANL-025](../known_bugs_and_findings/README.md#bug-anl-025) · [TEST-ANL-974](../testing/README.md#test-anl-974)
+
 ## instant_report
 
 ### REQ-INR-005
