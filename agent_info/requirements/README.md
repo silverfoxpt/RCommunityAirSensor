@@ -504,7 +504,7 @@ Legacy alias `REQ-UT-017`.
 
 ### REQ-INR-320
 
-**Instant Report output folder. User-confirmed December 17, 2026.** Save both providers' default PDFs under `CSV/Instant-Report/YYYY-MM` in the upload root. The folder month follows the reference date used in the report filename. [BUG-INR-017](../known_bugs_and_findings/README.md#bug-inr-017) · [Clarity help](../../man/generate_clarity_instant_report.Rd) · [PurpleAir help](../../man/generate_purple_air_instant_report.Rd)
+**Instant Report output folder. User-confirmed December 17, 2026.** Save both providers' default PDFs under `CSV/Instant-Report/YYYY-MM` in the upload root. The folder month follows the reference date used in the report filename. [BUG-INR-017](../known_bugs_and_findings/README.md#bug-inr-017) · [TEST-INR-810](../testing/README.md#test-inr-810) · [Clarity help](../../man/generate_clarity_instant_report.Rd) · [PurpleAir help](../../man/generate_purple_air_instant_report.Rd)
 
 ## miscellaneous
 

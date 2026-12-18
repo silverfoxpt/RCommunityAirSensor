@@ -886,6 +886,12 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_PurpleAirAppendixB$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The real workbook and archive readers used temporary files, the provider stubs returned synthetic replies, and the bundled Appendix B code ran in memory with the captured render parameters. [TEST-INR-809](../testing/README.md#test-inr-809) · [BUG-INR-021](../known_bugs_and_findings/README.md#bug-inr-021) · [REQ-GEN-220](../requirements/README.md#req-gen-220)
 
+### VER-INR-027
+
+**Clarity default PDF acceptance.** On December 18, 2026, the approved case in a disposable copy of `0d08c6b` produced a readable two-page PDF at `CSV/Instant-Report/2026-04/Status of Clarity sensors - 2026-04-02.pdf` under the scratch upload root. The PDF contained `DTEST001`, `LAB1`, the QA and archived completeness sections, and both appendices. Appendix B displayed the UTC `2026-03-08T07:00:00Z` archive reading as `2026-03-08T03:00:00-04:00`. The text wrapped across three lines, so the check joined the fragments in the PDF Time column in reading order. The workbook, two archive CSVs, and bundled template matched their pre-render hashes. Only the Clarity status and history responses were mocked.
+
+**Reproduce.** Run `Rscript --vanilla agent_info/verification/TEST-INR-810.R <source-directory> <scratch-parent>` with `pkgload`, `testthat`, and `pdftools` installed and Pandoc and pdfLaTeX available on `PATH`. The Windows run used R 4.6.2, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29, and pdftools 3.9.1. The AppData TinyTeX path failed under the session's path restrictions. The passing run used a local copy of TinyTeX, and the verification script used `tlmgr` on `PATH` to direct the rendering driver to that distribution. R startup reported four locale warnings. [Acceptance script](TEST-INR-810.R) · [TEST-INR-810](../testing/README.md#test-inr-810) · [REQ-INR-320](../requirements/README.md#req-inr-320)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

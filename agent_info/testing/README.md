@@ -1698,6 +1698,12 @@ The approved offline case passed all 28 assertions. [Test code](../../tests/test
 
 The approved offline case passed all 22 assertions. [Test code](../../tests/testthat/test-Report_PurpleAirAppendixB.R) · [VER-INR-026](../verification/README.md#ver-inr-026)
 
+### TEST-INR-810
+
+**Clarity Instant Report PDF at the default output path.** Offline acceptance case through `generate_clarity_instant_report()` and its normal renderer. With April 2, 2026 as the reference date in `America/New_York`, use a temporary tracking workbook for `DTEST001` at `LAB1`, real March daily and hourly CSVs, and synthetic Clarity status and history. Require a readable `CSV/Instant-Report/2026-04/Status of Clarity sensors - 2026-04-02.pdf` with the sensor and site code, QA and completeness sections, both appendices, and `2026-03-08T03:00:00-04:00` in the Appendix B Time column. Verify before and after hashes for the workbook, archive files, and bundled template. [REQ-INR-320](../requirements/README.md#req-inr-320) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
+
+The approved case passed and produced a two-page PDF. [Acceptance script](../verification/TEST-INR-810.R) · [VER-INR-027](../verification/README.md#ver-inr-027)
+
 ## miscellaneous
 
 No standalone miscellaneous test case is recorded. Cross-workflow checks use [TEST-GEN-901](#test-gen-901).
