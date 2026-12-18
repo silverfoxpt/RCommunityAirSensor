@@ -1308,6 +1308,8 @@ Both real monthly loaders return B metadata/reference identities. Detects analys
 
 Previous label `TC-F04-005`. Requirements [REQ-GEN-004](../requirements/README.md#req-gen-004). Related records [VER-GEN-004](../verification/README.md#ver-gen-004). Source [test-Records_Folder.R](../../tests/testthat/test-Records_Folder.R). Recorded status. Real synthetic archive regression passed; BUG-GEN-017 attachment explicit.
 
+The isolated replay at `5c4d5e0` passed all six assertions with the real loaders, scratch workbooks and archive files. [VER-ANL-028](../verification/README.md#ver-anl-028)
+
 ### TEST-ANL-586
 
 Analysis renderer forwards B to both loaders, A when omitted. Detects renderer loses override/default.

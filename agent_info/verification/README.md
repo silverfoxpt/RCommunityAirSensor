@@ -744,6 +744,12 @@ The render trace confirmed each bundled input was staged from its installed temp
 
 **Reproduce.** Build with `R CMD build --no-build-vignettes --no-manual <source-directory>` and install the tarball with `R CMD INSTALL --library=<scratch-library> <tarball>`. Run `Rscript --vanilla agent_info/verification/TEST-ANL-865.R <scratch-library> <ANL-109-fixture> <scratch-parent>` using the fixture directory from [VER-ANL-026](#ver-anl-026), a UTF-8 locale, and local Pandoc and pdfLaTeX on `PATH`. The replay used Windows R 4.6.2, rmarkdown 2.32, Pandoc 3.14, pdfTeX 1.40.29, and pdftools 3.9.1.
 
+### VER-ANL-028
+
+**Focused Analysis Report regressions.** On December 18, 2026, `TEST-ANL-585` passed six assertions in isolation at `5c4d5e0`, with zero failures, errors, warnings or skips. Both real monthly archive loaders used workbook B. Clarity returned `D_B` and reference `R_B`, PurpleAir returned `555002`, and both monitor types were classified as co-located. The environment still pointed to workbook A after both calls. [TEST-ANL-585](../testing/README.md#test-anl-585) · [REQ-GEN-004](../requirements/README.md#req-gen-004)
+
+**Reproduce.** In a disposable source copy, stage `TC-F04-005`, `f04_context()`, `f04_write_archives()`, and the existing lubridate attachment from `tests/testthat/test-Records_Folder.R` as `test-ANL_585.R`. Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^ANL_585$`. The replay used Windows R 4.6.2, testthat 3.3.2, dplyr 1.2.1, lubridate 1.9.5, openxlsx 4.2.9, and readxl 1.6.0.
+
 ## instant_report
 
 ### VER-INR-005
