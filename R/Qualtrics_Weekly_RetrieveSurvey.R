@@ -35,7 +35,8 @@
 #' @section Error handling:
 #' The function stops with an informative message if the `upload_root_folder` does
 #' not exist, if the weekly log cannot be read, or if the survey id cannot be
-#' located for the given week.
+#' located for the given week. If Qualtrics returns zero responses, retrieval
+#' raises an error and preserves both saved CSVs and the weekly log for a retry.
 #'
 #' @examples
 #' \dontrun{
@@ -92,6 +93,11 @@ qualtrics_retrieve_weekly_response <- function(
 
   # fetch survey
   mySurveyResponse <- qualtRics::fetch_survey(surveyID = surveyId, verbose = FALSE)
+  if (NROW(mySurveyResponse) == 0L) {
+    stop("Qualtrics returned no responses for weekly survey ", surveyId,
+         " (week starting ", start_of_current_week, "). Check the export and retry.",
+         call. = FALSE)
+  }
   surveyQuestionDescription <- qualtRics::extract_colmap(mySurveyResponse)
 
   # merge the RecipientEmail columns (there may be more than 1!)

@@ -139,3 +139,95 @@ test_that("TEST-WQL-110: weekly retrieval supplies the selected report inputs", 
   stopifnot(file.rename(questions_path, file.path(selected_root, questions_name)))
   expect_error(qualtrics_generate_weekly_report(selected_date, selected_root), questions_name, fixed = TRUE)
 })
+
+test_that("TEST-WQL-111: an empty weekly re-fetch preserves saved data and permits a retry", {
+  root <- withr::local_tempdir()
+  caller_settings <- c(QUALTRICS_API_KEY = "weekly-mock-token", QUALTRICS_BASE_URL = "weekly.example.test")
+  withr::local_envvar(c(caller_settings, TZ = "UTC"))
+  withr::local_options(lubridate.week.start = 7L)
+  local_mocked_bindings(Sys.Date = function() as.Date("2026-04-10"), .package = "base")
+
+  log_dir <- file.path(root, "CSV", "Exports")
+  export_dir <- file.path(root, "CSV", "Qualtrics", "Weekly")
+  dir.create(log_dir, recursive = TRUE)
+  dir.create(export_dir, recursive = TRUE)
+
+  selected_date <- as.Date("2026-04-02")
+  week <- "2026-03-29"
+  survey_id <- "SV_week_saved"
+  response_name <- "Qualtrics_Weekly_Response_weekOf_2026-03-29.csv"
+  questions_name <- "QuestionDescription_weekOf_2026-03-29.csv"
+  log_path <- file.path(log_dir, "QualtricsWeeklyLog.csv")
+  response_path <- file.path(export_dir, response_name)
+  questions_path <- file.path(export_dir, questions_name)
+
+  saved_log <- data.frame(
+    OriginDate = week, Action = c("CreateSurvey", "SendSurvey", "RetrieveResponse", "RetrieveQuestionDesc"),
+    SaveData = c(survey_id, survey_id, response_name, questions_name)
+  )
+  saved_responses <- data.frame(
+    RecordedDate = "2026-04-02 09:00:00", RecipientEmail = "alex@example.test",
+    ResponseId = "R_saved", PAQuestion1_1 = "Offline"
+  )
+  saved_questions <- data.frame(
+    qname = "PAQuestion1_1", description = "Saved question text", main = "Site Online",
+    sub = "123456,PurpleAir,ALP", ImportId = "QID20_1", timeZone = NA_character_, choiceId = NA_character_
+  )
+  utils::write.csv(saved_log, log_path, row.names = FALSE)
+  utils::write.csv(saved_responses, response_path, row.names = FALSE)
+  utils::write.csv(saved_questions, questions_path, row.names = FALSE)
+  saved_paths <- c(response_path, questions_path, log_path)
+  saved_hashes <- tools::md5sum(saved_paths)
+
+  retry_responses <- data.frame(
+    RecordedDate = as.POSIXct("2026-04-02 11:00:00", tz = "UTC"), RecipientEmail = "alex@example.test",
+    ResponseId = "R_retry", PAQuestion1_1 = "Online"
+  )
+  exported <- retry_responses[0L, ]
+  attr(exported, "column_map") <- transform(saved_questions, description = "Empty export question text")
+
+  fetch_calls <- list()
+  unexpected_call <- function(...) stop("Unexpected external call in TEST-WQL-111", call. = FALSE)
+  local_mocked_bindings(
+    qualtrics_api_credentials = unexpected_call,
+    fetch_survey = function(surveyID, verbose) {
+      fetch_calls[[length(fetch_calls) + 1L]] <<- list(
+        surveyID = surveyID, verbose = verbose, settings = Sys.getenv(names(caller_settings))
+      )
+      exported
+    },
+    .package = "qualtRics"
+  )
+  httr2::local_mocked_responses(function(req) unexpected_call(req))
+
+  expected_fetch <- list(surveyID = survey_id, verbose = FALSE, settings = caller_settings)
+  export_error <- tryCatch({
+    qualtrics_retrieve_weekly_response(selected_date, root)
+    ""
+  }, error = conditionMessage)
+  after_hashes <- tools::md5sum(saved_paths)
+  empty_error_pattern <- "no responses|zero rows|empty (response|export)"
+  expect_identical(fetch_calls, list(expected_fetch))
+  expect_identical(Sys.getenv(names(caller_settings)), caller_settings)
+  expect_match(export_error, empty_error_pattern, ignore.case = TRUE)
+  expect_identical(after_hashes, saved_hashes)
+  expect_identical(utils::read.csv(response_path)$ResponseId, "R_saved")
+  expect_identical(utils::read.csv(questions_path)$description, "Saved question text")
+  expect_identical(utils::read.csv(log_path), saved_log)
+
+  if (grepl(empty_error_pattern, export_error, ignore.case = TRUE) && identical(after_hashes, saved_hashes)) {
+    exported <- retry_responses
+    retry_questions <- transform(saved_questions, description = "Updated question text")
+    attr(exported, "column_map") <- retry_questions
+    expect_null(qualtrics_retrieve_weekly_response(selected_date, root))
+    expect_identical(fetch_calls, rep(list(expected_fetch), 2L))
+    expect_identical(Sys.getenv(names(caller_settings)), caller_settings)
+    expect_identical(utils::read.csv(response_path)$ResponseId, "R_retry")
+    expect_identical(utils::read.csv(response_path)$PAQuestion1_1, "Online")
+    expect_identical(utils::read.csv(questions_path, colClasses = "character")[names(retry_questions)], retry_questions)
+    expect_identical(utils::read.csv(log_path), rbind(saved_log, data.frame(
+      OriginDate = week, Action = c("RetrieveResponse", "RetrieveQuestionDesc"),
+      SaveData = c(response_name, questions_name)
+    )))
+  }
+})

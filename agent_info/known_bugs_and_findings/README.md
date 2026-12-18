@@ -222,6 +222,10 @@ Shared findings cover the upload root, distribution and template question routin
 
 Legacy alias `ISSUE-05`.
 
+### BUG-WQL-106
+
+**A zero-row weekly re-fetch replaced saved report inputs. Corrected and verified offline.** In the original week-of-March-29 replay, the workflow returned normally, removed the saved `R_saved` response from its CSV, replaced the saved question text, and appended `RetrieveResponse` and `RetrieveQuestionDesc` entries. Retrieval now rejects zero rows immediately after fetching and preserves both CSVs and the log. The valid retry refreshed both files and appended the two retrieval pointers. [REQ-WQL-411](../requirements/README.md#req-wql-411) · [TEST-WQL-111](../testing/README.md#test-wql-111) · [VER-WQL-304](../verification/README.md#ver-wql-304) · [Retrieval code](../../R/Qualtrics_Weekly_RetrieveSurvey.R)
+
 ## analysis_report
 
 ### BUG-ANL-012

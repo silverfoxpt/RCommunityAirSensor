@@ -1268,9 +1268,9 @@ Offline integration regression. Previous label `IT-010`. Requirements [REQ-WQL-4
 
 **Weekly empty-response export preserves saved data.**
 
-Planned for the weekly suite. Seed a sent survey for the week beginning `2026-03-29`, a saved nonempty response CSV, a question-description CSV, and their weekly log entries. Stub `qualtRics::fetch_survey()` to return zero rows with the normal column names and a valid `column_map`. Verify that the weekly re-fetch raises a clear error, both CSV hashes and the weekly log are preserved, and neither retrieval marker is appended. Follow with a nonempty export to check that retrieval can still complete. Reuse the monthly fixture shape and give both attempts the caller-configured account. [TEST-WQL-110](#test-wql-110) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-WQL-301](../verification/README.md#ver-wql-301)
+Seed a sent survey for the week beginning `2026-03-29`, a saved nonempty response CSV, a question-description CSV, and their weekly log entries. Stub `qualtRics::fetch_survey()` to return zero rows with the normal column names and a valid `column_map`. Verify that the weekly re-fetch raises a clear error and preserves the hashes of both CSVs and the weekly log. Follow with a nonempty export to check that retrieval can still complete. Reuse the monthly fixture shape and give both attempts the caller-configured account. [TEST-WQL-110](#test-wql-110) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-WQL-301](../verification/README.md#ver-wql-301)
 
-Planned weekly integration. Requirements [REQ-WQL-409](../requirements/README.md#req-wql-409). Related records [VER-WQL-301](../verification/README.md#ver-wql-301) · [REQ-MQL-404](../requirements/README.md#req-mql-404). Status planned.
+Weekly integration regression. The isolated run reproduced [BUG-WQL-106](../known_bugs_and_findings/README.md#bug-wql-106). The corrected replay passed 14 assertions, including the valid retry. Requirements [REQ-WQL-409](../requirements/README.md#req-wql-409) · [REQ-WQL-411](../requirements/README.md#req-wql-411). Evidence [VER-WQL-304](../verification/README.md#ver-wql-304). Source [test-Workflow_QualtricsWeeklyResponses.R](../../tests/testthat/test-Workflow_QualtricsWeeklyResponses.R).
 
 ### TEST-WQL-590
 

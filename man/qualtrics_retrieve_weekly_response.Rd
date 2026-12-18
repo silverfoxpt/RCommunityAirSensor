@@ -52,7 +52,8 @@ the remaining RecipientEmail columns are removed.
 
 The function stops with an informative message if the \code{upload_root_folder} does
 not exist, if the weekly log cannot be read, or if the survey id cannot be
-located for the given week.
+located for the given week. If Qualtrics returns zero responses, retrieval
+raises an error and preserves both saved CSVs and the weekly log for a retry.
 }
 
 \examples{
