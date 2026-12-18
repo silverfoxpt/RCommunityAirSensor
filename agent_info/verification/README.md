@@ -848,6 +848,12 @@ SHA-256 restoration checks passed after each mutation. The mutated and restored 
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_GenerateClarity$` for the integration test or `^(Archive_Completeness|Report_HelperClarity|Clarity_Humidity)$` for the unit cases. The Windows runs used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1. Four locale warnings appeared at R startup. The integration test used temporary local files and synthetic provider replies. The render stub captured Table 3 data in memory. [TEST-INR-807](../testing/README.md#test-inr-807) · [BUG-INR-019](../known_bugs_and_findings/README.md#bug-inr-019) · [REQ-INR-308](../requirements/README.md#req-inr-308)
 
+### VER-INR-021
+
+**Clarity archive coverage and section 3.1 colors.** In a disposable copy of `2de55d8` plus the approved Clarity case, the offline run passed 18 assertions with zero failures, errors, test warnings, or skips. The history requests used `2026-03-01T05:00:00Z` to the exclusive `2026-04-01T04:00:00Z` bound for `America/New_York`. The March UTC archive used 744 expected hours. `DTEST001` had 558 distinct measured hours and showed `Miss: 25.00 %` with yellow `#FFEE8C`. `DTEST002` had 557 and showed `Miss: 25.13 %` with red `#FAA0A0`. The Time results of `24.87 %` and `25.00 %` separately counted the hour with a recorded timestamp and an `NA` PM2.5 measurement. The percentages and cell colors matched the first run after the test reversed the rows and added another duplicate.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_ClarityArchiveCompleteness$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. The test reads the scratch workbook and archive CSVs through the package readers, mocks provider replies, and executes the bundled section 3.1 setup and table code with the workflow's captured parameters. The evidence covers the Clarity table in memory. [TEST-INR-107](../testing/README.md#test-inr-107) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-010](../requirements/README.md#req-inr-010)
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).
