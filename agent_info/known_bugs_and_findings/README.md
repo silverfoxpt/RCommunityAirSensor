@@ -226,6 +226,10 @@ Legacy alias `ISSUE-05`.
 
 **A zero-row weekly re-fetch replaced saved report inputs. Corrected and verified offline.** In the original week-of-March-29 replay, the workflow returned normally, removed the saved `R_saved` response from its CSV, replaced the saved question text, and appended `RetrieveResponse` and `RetrieveQuestionDesc` entries. Retrieval now rejects zero rows immediately after fetching and preserves both CSVs and the log. The valid retry refreshed both files and appended the two retrieval pointers. [REQ-WQL-411](../requirements/README.md#req-wql-411) · [TEST-WQL-111](../testing/README.md#test-wql-111) · [VER-WQL-304](../verification/README.md#ver-wql-304) · [Retrieval code](../../R/Qualtrics_Weekly_RetrieveSurvey.R)
 
+### BUG-WQL-107
+
+**Weekly creation recorded completion before publication. Corrected and verified offline.** The original replay logged `CreateSurvey` before publication returned HTTP 503. The sender trusted the entry and attempted to create a mailing list. Weekly creation now saves the imported ID for retry and logs `CreateSurvey` after Qualtrics confirms publication of that ID. The corrected replay blocked mailing during the failure, retried `SV-week` without reimporting, and logged completion once. [REQ-WQL-412](../requirements/README.md#req-wql-412) · [TEST-WQL-667](../testing/README.md#test-wql-667) · [VER-WQL-308](../verification/README.md#ver-wql-308) · [Weekly creation](../../R/Qualtrics_Weekly_CreateSurvey.R)
+
 ## analysis_report
 
 ### BUG-ANL-012

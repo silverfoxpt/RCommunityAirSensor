@@ -380,11 +380,15 @@ Legacy alias `REQ-IT-009`.
 
 ### REQ-WQL-410
 
-**Weekly workflow authority. Partly documented, partly open.** Weekly retrieval saves the most recent submission per recipient and its question-description data. Resolve the period boundary, recipient roster, template-update prerequisite, publication and retry policy, link type and deadline using weekly authority first. [DOC-WQL-001](../documentation/README.md#doc-wql-001) · [REQ-WQL-411](#req-wql-411)
+**Weekly workflow authority. Partly documented, partly open.** Weekly retrieval saves the most recent submission per recipient and its question-description data. Resolve the period boundary, recipient roster, template-update prerequisite, link type and deadline using weekly authority first. [DOC-WQL-001](../documentation/README.md#doc-wql-001) · [REQ-WQL-411](#req-wql-411) · [REQ-WQL-412](#req-wql-412)
 
 ### REQ-WQL-411
 
 **Preserve weekly data on a zero-row export. User-approved.** Raise a clear error when an export returns zero rows, even when the response columns and question map are valid. Preserve both saved CSVs and the weekly log, and leave retrieval eligible for a retry. A subsequent nonempty export saves both files and records the two retrieval pointers. [TEST-WQL-111](../testing/README.md#test-wql-111) · [BUG-WQL-106](../known_bugs_and_findings/README.md#bug-wql-106)
+
+### REQ-WQL-412
+
+**Confirm publication before completing weekly creation. User-approved.** Keep the survey ID returned by a successful QSF import for retry. Record `CreateSurvey` only after Qualtrics confirms publication of that ID. Sending stays ineligible while publication is pending. A retry uses the saved ID and records one completion after confirmed publication. [TEST-WQL-667](../testing/README.md#test-wql-667) · [BUG-WQL-107](../known_bugs_and_findings/README.md#bug-wql-107) · [REQ-MQL-202](#req-mql-202)
 
 ## analysis_report
 

@@ -41,14 +41,17 @@ Creates a new Qualtrics survey from a stored QSF template for the current week.
 \item Validate required parameters and API key
 \item Determine the start date of the current week
 \item Check the weekly log to avoid duplicate survey creation
-\item Retrieve the QSF template and create a new survey
-\item Record creation in the weekly log and activate/publish the survey
+\item Import the QSF template and save the survey ID, or resume a pending import
+\item Activate the survey and confirm publication
+\item Record creation in the weekly log and clear the pending ID
 }
 }
 \section{Error handling}{
 
 The function stops with a clear message when required parameters or API key are missing. If the survey already exists for the target week,
 the function returns invisibly with NULL to avoid duplicate creation.
+If activation or publication fails, the imported survey ID is saved for a retry.
+The \code{CreateSurvey} entry is written after Qualtrics confirms publication of that ID.
 }
 
 \examples{

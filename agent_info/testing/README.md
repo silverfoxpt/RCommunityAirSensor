@@ -1180,7 +1180,7 @@ Previous label `TC-F02-005`. Requirements [REQ-MQL-002](../requirements/README.m
 
 A survey logged in the environment's folder cannot stop creation in the explicit folder. Both sends pick up the survey ID and roster from the explicit folder and log there.
 
-Previous label `TC-F04-009`. Requirements [REQ-GEN-104](../requirements/README.md#req-gen-104). Related records [VER-GEN-004](../verification/README.md#ver-gen-004). Source [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R). Recorded status. Offline regression passed.
+Previous label `TC-F04-009`. Requirements [REQ-GEN-104](../requirements/README.md#req-gen-104). Related records [VER-GEN-004](../verification/README.md#ver-gen-004) · [VER-WQL-307](../verification/README.md#ver-wql-307). Source [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R). Isolated offline replay passed 10 assertions.
 
 ### TEST-MQL-591
 
@@ -1276,19 +1276,23 @@ Weekly integration regression. The isolated run reproduced [BUG-WQL-106](../know
 
 Weekly template choices and update logs use the same root for the default, the legacy argument and the explicit upload root. Two scratch roots contain different monitor IDs.
 
-Previous label `TC-F04-010`. Requirements [REQ-GEN-104](../requirements/README.md#req-gen-104). Related records [VER-GEN-004](../verification/README.md#ver-gen-004). Source [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R). Recorded status. Offline regression passed.
+Previous label `TC-F04-010`. Requirements [REQ-GEN-104](../requirements/README.md#req-gen-104). Related records [VER-GEN-004](../verification/README.md#ver-gen-004) · [VER-WQL-305](../verification/README.md#ver-wql-305). Source [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R). Isolated offline replay passed six assertions.
 
 ### TEST-WQL-665
 
 The reminder sender selects the current week's response file and routes all three requests to the default or selected host
 
-Previous label `TC-F08-005`. Requirements [REQ-MQL-008](../requirements/README.md#req-mql-008). Related records [VER-MQL-008](../verification/README.md#ver-mql-008). Source [test-Qualtrics_DistributionHost.R](../../tests/testthat/test-Qualtrics_DistributionHost.R). Recorded status. Mocked workflow passed and row indexing mutation detected.
+Previous label `TC-F08-005`. Requirements [REQ-MQL-008](../requirements/README.md#req-mql-008). Related records [VER-MQL-008](../verification/README.md#ver-mql-008) · [VER-WQL-306](../verification/README.md#ver-wql-306). Source [test-Qualtrics_DistributionHost.R](../../tests/testthat/test-Qualtrics_DistributionHost.R). Isolated offline replay passed four assertions. The earlier verification detected a row indexing mutation.
 
 ### TEST-WQL-666
 
 **Weekly retrieval uses the caller's key and host.** Stub the Qualtrics client, CSV writes and log operations. Set synthetic caller credentials and assert that the fetch sees them and that the session retains them after both success and error. Reject credential setup calls and check that the old key and base URL arguments have been removed.
 
 White-box unit regression. Requirements [REQ-WQL-409](../requirements/README.md#req-wql-409). Related records [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [VER-WQL-302](../verification/README.md#ver-wql-302). Source [test-Qualtrics_Weekly_RetrieveSurvey.R](../../tests/testthat/test-Qualtrics_Weekly_RetrieveSurvey.R).
+
+### TEST-WQL-667
+
+**Weekly creation waits for confirmed publication.** For April 2, 2026, use a scratch weekly log and template update marker. Replay QSF export, multipart import returning `SV-week`, activation, and publication returning HTTP 503. Check the weekly log at publication time and after the error, and require the send entry point to skip while publication is pending. Follow with a successful publication of the same survey and verify one import and one completion across the run. Offline integration regression. The original run reproduced [BUG-WQL-107](../known_bugs_and_findings/README.md#bug-wql-107). The corrected replay passed 12 assertions, including the valid retry. [REQ-WQL-412](../requirements/README.md#req-wql-412) · [VER-WQL-308](../verification/README.md#ver-wql-308) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyCreation.R)
 
 ## analysis_report
 

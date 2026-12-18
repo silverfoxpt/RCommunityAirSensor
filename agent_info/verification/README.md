@@ -693,6 +693,32 @@ The same isolated case passed all 14 assertions at `1ee76de` plus the approved g
 
 **Reproduce.** Stage just the `TEST-WQL-111` block in the disposable test file and run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Workflow_QualtricsWeeklyResponses$`. The case uses synthetic credentials and scratch files with the client and HTTP boundaries mocked.
 
+### VER-WQL-305
+
+**Weekly template upload-root selection.** The existing [TEST-WQL-590](../testing/README.md#test-wql-590) passed six assertions at `20161c6` with zero failures, errors, warnings or skips on Windows R 4.6.2 and testthat 3.3.2. The legacy argument and explicit upload root selected monitor `555902` and each appended `UpdateWeeklyTemplate` in root B. The default call selected monitor `555901` and appended one entry in root A. The case used real scratch workbooks and update logs and mocked the Qualtrics question read and modification.
+
+**Reproduce.** Stage `TC-F04-010` and its fixture functions `write_workflow_tracking_workbook()` and `qualtrics_workflow_files()` from [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R) in `test-Workflow_WeeklyTemplateRootIsolated.R` in a disposable source copy. Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Workflow_WeeklyTemplateRootIsolated$`.
+
+### VER-WQL-306
+
+**Weekly reminder response file and host routing.** The existing [TEST-WQL-665](../testing/README.md#test-wql-665) passed all four assertions at `20161c6` on Windows R 4.6.2 with testthat 3.3.2 and zero failures, errors, warnings or skips. Both calls selected `response.csv` for March 1 from a mocked log with `other-week.csv` on March 8. The captured mailing-list, contact and distribution POSTs all used `https://usf.az1.qualtrics.com` on the default run and `https://ca1.qualtrics.com` on the explicit-host run. The case intercepted request execution and used a synthetic participant.
+
+**Reproduce.** Stage `TC-F08-005` and the existing `f08_capture_requests()`, `f08_participants()`, `f08_list_paths`, `f08_distribution_path` and `f08_expect_send_hosts()` fixtures from [test-Qualtrics_DistributionHost.R](../../tests/testthat/test-Qualtrics_DistributionHost.R) in `test-Workflow_WeeklyReminderHostIsolated.R`. Run [TEST-GEN-903](../testing/README.md#test-gen-903) in the disposable copy with `^Workflow_WeeklyReminderHostIsolated$`.
+
+### VER-WQL-307
+
+**Weekly and monthly creation and send use the selected upload root.** The existing [TEST-MQL-589](../testing/README.md#test-mql-589) passed all 10 assertions at `20161c6` on Windows R 4.6.2 and testthat 3.3.2 with zero failures, errors, warnings or skips. The weekly workflow created `SV-created-1` once in root B, distributed it to `site-b@example.test`, and recorded `CreateSurvey` and `SendSurvey` in B. The same case verified the monthly counterpart and preserved `SV-default` in both default-root logs. Scratch workbooks, rosters and logs were real, with QSF, activation, successful publication, mailing-list and distribution calls mocked.
+
+**Reproduce.** Stage `TC-F04-009` and its fixture functions `write_workflow_tracking_workbook()` and `qualtrics_workflow_files()` from [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R) in `test-Workflow_QualtricsCreateSendRootIsolated.R` in a disposable source copy. Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Workflow_QualtricsCreateSendRootIsolated$`.
+
+### VER-WQL-308
+
+**Weekly publication failure and send gate.** [TEST-WQL-667](../testing/README.md#test-wql-667) ran at `20161c6` plus the new case on Windows R 4.6.2 and testthat 3.3.2. It passed three assertions and failed four. The expected export, import, activation and publication calls occurred, publication surfaced the mocked HTTP 503, and the sender wrote no `SendSurvey` marker. The case found a completed `CreateSurvey` row during the publication request and after the error, and caught the sender attempting a mailing-list POST. The initial run stopped before the retry because the creation and send gates failed. The external HTTP boundary was mocked. [BUG-WQL-107](../known_bugs_and_findings/README.md#bug-wql-107)
+
+The same case passed all 12 assertions with the correction. The 503 left creation pending, the sender made zero requests, and retry published the original imported ID and recorded one `CreateSurvey` row. An isolated unit probe also checked unpublished and mismatched-ID responses with mocked package helpers. Both preserved the pending ID and kept the completion log empty. Confirmed publication cleared the pending file, and a later call skipped the completed survey. The regenerated weekly creation help passed `tools::checkRd()`.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with `^Workflow_QualtricsWeeklyCreation$`.
+
 ## analysis_report
 
 ### VER-ANL-012

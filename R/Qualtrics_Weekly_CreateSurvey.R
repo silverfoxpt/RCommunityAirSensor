@@ -7,8 +7,9 @@
  #' 1. Validate required parameters and API key
  #' 2. Determine the start date of the current week
  #' 3. Check the weekly log to avoid duplicate survey creation
- #' 4. Retrieve the QSF template and create a new survey
- #' 5. Record creation in the weekly log and activate/publish the survey
+ #' 4. Import the QSF template and save the survey ID, or resume a pending import
+ #' 5. Activate the survey and confirm publication
+ #' 6. Record creation in the weekly log and clear the pending ID
  #'
  #' @param current_date Date object used to determine the start of the week. Defaults to Sys.Date().
  #' @param qualtrics_api_key Character API key for Qualtrics. Defaults to Sys.getenv("QUALTRICS_API_KEY").
@@ -23,6 +24,8 @@
  #' @section Error handling:
  #' The function stops with a clear message when required parameters or API key are missing. If the survey already exists for the target week,
  #' the function returns invisibly with NULL to avoid duplicate creation.
+ #' If activation or publication fails, the imported survey ID is saved for a retry.
+ #' The `CreateSurvey` entry is written after Qualtrics confirms publication of that ID.
  #'
  #' @examples
  #' \dontrun{
@@ -68,22 +71,31 @@
      return(invisible(NULL))
    }
 
-   # Retrieve QSF template and create survey
-   qsfData <- get_survey_qsf(
-     qualtrics_api_key,
-     template_id,
-     paste("Weekly Community Sensor Health Check survey - Week of ", start_of_current_week, sep = "")
+   pending_survey_path <- file.path(
+     upload_root_folder, "CSV", "Exports",
+     paste0("QualtricsWeeklySurveyPending_", start_of_current_week, ".txt")
    )
+   if (file.exists(pending_survey_path)) {
+     newSurveyId <- readLines(pending_survey_path, warn = FALSE)
+     if (length(newSurveyId) != 1L || !nzchar(trimws(newSurveyId))) {
+       stop("Missing or invalid pending survey ID in ", pending_survey_path, ".", call. = FALSE)
+     }
+   } else {
+     qsf_name <- paste0("Weekly Community Sensor Health Check survey - Week of ", start_of_current_week)
+     qsfData <- get_survey_qsf(qualtrics_api_key, template_id, qsf_name)
+     newSurveyId <- create_survey_qsf(qualtrics_api_key, qsfData)
+     writeLines(newSurveyId, pending_survey_path)
+   }
 
-   newSurveyId <- create_survey_qsf(
-     qualtrics_api_key,
-     qsfData
-   )
-
-   # Record creation and activate/publish
-   write_to_weekly_log(start_of_current_week, 'CreateSurvey', newSurveyId, root_folder = upload_root_folder)
    set_qualtrics_survey_active(qualtrics_api_key, newSurveyId)
-   publishInfo <- publish_survey(qualtrics_api_key, newSurveyId)
+   publication <- publish_survey(qualtrics_api_key, newSurveyId)
+   metadata <- publication[["result"]][["metadata"]]
+   if (!isTRUE(metadata[["published"]]) || !identical(metadata[["surveyID"]], newSurveyId)) {
+     stop("Qualtrics did not confirm publication of weekly survey ", newSurveyId, ".", call. = FALSE)
+   }
+
+   write_to_weekly_log(start_of_current_week, "CreateSurvey", newSurveyId, root_folder = upload_root_folder)
+   file.remove(pending_survey_path)
 
    invisible(newSurveyId)
  }
