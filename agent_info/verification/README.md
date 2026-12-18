@@ -904,6 +904,54 @@ The control sensor's 60 °C and 101% RH produced no outlier flags. The second se
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_InstantDateGuards$`. The Windows run used R 4.6.2, testthat 3.3.2, and dplyr 1.2.1, with four locale warnings at R startup. Provider and renderer stubs counted calls and raised local errors if reached. [Test code](../../tests/testthat/test-Report_InstantDateGuards.R)
 
+### VER-INR-030
+
+**Final Instant Report verification.** On December 18, 2026, the final offline run at `c868394` passed **83 cases and 537 assertions** across 26 files. It recorded zero failures, errors, or skips and eight ggplot2 deprecation warnings in the existing report timezone regressions. Running the same file selection against the installed, instrumented package also passed 537 assertions. The environment used Windows R 4.6.2, testthat 3.3.2, dplyr 1.2.1, and ggplot2 4.0.5. The default-path PDF acceptance results for both providers are recorded in [VER-INR-027](#ver-inr-027) and [VER-INR-028](#ver-inr-028).
+
+Both Clarity PDF layout replays passed with Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29, flextable 0.10.5, and pdftools 3.9.1. The alarm table had 6 points of header clearance. The Device ID to Code separation measured 76 points in alarm history and 74 points in current status. The archive completeness table had 29 points between the Code and Time headings and 12–30 points between the tracking codes and their neighboring Time fills. The retry used separate console and TeX log files and the disposable TinyTeX distribution from [VER-INR-027](#ver-inr-027). [TEST-INR-804](../testing/README.md#test-inr-804) · [TEST-INR-805](../testing/README.md#test-inr-805)
+
+`R CMD build --no-build-vignettes --no-manual` succeeded for `9b233fd` and `c868394`. After scoping the Windows check processes to `LC_ALL=C`, both `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes` runs completed with zero errors, two warning categories, and four note categories. The warnings cover filename portability and missing documentation. The notes cover hidden files, the license stub, declared imports, and visible bindings. The portability warning at `c868394` also lists SOP v6. Repository index lookups were unavailable in the session, and the installed dependencies passed the dependency check. Both bundled Instant Report templates in the installed package matched their source hashes.
+
+| Isolated mutation | Detecting case | Failed assertions |
+| --- | --- | ---: |
+| Use the selected report timezone for the Clarity archive hour denominator | [TEST-INR-107](../testing/README.md#test-inr-107), Clarity | 6 |
+| Make the PurpleAir yellow cutoff exclude exactly 75% coverage | [TEST-INR-107](../testing/README.md#test-inr-107), PurpleAir | 2 |
+| Always select the first five Clarity Appendix B archive rows | [TEST-INR-808](../testing/README.md#test-inr-808) | 1 |
+
+All three mutations failed at the expected assertions with zero runtime errors. Original-file SHA-256 checks passed after each restoration. The four earlier helper mutations are recorded in [VER-INR-018](#ver-inr-018).
+
+`covr` 4.1.0 measured the following coverage in the installed package using the same 26 test files and branch instrumentation. The totals cover the six Instant Report source files listed below. The table and plot code in the R Markdown templates was exercised by the report cases and PDF replays.
+
+| Source file | Lines hit | Expressions hit | Branches hit |
+| --- | ---: | ---: | ---: |
+| `Report_GenerateClarity.R` | 172/187 | 83/98 | 30/46 |
+| `Report_GeneratePurpleAir.R` | 147/161 | 79/93 | 27/42 |
+| `Report_HelperClarity.R` | 71/75 | 38/42 | 10/14 |
+| `Report_HelperPurpleAir.R` | 84/84 | 49/49 | 15/16 |
+| `Report_HelperCompleteness.R` | 34/34 | 30/30 | 12/12 |
+| `Report_HelperTemplate.R` | 29/30 | 27/28 | 13/16 |
+| **Total** | **537/571 (94.0%)** | **306/340 (90.0%)** | **107/146 (73.3%)** |
+
+The unexercised generator branches include setup and credential errors, explicit output paths, the Clarity hardware ID fallback, and some report-level anomaly summaries. The installed branch run passed 537 assertions with the same eight deprecation warnings.
+
+**Reproduce the regression selection.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with the anchored file names below. Use the existing PDF scripts in [VER-INR-015](#ver-inr-015) and [VER-INR-016](#ver-inr-016) for the layout replays.
+
+```powershell
+$agentInstantTests = @(
+  'Archive_Completeness', 'Clarity_Humidity', 'Clarity_Temperature',
+  'Download_HelperClarity', 'Download_HelperPurpleAir', 'Helper_File', 'Helper_Time',
+  'PurpleAir_IDRange', 'Records_Folder', 'Report_ClarityAppendixB',
+  'Report_ClarityArchiveCompleteness', 'Report_ClarityCompletenessLayout',
+  'Report_ClarityStatusLayout', 'Report_ClarityTimezoneMeasurements', 'Report_CompletenessColors',
+  'Report_GenerateClarity', 'Report_GeneratePurpleAir', 'Report_HelperClarity', 'Report_HelperPurpleAir',
+  'Report_InstantDateGuards', 'Report_ProlongedSequences', 'Report_PurpleAirAppendixB',
+  'Report_PurpleAirArchiveCompleteness', 'Report_PurpleAirTimezone', 'Report_TemplatePaths', 'Report_Timezone'
+)
+$agentTestFilter = '^(' + ($agentInstantTests -join '|') + ')$'
+```
+
+For coverage, stage those test files with `tests/testthat.R`, the test helpers, and fixtures in a disposable package copy. Set `options(covr.branch_coverage = TRUE)` before running `covr::package_coverage(type = "tests")`. Summarize the named `R/Report_*.R` files with `covr::tally_coverage()` for `line`, `expression`, and `branch`.
+
 ## miscellaneous
 
 Shared run and environment evidence is recorded in [VER-GEN-301](#ver-gen-301).

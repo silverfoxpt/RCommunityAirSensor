@@ -74,7 +74,7 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-INR-001
 
-**Instant-report handoff.** Begin with archive completeness and provider anomaly helpers, then connect replayed archive data to report output. Distinguish selected report timezone for queries and grouping from the UTC archive calendar. [TEST-INR-009](../testing/README.md#test-inr-009) · [TEST-INR-107](../testing/README.md#test-inr-107) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-GEN-213](../requirements/README.md#req-gen-213)
+**Instant Report handoff.** Offline verification is complete through [TEST-INR-812](../testing/README.md#test-inr-812). The suite connects archive completeness and provider anomaly helpers to the report tables and PDFs. It covers the selected report timezone for queries and presentation, the UTC archive calendar, archive headers and samples, date and archive guards, and the default PDF path. Both Clarity layout replays passed. The final regression selection, package-check comparison, coverage, and mutation results are in [VER-INR-030](../verification/README.md#ver-inr-030). [Instant Report cases](../testing/README.md#instant_report) · [Clarity PDF](../verification/README.md#ver-inr-027) · [PurpleAir PDF](../verification/README.md#ver-inr-028)
 
 The user requires approval before starting each integration case and a decision on bugs, findings, or inconsistencies. Give the relevant code, examples, and context for each review. [Instant Report test protocol](../testing/README.md#instant_report)
 
