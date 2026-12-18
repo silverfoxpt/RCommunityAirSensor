@@ -72,11 +72,13 @@ The template updater and sender accept a `base_url` override. Monthly creation u
 
 ### DOC-ANL-001
 
-**Inputs and outputs.** Load daily and hourly archives and associate readings by device ID. Build series with and without PurpleAir, reference, co-located and park subsets. Render the PM2.5 and NO₂ reports under `CSV/Analysis-Report/YYYY-MM/` in the selected upload root for the data month in the report timezone. [REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-313](../requirements/README.md#req-anl-313) · [Analysis renderer](../../R/Analysis_CalculateMain.R) · [Analysis helpers](../../R/Analysis_HelperFunction.R)
+**Inputs and outputs.** Load daily and hourly archives and match readings by device ID to metadata sorted by site priority. Build series with and without PurpleAir, reference, co-located and park subsets. Render the PM2.5 and NO₂ reports under `CSV/Analysis-Report/YYYY-MM/` in the selected upload root for the data month in the report timezone. The renderer creates the base directory and month subfolder as needed. [REQ-ANL-201](../requirements/README.md#req-anl-201) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-313](../requirements/README.md#req-anl-313) · [REQ-ANL-408](../requirements/README.md#req-anl-408) · [Analysis renderer](../../R/Analysis_CalculateMain.R) · [Analysis helpers](../../R/Analysis_HelperFunction.R)
 
 ### DOC-ANL-002
 
 **Scientific field meaning.** The analysis reports label 35 µg/m³ as a 24-hour PM2.5 EPA reference. The regulatory form covers more than an individual measurement. PurpleAir `pm2.5_alt` is identified by its documented ALT-CF3 estimate. Cross-provider equivalence among the PurpleAir estimate, Clarity `.value` and other fields remains an open policy question. [REQ-ANL-012](../requirements/README.md#req-anl-012) · [REQ-ANL-115](../requirements/README.md#req-anl-115) · [REQ-ANL-407](../requirements/README.md#req-anl-407) · [EPA NAAQS table](https://www.epa.gov/criteria-air-pollutants/naaqs-table) · [PurpleAir ALT method](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442) · [Wallace et al.](https://doi.org/10.1016/j.atmosenv.2021.118432)
+
+The PurpleAir analysis loader retains both source columns. Its raw PM2.5 column is `pm2_5ConcMass1HourMean.raw` for hourly rows and `pm2_5ConcMass24HourMean.raw` for daily rows. [REQ-ANL-409](../requirements/README.md#req-anl-409) · [Loader help](../../man/load_data_from_month_purpleAir.Rd)
 
 ## instant_report
 

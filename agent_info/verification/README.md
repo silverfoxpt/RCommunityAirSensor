@@ -119,6 +119,12 @@ The full baseline at `3eb42ed` passed with warnings. Strengthened checks for met
 
 **Provenance.** `verification/TEST_SUITE/{RESULTS.md,baseline.log,focused.log,full.log,configured-keys.log,mutations.log}` and `verification/MUTATION_REPORT.md` under Test suite assertion fixes.
 
+### VER-GEN-303
+
+**Full offline package suite after Analysis Report closeout.** On December 18, 2026, the unfiltered testthat run at `f9b0e09` passed **214 cases and 1,578 assertions across 54 files**, with zero failures, errors or skips. It recorded 62 warnings, including 35 ggplot2 deprecations, two plot notices about missing values, and 25 field-splitting warnings from Qualtrics cases. The monthly acceptance case rendered its May PDF with the local toolchain. The focused Analysis Report coverage and the standalone report replays have separate records. [VER-ANL-029](#ver-anl-029) · [VER-ANL-026](#ver-anl-026) · [VER-ANL-027](#ver-anl-027) · [VER-INR-030](#ver-inr-030)
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) without a file filter in a disposable source copy. Use a UTF-8 locale, local Pandoc and pdfLaTeX on `PATH`, and set `tinytex.install_packages = FALSE` and `tinytex.tlmgr.path` to the local `tlmgr`. The run used Windows R 4.6.2, testthat 3.3.2, dplyr 1.2.1, ggplot2 4.0.5, flextable 0.10.5, rmarkdown 2.32, mockery 0.4.5, httptest2 1.2.2, Pandoc 3.14, and TeX Live 2026 pdfTeX 1.40.29.
+
 ## download
 
 ### VER-DNL-003
@@ -248,6 +254,10 @@ At `9e32317` new workbook and splitter cases exposed the no-match paths. The cor
 At `82ad770`, the existing download suite passed. The updated focused run included both provider entry points, records routing and workflow dates. It verified automatic accept/reject, explicit overrides, manual confirmation, invalid settings, and valid full writes in `AUTO_REJECT`. The broader run passed 34 offline test groups using the same monthly exclusions as the confirmation run. Both regenerated help pages and source build passed. A mutation that accepted under `AUTO_REJECT` failed both workflows' archive/log assertions and was restored with matching SHA-256.
 
 **Provenance.** `verification/{MUTATION_REPORT,VERIFICATION_REPORT}.md` and `verification/TEST_SUITE/RESULTS.md` under Monthly download automation modes. The focused filter was `^(Download_|Clarity_HistoricalReport$|Records_Folder$|Workflow_Dates$)`.
+
+### VER-DNL-307
+
+**User-confirmed live downloads.** The user reported that ordinary Clarity and PurpleAir downloads worked in their setup. The download handoff records the confirmation at workflow level. Calendar boundaries and incomplete-download handling have separate offline replay evidence. [INFO-DNL-001](<../other information/README.md#info-dnl-001>) · [VER-DNL-301](#ver-dnl-301) · [VER-DNL-306](#ver-dnl-306)
 
 ## monthly_qualtrics
 
@@ -639,6 +649,10 @@ The wider offline run passed 126 cases and 872 assertions across 27 files with 3
 
 **Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Report_MonthlyQALayout$`. Render and check the PDF with `Rscript --vanilla agent_info/verification/BUG-MQL-213.R <source-directory-or-installed> <output.pdf>`. The run used Windows R 4.6.2, testthat 3.3.2, flextable 0.10.5, rmarkdown 2.32, Pandoc 3.14, TeX Live 2026 pdfTeX 1.40.29 and pdftools 3.9.1. [PDF replay script](BUG-MQL-213.R) · [BUG-MQL-213](../known_bugs_and_findings/README.md#bug-mql-213) · [TEST-MQL-991](../testing/README.md#test-mql-991) · [DOC-MQL-004](../documentation/README.md#doc-mql-004)
 
+### VER-MQL-336
+
+**User-confirmed live monthly Qualtrics workflow.** The user reported that ordinary monthly creation, distribution and retrieval worked in their setup. The live no-response export and the scheduler's response-availability check remain open. The monthly handoff tracks those items and the remaining focused replays. [INFO-MQL-001](<../other information/README.md#info-mql-001>) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-MQL-304](#ver-mql-304)
+
 ## weekly_qualtrics
 
 ### VER-WQL-301
@@ -748,7 +762,47 @@ The render trace confirmed each bundled input was staged from its installed temp
 
 **Focused Analysis Report regressions.** On December 18, 2026, `TEST-ANL-585` passed six assertions in isolation at `5c4d5e0`, with zero failures, errors, warnings or skips. Both real monthly archive loaders used workbook B. Clarity returned `D_B` and reference `R_B`, PurpleAir returned `555002`, and both monitor types were classified as co-located. The environment still pointed to workbook A after both calls. [TEST-ANL-585](../testing/README.md#test-anl-585) · [REQ-GEN-004](../requirements/README.md#req-gen-004)
 
-**Reproduce.** In a disposable source copy, stage `TC-F04-005`, `f04_context()`, `f04_write_archives()`, and the existing lubridate attachment from `tests/testthat/test-Records_Folder.R` as `test-ANL_585.R`. Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^ANL_585$`. The replay used Windows R 4.6.2, testthat 3.3.2, dplyr 1.2.1, lubridate 1.9.5, openxlsx 4.2.9, and readxl 1.6.0.
+At `f9b0e09`, `TEST-ANL-586` passed four assertions in isolation with zero failures, errors, warnings or skips. The analysis renderer forwarded workbook B to both loader stubs when specified, and environment workbook A when omitted. [TEST-ANL-586](../testing/README.md#test-anl-586)
+
+At `f9b0e09`, `TEST-ANL-773` passed seven assertions in isolation with zero failures, errors, warnings or skips. With the same UTC instant, both loaders selected July for `America/New_York` and June for fixed UTC−05 (`Etc/GMT+5`). The two template calls per run received the matching timezone and the destination under `CSV/Analysis-Report/`. The invalid timezone raised before either loader ran. [TEST-ANL-773](../testing/README.md#test-anl-773)
+
+At `f9b0e09`, `TEST-ANL-908` passed its assertion in isolation with zero failures, errors, warnings or skips. With the Auckland clock on December 19, 2026, omitting the date sent `2026-12-01` and `Pacific/Auckland` to both loader stubs. [TEST-ANL-908](../testing/README.md#test-anl-908)
+
+**Reproduce.** In a disposable source copy, stage `TC-F04-005`, `f04_context()`, `f04_write_archives()`, and the existing lubridate attachment from `tests/testthat/test-Records_Folder.R` as `test-ANL_585.R`. For `test-ANL_586.R`, stage `TC-F04-006`, `f04_context()`, and the attachment. For `test-ANL_773.R`, stage `TC-F13-013` and `f13_source_template()` from `tests/testthat/test-Report_Timezone.R`. For `test-ANL_908.R`, stage only `TC-F20-008` from `tests/testthat/test-Workflow_Dates.R`. Run [TEST-GEN-903](../testing/README.md#test-gen-903) with the anchored filter for the reviewed case. The replays used Windows R 4.6.2, testthat 3.3.2, and lubridate 1.9.5. The records cases also used dplyr 1.2.1, openxlsx 4.2.9 and readxl 1.6.0. The date and timezone cases used tzdb 0.5.0 and rmarkdown 2.32. The stubbed cases used mockery 0.4.5.
+
+### VER-ANL-029
+
+**Final Analysis Report verification.** On December 18, 2026, the focused offline suite at `f9b0e09` passed **54 cases and 299 assertions** across 13 files. The installed, instrumented run matched every case outcome. Both recorded zero failures, errors or skips and 37 plotting warnings, comprising 35 ggplot2 deprecations and two missing-data notices. Both output-path and setup regressions passed without warnings. The archive-to-PDF and installed-template replays are recorded separately. [TEST-GEN-864](../testing/README.md#test-gen-864) · [TEST-ANL-971](../testing/README.md#test-anl-971) · [TEST-ANL-972](../testing/README.md#test-anl-972) · [VER-ANL-026](#ver-anl-026) · [VER-ANL-027](#ver-anl-027)
+
+`R CMD build --no-build-vignettes --no-manual` succeeded for `9eb6b5c` and `f9b0e09`. With `LC_ALL=C`, `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes` reported zero errors, two warnings and four notes on both builds. Only the log directory differed in the check logs. The warnings cover portable file names and missing documentation. The notes cover hidden files, DESCRIPTION metadata, declared imports and visible bindings.
+
+| Fault introduced in a disposable copy | Existing detector | Failed assertions |
+| --- | --- | ---: |
+| Pass the previous month to the Clarity loader in `render_monthly_analysis_reports()` | [TEST-ANL-773](../testing/README.md#test-anl-773) | 2 |
+| Match daily and hourly readings by list position in `combine_and_sort()` while keeping the sorted device names | [TEST-ANL-973](../testing/README.md#test-anl-973) | 3 |
+
+Both mutations failed at the intended assertions with zero runtime errors. SHA-256 checks confirmed restoration of both source files.
+
+| Source file | Lines hit | Expressions hit | Branches hit |
+| --- | ---: | ---: | ---: |
+| `Analysis_CalculateMain.R` | 168/180 | 88/104 | 20/36 |
+| `Analysis_HelperFunction.R` | 377/427 | 202/240 | 48/78 |
+| `Report_HelperTemplate.R` | 29/30 | 27/28 | 13/16 |
+| **Total** | **574/637 (90.1%)** | **317/372 (85.2%)** | **81/130 (62.3%)** |
+
+The coverage counts describe the selected R source files. The template cases and the separate PDF and HTML replays exercise the R Markdown code.
+
+**Reproduce the regression selection.** Use [TEST-GEN-903](../testing/README.md#test-gen-903), keep the complete `Analysis_AveragingLabels`, `Analysis_CalculateMain`, `Analysis_HelperFunction`, `Analysis_ReferenceSeries`, `Analysis_TableCutoff`, `Helper_File`, `Helper_Time`, and `Report_TemplatePaths` files, and stage these selections in a disposable source copy.
+
+| File | Cases retained |
+| --- | --- |
+| `PurpleAir_IDRange` | `TC-F15-001`, `TC-F15-002` |
+| `Records_Folder` | `TC-F04-001`, `TC-F04-002`, `TC-F04-005`, `TC-F04-006` |
+| `Report_Timezone` | `TC-F13-010`, `TC-F13-011`, `TC-F13-013`, `TC-F13-015` |
+| `Setup_Environment` | `TC-AR-001`, `TC-AR-002` |
+| `Workflow_Dates` | Analysis assertions in `TC-F20-007` and all of `TC-F20-008` |
+
+Use the same file filter with `testthat::test_check()` in the disposable coverage copy, set `options(covr.branch_coverage = TRUE)`, and run `covr::package_coverage(type = "tests")`. Summarize the three source files with `covr::tally_coverage()` for `line`, `expression`, and `branch`. The runs used Windows R 4.6.2, testthat 3.3.2, covr 4.1.0, dplyr 1.2.1, ggplot2 4.0.5, flextable 0.10.5 and rmarkdown 2.32.
 
 ## instant_report
 

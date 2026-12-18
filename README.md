@@ -56,9 +56,10 @@ setup](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
 
 ## Monthly analysis reports
 
-Run `setup_helper()` and answer yes when prompted to create
-`UPLOAD_ROOT_FOLDER/CSV/Analysis-Report`. The report workflow creates
-the monthly output folder automatically.
+During `setup_helper()`, you can create
+`UPLOAD_ROOT_FOLDER/CSV/Analysis-Report` in advance. The report workflow
+creates the base directory and month subfolder as needed. The report
+timezone defaults to fixed UTC−05:00.
 
 ``` r
 reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-01"))

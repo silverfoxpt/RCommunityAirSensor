@@ -29,7 +29,7 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 ### INFO-GEN-002
 
-**Current testing handoff.** Weekly Qualtrics is the next suite, followed by instant reports and analysis. Start with a fresh offline baseline and complete helper tests before workflow integration. The December 13 decision moved weekly next. The user has since confirmed ordinary live downloads and monthly Qualtrics operations in their setup. The monthly handoff tracks the remaining case reruns and empty-response checks. [TEST-GEN-901](../testing/README.md#test-gen-901) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307) · [VER-MQL-336](../verification/README.md#ver-mql-336)
+**Current testing handoff.** The full offline testthat suite passed at `f9b0e09`. The focused Instant Report and Analysis Report verification is complete. Weekly Qualtrics remains the next planned dedicated workflow suite. The user confirmed ordinary live downloads and monthly Qualtrics operation in their setup. The monthly handoff tracks outstanding workflow evidence. Run existing offline cases within the requested scope and obtain approval before creating new cases. [VER-GEN-303](../verification/README.md#ver-gen-303) · [INFO-INR-001](#info-inr-001) · [INFO-ANL-001](#info-anl-001) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
 
 ### INFO-GEN-003
 
@@ -56,7 +56,7 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-MQL-001
 
-**Monthly handoff.** The user confirmed normal live monthly API operation in their setup, covering the existing creation, distribution and retrieval path at workflow level. The live no-response export and the scheduler's response-availability check remain open. The historical unit scan at `f53b16c` recorded 45 selected cases and 175 passing assertions. `b3116fa` contains the earlier integration and acceptance evidence. The last two acceptance cases ran against `cd758fb` plus worktree cases. Current integration reruns and mutations still follow the per-case procedure. These include creation after the updated gate and publication logic, issue carry-forward after the tracker assertion changed, and a default-host check in the template replay. [TEST-MQL-990](../testing/README.md#test-mql-990) · [TEST-MQL-223](../testing/README.md#test-mql-223) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208)
+**Monthly handoff.** The user confirmed normal live monthly API operation in their setup, covering the existing creation, distribution and retrieval path at workflow level. The live no-response export and the scheduler's response-availability check remain open. The historical unit scan at `f53b16c` recorded 45 selected cases and 175 passing assertions. `b3116fa` contains the earlier integration and acceptance evidence. The last two acceptance cases ran against `cd758fb` plus worktree cases. The handoff tracks focused replays for creation after the updated gate and publication logic, issue carry-forward after the tracker assertion changed, and the default host in template updates. [TEST-MQL-990](../testing/README.md#test-mql-990) · [TEST-MQL-223](../testing/README.md#test-mql-223) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208)
 
 ## weekly_qualtrics
 
@@ -68,7 +68,7 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-ANL-001
 
-**Analysis handoff.** Follow the selected report clock for grouping and presentation and the UTC download calendar for source archives. Start with helper cases before the archive-to-PDF integration case. [REQ-GEN-213](../requirements/README.md#req-gen-213) · [TEST-ANL-013](../testing/README.md#test-anl-013) · [TEST-ANL-109](../testing/README.md#test-anl-109)
+**Analysis Report handoff.** Offline verification is complete for the focused Analysis Report suite. It covers helpers, records-folder precedence and forwarding, report clock and month selection, output provisioning, archive-to-PDF replay and installed template fallback. [VER-ANL-029](../verification/README.md#ver-anl-029) records the final regression selection, package-check comparison, coverage and mutation results. The subsequent unfiltered package suite also passed. [VER-GEN-303](../verification/README.md#ver-gen-303) · [Archive-to-PDF replay](../verification/README.md#ver-anl-026) · [Installed template replay](../verification/README.md#ver-anl-027) · [Open scientific comparability policy](../requirements/README.md#req-anl-407)
 
 ## instant_report
 
@@ -76,7 +76,7 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 **Instant Report handoff.** Offline verification is complete through [TEST-INR-812](../testing/README.md#test-inr-812). The suite connects archive completeness and provider anomaly helpers to the report tables and PDFs. It covers the selected report timezone for queries and presentation, the UTC archive calendar, archive headers and samples, date and archive guards, and the default PDF path. Both Clarity layout replays passed. The final regression selection, package-check comparison, coverage, and mutation results are in [VER-INR-030](../verification/README.md#ver-inr-030). [Instant Report cases](../testing/README.md#instant_report) · [Clarity PDF](../verification/README.md#ver-inr-027) · [PurpleAir PDF](../verification/README.md#ver-inr-028)
 
-The user requires approval before starting each integration case and a decision on bugs, findings, or inconsistencies. Give the relevant code, examples, and context for each review. [Instant Report test protocol](../testing/README.md#instant_report)
+Obtain approval before creating a new integration case. Present decisions on bugs, findings, or inconsistencies with the relevant code, example and context. [Instant Report test protocol](../testing/README.md#instant_report)
 
 ## miscellaneous
 

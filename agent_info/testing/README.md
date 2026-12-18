@@ -35,17 +35,17 @@ For example, [TEST-DNL-372](#test-dnl-372) is a white-box unit regression for Pu
 5. **Classify each case.** Apply the [test classification](#test-classification) to the design, scope and purpose of the case.
 6. **Implement approved tests.** Use testthat edition 3, keep a unit test file per source file for new cases, and extend established regression files where they already cover the behavior. Group integration tests by workflow or handoff. Exercise real helpers and real package components at the handoff, including CSV and workbook operations. Use scoped synthetic data, clock, timezone, options, random state, roots, credentials and temporary paths. Mock HTTP, client, remote file, database and email boundaries as applicable, fail unexpected requests locally, and use real rendering for the separate rendering checks. Make tests deterministic, readable, repeatable and individually runnable where practical. Record any new dependency and why it is needed.
 7. **Review test quality.** Check that exact assertions observe the intended path and fail for plausible defects. Check whether fixture shape, unchanged values, excessive tolerances, superficial format checks, production-derived expectations, execution order or process startup hide a defect. Assert exact IDs and multiplicity where they matter. For serialization use known input such as bytes `abc` with expected Base64 `YWJj`. Pin the clock and explicitly clear missing keys. Match captured readings by real device, field, period and frequency. If the expected output is independent of row order, confirm that by permutation.
-8. **Run the authorized scope.** Save the pre-change baseline, run each focused regression and applicable existing tests, then the relevant full suite, package checks, branch and statement coverage where supported, and cross-package or installed tests where feasible. Record commands, commit or source copy, package and tool versions, outcomes, prerequisites, warnings, skipped tests, limitations and clean-environment reproducibility. Treat execution, evidence of requirement coverage, and mistakes in the test as separate facts. Follow the per-case monthly approval in [TEST-MQL-990](#test-mql-990) wherever a run includes those cases.
+8. **Run the authorized scope.** Save the pre-change baseline, run each focused regression and applicable existing tests, then the relevant full suite, package checks, branch and statement coverage where supported, and cross-package or installed tests where feasible. A request to run an existing case or suite authorizes its offline execution within the requested scope. Present new case designs for approval before creating them. Record commands, commit or source copy, package and tool versions, outcomes, prerequisites, warnings, skipped tests, limitations and clean-environment reproducibility. Treat execution, evidence of requirement coverage, and mistakes in the test as separate facts.
 9. **Run mutation testing.** In an isolated source copy, introduce temporary changes such as wrong units, shifted time bounds, a missing guard, changed denominator, flipped threshold equality, wrong join keys, dropped deduplication, partial-write behavior or a bypassed quality check. For each change record the affected symbol, mutation, expected and actual detecting case IDs, assertion outcome, survivors or equivalent changes, remaining test gaps, and restoration hashes. Separate unrelated infrastructure or compilation failures from the assertion evidence. Restore the original files after each isolated exercise.
 10. **Pause on production defects or unclear behavior.** First validate the expectation independently and identify whether the observation indicates a test error, implementation issue, specification conflict or environment problem. Record evidence, impact, affected callers and file or API effects. Before changing a production behavior, explain the options to the user with a representative input, observed and intended outcomes, and implications for retry, state or reporting. Ask for a decision and resume the affected work once the user responds. Keep tests anchored to the approved expectation.
 
 **Air-quality coverage.** Check UTC archive periods separately from timezones applied to reports. Test exact timestamps and offsets, daylight-saving changes, inclusive starts, exclusive ends, irregular sampling, duplicate/out-of-order observations and aggregation. Verify provider units and field meaning, calibration, QA flags, missing values versus zero, downtime, and treatment of negative or unusual readings under the documented policy. Test denominators, threshold equality, small samples, summary statistics and justified tolerances. Verify ID and metadata association, joins and schemas across raw, archived and reported data. Exercise provider pagination, limits and errors where relevant, partial data, retry, idempotence, partial file writes and interrupted reports.
 
-The user confirmed ordinary live downloads and monthly Qualtrics operations. Review the handoff for remaining verification. Continue with Weekly Qualtrics Survey, then instant reports and analysis. Finish the appropriate helper tests before workflow integration. [INFO-GEN-002](<../other information/README.md#info-gen-002>) · [TEST-WQL-110](#test-wql-110) · [VER-DNL-307](../verification/README.md#ver-dnl-307) · [VER-MQL-336](../verification/README.md#ver-mql-336)
+Start from the current handoff and finish the relevant helper tests before adding workflow integration cases. [INFO-GEN-002](<../other information/README.md#info-gen-002>)
 
 ### TEST-GEN-903
 
-**Offline R runner.** Set `$agentRscript` to your Rscript executable and `$agentSourceCopy` to the disposable tracked source tree. To select test files, set `$agentTestFilter` to an anchored testthat file filter, such as `'^Helper_Time$'`. Leave the filter unset for all files only after the relevant cases are authorized. For an individually reviewed monthly case in a file with other tests, stage the single approved `test_that()` block and its fixture helpers in a case-only file in the disposable copy, then select that file and verify the expected case and assertions ran. The file filter applies to test files. [TEST-MQL-990](#test-mql-990)
+**Offline R runner.** Set `$agentRscript` to your Rscript executable and `$agentSourceCopy` to the disposable tracked source tree. To select test files, set `$agentTestFilter` to an anchored testthat file filter, such as `'^Helper_Time$'`. Leave the filter unset for a requested full run. To isolate an existing case in a file with other tests, stage the selected `test_that()` block and its fixture helpers in a case-only file in the disposable copy, then select that file and verify the expected case and assertions ran. The file filter applies to test files.
 
 ```powershell
 $agentRunner = @'
@@ -259,6 +259,8 @@ Previous label `TC-F18-003`. Requirements [REQ-GEN-018](../requirements/README.m
 Explicit paths bypass default lookup and reach both analysis renders. With a relative upload root, check the exact paths for both reports under `CSV/Analysis-Report/YYYY-MM/`. A file at the month path must prevent rendering and keep its contents.
 
 Previous label `TC-F18-004`. Requirements [REQ-GEN-018](../requirements/README.md#req-gen-018) · [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-GEN-018](../verification/README.md#ver-gen-018). Source [test-Report_TemplatePaths.R](../../tests/testthat/test-Report_TemplatePaths.R). Recorded status. Regression passed. Passed offline White-box regression.
+
+The Analysis Report closeout replay passed all eight assertions, including the blocked May path and file preservation. [VER-ANL-029](../verification/README.md#ver-anl-029)
 
 ### TEST-GEN-881
 
@@ -680,12 +682,12 @@ Prepared 2026-12-12 against `dev` at `f5980bc`. The new unit cases, integration 
 
 The scan at `f53b16c` passed 45 offline unit cases. The later user confirmation covers the normal live monthly API workflow. The handoff tracks current integration replays and remaining empty-response checks. [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [INFO-MQL-001](<../other information/README.md#info-mql-001>)
 
-**Order and pause before each integration test.**
+**Order and review for new integration cases.**
 
-1. Review the existing monthly regressions and establish a fresh offline unit baseline. Finish the helper tests before adding workflow tests. Apply the integration pause to any existing integration case selected for the baseline.
-2. Check `human_doc/` for the case's expected project behavior. Ask the user to resolve gaps or conflicts before writing assertions. Before each monthly integration or acceptance case, explain what the test checks and give a concrete example with a representative input and expected outcome. Identify the case and entry point, each mocked API or client call and its response, the scratch files read or written, and the checks that determine whether the case passed. Wait for the user's go-ahead before preparing or executing the case. Describe any changed mock or file-access boundary and pause again before using it. The same procedure applies to integration regressions, reruns and mutations. A combined run needs an explicit agreement on how to honor the per-case pauses. [TEST-GEN-901](#test-gen-901)
-3. Run the approved case in a fresh R process. Record its exact command, outcome, call counts, condition messages, and file/log changes. Restore scoped bindings, clocks and environment variables, then pause before the next case. For an inconsistency or open requirement, explain the evidence, the expected and observed behavior where known, and what each choice would change. Give a concrete example and label hypothetical data before asking the user to decide. [TEST-GEN-901](#test-gen-901)
-4. After the focused runs, evaluate the cases against the plausible defects below. Use disposable source copies for mutations. Run the ordinary offline suite and relevant package checks after the cases they would run have been reviewed under step 2. Record runtime and dependency versions, skipped checks, and remaining scope. [TEST-GEN-901](#test-gen-901) · [VER-MQL-304](../verification/README.md#ver-mql-304)
+1. Review the existing monthly regressions and establish a fresh offline unit baseline. Finish the helper tests before adding workflow tests.
+2. Check `human_doc/` for the case's expected project behavior. Ask the user to resolve gaps or conflicts before writing assertions. Before creating a monthly integration or acceptance case, explain what it checks and give a concrete example with representative input and expected outcome. Identify the entry point, each mocked API or client call and its response, the scratch files read or written, and the pass conditions. Wait for approval before creating the case. [TEST-GEN-901](#test-gen-901)
+3. Run cases in the requested scope in a fresh R process. Record the exact command, outcome, call counts, condition messages, and file or log changes. Restore scoped bindings, clocks and environment variables. For an inconsistency or open requirement, explain the evidence, the expected and observed behavior where known, and what each choice would change. Give a concrete example and label hypothetical data before asking the user to decide. [TEST-GEN-901](#test-gen-901)
+4. After the focused runs, evaluate the cases against the plausible defects below. Use disposable source copies for mutations. Run the ordinary offline suite and relevant package checks within the authorized scope. Record runtime and dependency versions, skipped checks, and remaining work. [TEST-GEN-901](#test-gen-901) · [VER-MQL-304](../verification/README.md#ver-mql-304)
 
 **Monthly workflow dependencies.**
 
@@ -710,7 +712,7 @@ Use the template naming guide to check synthetic question tags, exported headers
 
 Source review informed the unit and integration designs. The acceptance cases use the standalone SOP and public interfaces to define what the analyst can observe. Use the documented inputs and provider interfaces when preparing those cases. If source review informs a new choice of inputs, setup or assertions, apply the White-box criterion to that test. Confirm expected behavior with the user when the requirements leave a material question open. [TEST-GEN-901](#test-gen-901)
 
-**Current scope.** The one-analyst scope is confirmed. The next-survey tracker rules allow prior resolved entries in the log and require only open entries in follow-up questions. Unanswered statuses, repeated flags, tied response timestamps, partial remote writes, concurrency, and live handling before an analyst has responded still need evidence or decisions. Manual intervention can load late responses after automatic retrieval ends. The user's ordinary live run supports monthly workflow compatibility in their setup. Keep the request assertions and no-response regressions, and apply the per-case procedure to integration reruns and mutations. [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336)
+**Current scope.** The one-analyst scope is confirmed. The next-survey tracker rules allow prior resolved entries in the log and require only open entries in follow-up questions. Unanswered statuses, repeated flags, tied response timestamps, partial remote writes, concurrency, and live handling before an analyst has responded still need evidence or decisions. Manual intervention can load late responses after automatic retrieval ends. The user's ordinary live run supports monthly workflow compatibility in their setup. Keep the request assertions and no-response regressions in the offline suite. [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 **Mutation targets.** Check that an isolated source change dropping a prior issue is detected by [TEST-MQL-230](#test-mql-230), disregarding the selected host by [TEST-MQL-224](#test-mql-224), retaining the oldest response by [TEST-MQL-226](#test-mql-226), and logging before SMTP acceptance by [TEST-MQL-232](#test-mql-232). Restore the original files after each exercise.
 
@@ -1316,6 +1318,8 @@ Analysis renderer forwards B to both loaders, A when omitted. Detects renderer l
 
 Previous label `TC-F04-006`. Requirements [REQ-GEN-004](../requirements/README.md#req-gen-004). Related records [VER-GEN-004](../verification/README.md#ver-gen-004). Source [test-Records_Folder.R](../../tests/testthat/test-Records_Folder.R). Recorded status. Regression passed with rendering boundary stubbed.
 
+The isolated replay at `f9b0e09` passed all four assertions for explicit workbook B and environment workbook A. [VER-ANL-028](../verification/README.md#ver-anl-028)
+
 ### TEST-ANL-741
 
 Daily device plot shows the correctly labeled 35 reference and caption
@@ -1422,6 +1426,8 @@ Analysis forwards the selected timezone to both templates and selects the archiv
 
 Previous label `TC-F13-013`. Requirements [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-013](../verification/README.md#ver-anl-013). Source [test-Report_Timezone.R](../../tests/testthat/test-Report_Timezone.R). Recorded status. Regression passed. Passed offline White-box regression.
 
+The isolated replay at `f9b0e09` passed all seven assertions, including both report month destinations and the invalid-timezone guard. [VER-ANL-028](../verification/README.md#ver-anl-028)
+
 ### TEST-ANL-777
 
 Paired plots retain both series for ordinary sensors and only the calibrated series and warnings for reference monitors
@@ -1466,6 +1472,8 @@ An omitted monthly analysis date selects the present month in the reporting time
 
 Previous label `TC-F20-008`. Requirements [REQ-GEN-120](../requirements/README.md#req-gen-120). Related records [VER-GEN-020](../verification/README.md#ver-gen-020). Source [test-Workflow_Dates.R](../../tests/testthat/test-Workflow_Dates.R). Recorded status. Offline regression passed.
 
+The isolated replay at `f9b0e09` confirmed that both monthly loaders received December 1, 2026 and `Pacific/Auckland` when the date was omitted. [VER-ANL-028](../verification/README.md#ver-anl-028)
+
 ### TEST-ANL-971
 
 **Configure the analysis report directory during setup.**
@@ -1474,6 +1482,8 @@ Use scripted answers against scratch upload roots. Check that setup offers to cr
 
 Previous label `TC-AR-001`. Requirements [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-021](../verification/README.md#ver-anl-021). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Passed offline White-box regression.
 
+The closeout replay passed all eight assertions for accepting, declining and retaining the upload root. [VER-ANL-029](../verification/README.md#ver-anl-029)
+
 ### TEST-ANL-972
 
 **Provision the analysis report directory directly.**
@@ -1481,6 +1491,8 @@ Previous label `TC-AR-001`. Requirements [REQ-ANL-201](../requirements/README.md
 Exercise the direct folder setup with a scratch upload root. Check that it creates `CSV/Analysis-Report` and preserves an existing April report on rerun.
 
 Previous label `TC-AR-002`. Requirements [REQ-ANL-201](../requirements/README.md#req-anl-201). Related records [VER-ANL-021](../verification/README.md#ver-anl-021). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Passed offline White-box regression.
+
+The closeout replay passed both assertions, including preservation of the earlier report. [VER-ANL-029](../verification/README.md#ver-anl-029)
 
 ### TEST-ANL-973
 
@@ -1494,7 +1506,7 @@ Previous label `TC-AR-002`. Requirements [REQ-ANL-201](../requirements/README.md
 
 Timezone and completeness tests distinguish a UTC archive calendar from the local report request window. Check exact DST boundary instants, per-field expected hours, duplicates and zero values, and the 75% completeness boundary. Distinguish missing observations from a consecutive run of recorded missing values. [REQ-GEN-213](../requirements/README.md#req-gen-213) · [REQ-INR-010](../requirements/README.md#req-inr-010) · [REQ-INR-014](../requirements/README.md#req-inr-014) · [REQ-INR-114](../requirements/README.md#req-inr-114)
 
-**Approval before each integration test.** Before preparing or running an Instant Report integration case, provide the test ID, the entry point and relevant code, a concrete example with expected results, each mocked call and response, and the files the test reads or writes. End the turn with that review in the chat and wait for the user's approval for that case. Use the same pause for decisions on bugs, findings, and inconsistencies, with evidence and an example of the affected behavior. [TEST-GEN-901](#test-gen-901) · [INFO-INR-001](<../other information/README.md#info-inr-001>)
+**Approval before creating a new integration case.** Provide the test ID, the entry point and relevant code, a concrete example with expected results, each mocked call and response, and the files the test reads or writes. End the turn with that review and wait for approval before creating the case. Use the same pause for decisions on bugs, findings, and inconsistencies, with evidence and an example of the affected behavior. [TEST-GEN-901](#test-gen-901) · [INFO-INR-001](<../other information/README.md#info-inr-001>)
 
 ### TEST-INR-009
 
