@@ -1,0 +1,357 @@
+---
+params:
+  title: "My title"
+  myData: "`r list()`"
+  debugTurnOn: TRUE
+  timezone: "Etc/GMT+5"
+title: "`r params$title`" 
+author: "Hillsborough County CAMN Network" 
+output: pdf_document
+geometry: margin=1.5cm
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{threeparttable}
+  - \usepackage{colortbl}
+---
+
+```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
+FitFlextableToPage <- function(ft, pgwidth = 6.5, keep_widths = character()) {
+  ft_out <- ft %>% flextable::autofit()
+  widths <- dim(ft_out)$widths
+  resize <- !names(widths) %in% keep_widths
+  remaining <- pgwidth - sum(widths[!resize])
+  widths[resize] <- widths[resize] * remaining / sum(widths[resize])
+  ft_out <- flextable::width(ft_out, width = widths)
+  ft_out <- ft_out %>% flextable::paginate(init = FALSE, hdr_ftr = TRUE)
+  return(ft_out)
+}
+
+CheckNotEmptyString <- function(x) {
+  return(!is.null(x) && !is.na(x) && x != "" && length(x) > 0)
+}
+
+flextable::set_flextable_defaults(theme_fun = "theme_vanilla", fonts_ignore = TRUE)
+
+get_lineplot_info <- function(type) {
+  if (type == "pm2_5ConcMass1HourMean.value") {
+    return(list(
+      Color = "darkgreen",
+      YLimits = c(0, 110)
+    ))
+  }
+  else if (type == "no2Conc1HourMean.value") {
+    return(list(
+      Color = "darkorange",
+      YLimits = c(0, 110)
+    ))
+  } 
+  else if (type == "temperatureInternal1HourMean.raw") {
+    return(list(
+      Color = "#e4211f",
+      YLimits = c(NA_real_, NA_real_)
+    ))
+  } 
+  else if (type == "relHumidInternal1HourMean.raw") {
+    return(list(
+      Color = "lightblue",
+      YLimits = c(0, 101)
+    ))
+  }
+}
+
+
+check_yellow_highlight_condition <- function(value, missing_prefix = "Timestamps missing:", no_problem_text = "No problem") {
+  value <- as.character(value)
+  missing_only <- paste0("^", missing_prefix, " ([0-9]+(?:\\.[0-9]+)?)[[:blank:]]*%$")
+  if (identical(value, no_problem_text) || !grepl(missing_only, value)) {
+    return(FALSE)
+  }
+
+  percentage <- as.numeric(sub(missing_only, "\\1", value))
+  percentage <= 25
+}
+
+check_red_highlight_condition <- function(value, missing_prefix = "Timestamps missing:", no_problem_text = "No problem") {
+  !identical(as.character(value), no_problem_text) &&
+    !check_yellow_highlight_condition(value, missing_prefix, no_problem_text)
+}
+
+colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_problem_text = "No problem") {
+  # 1) Mark "No problem" cells green
+  ft <- ft %>% flextable::bg(
+    x = ft,
+    j = colName,
+    bg = "#80EF80",
+    i = stats::as.formula(paste0("~ `", colName, "` == '", no_problem_text, "'")),
+    part = "body"
+  )
+  
+  # 2) Mark missing-only cells at least 75% complete yellow
+  ft <- ft %>% flextable::bg(
+    x = ft,
+    j = colName,
+    bg = "#FFEE8C",
+    i = which(vapply(ft$body$dataset[[colName]], check_yellow_highlight_condition, logical(1),
+                     missing_prefix = missing_prefix, no_problem_text = no_problem_text)),
+    part = "body"
+  )
+  
+  # 3) Mark remaining cells red
+  ft <- ft %>% flextable::bg(
+    x = ft,
+    j = colName,
+    bg = '#FAA0A0',
+    i = which(vapply(ft$body$dataset[[colName]], check_red_highlight_condition, logical(1),
+                     missing_prefix = missing_prefix, no_problem_text = no_problem_text)),
+    part = "body"
+  )
+  
+  return(ft)
+}
+
+generate_scatter_plot_data <- function(data, columnName, renameName, newLabel, timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
+  if (is.null(columnName) || !(columnName %in% names(data))) {
+    warning("Invalid column name provided. Returning an empty plot.")
+    return(ggplot2::ggplot() + ggplot2::theme_void() + ggplot2::ggtitle(paste("No Data Available", "-\n", newLabel)))
+  }
+  
+  data <- data %>%
+    dplyr::mutate(y_value = !!rlang::sym(columnName)) %>%
+    dplyr::mutate(y_value = as.numeric(y_value)) %>%
+    dplyr::mutate(time_stamp = report_time(startOfPeriod, .env$timezone))
+  
+  sideValues <- get_lineplot_info(columnName)
+  
+  plot <- ggplot2::ggplot(data, ggplot2::aes(x = time_stamp, y = y_value)) +
+    ggplot2::geom_line(color = sideValues$Color) +
+    ggplot2::theme_classic() +
+    ggplot2::labs(x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel) +
+    ggplot2::ylim(sideValues$YLimits) +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
+    ggplot2::scale_x_datetime(
+      date_breaks = "2 days", date_labels = "%m / %d", timezone = timezone
+    )
+  return(plot)
+}
+```
+
+# 1. Current sensors' status
+```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
+# Wrap the lookup message before sizing both status tables.
+status_data <- params$myData$StatusCheck %>%
+  dplyr::mutate(DeviceID = sub(", DeviceID not fetchable$", ",\nDeviceID\nnot fetchable", DeviceID))
+
+choosenData <- status_data %>%
+  dplyr::select(DeviceID, ShortCode, lastReadingReceivedAt, `Device Online`,
+                overallStatus,
+                signalLevel,
+                batteryChargePercent) %>%
+  dplyr::rename(`Device ID` = DeviceID, Code = ShortCode, `Last seen` = lastReadingReceivedAt,
+                Signal = signalLevel, Battery = batteryChargePercent, `Overall Status` = overallStatus) %>%
+  dplyr::mutate(`Last seen` = format_report_time(`Last seen`, params$timezone))
+
+tb <- flextable::flextable(choosenData) %>%
+  FitFlextableToPage() %>%
+  flextable::padding(j = "Device ID", padding.right = 0) %>%
+  flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
+  flextable::bg(j = "Device Online", bg = "#80EF80", i = ~ `Device Online` == "Yes") %>%
+  flextable::bg(j = "Device Online", bg = "#FAA0A0", i = ~ `Device Online` == "No") %>%
+  flextable::bg(j = "Overall Status", bg = "#80EF80", i = ~ `Overall Status` == "healthy") %>%
+  flextable::bg(j = "Overall Status", bg = "#FAA0A0", i = ~ `Overall Status` != "healthy") %>%
+  flextable::bg(j = "Signal", bg = "#80EF80", i = ~ stringr::str_detect(Signal, "[1-5]")) %>%
+  flextable::bg(j = "Signal", bg = "#FAA0A0", i = ~ !stringr::str_detect(Signal, "[1-5]")) %>%
+  flextable::bg(j = "Battery", bg = "#80EF80", i = ~ `Battery` >= 30) %>%
+  flextable::bg(j = "Battery", bg = "#FAA0A0", i = ~ `Battery` < 30)
+  
+tb
+```
+
+# 1.1. History of sensors' alarms - past month
+```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
+choosenData <- status_data %>%
+  dplyr::select(DeviceID, ShortCode,
+                Power, Communication, `Internal Sensors`, `Accessory Modules`, `Activity`) %>%
+  dplyr::rename(`Device ID` = DeviceID, Code = ShortCode)
+
+tb <- flextable::flextable(choosenData) %>%
+  FitFlextableToPage() %>%
+  flextable::padding(j = "Device ID", padding.right = 0) %>%
+  flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
+  flextable::bg(j = "Power", bg = "#FAA0A0", i = ~ `Power` == "ALARMS") %>%
+  flextable::bg(j = "Communication", bg = "#FAA0A0", i = ~ `Communication` == "ALARMS") %>%
+  flextable::bg(j = "Internal Sensors", bg = "#FAA0A0", i = ~ `Internal Sensors` == "ALARMS") %>%
+  flextable::bg(j = "Accessory Modules", bg = "#FAA0A0", i = ~ `Accessory Modules` == "ALARMS") %>%
+  flextable::bg(j = "Activity", bg = "#FAA0A0", i = ~ `Activity` == "ALARMS")
+  
+tb
+```
+
+# 2. Hourly data quality assessment - last month
+
+**Notes: Please visit Appendix A below to investigate the detailed graphs.**
+```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
+choosenData <- params$myData$GraphCheck %>%
+  dplyr::select(sensor_index, ShortCode,
+                `PM2.5 Graph`,
+                `NO2 Graph`,
+                `Temperature Graph`,
+                `Humidity Graph`) %>%
+  dplyr::rename(`Device ID` = sensor_index, Code = ShortCode) %>%
+  dplyr::rename(
+    `PM2.5 Hourly` = `PM2.5 Graph`,
+    `NO2 Hourly` = `NO2 Graph`,
+    `Temperature Hourly` = `Temperature Graph`,
+    `Humidity Hourly` = `Humidity Graph`
+  )
+
+tb <- flextable::flextable(choosenData) %>%
+  FitFlextableToPage(pgwidth = 6) %>%
+  flextable::width(j = "Device ID", width = 1.2) %>%
+  flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
+  colorColumn("PM2.5 Hourly") %>%
+  colorColumn("NO2 Hourly") %>%
+  colorColumn("Temperature Hourly") %>%
+  colorColumn("Humidity Hourly")
+  
+tb
+```
+
+# 3. Archived data assessment - previous month
+**Notes: Please visit Appendix B below to investigate specific rows in the archived data per the SOP.**
+```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
+choosenData <- params$myData$ArchiveCheck %>%
+  dplyr::select(DeviceID, ShortCode, `Daily Label`, `Hourly Label`, `Daily Headers`, `Hourly Headers`) %>%
+  dplyr::rename(ID = DeviceID, Code = ShortCode)
+
+tb <- flextable::flextable(choosenData) %>%
+  FitFlextableToPage() %>%
+  flextable::set_table_properties(opts_pdf = list(tabcolsep = 4)) %>%
+  flextable::bg(j = "Daily Label", bg = "#80EF80", i = ~ `Daily Label` == "Exist") %>%
+  flextable::bg(j = "Daily Label", bg = "#FAA0A0", i = ~ `Daily Label` != "Exist") %>%
+  flextable::bg(j = "Hourly Label", bg = "#80EF80", i = ~ `Hourly Label` == "Exist") %>%
+  flextable::bg(j = "Hourly Label", bg = "#FAA0A0", i = ~ `Hourly Label` != "Exist") %>%
+  flextable::bg(j = "Daily Headers", bg = "#80EF80", i = ~ `Daily Headers` == "Normal") %>%
+  flextable::bg(j = "Daily Headers", bg = "#FAA0A0", i = ~ `Daily Headers` != "Normal") %>%
+  flextable::bg(j = "Hourly Headers", bg = "#80EF80", i = ~ `Hourly Headers` == "Normal") %>%
+  flextable::bg(j = "Hourly Headers", bg = "#FAA0A0", i = ~ `Hourly Headers` != "Normal")
+
+tb
+```
+
+## 3.1 Archived data assessment - completeness assessment
+```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
+choosenData <- params$myData$CompleteCheck %>%
+  dplyr::select(sensor_index, ShortCode, `Time`, `PM25 Raw`, `PM25 Value`, `NO2 Raw`, `NO2 Value`,
+                `Temp Raw`, `Temp Value`, `Humid. Raw`, `Humid. Value`) %>%
+  dplyr::rename(ID = sensor_index, Code = ShortCode)
+
+tb <- flextable::flextable(choosenData) %>%
+  flextable::padding(padding.left = 2, padding.right = 2, part = "all") %>%
+  FitFlextableToPage(pgwidth = 6.6, keep_widths = c("ID", "Code")) %>%
+  flextable::set_table_properties(opts_pdf = list(tabcolsep = 2)) %>%
+  colorColumn("Time", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("PM25 Raw", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("PM25 Value", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("NO2 Raw", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("NO2 Value", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("Temp Raw", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("Temp Value", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("Humid. Raw", missing_prefix = "Miss:", no_problem_text = "Full") %>%
+  colorColumn("Humid. Value", missing_prefix = "Miss:", no_problem_text = "Full")
+
+tb
+```
+
+# Appendix A - PM2.5, NO2, Temperature and Humidity graphs
+```{r, echo = FALSE, warning = FALSE, fig.width=11, fig.height=3, eval = params$debugTurnOn}
+pm25graph <- purrr::map2(
+  .x = params$myData$RecentSensorData,
+  .y = names(params$myData$RecentSensorData),
+  .f = ~ generate_scatter_plot_data(
+    .x, "pm2_5ConcMass1HourMean.value",
+    expression("PM 2.5 (µg/m"^{3}*")"),
+    paste("PM2.5 - ", .y, sep = ""), timezone = params$timezone
+  )
+)
+
+no2graph <- purrr::map2(
+  .x = params$myData$RecentSensorData,
+  .y = names(params$myData$RecentSensorData),
+  .f = ~ generate_scatter_plot_data(
+    .x, "no2Conc1HourMean.value", 
+    "NO2 (ppb)",
+    paste("NO2 - ", .y, sep = ""), timezone = params$timezone
+  )
+)
+
+tempGraph <- purrr::map2(
+  .x = params$myData$RecentSensorData,
+  .y = names(params$myData$RecentSensorData),
+  .f = ~ generate_scatter_plot_data(
+    .x, "temperatureInternal1HourMean.raw", 
+    expression("Temperature ("*degree*"C)"),
+    paste("Temp. - ", .y, sep = ""), timezone = params$timezone
+  )
+)
+
+humidgraph <- purrr::map2(
+  .x = params$myData$RecentSensorData,
+  .y = names(params$myData$RecentSensorData),
+  .f = ~ generate_scatter_plot_data(
+    .x, "relHumidInternal1HourMean.raw", 
+    "Humidity (%)",
+    paste("Humid. - ", .y, sep = ""), timezone = params$timezone
+  )
+)
+
+for (i in seq_along(pm25graph)) {
+  combinedGraph <- patchwork::wrap_plots(pm25graph[[i]], no2graph[[i]], tempGraph[[i]], humidgraph[[i]],
+                                         ncol = 4, nrow = 1)
+  print(combinedGraph)
+}
+```
+
+# Appendix B - PM2.5, NO2, Temperature and Humidity - Randomly selected rows from archive
+```{r, echo = FALSE, warning = FALSE, results='asis', eval = params$debugTurnOn}
+# Store tables in a list
+archive_data_sample <- purrr::map2(
+    .x = params$myData$Archived$Hourly,
+    .y = names(params$myData$Archived$Hourly),
+    .f = \(x, y) {
+      
+      if (nrow(x) == 0L || !"startOfPeriod" %in% colnames(x)) return()
+      
+      # Select up to five random rows for this sensor.
+      sampled_x <- x %>%
+        dplyr::sample_n(size = min(5, nrow(x))) %>%
+        dplyr::select(
+          ID = datasourceId,
+          Time = startOfPeriod,
+          `PM25 Raw` = `pm2_5ConcMass1HourMean.raw`,
+          `PM25 Value` = `pm2_5ConcMass1HourMean.value`,
+          `NO2 Raw` = `no2Conc1HourMean.raw`,
+          `NO2 Value` = `no2Conc1HourMean.value`,
+          `Temp Raw` = `temperatureInternal1HourMean.raw`,
+          `Temp Value` = `temperatureInternal1HourMean.value`,
+          `Humid. Raw` = `relHumidInternal1HourMean.raw`,
+          `Humid. Value` = `relHumidInternal1HourMean.value`
+        ) %>%
+        dplyr::mutate(Time = format_report_time(Time, params$timezone))
+      
+      return(sampled_x)
+    }
+  ) %>%
+  purrr::compact() %>%
+  dplyr::bind_rows()
+
+if (nrow(archive_data_sample) == 0L) {
+  cat("No archived hourly readings are available for this month.\n")
+} else {
+  flextable::flextable(archive_data_sample) %>%
+    FitFlextableToPage() %>%
+    flextable::width(j = "ID", width = 1) %>%
+    flextable::set_table_properties(opts_pdf = list(tabcolsep = 2)) %>%
+    flextable::bg(i = which(((seq_len(nrow(archive_data_sample)) - 1) %% 10) >= 5), bg = "#F0F0F0")
+}
+```

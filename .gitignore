@@ -51,3 +51,7 @@ rsconnect/
 .DS_Store
 .quarto
 
+docs
+.RTestEnviron
+.positai
+inst/extdata/.RExtEnvTest

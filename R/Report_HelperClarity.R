@@ -1,117 +1,158 @@
-test_sensor_malfunction_result <- function(data, timestampName, valueName, start_time, current_time) {
+#' Detect Sensor Malfunction Indicators in Clarity API Data
+#'
+#' Analyzes sensor data for multiple malfunction indicators including spikes, prolonged
+#' constant values, missing data points, duplicate timestamps, and dominant trends.
+#' Designed for Clarity API datasets with hourly air quality measurements.
+#'
+#' @details
+#' **Run:**
+#' 1. **Validation**: Checks that required columns exist in the data
+#' 2. **Data transformation**: Renames columns and converts timestamps to POSIXct format
+#' 3. **Spike detection**: Identifies data points exceeding sensor-specific thresholds
+#' 4. **Timestamp validation**: Detects duplicate and missing timestamps
+#' 5. **Sequence detection**: Identifies prolonged sequences of constant or zero values
+#' 6. **Trend analysis**: Calculates if readings are dominated by increasing/decreasing trends
+#'
+#' **Data processing details:**
+#' - Timestamps are expected in ISO 8601 format ("%Y-%m-%dT%H:%M:%SZ")
+#' - Sensor type (PM2.5, NO2, temperature, humidity) is auto-detected from \code{valueName}
+#' - Missing timestamps assume expected hourly data points
+#' - Prolonged sequences include runs of zero values, NA values, or repeated values.
+#'   A gap longer than one hour starts a new run.
+#' - Trend analysis examines the full dataset for dominant monotonic patterns
+#' - Clarity temperature measurements and thresholds use degrees Celsius; values are not converted.
+#'
+#' @param data Data frame containing sensor measurements with timestamp and value columns.
+#' @param timestampName Character string naming the timestamp column in \code{data}.
+#' @param valueName Character string naming the measurement column in \code{data}.
+#' @param start_time POSIXct or character timestamp (ISO 8601 format) for expected data range start.
+#' @param current_time POSIXct or character timestamp (ISO 8601 format) for the exclusive end of the expected range.
+#' @param prolonged_seq_hours Numeric threshold (hours) for detecting prolonged constant sequences. Defaults to 12.
+#' @param trend_domination_threshold Numeric threshold (0-1) for percentage of readings in a dominant trend. Defaults to 0.95.
+#' @param pm25_threshold Numeric spike threshold for PM2.5 measurements. Defaults to 100.
+#' @param no2_threshold Numeric spike threshold for NO2 measurements. Defaults to 100.
+#' @param temperature_threshold Numeric spike threshold in degrees Celsius. Defaults to 60 (equivalent to 140 degrees Fahrenheit). Values strictly above the threshold are flagged.
+#' @param humidity_threshold Numeric spike threshold for humidity measurements. Defaults to 101.
+#' @param timezone Timezone for the returned timestamps. Defaults to UTC.
+#'
+#' @return A list with elements:
+#'   \item{error}{Character string indicating validation errors, or NA if none.}
+#'   \item{spikes}{Data frame of readings exceeding sensor thresholds.}
+#'   \item{prolonged_sequences}{Data frame of prolonged constant/zero value runs.}
+#'   \item{trends_flag}{Logical indicating if trend dominance was detected.}
+#'   \item{trends_type}{Character string describing dominant trend direction, or NA.}
+#'   \item{missing_timestamps}{Data frame of missing timestamps within the expected range.}
+#'   \item{duplicate_timestamps}{Data frame of duplicate consecutive timestamps.}
+#'
+#' @section Error handling:
+#' Returns \code{list(error = "Timestamp column missing")} or \code{list(error = "Value column missing")}
+#' if required columns are not found. Otherwise returns \code{error = NA}.
+#'
+#' @examples
+#' \dontrun{
+#' # Analyze PM2.5 data from Clarity API
+#' result <- test_sensor_malfunction_result_report_clarity(
+#'   data = clarity_data,
+#'   timestampName = "timestamp",
+#'   valueName = "pm2_5_value",
+#'   start_time = "2024-01-01T00:00:00Z",
+#'   current_time = "2024-01-31T23:00:00Z"
+#' )
+#' }
+#'
+#' @export
+#' @concept role:validation
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+test_sensor_malfunction_result_report_clarity <- function(
+  data,
+  timestampName,
+  valueName,
+  start_time,
+  current_time,
+  prolonged_seq_hours = 12,
+  trend_domination_threshold = 0.95,
+  pm25_threshold = 100,
+  no2_threshold = 100,
+  temperature_threshold = 60,
+  humidity_threshold = 101,
+  timezone = "UTC"
+) {
+  timezone <- normalize_report_timezone(timezone)
   # Check if data contains the required columns
   if (!(timestampName %in% names(data))) {
     warning(paste("Timestamp column", timestampName, "not found in data. Returning empty result."))
     return(list(error = "Timestamp column missing"))
   }
-
+  
   if (!(valueName %in% names(data))) {
     warning(paste("Value column", valueName, "not found in data. Returning empty result."))
     return(list(error = "Value column missing"))
   }
-
+  
   data <- data %>%
     dplyr::rename(`timestamp` := !!timestampName) %>%
     dplyr::rename(`value` := !!valueName) %>%
-    dplyr::mutate(timestamp = as.POSIXct(timestamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")) %>%
-    arrange(timestamp)  # Ensure data is sorted by timestamp
-
+    dplyr::mutate(timestamp = report_time(timestamp, .env$timezone)) %>%
+    dplyr::arrange(timestamp)
+  
   # Type boolean check
   pm25 <- grepl("pm2_5", valueName, ignore.case = TRUE)
   no2 <- grepl("no2", valueName, ignore.case = TRUE)
   temperature <- grepl("temperature", valueName, ignore.case = TRUE)
-  humidity <- grepl("humidity", valueName, ignore.case = TRUE)
-
-  # --- Time Thresholds ---
-  prolonged_seq_hours <- 12
-  #trend_duration_hours <- 48
-  #max_timestamp_gap_hours <- 3
-  trend_domination_threshold <- 0.95
-
-  # --- Sensor Type Thresholds ---
-  pm25_threshold <- 100
-  temperature_threshold <- 140
-  humidity_threshold <- 101
-
-  # Decide which threshold applies based on the booleans
-  spike_threshold <- case_when(
+  humidity <- grepl("humidity|^relHumidInternal1HourMean[.]raw$", valueName, ignore.case = TRUE)
+  
+  # Decide which threshold applies based on the sensor type
+  spike_threshold <- dplyr::case_when(
     pm25 ~ pm25_threshold,
+    no2 ~ no2_threshold,
     temperature ~ temperature_threshold,
     humidity ~ humidity_threshold,
     TRUE ~ 100  # Default fallback
   )
-
+  
   # --- 1. Identify Data Points Exceeding Threshold ----
   spikes <- data %>%
-    filter(value > spike_threshold)
-
+    dplyr::filter(value > spike_threshold)
+  
   ## --- 1.1. Detect Duplicates Timestamps ----
   timestamp_diff_df <- data %>%
-    mutate(
-      time_diff = as.numeric(difftime(timestamp, lag(timestamp), units = "hours")),
+    dplyr::mutate(
+      time_diff = as.numeric(difftime(timestamp, dplyr::lag(timestamp), units = "hours")),
       duplicate_flag = time_diff == 0
     )
-
+  
   duplicate_timestamps <- timestamp_diff_df %>%
-    filter(duplicate_flag) %>%
-    select(timestamp, time_diff)
-
-  ## --- 1.2. Detect Missing Timestamps ---
+    dplyr::filter(duplicate_flag) %>%
+    dplyr::select(timestamp, time_diff)
+  
+  ## --- 1.2. Detect Missing Timestamps ----
   # Ensure rounding to full hours
-  start_time <- ceiling_date(start_time %>% as.POSIXct(format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), unit = "hour")
-  current_time <- floor_date(current_time %>% as.POSIXct(format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") - hours(1),
-                             unit = "hour")
-
+  start_time <- lubridate::ceiling_date(report_time(start_time, "UTC"), unit = "hour")
+  current_time <- lubridate::floor_date(report_time(current_time, "UTC") - 1, unit = "hour")
+  
   # Generate expected timestamps
-  expected_timestamps <- tibble(timestamp = seq(from = start_time, to = current_time, by = 3600)) %>%
-    dplyr::mutate(timestamp = as.POSIXct(timestamp, tz = "UTC"))
-
+  expected_timestamps <- tibble::tibble(timestamp = report_time(seq(from = start_time, to = current_time, by = 3600), timezone))
+  
   # Identify missing timestamps by performing an anti-join
   missing_timestamps <- expected_timestamps %>%
-    anti_join(data, by = "timestamp")
-
-  # --- 2. Detect prolonged sequence of constant or NA values----
-  flag_sequences <- function(values, timestamps, threshold) {
-    values <- as.numeric(values)
-
-    # Replace NA with -9999 so rle() can treat them as a distinct value
-    filled_values <- tidyr::replace_na(values, -9999)
-    rle_data <- rle(filled_values)
-
-    # Build a tibble from the run-length encoding
-    rle_df <- tibble::tibble(
-      value       = rle_data$values,
-      length      = rle_data$lengths,
-      start_index = cumsum(c(1, head(rle_data$lengths, -1))),
-      end_index   = cumsum(rle_data$lengths)
-    ) %>%
-      # We’re looking for runs where the value is 0, -9999 (NA), or repeated
-      # and the time span of that run is longer than `threshold` hours
-      dplyr::filter(
-        (value == 0 | value == -9999 | length > 1),
-        as.numeric(difftime(timestamps[end_index],
-                            timestamps[start_index],
-                            units = "hours")) > threshold
-      ) %>%
-      dplyr::mutate(
-        start_time     = timestamps[start_index],
-        end_time       = timestamps[end_index],
-        duration_hours = as.numeric(difftime(end_time, start_time, units = "hours"))
-      )
-
-    return(rle_df)
-  }
-
-  # Only check prolonged sequences if sensor is PM2.5 or temperature
+    dplyr::anti_join(data, by = "timestamp")
+  
+  # Only check prolonged sequences if sensor is PM2.5, NO2, or temperature
   prolonged_sequences <- if (pm25 || temperature || no2) {
-    flag_sequences(data$value, data$timestamp, prolonged_seq_hours)
+    find_prolonged_hourly_runs(data$value, data$timestamp, prolonged_seq_hours)
   } else {
     # If humidity (or unknown sensor), skip or return an empty tibble
     tibble::tibble()
   }
-
-  # --- 3. Check for Dominant Trend Over Entire Dataset (95% or More) ---
-  # 1) Classify every reading as inc/dec/constant (again), but *don't* group/summarize by consecutive runs:
+  
+  # --- 3. Check for Dominant Trend Over Entire Dataset ----
+  # Classify every reading as inc/dec/constant (but don't group by consecutive runs)
   trend_check_raw <- data %>%
     dplyr::mutate(
       diff = value - dplyr::lag(value),
@@ -121,33 +162,30 @@ test_sensor_malfunction_result <- function(data, timestampName, valueName, start
         TRUE     ~ "constant"
       )
     )
-
-  # 2) Calculate how many rows fall into each trend category
+  
+  # Calculate trend category percentages
   n_total <- nrow(trend_check_raw)
-
+  
   dominant_trend_flag <- FALSE
-  dominant_trend_type <- NA  # just to store whether it's "increasing" or "decreasing"
-
+  dominant_trend_type <- NA
+  
   if (n_total > 0) {
     trend_counts <- trend_check_raw %>%
       dplyr::filter(!is.na(trend)) %>%
       dplyr::group_by(trend) %>%
       dplyr::summarize(count = dplyr::n(), .groups = "drop") %>%
       dplyr::mutate(percent = count / n_total)
-
-    # 3) Check if "increasing" or "decreasing" alone covers at least 95%
-    #    (ignoring "constant" for the threshold check)
+    
+    # Check if increasing or decreasing trend dominates (>= trend_domination_threshold)
     dominating_trend <- trend_counts %>%
       dplyr::filter(trend %in% c("Increasing trend", "Decreasing trend"), percent >= trend_domination_threshold)
-
+    
     if (nrow(dominating_trend) > 0) {
       dominant_trend_flag <- TRUE
       dominant_trend_type <- paste(dominating_trend$trend, collapse = ", ")
-      # E.g. if both "increasing" and "decreasing" are each >= 95% (unlikely),
-      # you'd see them comma-separated here.
     }
   }
-
+  
   # Output results
   test <- list(
     error = NA,
@@ -160,34 +198,66 @@ test_sensor_malfunction_result <- function(data, timestampName, valueName, start
   )
 }
 
-test_full_headers <- function(data, headers, debug = F) {
+#' Check for Required Data Frame Columns
+#'
+#' Verifies that all required columns are present in a data frame.
+#' Optionally prints debug messages about missing headers.
+#'
+#' @param data Data frame to check.
+#' @param headers Character vector of required column names.
+#' @param debug Logical. If TRUE, prints messages about missing headers. Defaults to FALSE.
+#'
+#' @return Logical. TRUE if all headers are present, FALSE otherwise.
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+test_full_headers_report_clarity <- function(data, headers, debug = F) {
   if (debug) {
     missing_headers <- headers[!headers %in% colnames(data)]
-
+    
     if (length(missing_headers) > 0) {
       message("Debug: Missing headers -> ", paste(missing_headers, collapse = ", "))
     } else {
       message("Debug: All headers present.")
     }
   }
-
+  
   return(all(headers %in% colnames(data)))
 }
 
-check_missing_data <- function(sensor_index, field_name, hourly_data, countThisMonth) {
-  if (is.null(hourly_data) || is.null(hourly_data[[sensor_index]]) || is.null(hourly_data[[sensor_index]][[field_name]])) {
-    return("Null")
-  }
-
-  missing_count <- sum(is.na(hourly_data[[sensor_index]][[field_name]]))
-  total_rows <- nrow(hourly_data[[sensor_index]])
-
-  if (total_rows - missing_count == countThisMonth) {
-    return("Full")
-  }
-
-  missing_pct <- ((countThisMonth - total_rows + missing_count) / countThisMonth * 100) %>%
-    formatC(digits = 2, format = "f")
-
-  return(paste0("Miss: ", missing_pct, " %"))
+#' Check Data Completeness for a Sensor Field
+#'
+#' Counts distinct UTC hours with a nonmissing value for the specified field.
+#'
+#' @param sensor_index Integer index of the sensor in the hourly data list.
+#' @param field_name Character string naming the field to check.
+#' @param hourly_data List of data frames containing sensor measurements.
+#' @param countThisMonth Integer count of expected measurements for the month.
+#' @param start_time First expected UTC hour of the archive window, as a date or
+#'   timestamp. Supply this to exclude hours outside the window. If omitted,
+#'   distinct UTC hours are counted across the input.
+#'
+#' @return Character string indicating completeness status:
+#'   \item{"Full"}{All expected measurements present.}
+#'   \item{"Null"}{Sensor data, measurement field or timestamp column missing.}
+#'   \item{"Miss: X.XX %"}{Percentage of missing data.}
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+check_missing_data_report_clarity <- function(sensor_index, field_name, hourly_data, countThisMonth, start_time = NULL) {
+  check_archive_field_completeness(hourly_data[[sensor_index]], field_name, "startOfPeriod", countThisMonth, start_time)
 }

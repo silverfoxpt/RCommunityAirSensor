@@ -1,209 +1,490 @@
+#' Create New Folder Directory
+#'
+#' Creates a new folder directory with optional root path specification.
+#' Uses recursive creation to build nested directory structures.
+#'
+#' @param folderPath Character string specifying the folder path to create
+#' @param root_path Character string specifying root directory (default: current working directory)
+#'
+#' @return Invisibly returns the result of [dir.create()] when creating a
+#'   directory, or `NULL` when the path already exists.
+#'
+#' @details
+#' If root_path is NULL, uses current working directory as base.
+#' Creates nested directories recursively if they don't exist.
+#'
+#' @examples
+#' \dontrun{
+#' create_new_folder("data/csv")
+#' create_new_folder("output", "/path/to/project")
+#' }
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
 create_new_folder <- function(folderPath, root_path = NULL) {
   if (is.null(root_path)) {
     root_path <- getwd()
   }
   data_dir <- file.path(root_path, folderPath)
-  
+
   if (!file.exists(data_dir)) {
     dir.create(data_dir, recursive = TRUE)
   }
 }
 
-read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = NULL) {
-  # Read from XLSX
-  readMonitorTracking <- 
-    readxl::read_xlsx(
-      path = file.path(Sys.getenv("BOX_RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"), 
-      sheet = "MonitorStatus", # IN TESTING, THIS WILL CHANGE TO TESTINGONLY
-      range = "A10:J100"
+#' Read a worksheet from a monitor tracking workbook
+#'
+#' Uses row 2 as the header, starts at column A, and reads through the last
+#' populated row. Blank and duplicate header names are repaired.
+#'
+#' @param path Path to the tracking XLSX file.
+#' @param sheet Worksheet name or index.
+#' @param last_column One-based index of the last column to read.
+#' @return A tibble containing the selected worksheet range.
+#' @keywords internal
+read_tracking_sheet <- function(path, sheet, last_column) {
+  worksheet_row_limit <- 1048576L
+  readxl::read_xlsx(
+    path = path,
+    sheet = sheet,
+    range = readxl::cell_limits(c(2L, 1L), c(NA_integer_, last_column)),
+    guess_max = worksheet_row_limit,
+    .name_repair = "unique_quiet"
+  )
+}
+
+#' Read Monitor Information from Tracking File
+#'
+#' Extracts sensor information from CAMNMonitorTracking.xlsx based on sensor type.
+#' Filters and processes data according to type-specific criteria.
+#'
+#' @param type Character string specifying sensor type ("Clarity", "PurpleAir", "Qualtrics")
+#' @param listAvailableSensor Character vector to filter sensors (optional)
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#'
+#' @return Tibble containing filtered monitor information with standardized columns
+#'
+#' @details
+#' Reads from MonitorStatus sheet and applies type-specific filtering:
+#' - Clarity: CN prefix, device ID starts with "D", valid organization ID
+#' - PurpleAir: PA prefix, four- to six-digit sensor index, public data sharing
+#' - Qualtrics: Non-empty rows, valid short codes, public sharing
+#'
+#' @examples
+#' \dontrun{
+#' clarity_sensors <- read_monitor_info_from_monitor_tracking("Clarity")
+#' pa_sensors <- read_monitor_info_from_monitor_tracking("PurpleAir")
+#' }
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = NULL,
+                                                   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+  # Read monitor tracking data from Excel file and standardize column names
+  readMonitorTracking <-
+    read_tracking_sheet(
+      path = file.path(records_folder, "CAMNMonitorTracking.xlsx"),
+      sheet = "MonitorStatus",
+      last_column = 11L
     ) %>%
-    as_tibble() %>%
+    dplyr::as_tibble() %>%
     dplyr::rename("DeviceID" = "API ID") %>%
     dplyr::rename("OrgID" = "Dashboard/API Organization ID") %>%
-    dplyr::rename("ShortCode" = "Location short code") %>%
-    dplyr::rename("SiteName" = "Deployed Site Location") 
-  
+    dplyr::rename("ShortCode" = "Location Short Code") %>%
+    dplyr::rename("SiteName" = "Deployed Site Location")
+
+  # Filter and process data based on sensor type
   if (type == "Clarity") {
+    # Get reference site short codes for co-located identification
+    reference_shortcodes <- get_reference_site_shortcodes(records_folder = records_folder)
+
+    # Filter for Clarity sensors: CN prefix, device ID starts with D, valid org ID
     sitesInfo <- readMonitorTracking %>%
       dplyr::filter(substr(Label, 1, 2) == "CN")  %>%
       dplyr::filter(substr(DeviceID, 1, 1) == "D") %>%
       dplyr::filter(OrgID != "", !is.na(OrgID), nchar(OrgID) >= 6) %>%
-      rename_with(~ ifelse(str_detect(., "ID Number"), "NodeID", .)) %>%
+      dplyr::rename_with(~ ifelse(stringr::str_detect(., "ID Number"), "NodeID", .)) %>%
       dplyr::mutate(Type = "Clarity") %>%
-      dplyr::mutate(Subtype = case_when(
-        ShortCode %in% c("MNR", "SYD") ~ "Co-located",
+      # Classify sites by location type for analysis (using dynamic reference codes)
+      dplyr::mutate(Subtype = dplyr::case_when(
+        ShortCode %in% reference_shortcodes ~ "Co-located",
         grepl("park", SiteName, ignore.case = TRUE) ~ "Park",
         TRUE ~ "Non-park"
       ))
   }
   else if (type == "PurpleAir") {
+    # Get reference site short codes for co-located identification
+    reference_shortcodes <- get_reference_site_shortcodes(records_folder = records_folder)
+
     sitesInfo <- readMonitorTracking %>%
       dplyr::filter(substr(Label, 1, 2) == "PA")  %>%
-      dplyr::filter(grepl("^\\d{5,}$", DeviceID)) %>%
-      dplyr::filter(grepl("public", `Data sharing setting`)) %>%
+      dplyr::mutate(DeviceID = normalize_purpleair_sensor_ids(DeviceID)) %>%
+      dplyr::filter(!is.na(DeviceID), grepl("public", `Data Sharing Setting`)) %>%
       dplyr::mutate(Type = "PurpleAir") %>%
-      dplyr::mutate(Subtype = case_when(
-        ShortCode %in% c("MNR", "SYD") ~ "Co-located",
+      # Classify sites by location type for analysis (using dynamic reference codes)
+      dplyr::mutate(Subtype = dplyr::case_when(
+        ShortCode %in% reference_shortcodes ~ "Co-located",
         grepl("park", SiteName, ignore.case = TRUE) ~ "Park",
         TRUE ~ "Non-park"
       ))
   }
   else if (type == "Qualtrics") {
+    # Filter for Qualtrics surveys: non-empty rows, valid short codes, public sharing
     numCol <- ncol(readMonitorTracking)
     sitesInfo <- readMonitorTracking %>%
       dplyr::filter(rowSums(is.na(.) | . == "") < numCol) %>%
       dplyr::filter(nchar(ShortCode) >= 3) %>%
-      dplyr::filter(grepl("public", `Data sharing setting`))
+      dplyr::filter(grepl("public", `Data Sharing Setting`))
   }
-  
+
+  # Apply additional sensor filtering if provided
   if (!is.null(listAvailableSensor)) {
     sitesInfo <- sitesInfo %>% dplyr::filter(DeviceID %in% listAvailableSensor)
   }
   return(sitesInfo)
 }
 
-read_reference_info_from_monitor_tracking <- function() {
-  # Read from XLSX
-  readReferenceTracking <- 
-    readxl::read_xlsx(
-      path = file.path(Sys.getenv("BOX_RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"), 
+#' Get Reference Site Short Codes
+#'
+#' Extracts short codes from reference sites for identifying co-located sensors.
+#' Used to dynamically determine which sensors are co-located with reference stations.
+#'
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#'
+#' @return Character vector of short codes from all reference sites
+#'
+#' @details
+#' Reads reference site data and extracts short codes to identify co-located sensors.
+#' This eliminates hardcoded values and ensures accuracy when reference sites change.
+#'
+#' @examples
+#' \dontrun{
+#' ref_codes <- get_reference_site_shortcodes()
+#' }
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+get_reference_site_shortcodes <- function(records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+  # Read reference site data to get current short codes
+  reference_data <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
+
+  # Extract unique short codes and remove any empty/NA values
+  shortcodes <- reference_data %>%
+    dplyr::pull(ShortCode) %>%
+    unique() %>%
+    .[!is.na(.) & . != ""]
+
+  return(shortcodes)
+}
+
+#' Read Reference Site Information from Tracking File
+#'
+#' Extracts reference station information from CAMNMonitorTracking.xlsx.
+#' Processes ReferenceSiteData sheet for air quality reference stations.
+#'
+#' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
+#'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
+#'
+#' @return Tibble containing reference site information with standardized columns
+#'
+#' @details
+#' Reads from ReferenceSiteData sheet and standardizes column names.
+#' Filters out rows with missing datasource IDs and adds type classification.
+#'
+#' @examples
+#' \dontrun{
+#' reference_sites <- read_reference_info_from_monitor_tracking()
+#' }
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+read_reference_info_from_monitor_tracking <- function(records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+  # Read reference site data from Excel and standardize column names
+  readReferenceTracking <-
+    read_tracking_sheet(
+      path = file.path(records_folder, "CAMNMonitorTracking.xlsx"),
       sheet = "ReferenceSiteData",
-      range = "A3:E100"
+      last_column = 5L
     ) %>%
-    as_tibble() %>%
+    dplyr::as_tibble() %>%
+    # Standardize column names to match sensor data format
     dplyr::rename("DatasourceID" = "Datasource ID") %>%
     dplyr::mutate(DeviceID = DatasourceID) %>%
     dplyr::rename("ShortCode" = "Short Code") %>%
     dplyr::rename("SiteName" = "Site Name") %>%
     dplyr::rename("CollectPM25" = "Collect PM2.5") %>%
     dplyr::rename("CollectNO2" = "Collect NO2") %>%
+    # Remove rows with missing datasource IDs
     dplyr::filter(!is.na(DatasourceID)) %>%
+    # Add type classification for consistency
     dplyr::mutate(Type = "Reference") %>%
     dplyr::mutate(Subtype = "Reference")
-  
+
   return(readReferenceTracking)
 }
-#tmp <- read_reference_info_from_monitor_tracking()
 
-load_purple_air_data_from_archive <- function(startDateOfMonth) {
-  # Load Purple Air sensor data!
-  sensorType <- "PurpleAir"
-  startDate <- lubridate::as_date(startDateOfMonth) 
-  endDate <- (startDate + months(1)) - days(1)
-  
-  folderName <- file.path(
-    Sys.getenv("BOX_UPLOAD_ROOT_FOLDER"),
-    "CSV", as.character(sensorType),
-    paste(sensorType, startDate, endDate, sep = ".")
+archive_file_frequency <- function(path) {
+  filenames <- basename(path)
+  # Older exports place the frequency before the ID. Current PurpleAir exports
+  # can add a suffix after the frequency, while Clarity exports end with it.
+  legacy_prefix <- "^(?:(?:[0-9]{8}-[0-9]{8}_)?(?:PA|PurpleAir)|CN|CL|Clarity)_(Daily|Hourly)_"
+  purpleair_field <- "^[0-9]{8}-[0-9]{8}_(?:PA|PurpleAir)_[0-9]{4,6}-[^_]*_[^_]*_(Daily|Hourly)(?=[_.-])"
+  export_suffix <- "_(Daily|Hourly)(?:_PM25-atm-alt-T-H)?\\.csv$"
+  frequency <- dplyr::coalesce(
+    stringr::str_match(filenames, legacy_prefix)[, 2L],
+    stringr::str_match(filenames, purpleair_field)[, 2L],
+    stringr::str_match(filenames, export_suffix)[, 2L]
   )
-  
-  fileNames <- list.files(path = folderName, pattern = "\\.csv$", full.names = TRUE)
-  files <- data.frame(Filename = fileNames) %>% as_tibble()
-  
-  # Load daily data
-  dailyFiles <- files %>%
-    dplyr::filter(grepl("Daily", Filename))
-  
-  sensorIDList <- map_chr(dailyFiles$Filename, \(x) stringr::str_extract(x, "(?<=_)\\d{6}(?=-)") %||% "")
-  dailyData <- dailyFiles %>%
-    dplyr::pull(Filename) %>%
-    purrr::set_names(., map_chr(., \(x) stringr::str_extract(x, "(?<=_)\\d{6}(?=-)") %||% "")) %>%
-    purrr::map(
-      .f = \(x) {
-        df <- read.csv(x)
-        if ("time_stamp" %in% colnames(df)) (as_tibble(df) %>% mutate(startOfPeriod = time_stamp)) 
-        else NULL
-      }
-    ) %>%
-    purrr::compact() %>%
-    purrr::imap(~.x %>% dplyr::mutate(datasourceId = .y))
-  
-  # Load hourly data
-  hourlyFiles <- files %>%
-    dplyr::filter(grepl("Hourly", Filename))
-  
-  hourlyData <- hourlyFiles %>%
-    dplyr::pull(Filename) %>%
-    purrr::set_names(., map_chr(., \(x) stringr::str_extract(x, "(?<=_)\\d{6}(?=-)") %||% "")) %>%
-    purrr::map(
-      .f = \(x) {
-        df <- read.csv(x)
-        if ("time_stamp" %in% colnames(df)) (as_tibble(df) %>% 
-                                               mutate(startOfPeriod = time_stamp)) 
-        else NULL
-      }
-    ) %>%
-    purrr::compact() %>%
-    purrr::imap(~.x %>% dplyr::mutate(datasourceId = .y)) 
-  
-  return(list(
-    Daily = dailyData,
-    DailyLabel = dailyFiles,
-    Hourly = hourlyData,
-    HourlyLabel = hourlyFiles
-  ))
+
+  # Other archive names can supply a single unambiguous frequency token.
+  unmatched <- is.na(frequency)
+  tokens <- stringr::str_extract_all(filenames[unmatched], "(?<![[:alnum:]])(?:Daily|Hourly)(?![[:alnum:]])")
+  frequency[unmatched] <- vapply(tokens, function(matches) {
+    matches <- unique(matches)
+    if (length(matches) == 1L) matches else NA_character_
+  }, character(1))
+  frequency
 }
 
-load_clarity_data_from_archive <- function(startDateOfMonth) {
-  # Load Purple Air sensor data!
-  sensorType <- "Clarity"
-  startDate <- lubridate::as_date(startDateOfMonth) 
-  endDate <- (startDate + months(1)) - days(1)
-  
+#' Identify and read PurpleAir archive files
+#'
+#' These helpers recognize four- to six-digit PurpleAir sensor IDs. Numeric
+#' integer IDs are written as digits. For archive filenames, the ID is read
+#' from the standard PurpleAir filename or extracted from the legacy filename.
+#'
+#' @param ids Vector of sensor IDs, typically character or numeric.
+#' @param path One or more archive filenames or paths.
+#' @param folder Directory to scan for `.csv` files.
+#' @param files Table with `Filename` and `DeviceID` as returned by
+#'   `purpleair_archive_files()`.
+#' @return `normalize_purpleair_sensor_ids()` and `purpleair_id_from_filename()`
+#'   return character vectors with `NA` for invalid IDs.
+#'   `purpleair_archive_files()` returns a tibble of paths and valid IDs.
+#'   `read_purpleair_archive_data()` returns a list named by sensor ID. CSVs with
+#'   `time_stamp` are read into tibbles with `startOfPeriod` and `datasourceId`
+#'   added. CSVs without that column are skipped.
+#' @seealso [load_purple_air_data_from_archive()]
+#' @keywords internal
+normalize_purpleair_sensor_ids <- function(ids) {
+  if (is.numeric(ids)) {
+    # Workbook cells can be numeric, including indexes R would print in scientific notation.
+    whole <- is.finite(ids) & ids == trunc(ids)
+    ids <- ifelse(whole, sprintf("%.0f", ids), NA_character_)
+  }
+  ids <- as.character(ids)
+  ids[!grepl("\\A[0-9]{4,6}\\z", ids, perl = TRUE)] <- NA_character_
+  ids
+}
+
+#' @rdname normalize_purpleair_sensor_ids
+purpleair_id_from_filename <- function(path) {
+  filenames <- basename(as.character(path))
+  # Read the ID token in the standard filename before looking elsewhere in legacy names.
+  prefix <- "^(?:[0-9]{8}-[0-9]{8}_)?(?:PA|PurpleAir)_(?:(?:Daily|Hourly)_)?"
+  ids <- stringr::str_match(filenames, paste0(prefix, "([^_-]*)-"))[, 2L]
+  legacy <- is.na(ids)
+  ids[legacy] <- stringr::str_extract(filenames[legacy], "(?<=_)[0-9]+(?=-)")
+  normalize_purpleair_sensor_ids(ids)
+}
+
+#' @rdname normalize_purpleair_sensor_ids
+purpleair_archive_files <- function(folder) {
+  filenames <- list.files(folder, pattern = "\\.csv$", full.names = TRUE)
+  tibble::tibble(Filename = filenames, DeviceID = purpleair_id_from_filename(filenames)) %>%
+    dplyr::filter(!is.na(DeviceID))
+}
+
+#' @rdname normalize_purpleair_sensor_ids
+read_purpleair_archive_data <- function(files) {
+  paths <- purrr::set_names(files$Filename, files$DeviceID)
+  data <- purrr::map(paths, function(path) {
+    readings <- utils::read.csv(path)
+    if (!"time_stamp" %in% names(readings)) return(NULL)
+    tibble::as_tibble(readings)
+  }) %>% purrr::compact()
+  purrr::imap(data, ~ dplyr::mutate(.x, startOfPeriod = time_stamp, datasourceId = .y))
+}
+
+#' Load PurpleAir Data from Archive
+#'
+#' Loads previously saved PurpleAir sensor data from CSV archive files.
+#' Processes both daily and hourly data for the specified month.
+#'
+#' @param startDateOfMonth Date used to select the target month. Defaults to today.
+#' @param root_folder Character. Root of the CSV archives, defaulting to `UPLOAD_ROOT_FOLDER`.
+#'
+#' @return List containing Daily and Hourly data frames with corresponding file labels
+#'
+#' @details
+#' Loads daily and hourly CSVs with a four- to six-digit sensor index in the
+#' filename and a `time_stamp` column. The filename also determines the frequency.
+#' The returned lists are named by sensor index.
+#'
+#' @examples
+#' \dontrun{
+#' data <- load_purple_air_data_from_archive(as.Date("2025-01-01"))
+#' daily_data <- data$Daily
+#' hourly_data <- data$Hourly
+#' }
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
+                                              root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
+  # Calculate date range for the specified month
+  sensorType <- "PurpleAir"
+  startDate <- lubridate::floor_date(checked_workflow_date(startDateOfMonth, "startDateOfMonth"), "month")
+  endDate <- (startDate + lubridate::period(month = 1)) - 1L
+
+  # Build folder path for archived CSV files
   folderName <- file.path(
-    Sys.getenv("BOX_UPLOAD_ROOT_FOLDER"),
+    root_folder,
     "CSV", as.character(sensorType),
     paste(sensorType, startDate, endDate, sep = ".")
   )
-  
+
+  files <- purpleair_archive_files(folderName) %>%
+    dplyr::mutate(Frequency = archive_file_frequency(Filename))
+  dailyFiles <- dplyr::filter(files, Frequency == "Daily")
+  hourlyFiles <- dplyr::filter(files, Frequency == "Hourly")
+
+  list(
+    Daily = read_purpleair_archive_data(dailyFiles),
+    DailyLabel = dplyr::select(dailyFiles, Filename),
+    Hourly = read_purpleair_archive_data(hourlyFiles),
+    HourlyLabel = dplyr::select(hourlyFiles, Filename)
+  )
+}
+
+#' Load Clarity Data from Archive
+#'
+#' Loads previously saved Clarity sensor data from CSV archive files.
+#' Processes both daily and hourly data for the specified month.
+#'
+#' @param startDateOfMonth Date used to select the target month. Defaults to today.
+#' @param root_folder Character. Root of the CSV archives, defaulting to `UPLOAD_ROOT_FOLDER`.
+#'
+#' @return List containing Daily and Hourly data frames with corresponding file labels
+#'
+#' @details
+#' Searches for CSV files in the Clarity archive folder and loads data
+#' that contains valid `datasourceId` columns. The filename determines the frequency.
+#' Header-only files with a recognized
+#' Clarity sensor filename retain their headers under the ID in the filename.
+#' File labels include archives without usable readings.
+#'
+#' @examples
+#' \dontrun{
+#' data <- load_clarity_data_from_archive(as.Date("2025-01-01"))
+#' daily_data <- data$Daily
+#' hourly_data <- data$Hourly
+#' }
+#'
+#' @export
+#' @concept role:helper
+#' @concept removedDependencies:true
+#' @concept removedRawFunctionCalls:true
+#' @concept removedSensitiveInfo:true
+#' @concept cleanupParameters:true
+#' @concept cleanupComments:true
+#' @concept cleanupDependenciesNamespace:true
+#' @concept addRoxygenComments:true
+load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
+                                           root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
+  # Calculate date range for the specified month
+  sensorType <- "Clarity"
+  startDate <- lubridate::floor_date(checked_workflow_date(startDateOfMonth, "startDateOfMonth"), "month")
+  endDate <- (startDate + lubridate::period(month = 1)) - 1L
+
+  # Build folder path for archived CSV files
+  folderName <- file.path(
+    root_folder,
+    "CSV", as.character(sensorType),
+    paste(sensorType, startDate, endDate, sep = ".")
+  )
+
+  # Get list of CSV files in the archive folder
   fileNames <- list.files(path = folderName, pattern = "\\.csv$", full.names = TRUE)
-  files <- data.frame(Filename = fileNames) %>% as_tibble()
-  
-  # Load daily data
-  dailyFiles <- files %>%
-    dplyr::filter(grepl("Daily", Filename))
-  
-  dailyData <- purrr::map(
-    .x = dailyFiles %>% dplyr::pull(Filename),
-    .f = \(x) {
-      df <- read.csv(x)
-      return(if ("datasourceId" %in% colnames(df)) as_tibble(df) else NULL)
-    }
-  ) %>%
-    purrr::compact()
-  
-  sensorIDList <- purrr::map_chr(
-    .x = dailyData,
-    .f = \(x) { (x %>% dplyr::slice(1) %>% dplyr::pull("datasourceId") %>% as.character()) }
-  )
-  names(dailyData) <- sensorIDList
-  
-  # Load hourly data
-  hourlyFiles <- files %>%
-    dplyr::filter(grepl("Hourly", Filename))
-  
-  hourlyData <- purrr::map(
-    .x = hourlyFiles %>% dplyr::pull(Filename),
-    .f = \(x) {
-      df <- read.csv(x)
-      return(if ("datasourceId" %in% colnames(df)) as_tibble(df) else NULL)
-    }
-  ) %>%
-    purrr::compact()
-  
-  names(hourlyData) <- purrr::map_chr(
-    .x = hourlyData,
-    .f = \(x) { (x %>% dplyr::slice(1) %>% dplyr::pull("datasourceId") %>% as.character()) }
-  )
-  
+  files <- tibble::tibble(Filename = fileNames, Frequency = archive_file_frequency(fileNames))
+
+  dailyFiles <- dplyr::filter(files, Frequency == "Daily")
+  hourlyFiles <- dplyr::filter(files, Frequency == "Hourly")
+
+  read_archives <- function(paths) {
+    tables <- lapply(paths, utils::read.csv)
+    ids <- purrr::map2_chr(tables, paths, function(table, path) {
+      if (nrow(table) == 0L) {
+        # Recover the ID from current and legacy sensor filenames for header checks.
+        prefix <- "^(?:[0-9]{8}-[0-9]{8}_CN_|CL_(?:Daily|Hourly)_)"
+        return(stringr::str_match(basename(path), paste0(prefix, "([^_-]+)-"))[1L, 2L])
+      }
+      if (!"datasourceId" %in% names(table)) return(NA_character_)
+      as.character(table$datasourceId[[1L]])
+    })
+    identified <- !is.na(ids) & nzchar(ids)
+    tables <- stats::setNames(lapply(tables[identified], tibble::as_tibble), ids[identified])
+    empty <- vapply(tables, nrow, integer(1)) == 0L
+    tables[!empty | !names(tables) %in% names(tables)[!empty]]
+  }
+
   return(list(
-    Daily = dailyData,
-    DailyLabel = dailyFiles,
-    Hourly = hourlyData,
-    HourlyLabel = hourlyFiles
+    Daily = read_archives(dailyFiles$Filename),
+    DailyLabel = dplyr::select(dailyFiles, Filename),
+    Hourly = read_archives(hourlyFiles$Filename),
+    HourlyLabel = dplyr::select(hourlyFiles, Filename)
   ))
 }
 
 # Need update from above function for Qualtrics! Refactor it!
 # Finish testing: 03 November 2024
+
+# Update - 11/Sep/2025
+# - Temp. fix read_monitor_info_from_monitor_tracking() - columns range from A -> K instead of J.
+# - Need to update through parameter.
+
+# Update: 23 Oct 2025
+# - Added comprehensive roxygen2 documentation
+# - Added namespace prefixes for all non-base functions
+# - Cleaned up rouge comments and code structure
+# - Added concept tags for consistency
+# - Added helpful inline comments to explain code chunks
+# - Created get_reference_site_shortcodes() function for dynamic co-located site identification
+# - Replaced hardcoded reference short codes with dynamic lookup from Excel file
 

@@ -1,0 +1,283 @@
+---
+params:
+  title: "My title"
+  subtitle: "My subtitle"
+  myData: "`r list()`"
+title: "`r params$title`" 
+subtitle: "`r params$subtitle`"
+author: "Hillsborough County CAMN Network" 
+output: pdf_document
+geometry: margin=1.5cm
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{threeparttable}
+  - \usepackage{colortbl}
+---
+
+```{r echo = FALSE}
+flextable::set_flextable_defaults(
+  fonts_ignore = TRUE,
+  font.size = 10,
+  theme_fun = flextable::theme_vanilla,
+  padding = 3,
+  border.width = 0.5,
+  background.color = "white",
+  table_align = "left",
+  tabcolsep = 2,
+  float = "none"
+)
+
+small_border <- officer::fp_border(color = "gray", width = 0.5)
+
+FitFlextableToPage <- function(ft, keep_widths = character(), pgwidth = 6.5) {
+  ft <- flextable::autofit(ft)
+  widths <- dim(ft)$widths
+  resize <- !names(widths) %in% keep_widths
+  # Give long answers room to wrap without starving neighboring columns.
+  flexible_widths <- pmin(widths[resize], 2.5)
+  remaining <- pgwidth - sum(widths[!resize])
+  widths[resize] <- flexible_widths * remaining / sum(flexible_widths)
+  ft %>%
+    flextable::width(width = widths) %>%
+    flextable::paginate(init = FALSE, hdr_ftr = TRUE)
+}
+
+CheckNotEmptyString <- function(x) {
+  return(!is.null(x) && !is.na(x) && x != "" && length(x) > 0)
+}
+
+CreateMonthlyDisplayTable <- function(QuestionMainCode, SensorMainCode, isNoteTable = F) {
+  pReplacementColumnName <- params$myData$QuestionOtherInfo %>%
+    dplyr::filter(grepl(QuestionMainCode, QuestionTag)) %>% 
+    dplyr::select(QuestionTag, QuestionColumnName)
+
+  pColumnName <- pReplacementColumnName %>% dplyr::pull("QuestionColumnName")
+  pQuestionTag <- pReplacementColumnName %>% dplyr::pull("QuestionTag")
+  
+  pInfo <- params$myData$Monitors %>%
+    dplyr::filter(grepl(SensorMainCode, Label)) %>%
+    dplyr::select(dplyr::all_of(c("DeviceID", "ShortCode", pQuestionTag))) %>%
+    dplyr::rename(ID = DeviceID, Code = ShortCode)
+  
+  # modify name
+  purrr::walk2(
+    .x = pReplacementColumnName %>% dplyr::pull("QuestionTag"),
+    .y = pReplacementColumnName %>% dplyr::pull("QuestionColumnName"),
+    .f = (\(x, y) {pInfo <<- pInfo %>% dplyr::rename(!!y := !!x)} )
+  )
+  
+  # Modify any columns with "Notes" in it. If value empty, don't show
+  if (isNoteTable) {
+    pInfo <- pInfo %>%
+      dplyr::filter(!dplyr::if_any(dplyr::contains("Notes"), ~ (is.na(.) | . == ""))) 
+  }
+  
+  tb <- flextable::flextable(pInfo) %>%
+    flextable::border_inner_v(part = "all", border = small_border)
+  
+  for (col in pColumnName) {
+    highlight_rows <- grepl("\\*", pInfo[[col]])
+    tb <- tb %>% flextable::bg(i = which(highlight_rows), j = col, bg = "#FBEC5D")
+  }
+  
+  # Based on Dr. Stuart modifications
+  if ("Tracking Summary" %in% names(pInfo)) {
+    tb <- tb %>% flextable::set_header_labels(`Tracking Summary` = "Tracking Follow-up Needed")
+  }
+  
+  FitFlextableToPage(tb, keep_widths = c("ID", "Code"))
+}
+```
+
+## 1.1. Submission Status
+
+```{r echo = FALSE}
+pInfo <- params$myData$PersonnelInfo %>%
+  dplyr::select(FirstName, LastName, Email, Submitted, Role) 
+
+flextable::flextable(pInfo) %>%
+  FitFlextableToPage(keep_widths = "Email") %>%
+  flextable::bg(i = ~ Submitted == "Yes", j = "Submitted", bg = "lightgreen") %>%
+  flextable::bg(i = ~ Submitted == "No", j = "Submitted", bg = "#fb6768") %>%
+  flextable::border_inner_v(part = "all", border = small_border)
+```
+
+## 1.2.1. Summary of Purple Air sensor check
+
+**Note: This is a summary of Purple Air sensors that need repair/checking or data records that need verification. For a detailed record, please refer to section 2.**
+
+```{r echo = FALSE}
+purpleTrackingSummary <- params$myData$Monitors %>%
+  dplyr::filter(grepl("PA", Label)) %>%
+  dplyr::select(DeviceID, SiteName, PATQuestion1) %>%
+  dplyr::rename(`Tracking Summary` = PATQuestion1)
+
+purpleHealthSummary <- params$myData$Monitors %>%
+  dplyr::filter(grepl("PA", Label)) %>%
+  dplyr::mutate(`Maintenance Needed` = dplyr::if_else(
+    rowSums(dplyr::across(dplyr::starts_with("PAH"), ~ grepl("\\*", .))) > 0, 
+    "Needs follow-up (*)", 
+    "No"
+  )) %>%
+  dplyr::select(DeviceID, SiteName, `Maintenance Needed`)
+
+purpleDataSummary <- params$myData$Monitors %>%
+  dplyr::filter(grepl("PA", Label)) %>%
+  dplyr::mutate(`Data Follow-up Needed` = dplyr::if_else(
+    rowSums(dplyr::across(dplyr::starts_with("PAD"), ~ grepl("\\*", .))) > 0, 
+    "Needs follow-up (*)", 
+    "No"
+  )) %>%
+  dplyr::select(DeviceID, SiteName, `Data Follow-up Needed`)
+
+paMerger <- purpleTrackingSummary %>%
+  dplyr::full_join(purpleHealthSummary, by = c("DeviceID", "SiteName")) %>%
+  dplyr::full_join(purpleDataSummary, by = c("DeviceID", "SiteName")) %>%
+  dplyr::rename(ID = DeviceID, Site = SiteName) %>%
+  dplyr::rename(`Tracking Follow-up Needed` = `Tracking Summary`) # Based on Dr. Stuart modifications
+
+tb <- flextable::flextable(paMerger) %>%
+  FitFlextableToPage(keep_widths = "ID") %>%
+  flextable::border_inner_v(part = "all", border = small_border)
+
+for (col in colnames(paMerger)) {
+  highlight_rows <- grepl("\\*", paMerger[[col]])
+  tb <- tb %>% flextable::bg(i = which(highlight_rows), j = col, bg = "#fb6768")
+}
+tb
+```
+
+## 1.2.2. Summary of Clarity sensor check
+
+**Note: This is a summary of Clarity sensors that need repair/checking or data records that need verification. For a detailed record, please refer to section 3.**
+
+```{r echo = FALSE}
+clarityTrackingSummary <- params$myData$Monitors %>%
+  dplyr::filter(grepl("CN", Label)) %>%
+  dplyr::select(DeviceID, SiteName, CTQuestion1) %>%
+  dplyr::rename(`Tracking Summary` = CTQuestion1)
+
+clarityHealthSummary <- params$myData$Monitors %>%
+  dplyr::filter(grepl("CN", Label)) %>%
+  dplyr::mutate(`Maintenance Needed` = dplyr::if_else(
+    rowSums(dplyr::across(dplyr::starts_with("CH"), ~ grepl("\\*", .))) > 0, 
+    "Needs follow-up (*)", 
+    "No"
+  )) %>%
+  dplyr::select(DeviceID, SiteName, `Maintenance Needed`)
+
+clarityDataSummary <- params$myData$Monitors %>%
+  dplyr::filter(grepl("CN", Label)) %>%
+  dplyr::mutate(`Data Follow-up Needed` = dplyr::if_else(
+    rowSums(dplyr::across(dplyr::starts_with("CD"), ~ grepl("\\*", .))) > 0, 
+    "Needs follow-up (*)", 
+    "No"
+  )) %>%
+  dplyr::select(DeviceID, SiteName, `Data Follow-up Needed`)
+
+clMerger <- clarityTrackingSummary %>%
+  dplyr::full_join(clarityHealthSummary, by = c("DeviceID", "SiteName")) %>%
+  dplyr::full_join(clarityDataSummary, by = c("DeviceID", "SiteName")) %>%
+  dplyr::rename(ID = DeviceID, Site = SiteName) %>%
+  dplyr::rename(`Tracking Follow-up Needed` = `Tracking Summary`) # Based on Dr. Stuart modifications
+
+tb <- flextable::flextable(clMerger) %>%
+  FitFlextableToPage(keep_widths = "ID") %>%
+  flextable::border_inner_v(part = "all", border = small_border)
+
+for (col in colnames(clMerger)) {
+  highlight_rows <- grepl("\\*", clMerger[[col]])
+  tb <- tb %>% flextable::bg(i = which(highlight_rows), j = col, bg = "#fb6768")
+}
+tb
+```
+
+## 2.1. Purple Air sensors: Tracking status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^PAT.*[1-1]$", SensorMainCode = "PA")
+```
+
+## 2.1.1 Purple Air sensors: Tracking status notes
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^PAT.*[2-9][0-9]*$", SensorMainCode = "PA", isNoteTable = T)
+```
+
+## 2.2. Purple Air sensors: Health status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^PAH.*[1-5]$", SensorMainCode = "PA")
+```
+
+## 2.2.1. Purple Air sensors: Health status notes
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^PAH.*[6-9][0-9]*$", SensorMainCode = "PA", isNoteTable = T)
+```
+
+## 2.3. Purple Air sensors: Data Archive status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^PAD.*[1-4]$", SensorMainCode = "PA")
+```
+
+## 2.3.1. Purple Air sensors: Data Archive status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^PAD.*[5-9][0-9]*$", SensorMainCode = "PA", isNoteTable = T)
+```
+
+## 3.1. Clarity sensors: Tracking status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^CT.*[1-1]$", SensorMainCode = "CN")
+```
+
+## 3.1.1. Clarity sensors: Tracking status notes
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^CT.*[2-9][0-9]*$", SensorMainCode = "CN",
+isNoteTable = T)
+```
+
+## 3.2. Clarity sensors: Health status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^CH.*[1-7]$", SensorMainCode = "CN")
+```
+
+## 3.2.1. Clarity sensors: Health status notes
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^CH.*[8-9][0-9]*$", SensorMainCode = "CN",
+isNoteTable = T)
+```
+
+## 3.3. Clarity sensors: Data Archive status
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^CD.*[1-4]$", SensorMainCode = "CN")
+```
+
+## 3.3.1. Clarity sensors: Data Archive status notes
+
+```{r echo = FALSE}
+CreateMonthlyDisplayTable(QuestionMainCode = "^CD.*[5-9][0-9]*$", SensorMainCode = "CN",
+isNoteTable = T)
+```
+
+## 4. Unresolved Monitors Status
+
+```{r echo = FALSE}
+pInfo <- params$myData$UnresolvedNotes %>%
+  dplyr::mutate(OriginDate = paste(lubridate::month(OriginDate), lubridate::year(OriginDate), sep = "-")) %>% 
+  dplyr::rename(Date = OriginDate, ID = DeviceID, Site = SiteName) # Move to RMD for formatting
+
+flextable::flextable(pInfo) %>%
+  FitFlextableToPage(keep_widths = c("Date", "ID", "Reason", "Resolved")) %>%
+  flextable::bg(i = ~ Resolved == "Yes", j = "Resolved", bg = "lightgreen") %>%
+  flextable::bg(i = ~ Resolved == "No", j = "Resolved", bg = "#fb6768") %>%
+  flextable::border_inner_v(part = "all", border = small_border)
+```
+

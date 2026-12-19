@@ -1,0 +1,72 @@
+---
+title: "Downloading Monthly Clarity & PurpleAir Data"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Downloading Monthly Clarity & PurpleAir Data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = TRUE, warning = TRUE)
+library(CoAirSensor)
+
+example_records <- system.file("extdata", package = "CoAirSensor", mustWork = TRUE)
+```
+
+## Set up a monthly download
+
+Run `setup_helper()` to set `UPLOAD_ROOT_FOLDER` and `RECORDS_ROOT_FOLDER`,
+then populate `CAMNMonitorTracking.xlsx` in the records folder. Set
+`CLARITYAPI` for Clarity and `PURPLEAPI` for PurpleAir during setup and restart
+R to load the saved settings. The monthly download
+functions use the previous UTC calendar month relative to `current_date` and
+write the archive CSVs under `UPLOAD_ROOT_FOLDER`.
+
+The following live calls request May 2026 by using a June reference date.
+
+```{r live-download, eval=FALSE}
+save_clarity_to_csv(current_date = as.Date("2026-06-01"))
+save_purpleAir_to_csv(current_date = as.Date("2026-06-01"))
+```
+
+## Incomplete downloads
+
+If any request fails during `save_clarity_to_csv()` or `save_purpleAir_to_csv()`,
+the function finishes the remaining requests and lists the failures. Set
+`AUTOMATIC_DOWNLOAD` in your environment, or pass `automatic_download` to
+either function to override it.
+
+| Mode | Action when a request fails |
+| --- | --- |
+| `AUTO_ACCEPT` | Saves available data and marks the month `COMPLETED`. |
+| `AUTO_REJECT` | Leaves the archive and log untouched so the month can be retried. |
+| `MANUAL` | Asks for `Y` or `N` in interactive R. A non-interactive run follows `AUTO_REJECT`. |
+
+The mode defaults to `MANUAL` when `AUTOMATIC_DOWNLOAD` is unset. Use the exact
+spelling and capitalization shown above. `AUTO_ACCEPT` and a manual `Y` mark
+the month complete even if every request failed. Later runs skip completed
+months. All three modes save and log fully successful downloads as usual.
+
+## Inspect the tracking workbook offline
+
+The following examples read monitor metadata from the workbook bundled in
+`extdata`. They run without API keys. The package's HTTP fixtures are used by
+the automated download tests.
+
+```{r load-clarity-metadata}
+clarity_sensors <- read_monitor_info_from_monitor_tracking(
+  type = "Clarity", records_folder = example_records
+)
+clarity_sensors
+```
+
+Read the PurpleAir metadata from the same workbook.
+
+```{r load-purpleair-metadata}
+purple_air_sensors <- read_monitor_info_from_monitor_tracking(
+  type = "PurpleAir", records_folder = example_records
+)
+purple_air_sensors
+```
+

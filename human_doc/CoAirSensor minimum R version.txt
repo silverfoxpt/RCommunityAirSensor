@@ -1,0 +1,5 @@
+CoAirSensor minimum R version
+December 11, 2026
+
+CoAirSensor requires R 4.4.2 or later. R 4.4.2 is the baseline for package testing.
+This decision supersedes the R 4.2.0 minimum stated in the manuscript draft.
