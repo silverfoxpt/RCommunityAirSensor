@@ -266,7 +266,8 @@ generate_purple_air_instant_report <- function(
   count_this_month <- get_last_month_hours(date_str = report_date)
   archive_field_completeness <- function(id, field) {
     check_missing_data_report_purpleAir(id, field, archived$Hourly, count_this_month,
-                                        start_time = start_of_last_month)
+      start_time = start_of_last_month
+    )
   }
   complete_test <- tibble::tibble(sensor_index = sensor_ids) %>%
     dplyr::mutate(
@@ -278,7 +279,8 @@ generate_purple_air_instant_report <- function(
     )
 
   monitor_info_purple_air <- read_monitor_info_from_monitor_tracking(
-    "PurpleAir", records_folder = records_root_folder
+    "PurpleAir",
+    records_folder = records_root_folder
   ) %>%
     dplyr::select(DeviceID, ShortCode) %>%
     dplyr::rename(sensor_index = DeviceID)

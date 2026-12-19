@@ -21,8 +21,10 @@ following once to install CoAirSensor in your usual R library. [Download R](http
 
 ```{r install, eval = FALSE}
 install.packages("remotes", repos = "https://cloud.r-project.org")
-remotes::install_local(".", build = FALSE, upgrade = "never",
-                       repos = "https://cloud.r-project.org")
+remotes::install_local(".",
+  build = FALSE, upgrade = "never",
+  repos = "https://cloud.r-project.org"
+)
 ```
 
 ## User demo

@@ -1,8 +1,10 @@
 test_that("TEST-MQL-991: monthly QA tables fit the page with compact cells", {
   template <- system.file("report-templates", "Qualtrics_Monthly_SurveyReportTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   question_path <- system.file("extdata", "CSV", "Imports", "MonthlyUpdateQuestion.csv",
-                               package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   fixture <- new.env(parent = environment())
   sys.source(testthat::test_path("fixtures", "monthly-qa-layout.R"), envir = fixture)
   data <- fixture$monthly_qa_layout_data(utils::read.csv(question_path))
@@ -44,6 +46,8 @@ test_that("TEST-MQL-991: monthly QA tables fit the page with compact cells", {
   expect_identical(unname(health$body$styles$cells$background.color$data[2L, "Overall Status"]), "#FBEC5D")
   unresolved <- tables[[16L]]
   expect_identical(unresolved$body$dataset$Notes, data$UnresolvedNotes$Notes)
-  expect_identical(unname(unresolved$body$styles$cells$background.color$data[, "Resolved"]),
-                   c("lightgreen", "#fb6768"))
+  expect_identical(
+    unname(unresolved$body$styles$cells$background.color$data[, "Resolved"]),
+    c("lightgreen", "#fb6768")
+  )
 })

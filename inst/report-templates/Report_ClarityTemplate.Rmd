@@ -38,20 +38,17 @@ get_lineplot_info <- function(type) {
       Color = "darkgreen",
       YLimits = c(0, 110)
     ))
-  }
-  else if (type == "no2Conc1HourMean.value") {
+  } else if (type == "no2Conc1HourMean.value") {
     return(list(
       Color = "darkorange",
       YLimits = c(0, 110)
     ))
-  } 
-  else if (type == "temperatureInternal1HourMean.raw") {
+  } else if (type == "temperatureInternal1HourMean.raw") {
     return(list(
       Color = "#e4211f",
       YLimits = c(NA_real_, NA_real_)
     ))
-  } 
-  else if (type == "relHumidInternal1HourMean.raw") {
+  } else if (type == "relHumidInternal1HourMean.raw") {
     return(list(
       Color = "lightblue",
       YLimits = c(0, 101)
@@ -85,27 +82,29 @@ colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_
     i = stats::as.formula(paste0("~ `", colName, "` == '", no_problem_text, "'")),
     part = "body"
   )
-  
+
   # 2) Mark missing-only cells at least 75% complete yellow
   ft <- ft %>% flextable::bg(
     x = ft,
     j = colName,
     bg = "#FFEE8C",
     i = which(vapply(ft$body$dataset[[colName]], check_yellow_highlight_condition, logical(1),
-                     missing_prefix = missing_prefix, no_problem_text = no_problem_text)),
+      missing_prefix = missing_prefix, no_problem_text = no_problem_text
+    )),
     part = "body"
   )
-  
+
   # 3) Mark remaining cells red
   ft <- ft %>% flextable::bg(
     x = ft,
     j = colName,
     bg = '#FAA0A0',
     i = which(vapply(ft$body$dataset[[colName]], check_red_highlight_condition, logical(1),
-                     missing_prefix = missing_prefix, no_problem_text = no_problem_text)),
+      missing_prefix = missing_prefix, no_problem_text = no_problem_text
+    )),
     part = "body"
   )
-  
+
   return(ft)
 }
 
@@ -113,16 +112,20 @@ generate_scatter_plot_data <- function(data, columnName, renameName, newLabel, t
   timezone <- normalize_report_timezone(timezone)
   if (is.null(columnName) || !(columnName %in% names(data))) {
     warning("Invalid column name provided. Returning an empty plot.")
-    return(ggplot2::ggplot() + ggplot2::theme_void() + ggplot2::ggtitle(paste("No Data Available", "-\n", newLabel)))
+    return(
+      ggplot2::ggplot() +
+        ggplot2::theme_void() +
+        ggplot2::ggtitle(paste("No Data Available", "-\n", newLabel))
+    )
   }
-  
+
   data <- data %>%
     dplyr::mutate(y_value = !!rlang::sym(columnName)) %>%
     dplyr::mutate(y_value = as.numeric(y_value)) %>%
     dplyr::mutate(time_stamp = report_time(startOfPeriod, .env$timezone))
-  
+
   sideValues <- get_lineplot_info(columnName)
-  
+
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = time_stamp, y = y_value)) +
     ggplot2::geom_line(color = sideValues$Color) +
     ggplot2::theme_classic() +
@@ -143,12 +146,16 @@ status_data <- params$myData$StatusCheck %>%
   dplyr::mutate(DeviceID = sub(", DeviceID not fetchable$", ",\nDeviceID\nnot fetchable", DeviceID))
 
 choosenData <- status_data %>%
-  dplyr::select(DeviceID, ShortCode, lastReadingReceivedAt, `Device Online`,
-                overallStatus,
-                signalLevel,
-                batteryChargePercent) %>%
-  dplyr::rename(`Device ID` = DeviceID, Code = ShortCode, `Last seen` = lastReadingReceivedAt,
-                Signal = signalLevel, Battery = batteryChargePercent, `Overall Status` = overallStatus) %>%
+  dplyr::select(
+    DeviceID, ShortCode, lastReadingReceivedAt, `Device Online`,
+    overallStatus,
+    signalLevel,
+    batteryChargePercent
+  ) %>%
+  dplyr::rename(
+    `Device ID` = DeviceID, Code = ShortCode, `Last seen` = lastReadingReceivedAt,
+    Signal = signalLevel, Battery = batteryChargePercent, `Overall Status` = overallStatus
+  ) %>%
   dplyr::mutate(`Last seen` = format_report_time(`Last seen`, params$timezone))
 
 tb <- flextable::flextable(choosenData) %>%
@@ -163,15 +170,17 @@ tb <- flextable::flextable(choosenData) %>%
   flextable::bg(j = "Signal", bg = "#FAA0A0", i = ~ !stringr::str_detect(Signal, "[1-5]")) %>%
   flextable::bg(j = "Battery", bg = "#80EF80", i = ~ `Battery` >= 30) %>%
   flextable::bg(j = "Battery", bg = "#FAA0A0", i = ~ `Battery` < 30)
-  
+
 tb
 ```
 
 # 1.1. History of sensors' alarms - past month
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 choosenData <- status_data %>%
-  dplyr::select(DeviceID, ShortCode,
-                Power, Communication, `Internal Sensors`, `Accessory Modules`, `Activity`) %>%
+  dplyr::select(
+    DeviceID, ShortCode,
+    Power, Communication, `Internal Sensors`, `Accessory Modules`, `Activity`
+  ) %>%
   dplyr::rename(`Device ID` = DeviceID, Code = ShortCode)
 
 tb <- flextable::flextable(choosenData) %>%
@@ -183,7 +192,7 @@ tb <- flextable::flextable(choosenData) %>%
   flextable::bg(j = "Internal Sensors", bg = "#FAA0A0", i = ~ `Internal Sensors` == "ALARMS") %>%
   flextable::bg(j = "Accessory Modules", bg = "#FAA0A0", i = ~ `Accessory Modules` == "ALARMS") %>%
   flextable::bg(j = "Activity", bg = "#FAA0A0", i = ~ `Activity` == "ALARMS")
-  
+
 tb
 ```
 
@@ -192,11 +201,13 @@ tb
 **Notes: Please visit Appendix A below to investigate the detailed graphs.**
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 choosenData <- params$myData$GraphCheck %>%
-  dplyr::select(sensor_index, ShortCode,
-                `PM2.5 Graph`,
-                `NO2 Graph`,
-                `Temperature Graph`,
-                `Humidity Graph`) %>%
+  dplyr::select(
+    sensor_index, ShortCode,
+    `PM2.5 Graph`,
+    `NO2 Graph`,
+    `Temperature Graph`,
+    `Humidity Graph`
+  ) %>%
   dplyr::rename(`Device ID` = sensor_index, Code = ShortCode) %>%
   dplyr::rename(
     `PM2.5 Hourly` = `PM2.5 Graph`,
@@ -213,7 +224,7 @@ tb <- flextable::flextable(choosenData) %>%
   colorColumn("NO2 Hourly") %>%
   colorColumn("Temperature Hourly") %>%
   colorColumn("Humidity Hourly")
-  
+
 tb
 ```
 
@@ -242,8 +253,10 @@ tb
 ## 3.1 Archived data assessment - completeness assessment
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 choosenData <- params$myData$CompleteCheck %>%
-  dplyr::select(sensor_index, ShortCode, `Time`, `PM25 Raw`, `PM25 Value`, `NO2 Raw`, `NO2 Value`,
-                `Temp Raw`, `Temp Value`, `Humid. Raw`, `Humid. Value`) %>%
+  dplyr::select(
+    sensor_index, ShortCode, `Time`, `PM25 Raw`, `PM25 Value`, `NO2 Raw`, `NO2 Value`,
+    `Temp Raw`, `Temp Value`, `Humid. Raw`, `Humid. Value`
+  ) %>%
   dplyr::rename(ID = sensor_index, Code = ShortCode)
 
 tb <- flextable::flextable(choosenData) %>%
@@ -270,8 +283,12 @@ pm25graph <- purrr::map2(
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
     .x, "pm2_5ConcMass1HourMean.value",
-    expression("PM 2.5 (µg/m"^{3}*")"),
-    paste("PM2.5 - ", .y, sep = ""), timezone = params$timezone
+    expression("PM 2.5 (µg/m"^
+      {
+        3
+      } * ")"),
+    paste("PM2.5 - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
@@ -279,9 +296,10 @@ no2graph <- purrr::map2(
   .x = params$myData$RecentSensorData,
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
-    .x, "no2Conc1HourMean.value", 
+    .x, "no2Conc1HourMean.value",
     "NO2 (ppb)",
-    paste("NO2 - ", .y, sep = ""), timezone = params$timezone
+    paste("NO2 - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
@@ -289,9 +307,10 @@ tempGraph <- purrr::map2(
   .x = params$myData$RecentSensorData,
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
-    .x, "temperatureInternal1HourMean.raw", 
-    expression("Temperature ("*degree*"C)"),
-    paste("Temp. - ", .y, sep = ""), timezone = params$timezone
+    .x, "temperatureInternal1HourMean.raw",
+    expression("Temperature (" * degree * "C)"),
+    paste("Temp. - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
@@ -299,15 +318,17 @@ humidgraph <- purrr::map2(
   .x = params$myData$RecentSensorData,
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
-    .x, "relHumidInternal1HourMean.raw", 
+    .x, "relHumidInternal1HourMean.raw",
     "Humidity (%)",
-    paste("Humid. - ", .y, sep = ""), timezone = params$timezone
+    paste("Humid. - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
 for (i in seq_along(pm25graph)) {
   combinedGraph <- patchwork::wrap_plots(pm25graph[[i]], no2graph[[i]], tempGraph[[i]], humidgraph[[i]],
-                                         ncol = 4, nrow = 1)
+    ncol = 4, nrow = 1
+  )
   print(combinedGraph)
 }
 ```
@@ -316,32 +337,31 @@ for (i in seq_along(pm25graph)) {
 ```{r, echo = FALSE, warning = FALSE, results='asis', eval = params$debugTurnOn}
 # Store tables in a list
 archive_data_sample <- purrr::map2(
-    .x = params$myData$Archived$Hourly,
-    .y = names(params$myData$Archived$Hourly),
-    .f = \(x, y) {
-      
-      if (nrow(x) == 0L || !"startOfPeriod" %in% colnames(x)) return()
-      
-      # Select up to five random rows for this sensor.
-      sampled_x <- x %>%
-        dplyr::sample_n(size = min(5, nrow(x))) %>%
-        dplyr::select(
-          ID = datasourceId,
-          Time = startOfPeriod,
-          `PM25 Raw` = `pm2_5ConcMass1HourMean.raw`,
-          `PM25 Value` = `pm2_5ConcMass1HourMean.value`,
-          `NO2 Raw` = `no2Conc1HourMean.raw`,
-          `NO2 Value` = `no2Conc1HourMean.value`,
-          `Temp Raw` = `temperatureInternal1HourMean.raw`,
-          `Temp Value` = `temperatureInternal1HourMean.value`,
-          `Humid. Raw` = `relHumidInternal1HourMean.raw`,
-          `Humid. Value` = `relHumidInternal1HourMean.value`
-        ) %>%
-        dplyr::mutate(Time = format_report_time(Time, params$timezone))
-      
-      return(sampled_x)
-    }
-  ) %>%
+  .x = params$myData$Archived$Hourly,
+  .y = names(params$myData$Archived$Hourly),
+  .f = \(x, y) {
+    if (nrow(x) == 0L || !"startOfPeriod" %in% colnames(x)) return()
+
+    # Select up to five random rows for this sensor.
+    sampled_x <- x %>%
+      dplyr::sample_n(size = min(5, nrow(x))) %>%
+      dplyr::select(
+        ID = datasourceId,
+        Time = startOfPeriod,
+        `PM25 Raw` = `pm2_5ConcMass1HourMean.raw`,
+        `PM25 Value` = `pm2_5ConcMass1HourMean.value`,
+        `NO2 Raw` = `no2Conc1HourMean.raw`,
+        `NO2 Value` = `no2Conc1HourMean.value`,
+        `Temp Raw` = `temperatureInternal1HourMean.raw`,
+        `Temp Value` = `temperatureInternal1HourMean.value`,
+        `Humid. Raw` = `relHumidInternal1HourMean.raw`,
+        `Humid. Value` = `relHumidInternal1HourMean.value`
+      ) %>%
+      dplyr::mutate(Time = format_report_time(Time, params$timezone))
+
+    return(sampled_x)
+  }
+) %>%
   purrr::compact() %>%
   dplyr::bind_rows()
 

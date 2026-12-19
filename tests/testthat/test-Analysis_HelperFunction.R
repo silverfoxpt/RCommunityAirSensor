@@ -17,10 +17,14 @@ test_that("TEST-ANL-973: site priorities order metadata and both sets of reading
 
   expect_identical(result$Info$DeviceID, c("R001", "C002", "123456", "C005", "C004", "C003", "A100"))
   expect_identical(result$Info$ShortCode, c("MNR", "MNR", "MNR", "SYD", "AAA", "BBB", "AAA"))
-  expect_identical(vapply(result$Day, `[[`, numeric(1), "reading"),
-                   c(R001 = 40, C002 = 30, `123456` = 20, C005 = 50, C004 = 70, C003 = 60, A100 = 10))
-  expect_identical(vapply(result$Hour, `[[`, numeric(1), "reading"),
-                   c(R001 = 41, C002 = 31, `123456` = 21, C005 = 51, C004 = 71, C003 = 61, A100 = 11))
+  expect_identical(
+    vapply(result$Day, `[[`, numeric(1), "reading"),
+    c(R001 = 40, C002 = 30, `123456` = 20, C005 = 50, C004 = 70, C003 = 60, A100 = 10)
+  )
+  expect_identical(
+    vapply(result$Hour, `[[`, numeric(1), "reading"),
+    c(R001 = 41, C002 = 31, `123456` = 21, C005 = 51, C004 = 71, C003 = 61, A100 = 11)
+  )
   expect_identical(combine_and_sort(rev(day_groups), rev(hour_groups), rev(info_groups)), result)
 })
 
@@ -28,12 +32,16 @@ test_that("TEST-ANL-013: the report subsets keep the intended devices at both fr
   input <- list(
     Day = list(C01 = data.frame(reading = 10), C02 = data.frame(reading = 20), C03 = data.frame(reading = 30)),
     Hour = list(C01 = data.frame(reading = 11), C02 = data.frame(reading = 21), C03 = data.frame(reading = 31)),
-    Info = data.frame(DeviceID = c("C01", "C02", "C03"), ShortCode = c("MNR", "BBB", "CCC"),
-                      Subtype = c("Co-located", "Park", "Non-park"), Type = "Clarity"),
+    Info = data.frame(
+      DeviceID = c("C01", "C02", "C03"), ShortCode = c("MNR", "BBB", "CCC"),
+      Subtype = c("Co-located", "Park", "Non-park"), Type = "Clarity"
+    ),
     PurpleAirDay = list(`123450` = data.frame(reading = 40), `123451` = data.frame(reading = 50)),
     PurpleAirHour = list(`123450` = data.frame(reading = 41), `123451` = data.frame(reading = 51)),
-    PurpleAirInfo = data.frame(DeviceID = c("123450", "123451"), ShortCode = c("MNR", "BBB"),
-                               Subtype = c("Co-located", "Park"), Type = "PurpleAir"),
+    PurpleAirInfo = data.frame(
+      DeviceID = c("123450", "123451"), ShortCode = c("MNR", "BBB"),
+      Subtype = c("Co-located", "Park"), Type = "PurpleAir"
+    ),
     DayReference = list(R01 = data.frame(reading = 60)),
     HourReference = list(R01 = data.frame(reading = 61)),
     ReferenceInfo = data.frame(DeviceID = "R01", ShortCode = "MNR", Subtype = "Reference", Type = "Reference")
@@ -59,8 +67,12 @@ test_that("TEST-ANL-013: the report subsets keep the intended devices at both fr
     expect_identical(names(result[[paste0("CombinedDay", suffix)]]), expected_devices[[group]], info = group)
     expect_identical(names(result[[paste0("CombinedHour", suffix)]]), expected_devices[[group]], info = group)
   }
-  expect_identical(vapply(result$CombinedDay, `[[`, numeric(1), "reading"),
-                   c(R01 = 60, C01 = 10, `123450` = 40, C02 = 20, `123451` = 50, C03 = 30))
-  expect_identical(vapply(result$CombinedHour, `[[`, numeric(1), "reading"),
-                   c(R01 = 61, C01 = 11, `123450` = 41, C02 = 21, `123451` = 51, C03 = 31))
+  expect_identical(
+    vapply(result$CombinedDay, `[[`, numeric(1), "reading"),
+    c(R01 = 60, C01 = 10, `123450` = 40, C02 = 20, `123451` = 50, C03 = 30)
+  )
+  expect_identical(
+    vapply(result$CombinedHour, `[[`, numeric(1), "reading"),
+    c(R01 = 61, C01 = 11, `123450` = 41, C02 = 21, `123451` = 51, C03 = 31)
+  )
 })

@@ -1,6 +1,7 @@
 test_that("TEST-INR-804: Clarity status tables keep room for adjacent columns", {
   template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   lines <- readLines(template, warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
   status_end <- which(startsWith(lines, "# 2. Hourly data quality assessment")) - 1L
@@ -18,10 +19,14 @@ test_that("TEST-INR-804: Clarity status tables keep room for adjacent columns", 
   status_tables <- function(data) {
     template_env <- new.env(parent = environment())
     template_env$`%>%` <- magrittr::`%>%`
-    template_env$params <- list(myData = list(StatusCheck = data), debugTurnOn = TRUE,
-                                timezone = "Etc/GMT+5")
-    code <- knitr::purl(text = lines[setup_start:status_end], documentation = 0,
-                       quiet = TRUE, envir = template_env)
+    template_env$params <- list(
+      myData = list(StatusCheck = data), debugTurnOn = TRUE,
+      timezone = "Etc/GMT+5"
+    )
+    code <- knitr::purl(
+      text = lines[setup_start:status_end], documentation = 0,
+      quiet = TRUE, envir = template_env
+    )
     results <- lapply(parse(text = code), function(expr) withVisible(eval(expr, template_env)))
     tables <- Filter(function(result) result$visible && inherits(result$value, "flextable"), results)
     lapply(tables, `[[`, "value")
@@ -34,8 +39,10 @@ test_that("TEST-INR-804: Clarity status tables keep room for adjacent columns", 
   expect_length(fallback_tables, 2L)
   for (i in seq_along(fallback_tables)) {
     table <- fallback_tables[[i]]
-    expect_identical(table$body$dataset[["Device ID"]],
-                     c("DWIHP2270", "A6GWT63H,\nDeviceID\nnot fetchable"))
+    expect_identical(
+      table$body$dataset[["Device ID"]],
+      c("DWIHP2270", "A6GWT63H,\nDeviceID\nnot fetchable")
+    )
     widths <- dim(table)$widths
     ordinary_widths <- dim(ordinary_tables[[i]])$widths
     expect_lte(widths[["Device ID"]], 1.15 * ordinary_widths[["Device ID"]])

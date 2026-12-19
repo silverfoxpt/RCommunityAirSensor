@@ -38,8 +38,10 @@ test_that("TEST-INR-806: PurpleAir Table 3 checks archive identity and timestamp
       stopifnot(identical(sensor_ids, "12345,123456"), identical(api_key, "synthetic"))
       status_requests <<- c(status_requests, sensor_ids)
       last_seen <- as.numeric(as.POSIXct("2026-04-02 04:55:00", tz = "UTC"))
-      data.frame(sensor_index = readings$sensor_index, last_seen = last_seen,
-                 rssi = c(-40, -60), pm2.5 = readings$pm2.5_atm, confidence = c(80, 90))
+      data.frame(
+        sensor_index = readings$sensor_index, last_seen = last_seen,
+        rssi = c(-40, -60), pm2.5 = readings$pm2.5_atm, confidence = c(80, 90)
+      )
     },
     get_single_sensor_data_custom = function(sensor_id, neededFields, starting, ending, gap, api_key) {
       stopifnot(sensor_id %in% sensor_ids, identical(api_key, "synthetic"))
@@ -68,4 +70,3 @@ test_that("TEST-INR-806: PurpleAir Table 3 checks archive identity and timestamp
   expect_identical(matched$`Daily Headers`, c("Normal", "Missing"))
   expect_identical(matched$`Hourly Headers`, c("Normal", "Missing"))
 })
-

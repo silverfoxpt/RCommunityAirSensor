@@ -270,7 +270,9 @@ create_multiple_flow_email_logic_qualtrics <- function(emailAddresses) {
   emailAddresses <-
     purrr::map(
       .x = emailAddresses,
-      .f = \(x) { if (is.na(x)) "0" else x }
+      .f = \(x) {
+        if (is.na(x)) "0" else x
+      }
     )
 
   # shortcut to create display logic for emails
@@ -464,7 +466,8 @@ custom_update_matrix_question_qualtrics <- function(
 
   # update question
   questionNewInfo <- generate_ID_and_email_logics_lists_qualtrics(
-    sensorType, getEmailLogics = applyEmailLogic, root_folder = root_folder
+    sensorType,
+    getEmailLogics = applyEmailLogic, root_folder = root_folder
   )
   modifiedResult <-
     custom_configure_matrix_question_qualtrics(

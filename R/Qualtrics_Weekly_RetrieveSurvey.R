@@ -1,4 +1,3 @@
-
 #' Retrieve latest Qualtrics weekly survey responses and save to CSV
 #'
 #' This function retrieves the most-recent response per recipient for a weekly
@@ -95,8 +94,9 @@ qualtrics_retrieve_weekly_response <- function(
   mySurveyResponse <- qualtRics::fetch_survey(surveyID = surveyId, verbose = FALSE)
   if (NROW(mySurveyResponse) == 0L) {
     stop("Qualtrics returned no responses for weekly survey ", surveyId,
-         " (week starting ", start_of_current_week, "). Check the export and retry.",
-         call. = FALSE)
+      " (week starting ", start_of_current_week, "). Check the export and retry.",
+      call. = FALSE
+    )
   }
   surveyQuestionDescription <- qualtRics::extract_colmap(mySurveyResponse)
 
@@ -104,7 +104,7 @@ qualtrics_retrieve_weekly_response <- function(
   recipientEmailColNames <- grep("^RecipientEmail", names(mySurveyResponse), value = TRUE)
   if (length(recipientEmailColNames) > 1) {
     mySurveyResponse <- mySurveyResponse %>%
-      dplyr::select(-recipientEmailColNames[2:length(recipientEmailColNames)]) %>% #delete the unneeded cols
+      dplyr::select(-recipientEmailColNames[2:length(recipientEmailColNames)]) %>% # delete the unneeded cols
       dplyr::rename(RecipientEmail := !!recipientEmailColNames[1])
   }
 
@@ -133,4 +133,3 @@ qualtrics_retrieve_weekly_response <- function(
 
   invisible(NULL)
 }
-

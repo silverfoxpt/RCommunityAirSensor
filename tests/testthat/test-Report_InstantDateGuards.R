@@ -33,15 +33,19 @@ test_that("TEST-INR-812: both instant reports reject invalid dates and missing p
     pm2.5_atm = 12, pm2.5_alt = 10, pm2.5_cf_1 = 8, temperature = 70, humidity = 42
   )
   utils::write.csv(clarity, file.path(clarity_archive, "20260401-20260430_CN_DTEST001-Test_CNLAB_Hourly.csv"),
-                   row.names = FALSE)
+    row.names = FALSE
+  )
   utils::write.csv(purpleair, file.path(purpleair_archive, "20260401-20260430_PA_123456-Test_PALAB_Hourly.csv"),
-                   row.names = FALSE)
+    row.names = FALSE
+  )
   expect_named(load_clarity_data_from_archive(as.Date("2026-04-01"), upload)$Hourly, "DTEST001")
   expect_named(load_purple_air_data_from_archive(as.Date("2026-04-01"), upload)$Hourly, "123456")
 
   snapshot <- function() {
-    paths <- sort(list.files(root, all.files = TRUE, recursive = TRUE, full.names = TRUE,
-                             include.dirs = TRUE, no.. = TRUE))
+    paths <- sort(list.files(root,
+      all.files = TRUE, recursive = TRUE, full.names = TRUE,
+      include.dirs = TRUE, no.. = TRUE
+    ))
     list(paths = paths, hashes = tools::md5sum(paths[!dir.exists(paths)]))
   }
   before <- snapshot()
@@ -74,8 +78,10 @@ test_that("TEST-INR-812: both instant reports reject invalid dates and missing p
     cases <- list(
       malformed = list(date = "not-a-date", error = "current_date must specify one valid date"),
       future = list(date = as.Date("2099-04-02"), error = "current_date cannot select a future date"),
-      missing_archive = list(date = as.Date("2026-04-02"),
-                             error = paste0("No ", provider, " archive files for 2026-03-01"))
+      missing_archive = list(
+        date = as.Date("2026-04-02"),
+        error = paste0("No ", provider, " archive files for 2026-03-01")
+      )
     )
     for (name in names(cases)) {
       case <- cases[[name]]
@@ -91,9 +97,14 @@ test_that("TEST-INR-812: both instant reports reject invalid dates and missing p
   dir.create(empty_archive)
   writeLines("datasourceId,startOfPeriod", file.path(empty_archive, "CL_Hourly_DTEST001-Test.csv"))
   before <- snapshot()
-  expect_error(do.call(generate_clarity_instant_report,
-                       c(list(current_date = as.Date("2026-04-02")), common, credentials$Clarity)),
-               "No usable Clarity archive measurements for 2026-03-01", fixed = TRUE)
+  expect_error(
+    do.call(
+      generate_clarity_instant_report,
+      c(list(current_date = as.Date("2026-04-02")), common, credentials$Clarity)
+    ),
+    "No usable Clarity archive measurements for 2026-03-01",
+    fixed = TRUE
+  )
   expect_length(calls, 0L)
   expect_identical(snapshot(), before)
 })

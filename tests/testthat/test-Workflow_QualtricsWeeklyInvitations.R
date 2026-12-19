@@ -27,16 +27,20 @@ test_that("TEST-WQL-669: a failed weekly invitation remains eligible for retry",
   local_mocked_bindings(Sys.Date = function() date, Sys.time = function() now, .package = "base")
   create_list_and_contacts <- create_and_add_contact_from_personnel_list
   mockery::stub(create_list_and_contacts, "Sys.sleep", function(seconds) invisible(NULL))
-  local_mocked_bindings(create_and_add_contact_from_personnel_list = create_list_and_contacts,
-                        .package = "CoAirSensor")
+  local_mocked_bindings(
+    create_and_add_contact_from_personnel_list = create_list_and_contacts,
+    .package = "CoAirSensor"
+  )
 
   origin <- "https://ca1.qualtrics.com"
   directory <- "DIR-week"
   mailing_list <- "LIST-week"
   token <- "weekly-mock-token"
   list_url <- paste0(origin, "/API/v3/directories/", directory, "/mailinglists")
-  routes <- c(mailing_list = list_url, contact = paste0(list_url, "/", mailing_list, "/contacts"),
-              distribution = paste0(origin, "/API/v3/distributions"))
+  routes <- c(
+    mailing_list = list_url, contact = paste0(list_url, "/", mailing_list, "/contacts"),
+    distribution = paste0(origin, "/API/v3/distributions")
+  )
   response_ids <- c(mailing_list = mailing_list, contact = "CID-week", distribution = "DIST-week")
   calls <- character()
   contacts <- character()
@@ -62,21 +66,29 @@ test_that("TEST-WQL-669: a failed weekly invitation remains eligible for retry",
       )
       if (length(distributions) == 1L) {
         status <- 500L
-        reply <- list(meta = list(httpStatus = "500 - Internal Server Error",
-                                  error = list(errorMessage = "Synthetic distribution rejection")))
+        reply <- list(meta = list(
+          httpStatus = "500 - Internal Server Error",
+          error = list(errorMessage = "Synthetic distribution rejection")
+        ))
       }
     }
-    httr2::response(status_code = status, url = url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+    httr2::response(
+      status_code = status, url = url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
   })
 
   send <- function() {
-    qualtrics_send_weekly_survey(current_date = date, qualtrics_api_key = token, directory_id = directory,
-                                library_id = "LIB-week", message_id = "MSG-week", base_url = origin,
-                                upload_root_folder = root)
+    qualtrics_send_weekly_survey(
+      current_date = date, qualtrics_api_key = token, directory_id = directory,
+      library_id = "LIB-week", message_id = "MSG-week", base_url = origin,
+      upload_root_folder = root
+    )
   }
-  expected_distribution <- list(survey = survey_id, mailing_list = mailing_list,
-                                emails = c("alex@example.test", "blair@example.test"))
+  expected_distribution <- list(
+    survey = survey_id, mailing_list = mailing_list,
+    emails = c("alex@example.test", "blair@example.test")
+  )
   send_error <- tryCatch(send(), error = identity)
   expect_s3_class(send_error, "httr2_http_500")
   expect_identical(calls, c("mailing_list", "contact", "contact", "distribution"))
@@ -122,11 +134,17 @@ test_that("BUG-WQL-108: invitations and reminders use the selected month's hosts
     snapshot <- file.path(root, "CSV", "QATimeshift", paste0("CAMNMonitorTracking_2026-", month, "-01.xlsx"))
     openxlsx::saveWorkbook(workbook, snapshot)
   }
-  writeLines(c("OriginDate,Action,SaveData", "2026-04-12,CreateSurvey,SV_april",
-               "2026-04-12,RetrieveResponse,april-responses.csv"),
-             file.path(root, "CSV", "Exports", "QualtricsWeeklyLog.csv"))
-  writeLines(c("RecipientEmail", "east-04@example.test"),
-             file.path(root, "CSV", "Qualtrics", "Weekly", "april-responses.csv"))
+  writeLines(
+    c(
+      "OriginDate,Action,SaveData", "2026-04-12,CreateSurvey,SV_april",
+      "2026-04-12,RetrieveResponse,april-responses.csv"
+    ),
+    file.path(root, "CSV", "Exports", "QualtricsWeeklyLog.csv")
+  )
+  writeLines(
+    c("RecipientEmail", "east-04@example.test"),
+    file.path(root, "CSV", "Qualtrics", "Weekly", "april-responses.csv")
+  )
 
   recipients <- list()
   survey_ids <- character()

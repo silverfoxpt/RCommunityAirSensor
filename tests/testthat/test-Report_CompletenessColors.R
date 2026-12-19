@@ -1,13 +1,16 @@
 # REQ-F10-001: 540 of 720 hours is 75% complete and is yellow for missing data alone.
 f10_table_backgrounds <- function(platform, recent, archived) {
   template <- system.file("report-templates", paste0("Report_", platform, "Template.Rmd"),
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   testthat::skip_if_not(file.exists(template), "Source instant-report template unavailable")
   template_env <- new.env(parent = environment())
   template_env$`%>%` <- magrittr::`%>%`
   template_env$params <- list(debugTurnOn = TRUE)
-  code <- knitr::purl(text = readLines(template, warn = FALSE), documentation = 0,
-                     quiet = TRUE, envir = template_env)
+  code <- knitr::purl(
+    text = readLines(template, warn = FALSE), documentation = 0,
+    quiet = TRUE, envir = template_env
+  )
   expressions <- parse(text = code)
   for (name in c("check_yellow_highlight_condition", "check_red_highlight_condition", "colorColumn")) {
     definition <- Filter(function(expr) {
@@ -27,8 +30,10 @@ f10_table_backgrounds <- function(platform, recent, archived) {
 f10_expect_boundary_colors <- function(platform) {
   actual <- f10_table_backgrounds(
     platform,
-    recent = c("No problem", "Timestamps missing: 24.86%", "Timestamps missing: 25.00%",
-               "Timestamps missing: 25.14%"),
+    recent = c(
+      "No problem", "Timestamps missing: 24.86%", "Timestamps missing: 25.00%",
+      "Timestamps missing: 25.14%"
+    ),
     archived = c("Full", "Miss: 24.86 %", "Miss: 25.00 %", "Miss: 25.14 %")
   )
   expected <- c("#80EF80", "#FFEE8C", "#FFEE8C", "#FAA0A0")
@@ -38,9 +43,11 @@ f10_expect_boundary_colors <- function(platform) {
 f10_expect_issue_colors <- function(platform) {
   actual <- f10_table_backgrounds(
     platform,
-    recent = c("Timestamps missing: 25.00%\nTimestamps duplicates: 1",
-               "Timestamps missing: 24.86%\nTimestamps duplicates: 1",
-               "Outliers: 1\nTimestamps missing: 24.86%", "Timestamps missing: unknown"),
+    recent = c(
+      "Timestamps missing: 25.00%\nTimestamps duplicates: 1",
+      "Timestamps missing: 24.86%\nTimestamps duplicates: 1",
+      "Outliers: 1\nTimestamps missing: 24.86%", "Timestamps missing: unknown"
+    ),
     archived = c("Null", "Miss: unavailable", "Unexpected", "No data")
   )
   expect_identical(actual, matrix("#FAA0A0", nrow = 4L, ncol = 2L))

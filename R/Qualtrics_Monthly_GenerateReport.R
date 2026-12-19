@@ -33,8 +33,10 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
   current_date <- checked_workflow_date(current_date)
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
   historical <- start_of_current_month < lubridate::floor_date(Sys.Date(), unit = "month")
-  files <- get_qualtrics_report_files(get_monthly_log(upload_root_folder), start_of_current_month,
-                                      historical, "Monthly", upload_root_folder)
+  files <- get_qualtrics_report_files(
+    get_monthly_log(upload_root_folder), start_of_current_month,
+    historical, "Monthly", upload_root_folder
+  )
   if (is.null(files)) {
     return(NULL)
   }
@@ -78,8 +80,10 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
     }, .init = .) %>%
     dplyr::ungroup()
 
-  newDesc <- get_monthly_question_descriptions(descriptionFileName, splitLikeUnresponsed = TRUE,
-                                             root_folder = upload_root_folder)
+  newDesc <- get_monthly_question_descriptions(descriptionFileName,
+    splitLikeUnresponsed = TRUE,
+    root_folder = upload_root_folder
+  )
 
   get_answer_for_unresolved_monitor <- function(myId, myReason, myDate, qTag) {
     filteredSingleQuestionTag <- newDesc %>%
@@ -196,22 +200,28 @@ qualtrics_generate_monthly_report <- function(
   if (is.null(smtp_sender) || smtp_sender == "") smtp_sender <- "<REDACTED_EMAIL>"
 
   # collect consolidated data
-  data <- qualtrics_concentrate_monthly_data_from_responses(upload_root_folder = upload_root_folder,
-                                                           current_date = current_date)
+  data <- qualtrics_concentrate_monthly_data_from_responses(
+    upload_root_folder = upload_root_folder,
+    current_date = current_date
+  )
   if (is.null(data)) {
     return(invisible(NULL))
   }
 
   # render PDF report
-  pdfFilePath <- file.path(upload_root_folder, "CSV", "Qualtrics", "Monthly", "Reports",
-                           paste0("DataQAReport - ", start_of_current_month, ".pdf"))
+  pdfFilePath <- file.path(
+    upload_root_folder, "CSV", "Qualtrics", "Monthly", "Reports",
+    paste0("DataQAReport - ", start_of_current_month, ".pdf")
+  )
   dir.create(dirname(pdfFilePath), recursive = TRUE, showWarnings = FALSE)
   render_report_template(
     rmd_template,
     params = list(
       title = "Qualtrics Monthly Air Sensor Data Check Report",
-      subtitle = paste0("Month of ", lubridate::month(start_of_current_month), " - ", lubridate::year(start_of_current_month),
-                        " / Recorded on ", data$RawResponses %>% dplyr::pull(EndDate)),
+      subtitle = paste0(
+        "Month of ", lubridate::month(start_of_current_month), " - ", lubridate::year(start_of_current_month),
+        " / Recorded on ", data$RawResponses %>% dplyr::pull(EndDate)
+      ),
       myData = data
     ),
     output_file = pdfFilePath
@@ -220,7 +230,8 @@ qualtrics_generate_monthly_report <- function(
   if (start_of_current_month == lubridate::floor_date(Sys.Date(), unit = "month")) {
     original_tracker <- get_unresolved_monitor_log(root_folder = upload_root_folder)
     tracker <- dplyr::rows_update(
-      original_tracker, data$UnresolvedUpdates, by = c("OriginDate", "DeviceID", "Reason"), unmatched = "ignore"
+      original_tracker, data$UnresolvedUpdates,
+      by = c("OriginDate", "DeviceID", "Reason"), unmatched = "ignore"
     )
     updated_tracker <- concentrate_unresolved_monitor_qualtrics(data, tracker, current_date = current_date)
     if (!identical(updated_tracker, original_tracker)) {
@@ -230,7 +241,8 @@ qualtrics_generate_monthly_report <- function(
       utils::write.csv(updated_tracker, staged_tracker, row.names = FALSE)
       if (!identical(get_unresolved_monitor_log(root_folder = upload_root_folder), original_tracker)) {
         stop("The unresolved monitor tracker changed during this run. Rerun the report to apply updates.",
-             call. = FALSE)
+          call. = FALSE
+        )
       }
       if (!file.rename(staged_tracker, tracker_path)) {
         stop("Could not replace the unresolved monitor tracker: ", tracker_path, call. = FALSE)

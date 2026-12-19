@@ -34,7 +34,8 @@ report_time <- function(timestamp, timezone) {
   # Provider timestamps without an explicit offset and epochs are in UTC.
   instant <- if (is.character(timestamp) || is.factor(timestamp)) {
     lubridate::parse_date_time(as.character(timestamp), c("ymd HMSz", "ymd HMS", "ymd"),
-                               tz = "UTC", quiet = TRUE)
+      tz = "UTC", quiet = TRUE
+    )
   } else {
     as.POSIXct(timestamp, origin = "1970-01-01", tz = "UTC")
   }
@@ -146,39 +147,39 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
   # Convert the input time to a POSIXct object in the specified timezone
   if (inherits(time, "Date")) time <- as.character(time)
   time <- as.POSIXct(time, tz = tz)
-  
+
   # Determine the first moment of the current month at midnight
   current_month_start <- as.POSIXct(format(time, "%Y-%m-01 00:00:00", tz = tz), tz = tz)
-  
+
   # The last moment of the previous month is one second before the current month begins
   previous_month_end <- current_month_start - 1
-  
+
   # The first moment of the previous month is at midnight on its first day
   previous_month_start <- as.POSIXct(
     paste0(format(previous_month_end, "%Y-%m-01", tz = tz), " 00:00:00"),
     tz = tz
   )
-  
+
   # Choose the appropriate end timestamp based on the nextMonth parameter
   chosen_end <- if (nextMonth) current_month_start else previous_month_end
-  
+
   # If only the day is required, return in "YYYY-MM-DD" format
   if (date_only) {
     start_str <- format(previous_month_start, "%Y-%m-%d", tz = tz)
-    end_str   <- format(chosen_end, "%Y-%m-%d", tz = tz)
+    end_str <- format(chosen_end, "%Y-%m-%d", tz = tz)
     return(list(start = start_str, end = end_str))
   }
-  
+
   # Otherwise, follow the existing ISO 8601 formatting logic
   if (iso8601) {
     if (tz == "UTC") {
       # Format using 'Z' for UTC timezone
       start_str <- format(previous_month_start, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-      end_str   <- format(chosen_end, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+      end_str <- format(chosen_end, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
     } else {
       # Format dates as ISO 8601 with numeric timezone offset
       start_str <- format(previous_month_start, "%Y-%m-%dT%H:%M:%S%z", tz = tz)
-      end_str   <- format(chosen_end, "%Y-%m-%dT%H:%M:%S%z", tz = tz)
+      end_str <- format(chosen_end, "%Y-%m-%dT%H:%M:%S%z", tz = tz)
     }
     return(list(start = start_str, end = end_str))
   } else {
@@ -222,7 +223,7 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
 #' @concept addRoxygenComments:true
 format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%H:%M:%SZ") {
   timestamp <- convert_to_time(timestamp, original_format = original_format)
-  
+
   if (tz == "UTC") {
     # Format in ISO 8601 with 'Z' for UTC
     formatted <- format(timestamp, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
@@ -232,7 +233,7 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
     # Insert a colon into the timezone offset (e.g., "-0500" becomes "-05:00")
     formatted <- sub("([+-]\\d{2})(\\d{2})$", "\\1:\\2", formatted)
   }
-  
+
   return(formatted)
 }
 

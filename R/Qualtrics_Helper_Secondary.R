@@ -117,7 +117,9 @@ get_monthly_analysts <- function(root_folder) {
   if (nrow(analysts) > 1L) {
     path <- file.path(root_folder, "CSV", "Imports", "MainPersonnel.csv")
     stop("Monthly Qualtrics supports only one analyst. Found ", nrow(analysts),
-         " Analyst rows in ", path, ". Keep one Analyst row and retry.", call. = FALSE)
+      " Analyst rows in ", path, ". Keep one Analyst row and retry.",
+      call. = FALSE
+    )
   }
   analysts
 }
@@ -275,11 +277,12 @@ check_not_exist_in_log <- function(logFile, originDate, neededAction) {
 write_to_weekly_log <- function(originDate, neededAction, saveData, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   df <- data.frame(OriginDate = originDate, Action = neededAction, SaveData = saveData, stringsAsFactors = FALSE)
   utils::write.table(df,
-                      file = file.path(root_folder, "CSV", "Exports", "QualtricsWeeklyLog.csv"),
-                      sep = ",",
-                      col.names = FALSE,
-                      row.names = FALSE,
-                      append = TRUE)
+    file = file.path(root_folder, "CSV", "Exports", "QualtricsWeeklyLog.csv"),
+    sep = ",",
+    col.names = FALSE,
+    row.names = FALSE,
+    append = TRUE
+  )
   invisible(NULL)
 }
 
@@ -299,11 +302,12 @@ write_to_weekly_log <- function(originDate, neededAction, saveData, root_folder 
 write_to_monthly_log <- function(originDate, neededAction, saveData, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   df <- data.frame(OriginDate = originDate, Action = neededAction, SaveData = saveData, stringsAsFactors = FALSE)
   utils::write.table(df,
-                      file = file.path(root_folder, "CSV", "Exports", "QualtricsMonthlyLog.csv"),
-                      sep = ",",
-                      col.names = FALSE,
-                      row.names = FALSE,
-                      append = TRUE)
+    file = file.path(root_folder, "CSV", "Exports", "QualtricsMonthlyLog.csv"),
+    sep = ",",
+    col.names = FALSE,
+    row.names = FALSE,
+    append = TRUE
+  )
   invisible(NULL)
 }
 
@@ -323,11 +327,12 @@ write_to_monthly_log <- function(originDate, neededAction, saveData, root_folder
 write_to_weekly_template_update_log <- function(originDate, neededAction, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   df <- data.frame(OriginDate = originDate, Action = neededAction, stringsAsFactors = FALSE)
   utils::write.table(df,
-                      file = file.path(root_folder, "CSV", "Exports", "QualtricsUpdateLog.csv"),
-                      sep = ",",
-                      col.names = FALSE,
-                      row.names = FALSE,
-                      append = TRUE)
+    file = file.path(root_folder, "CSV", "Exports", "QualtricsUpdateLog.csv"),
+    sep = ",",
+    col.names = FALSE,
+    row.names = FALSE,
+    append = TRUE
+  )
   invisible(NULL)
 }
 
@@ -395,18 +400,22 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList, cur
 
   purpleHealthSummary <- dplyr::filter(monitors, grepl("PA", Label))
   purpleHealthSummary <- dplyr::mutate(purpleHealthSummary,
-                                      `Maintenance Needed` = dplyr::if_else(
-                                        rowSums(dplyr::across(dplyr::starts_with("PAH"), ~ grepl("\\*", .))) > 0,
-                                        "Needs follow-up (*)",
-                                        "No"))
+    `Maintenance Needed` = dplyr::if_else(
+      rowSums(dplyr::across(dplyr::starts_with("PAH"), ~ grepl("\\*", .))) > 0,
+      "Needs follow-up (*)",
+      "No"
+    )
+  )
   purpleHealthSummary <- dplyr::select(purpleHealthSummary, DeviceID, `Maintenance Needed`)
 
   purpleDataSummary <- dplyr::filter(monitors, grepl("PA", Label))
   purpleDataSummary <- dplyr::mutate(purpleDataSummary,
-                                     `Data Follow-up Needed` = dplyr::if_else(
-                                       rowSums(dplyr::across(dplyr::starts_with("PAD"), ~ grepl("\\*", .))) > 0,
-                                       "Needs follow-up (*)",
-                                       "No"))
+    `Data Follow-up Needed` = dplyr::if_else(
+      rowSums(dplyr::across(dplyr::starts_with("PAD"), ~ grepl("\\*", .))) > 0,
+      "Needs follow-up (*)",
+      "No"
+    )
+  )
   purpleDataSummary <- dplyr::select(purpleDataSummary, DeviceID, `Data Follow-up Needed`)
 
   paMerger <- dplyr::full_join(purpleTrackingSummary, purpleHealthSummary, by = "DeviceID")
@@ -418,18 +427,22 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList, cur
 
   clarityHealthSummary <- dplyr::filter(monitors, grepl("CN", Label))
   clarityHealthSummary <- dplyr::mutate(clarityHealthSummary,
-                                       `Maintenance Needed` = dplyr::if_else(
-                                         rowSums(dplyr::across(dplyr::starts_with("CH"), ~ grepl("\\*", .))) > 0,
-                                         "Needs follow-up (*)",
-                                         "No"))
+    `Maintenance Needed` = dplyr::if_else(
+      rowSums(dplyr::across(dplyr::starts_with("CH"), ~ grepl("\\*", .))) > 0,
+      "Needs follow-up (*)",
+      "No"
+    )
+  )
   clarityHealthSummary <- dplyr::select(clarityHealthSummary, DeviceID, `Maintenance Needed`)
 
   clarityDataSummary <- dplyr::filter(monitors, grepl("CN", Label))
   clarityDataSummary <- dplyr::mutate(clarityDataSummary,
-                                     `Data Follow-up Needed` = dplyr::if_else(
-                                       rowSums(dplyr::across(dplyr::starts_with("CD"), ~ grepl("\\*", .))) > 0,
-                                       "Needs follow-up (*)",
-                                       "No"))
+    `Data Follow-up Needed` = dplyr::if_else(
+      rowSums(dplyr::across(dplyr::starts_with("CD"), ~ grepl("\\*", .))) > 0,
+      "Needs follow-up (*)",
+      "No"
+    )
+  )
   clarityDataSummary <- dplyr::select(clarityDataSummary, DeviceID, `Data Follow-up Needed`)
 
   clMerger <- dplyr::full_join(clarityTrackingSummary, clarityHealthSummary, by = "DeviceID")
@@ -506,7 +519,8 @@ create_and_add_contact_from_personnel_list <- function(
     .l = list(participantList$FirstName, participantList$LastName, participantList$Email),
     .f = function(first_name, last_name, email) {
       add_mailing_contact(qualtrics_api_key, directoryID, mailingId, first_name, last_name, email,
-                          base_url = base_url)
+        base_url = base_url
+      )
     }
   )
 
@@ -540,10 +554,11 @@ get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOA
   df <- read_tracking_sheet(timeshift_file, "MonitorStatus", last_column = 10L)
   tib <- tibble::as_tibble(df)
   tib <- dplyr::rename(tib,
-                       DeviceID = `API ID`,
-                       OrgID = `Dashboard/API Organization ID`,
-                       ShortCode = `Location Short Code`,
-                       SiteName = `Deployed Site Location`)
+    DeviceID = `API ID`,
+    OrgID = `Dashboard/API Organization ID`,
+    ShortCode = `Location Short Code`,
+    SiteName = `Deployed Site Location`
+  )
 
   numCol <- ncol(tib)
   tib <- dplyr::filter(tib, rowSums(is.na(tib) | tib == "") < numCol)
@@ -600,13 +615,17 @@ get_qualtrics_report_files <- function(logfile, period_start, historical, freque
   if (!historical && length(responses) == 0L) {
     return(NULL)
   }
-  files <- c(RetrieveResponse = utils::tail(responses, 1L),
-             RetrieveQuestionDesc = utils::tail(descriptions, 1L))
+  files <- c(
+    RetrieveResponse = utils::tail(responses, 1L),
+    RetrieveQuestionDesc = utils::tail(descriptions, 1L)
+  )
   for (action in c("RetrieveResponse", "RetrieveQuestionDesc")) {
     filename <- files[names(files) == action]
     if (length(filename) == 0L || is.na(filename) || !nzchar(filename)) {
       stop("No ", action, " file is recorded in the Qualtrics ", frequency,
-           " log for ", period_start, ".", call. = FALSE)
+        " log for ", period_start, ".",
+        call. = FALSE
+      )
     }
     path <- file.path(root_folder, "CSV", "Qualtrics", frequency, filename)
     if (!file.exists(path) || dir.exists(path)) {
@@ -654,8 +673,8 @@ get_monthly_question_info <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLD
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 get_merge_personnel_sensor_list <- function(sensorType = NULL,
-                                           root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-                                           date = Sys.Date()) {
+                                            root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+                                            date = Sys.Date()) {
   # Explanation:
   # Each personnel have a site short code assigned to them
   # Each site can have multiple sensors.
@@ -776,7 +795,9 @@ get_monthly_responses_list <- function(responseFileName, root_folder = Sys.geten
   analyst_count <- length(unique(emails[!is.na(emails) & nzchar(emails)]))
   if (analyst_count > 1L) {
     stop("Monthly Qualtrics supports only one analyst. Found responses from ", analyst_count,
-         " analysts in ", path, ". Provide a response file for a single analyst.", call. = FALSE)
+      " analysts in ", path, ". Provide a response file for a single analyst.",
+      call. = FALSE
+    )
   }
   responses
 }

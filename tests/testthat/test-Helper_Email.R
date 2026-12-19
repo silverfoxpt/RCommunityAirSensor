@@ -92,14 +92,20 @@ test_that("TC-F19-002: HTTP 200 processing failures raise an SMTP2GO error", {
 
   accepted <- list(succeeded = 2L, failed = 0L, failures = list(), email_id = "synthetic-email")
   expect_identical(send_with_reply(accepted), list(request_id = "synthetic-200", data = accepted))
-  partial <- list(succeeded = 1L, failed = 1L,
-                  failures = list(list(recipient = "two@example.test", reason = "Synthetic rejection")))
+  partial <- list(
+    succeeded = 1L, failed = 1L,
+    failures = list(list(recipient = "two@example.test", reason = "Synthetic rejection"))
+  )
   expect_error(send_with_reply(partial), "accepted 1, failed 1.*two@example[.]test.*Synthetic rejection")
 
   expect_error(send_with_reply(list(succeeded = 0L, failed = 2L)),
-               "accepted 0, failed 2", fixed = TRUE)
+    "accepted 0, failed 2",
+    fixed = TRUE
+  )
   expect_error(send_with_reply(list(succeeded = 1L, failures = list("Synthetic rejection"))),
-               "accepted 1, failed unknown", fixed = TRUE)
+    "accepted 1, failed unknown",
+    fixed = TRUE
+  )
 })
 
 test_that("MQ-U08: SMTP2GO acceptance requires a positive succeeded count", {
@@ -119,11 +125,14 @@ with_mocked_send_email_helper <- function(mock, code) {
   assign(".send_email_smtp2go_request", mock, envir = namespace)
   lockBinding(".send_email_smtp2go_request", namespace)
 
-  on.exit({
-    unlockBinding(".send_email_smtp2go_request", namespace)
-    assign(".send_email_smtp2go_request", original, envir = namespace)
-    lockBinding(".send_email_smtp2go_request", namespace)
-  }, add = TRUE)
+  on.exit(
+    {
+      unlockBinding(".send_email_smtp2go_request", namespace)
+      assign(".send_email_smtp2go_request", original, envir = namespace)
+      lockBinding(".send_email_smtp2go_request", namespace)
+    },
+    add = TRUE
+  )
 
   force(code)
 }

@@ -28,9 +28,13 @@ input <- file.path(scratch, "completeness.Rmd")
 writeLines(section, input, useBytes = TRUE)
 render_env <- new.env()
 render_env$`%>%` <- magrittr::`%>%`
-pdf <- rmarkdown::render(input, envir = render_env, output_file = as.character(fs::path_abs(args[[2L]])),
-                        params = list(title = "Clarity completeness layout replay",
-                                      myData = list(CompleteCheck = data)), quiet = TRUE)
+pdf <- rmarkdown::render(input,
+  envir = render_env, output_file = as.character(fs::path_abs(args[[2L]])),
+  params = list(
+    title = "Clarity completeness layout replay",
+    myData = list(CompleteCheck = data)
+  ), quiet = TRUE
+)
 
 words <- pdftools::pdf_data(pdf)[[1L]]
 code_header <- subset(words, text == "Code")

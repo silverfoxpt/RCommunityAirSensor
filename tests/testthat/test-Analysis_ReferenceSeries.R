@@ -2,10 +2,14 @@
 f13_reference_series <- function() {
   timestamps <- c("2026-04-02T07:00:00Z", "2026-04-03T07:00:00Z")
   list(
-    SENSOR = data.frame(datasourceId = "SENSOR", startOfPeriod = timestamps,
-                        raw = c(10, 20), calibrated = c(11, 21)),
-    REF_A = data.frame(datasourceId = "REF_A", startOfPeriod = timestamps,
-                       raw = c(880, 881), calibrated = c(31, 33)),
+    SENSOR = data.frame(
+      datasourceId = "SENSOR", startOfPeriod = timestamps,
+      raw = c(10, 20), calibrated = c(11, 21)
+    ),
+    REF_A = data.frame(
+      datasourceId = "REF_A", startOfPeriod = timestamps,
+      raw = c(880, 881), calibrated = c(31, 33)
+    ),
     REF_B = data.frame(datasourceId = "REF_B", startOfPeriod = timestamps, calibrated = c(72, 22))
   )
 }
@@ -20,7 +24,9 @@ f13_reference_metadata <- function() {
 
 test_that("TC-F13-017: paired boxplots use calibrated reference values and retain sensor raw values", {
   plot <- generate_double_box_plot(f13_reference_series(), "raw", "calibrated", "PM2.5", "Paired",
-                                   f13_reference_metadata(), "Raw", "Calibrated", type = "PM25")
+    f13_reference_metadata(), "Raw", "Calibrated",
+    type = "PM25"
+  )
   expect_identical(plot$data$y_value[plot$data$variable == "raw"], c(10, 20))
   expect_identical(plot$data$y_value[plot$data$datasourceId == "REF_A"], c(31, 33))
   expect_identical(plot$data$y_value[plot$data$datasourceId == "REF_B"], c(72, 22))
@@ -30,14 +36,17 @@ test_that("TC-F13-017: paired boxplots use calibrated reference values and retai
 
   references <- f13_reference_series()[c("REF_A", "REF_B")]
   only_reference <- generate_double_box_plot(references, "raw", "calibrated", "PM2.5", "Paired",
-                                             f13_reference_metadata()[-1L, ], "Raw", "Calibrated", type = "PM25")
+    f13_reference_metadata()[-1L, ], "Raw", "Calibrated",
+    type = "PM25"
+  )
   fill <- ggplot2::ggplot_build(only_reference)$plot$scales$get_scales("fill")
   expect_identical(as.character(fill$get_labels()), "Calibrated")
 })
 
 test_that("TC-F13-018: an individual reference plot can take just the calibrated field", {
   plot <- generate_scatter_plot_data(f13_reference_series()$REF_B, NULL, "calibrated", "PM2.5", "Reference",
-                                      start_date = as.Date("2026-04-01"))
+    start_date = as.Date("2026-04-01")
+  )
   displayed <- plot$data[!is.na(plot$data$y_value), ]
   expect_identical(unique(displayed$variable), "calibrated")
   expect_identical(displayed$y_value, c(72, 22))
@@ -49,7 +58,8 @@ test_that("TC-F13-019: both templates keep references out of raw statistics and 
   info <- f13_reference_metadata()
   for (pollutant in c("PM2_5", "NO2")) {
     template <- system.file("report-templates", paste0("Analysis_Template", pollutant, ".Rmd"),
-                            package = "CoAirSensor", mustWork = TRUE)
+      package = "CoAirSensor", mustWork = TRUE
+    )
     testthat::skip_if_not(file.exists(template), "Source analysis templates unavailable")
     lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
     note <- grep("Reference monitors contribute only to calibrated tables and plot series", lines, fixed = TRUE)

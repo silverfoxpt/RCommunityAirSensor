@@ -33,7 +33,9 @@ test_that("TEST-INR-108: Clarity keeps the report clock and raw QA measurements"
   for (index in seq_along(device_ids)) {
     filename <- paste0("20260301-20260331_CN_", device_ids[index], "-Test_", site_codes[index], "_Hourly.csv")
     utils::write.csv(hourly[hourly$datasourceId == device_ids[index], ],
-                     file.path(archive_folder, filename), row.names = FALSE)
+      file.path(archive_folder, filename),
+      row.names = FALSE
+    )
   }
 
   status_requests <- character()
@@ -66,13 +68,16 @@ test_that("TEST-INR-108: Clarity keeps the report clock and raw QA measurements"
   )
 
   template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   plot_env <- new.env(parent = environment())
   plot_env$`%>%` <- magrittr::`%>%`
   plot_env$element_text <- ggplot2::element_text
   plot_env$params <- list(debugTurnOn = TRUE)
-  script <- knitr::purl(text = readLines(template, encoding = "UTF-8", warn = FALSE),
-                       documentation = 0, quiet = TRUE, envir = plot_env)
+  script <- knitr::purl(
+    text = readLines(template, encoding = "UTF-8", warn = FALSE),
+    documentation = 0, quiet = TRUE, envir = plot_env
+  )
   expressions <- parse(text = script)
   plot_code <- lapply(c("get_lineplot_info", "generate_scatter_plot_data", "tempGraph"), function(name) {
     assignment <- Filter(function(expr) {
@@ -96,8 +101,10 @@ test_that("TEST-INR-108: Clarity keeps the report clock and raw QA measurements"
   for (zone in names(scenarios)) {
     scenario <- scenarios[[zone]]
     captured <- NULL
-    arguments <- list(current_date = as.Date("2026-04-02"), upload_root_folder = upload,
-                      records_root_folder = records, clarity_api_key = "synthetic", request_pause_seconds = 0)
+    arguments <- list(
+      current_date = as.Date("2026-04-02"), upload_root_folder = upload,
+      records_root_folder = records, clarity_api_key = "synthetic", request_pause_seconds = 0
+    )
     do.call(generate_clarity_instant_report, c(arguments, scenario$arguments))
 
     expect_identical(captured$template, template, info = zone)
@@ -110,9 +117,13 @@ test_that("TEST-INR-108: Clarity keeps the report clock and raw QA measurements"
 
     recent <- captured$params$myData$RecentSensorData[device_ids]
     expect_identical(lapply(unname(recent), `[[`, "temperatureInternal1HourMean.raw"),
-                     list(c(60, 60), c(60, 61)), info = zone)
+      list(c(60, 60), c(60, 61)),
+      info = zone
+    )
     expect_identical(lapply(unname(recent), `[[`, "relHumidInternal1HourMean.raw"),
-                     list(c(101, 101), c(101, 102)), info = zone)
+      list(c(101, 101), c(101, 102)),
+      info = zone
+    )
 
     plot_env$params <- captured$params
     for (expr in plot_code) eval(expr, envir = plot_env)

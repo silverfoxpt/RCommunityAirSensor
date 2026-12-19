@@ -1,4 +1,3 @@
-
 #' Send weekly Qualtrics survey to personnel mailing list
 #'
 #' This function prepares and sends the weekly Qualtrics survey created earlier

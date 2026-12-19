@@ -51,8 +51,10 @@ test_that("TEST-INR-107: PurpleAir archive hours and colors use the UTC month", 
       stopifnot(identical(ids, "12345,123456"), identical(api_key, "synthetic"))
       status_requests <<- c(status_requests, ids)
       last_seen <- as.numeric(as.POSIXct("2026-04-02 03:55:00", tz = "UTC"))
-      data.frame(sensor_index = sensor_ids, last_seen = last_seen, rssi = c(-40, -60),
-                 pm2.5 = c(14, 18), confidence = c(80, 90))
+      data.frame(
+        sensor_index = sensor_ids, last_seen = last_seen, rssi = c(-40, -60),
+        pm2.5 = c(14, 18), confidence = c(80, 90)
+      )
     },
     get_single_sensor_data_custom = function(sensor_id, neededFields, starting, ending, gap, api_key) {
       stopifnot(sensor_id %in% sensor_ids, identical(api_key, "synthetic"))
@@ -67,7 +69,8 @@ test_that("TEST-INR-107: PurpleAir archive hours and colors use the UTC month", 
   )
 
   template <- system.file("report-templates", "Report_PurpleAirTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
   status_start <- which(startsWith(lines, "# 1. Current sensors"))

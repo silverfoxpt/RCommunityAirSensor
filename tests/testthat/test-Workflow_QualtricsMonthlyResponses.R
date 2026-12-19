@@ -1,8 +1,10 @@
 test_that("MQ-I06: monthly retrieval saves the latest response for the standard recipient email", {
   selected_root <- withr::local_tempdir()
   default_root <- withr::local_tempdir()
-  withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root,
-                     QUALTRICS_API_KEY = "monthly-mock-token", QUALTRICS_BASE_URL = "monthly.example.test")
+  withr::local_envvar(
+    UPLOAD_ROOT_FOLDER = default_root,
+    QUALTRICS_API_KEY = "monthly-mock-token", QUALTRICS_BASE_URL = "monthly.example.test"
+  )
   for (root in c(selected_root, default_root)) {
     dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
   }
@@ -28,8 +30,10 @@ test_that("MQ-I06: monthly retrieval saves the latest response for the standard 
 
   default_exports <- file.path(default_root, "CSV", "Qualtrics", "Monthly")
   dir.create(default_exports, recursive = TRUE)
-  writeLines(c("ResponseId,RecipientEmail", "R_MQDefault2026,decoy@example.test"),
-             file.path(default_exports, response_name))
+  writeLines(
+    c("ResponseId,RecipientEmail", "R_MQDefault2026,decoy@example.test"),
+    file.path(default_exports, response_name)
+  )
   writeLines(c("qname,description", "Q1,Decoy question"), file.path(default_exports, questions_name))
   decoy_paths <- list.files(default_root, recursive = TRUE, full.names = TRUE)
   decoy_hashes <- tools::md5sum(decoy_paths)
@@ -64,8 +68,10 @@ test_that("MQ-I06: monthly retrieval saves the latest response for the standard 
     .package = "qualtRics"
   )
 
-  result <- qualtrics_retrieve_monthly_response(upload_root_folder = selected_root,
-                                               current_date = as.Date("2026-04-18"))
+  result <- qualtrics_retrieve_monthly_response(
+    upload_root_folder = selected_root,
+    current_date = as.Date("2026-04-18")
+  )
 
   expect_identical(calls, "fetch")
   expect_identical(fetch_args, list(surveyID = april_survey, verbose = FALSE))
@@ -103,9 +109,13 @@ test_that("MQ-I07: a failed response export preserves the prior monthly exports 
     Action = c("CreateSurvey", "SendSurvey", "RetrieveResponse", "RetrieveQuestionDesc"),
     SaveData = c(april_survey, april_survey, response_name, questions_name)
   ), monthly_log, row.names = FALSE)
-  writeLines(c("RecordedDate,ResponseId,RecipientEmail,Q1",
-               "2026-04-18 09:00:00,R_MQNine2026,analyst@example.test,Offline"),
-             file.path(export_dir, response_name))
+  writeLines(
+    c(
+      "RecordedDate,ResponseId,RecipientEmail,Q1",
+      "2026-04-18 09:00:00,R_MQNine2026,analyst@example.test,Offline"
+    ),
+    file.path(export_dir, response_name)
+  )
   writeLines(c("qname,description", "Q1,What is the monitor status?"), file.path(export_dir, questions_name))
 
   paths <- list.files(root, recursive = TRUE, full.names = TRUE)
@@ -124,9 +134,12 @@ test_that("MQ-I07: a failed response export preserves the prior monthly exports 
   )
 
   expect_error(
-    qualtrics_retrieve_monthly_response(upload_root_folder = root,
-                                       current_date = as.Date("2026-04-18")),
-    export_error, class = "rlang_error"
+    qualtrics_retrieve_monthly_response(
+      upload_root_folder = root,
+      current_date = as.Date("2026-04-18")
+    ),
+    export_error,
+    class = "rlang_error"
   )
   expect_identical(calls, "fetch")
   expect_identical(fetched_survey, april_survey)
@@ -169,16 +182,20 @@ test_that("MQ-I08: the historical report uses the newly retrieved April data", {
   questions <- file.path(csv, "Imports", "MonthlyUpdateQuestion.csv")
   tracker <- file.path(csv, "Imports", "UnresolvedMonitor.csv")
   writeLines(c("FirstName,LastName,Email,Role", paste0("Taylor,Chen,", analyst, ",Analyst")), roster)
-  writeLines(c("QuestionID,SensorType,QuestionTag,QuestionColumnName,NotNormalAnswer",
-               "QID1,PurpleAir,PATQuestion1,Site Check,"), questions)
+  writeLines(c(
+    "QuestionID,SensorType,QuestionTag,QuestionColumnName,NotNormalAnswer",
+    "QID1,PurpleAir,PATQuestion1,Site Check,"
+  ), questions)
   writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-03-01,555901,April site,HealthFail,No"), tracker)
 
   april_survey <- "SV_MQApril2026"
   may_survey <- "SV_MQMayNew2026"
   stale_response_name <- "OlderAprilResponse.csv"
   stale_response <- file.path(export_dir, stale_response_name)
-  writeLines(c("RecipientEmail,EndDate,PATQuestion1_1,Unresolve_3,UnresolveNotes_3",
-               paste0(analyst, ",2026-04-18 09:00:00,Offline,No,Earlier follow-up")), stale_response)
+  writeLines(c(
+    "RecipientEmail,EndDate,PATQuestion1_1,Unresolve_3,UnresolveNotes_3",
+    paste0(analyst, ",2026-04-18 09:00:00,Offline,No,Earlier follow-up")
+  ), stale_response)
   monthly_log <- file.path(csv, "Exports", "QualtricsMonthlyLog.csv")
   log_before <- data.frame(
     OriginDate = c(rep("2026-04-01", 3L), rep("2026-05-01", 2L)),
@@ -194,8 +211,10 @@ test_that("MQ-I08: the historical report uses the newly retrieved April data", {
     RecordedDate = submitted_at, EndDate = submitted_at, ResponseId = "R_MQEleven2026", RecipientEmail = analyst,
     PATQuestion1_1 = "Online", Unresolve_3 = "Yes", UnresolveNotes_3 = "Reconnected at site"
   )
-  question_text <- c("Recorded Date", "End Date", "Response ID", "Recipient Email", "Site Check",
-                     "Is the issue resolved?", "Follow-up notes")
+  question_text <- c(
+    "Recorded Date", "End Date", "Response ID", "Recipient Email", "Site Check",
+    "Is the issue resolved?", "Follow-up notes"
+  )
   attr(response, "column_map") <- data.frame(
     qname = c("RecordedDate", "EndDate", "ResponseId", "RecipientEmail", "PATQuestion1_1", "Unresolve_3", "UnresolveNotes_3"),
     description = question_text,
@@ -276,15 +295,21 @@ test_that("MQ-I09: a missing historical question file stops the monthly report",
     Action = c("RetrieveResponse", "RetrieveQuestionDesc"),
     SaveData = c(response_name, questions_name)
   ), file.path(selected_csv, "Exports", "QualtricsMonthlyLog.csv"), row.names = FALSE)
-  writeLines(c("ResponseId,RecipientEmail,EndDate,PATQuestion1_1",
-               "R_MQApril2026,analyst@example.test,2026-04-18 11:00:00,Online"),
-             file.path(selected_exports, response_name))
+  writeLines(
+    c(
+      "ResponseId,RecipientEmail,EndDate,PATQuestion1_1",
+      "R_MQApril2026,analyst@example.test,2026-04-18 11:00:00,Online"
+    ),
+    file.path(selected_exports, response_name)
+  )
   utils::write.csv(data.frame(
     qname = "PATQuestion1_1", description = "Site Check", main = "Site Check",
     sub = "555903, PurpleAir, Decoy site", ImportId = "QID1_1", timeZone = NA_character_, choiceId = "1"
   ), file.path(default_exports, questions_name), row.names = FALSE)
-  writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-03-01,555901,April site,HealthFail,No"),
-             file.path(selected_csv, "Imports", "UnresolvedMonitor.csv"))
+  writeLines(
+    c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-03-01,555901,April site,HealthFail,No"),
+    file.path(selected_csv, "Imports", "UnresolvedMonitor.csv")
+  )
 
   workbook <- openxlsx::createWorkbook()
   openxlsx::addWorksheet(workbook, "MonitorStatus")
@@ -322,7 +347,8 @@ test_that("MQ-I09: a missing historical question file stops the monthly report",
       upload_root_folder = selected_root, current_date = as.Date("2026-04-18"),
       send_email = TRUE, smtp_api = "monthly-mock-token", smtp_sender = "maintainer@example.test"
     ),
-    paste0("file not found: ", missing_questions), fixed = TRUE
+    paste0("file not found: ", missing_questions),
+    fixed = TRUE
   )
   expect_length(calls, 0L)
   expect_identical(list.files(c(selected_root, default_root), all.files = TRUE, recursive = TRUE, full.names = TRUE), paths)
@@ -372,16 +398,24 @@ test_that("MQ-I10: the current report retains open issues and adds one starred h
     Unresolve_3 = "No", UnresolveNotes_3 = "Site visit still pending"
   ), response_path, row.names = FALSE)
   matrix_rows <- rep(c("1", "2"), each = 3L)
-  descriptions <- c("Response ID", "Recipient Email", "End Date", question_labels,
-                    "Is the issue resolved?", "Follow-up notes")
+  descriptions <- c(
+    "Response ID", "Recipient Email", "End Date", question_labels,
+    "Is the issue resolved?", "Follow-up notes"
+  )
   utils::write.csv(data.frame(
-    qname = c("ResponseId", "RecipientEmail", "EndDate", paste(tags, matrix_rows, sep = "_"),
-              "Unresolve_3", "UnresolveNotes_3"),
+    qname = c(
+      "ResponseId", "RecipientEmail", "EndDate", paste(tags, matrix_rows, sep = "_"),
+      "Unresolve_3", "UnresolveNotes_3"
+    ),
     description = descriptions, main = descriptions,
-    sub = c(rep("", 3L), rep("555902, PurpleAir, May site", 3L), rep("CL-MAY, Clarity, Clarity site", 3L),
-            rep("2026-04-01, 555901, April site, TrackingFail", 2L)),
-    ImportId = c("_recordId", "recipientEmail", "endDate", paste(question_ids, matrix_rows, sep = "_"),
-                 "QID66_3", "QID67_3"),
+    sub = c(
+      rep("", 3L), rep("555902, PurpleAir, May site", 3L), rep("CL-MAY, Clarity, Clarity site", 3L),
+      rep("2026-04-01, 555901, April site, TrackingFail", 2L)
+    ),
+    ImportId = c(
+      "_recordId", "recipientEmail", "endDate", paste(question_ids, matrix_rows, sep = "_"),
+      "QID66_3", "QID67_3"
+    ),
     timeZone = c(NA_character_, NA_character_, "UTC", rep(NA_character_, 8L)),
     choiceId = c(rep(NA_character_, 3L), matrix_rows, "3", "3")
   ), questions_path, row.names = FALSE)

@@ -38,15 +38,19 @@ test_that("MQ-U01: QSF retrieval renames the survey and preserves its elements",
   expect_length(captured$requests, 1L)
   request <- captured$requests[[1L]]
   expect_identical(request$method, "GET")
-  expect_identical(as.character(request$url),
-                   "https://usf.az1.qualtrics.com/API/v3/survey-definitions/SV-TEMPLATE?format=qsf")
+  expect_identical(
+    as.character(request$url),
+    "https://usf.az1.qualtrics.com/API/v3/survey-definitions/SV-TEMPLATE?format=qsf"
+  )
 })
 
 test_that("MQ-U01: QSF import uploads the definition and returns the new survey ID", {
   qsf <- jsonlite::fromJSON(
-    paste0('{"SurveyEntry":{"SurveyName":"May QA"},',
-           '"SurveyElements":[{"Element":"SQ","PrimaryAttribute":"QID42",',
-           '"Payload":{"Options":{},"Choices":[],"Notes":null,"Weight":0.12345678901234567}}]}'),
+    paste0(
+      '{"SurveyEntry":{"SurveyName":"May QA"},',
+      '"SurveyElements":[{"Element":"SQ","PrimaryAttribute":"QID42",',
+      '"Payload":{"Options":{},"Choices":[],"Notes":null,"Weight":0.12345678901234567}}]}'
+    ),
     simplifyVector = FALSE
   )
   captured <- new.env(parent = emptyenv())
@@ -60,8 +64,10 @@ test_that("MQ-U01: QSF import uploads the definition and returns the new survey 
     )
   })
 
-  expect_identical(create_survey_qsf("dummy-token", qsf, base_url = "https://ca1.qualtrics.com"),
-                   "SV_MQMayTest2026")
+  expect_identical(
+    create_survey_qsf("dummy-token", qsf, base_url = "https://ca1.qualtrics.com"),
+    "SV_MQMayTest2026"
+  )
 
   request <- captured$request
   wire <- captured$wire
@@ -110,8 +116,10 @@ test_that("MQ-U01: activation and publication target the requested survey", {
   expect_identical(as.character(activation$url), "https://usf.az1.qualtrics.com/API/v3/surveys/SV-MAY")
   expect_identical(qualtrics_request_json(activation)$isActive, TRUE)
   expect_identical(publication$method, "POST")
-  expect_identical(as.character(publication$url),
-                   "https://usf.az1.qualtrics.com/API/v3/survey-definitions/SV-MAY/versions")
+  expect_identical(
+    as.character(publication$url),
+    "https://usf.az1.qualtrics.com/API/v3/survey-definitions/SV-MAY/versions"
+  )
   expect_identical(qualtrics_request_json(publication)$Published, TRUE)
 })
 
@@ -128,13 +136,19 @@ test_that("MQ-F03-U01: question requests use the USF default or explicit host", 
   create_new_qualtrics_question("token", payload, "SV-test", base_url = alternate)
   modify_qualtrics_question("token", payload, "SV-test", "QID1", base_url = alternate)
 
-  paths <- c("/API/v3/survey-definitions/SV-test/questions/QID1",
-             "/API/v3/survey-definitions/SV-test/questions",
-             "/API/v3/survey-definitions/SV-test/questions/QID1")
-  expect_identical(vapply(captured$requests, function(req) req$method, character(1)),
-                   rep(c("GET", "POST", "PUT"), 2L))
-  expect_identical(vapply(captured$requests, function(req) as.character(req$url), character(1)),
-                   c(paste0("https://usf.az1.qualtrics.com", paths), paste0(alternate, paths)))
+  paths <- c(
+    "/API/v3/survey-definitions/SV-test/questions/QID1",
+    "/API/v3/survey-definitions/SV-test/questions",
+    "/API/v3/survey-definitions/SV-test/questions/QID1"
+  )
+  expect_identical(
+    vapply(captured$requests, function(req) req$method, character(1)),
+    rep(c("GET", "POST", "PUT"), 2L)
+  )
+  expect_identical(
+    vapply(captured$requests, function(req) as.character(req$url), character(1)),
+    c(paste0("https://usf.az1.qualtrics.com", paths), paste0(alternate, paths))
+  )
 })
 
 test_that("MQ-U02: mailing-list helpers send their inputs to the selected datacenter", {
@@ -143,7 +157,9 @@ test_that("MQ-U02: mailing-list helpers send their inputs to the selected datace
 
   expect_identical(create_mailing_list("dummy-token", "DIR-TEST", "May QA", base_url = host), "LIST-MAY")
   add_mailing_contact("dummy-token", "DIR-TEST", "LIST-MAY", "Sam", "Example",
-                      "analyst@example.test", base_url = host)
+    "analyst@example.test",
+    base_url = host
+  )
 
   expect_length(captured$requests, 2L)
   mailing_list <- captured$requests[[1L]]
@@ -153,8 +169,10 @@ test_that("MQ-U02: mailing-list helpers send their inputs to the selected datace
   expect_identical(qualtrics_request_json(mailing_list), list(name = "May QA"))
   expect_identical(contact$method, "POST")
   expect_identical(as.character(contact$url), paste0(host, "/API/v3/directories/DIR-TEST/mailinglists/LIST-MAY/contacts"))
-  expect_identical(qualtrics_request_json(contact),
-                   list(firstName = "Sam", lastName = "Example", email = "analyst@example.test"))
+  expect_identical(
+    qualtrics_request_json(contact),
+    list(firstName = "Sam", lastName = "Example", email = "analyst@example.test")
+  )
 })
 
 test_that("MQ-U02: a monthly distribution links the requested survey, list and message", {
@@ -163,7 +181,8 @@ test_that("MQ-U02: a monthly distribution links the requested survey, list and m
   local_mocked_bindings(Sys.time = function() now, .package = "base")
 
   distribute_qualtrics_survey("dummy-token", "LIB-TEST", "MSG-TEST", "LIST-MAY", "May QA", "SV-MAY",
-                             isMultiple = TRUE)
+    isMultiple = TRUE
+  )
 
   expect_length(captured$requests, 1L)
   request <- captured$requests[[1L]]
@@ -192,9 +211,11 @@ test_that("Qualtrics link expiry rolls back to the last day of the next UTC mont
   for (i in seq_len(nrow(cases))) {
     now <- as.POSIXct(cases$time[[i]], tz = cases$timezone[[i]])
     distribute_qualtrics_survey("dummy-token", "LIB-test", "MSG-test", "LIST-test", "Test", "SV-test",
-                               isMultiple = TRUE)
+      isMultiple = TRUE
+    )
     payload <- qualtrics_request_json(captured$requests[[i]])
     expect_identical(payload$surveyLink$expirationDate, cases$expiry[[i]],
-                     info = paste(cases$time[[i]], cases$timezone[[i]]))
+      info = paste(cases$time[[i]], cases$timezone[[i]])
+    )
   }
 })

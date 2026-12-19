@@ -120,8 +120,7 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
                                 records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                 clarity_api_key = Sys.getenv("CLARITYAPI"),
                                 aggregation_periods = c("day", "hour"),
-                                automatic_download = Sys.getenv("AUTOMATIC_DOWNLOAD", unset = "MANUAL")
-                        ) {
+                                automatic_download = Sys.getenv("AUTOMATIC_DOWNLOAD", unset = "MANUAL")) {
   validate_automatic_download(automatic_download)
   current_date <- checked_workflow_date(current_date, timezone = "UTC")
   # Validate required parameters
@@ -160,8 +159,10 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
   }
   if (!all(aggregation_periods %in% valid_periods)) {
     invalid_periods <- aggregation_periods[!aggregation_periods %in% valid_periods]
-    stop(paste("Invalid aggregation periods:", paste(invalid_periods, collapse = ", "),
-               ". Valid options are:", paste(valid_periods, collapse = ", ")))
+    stop(paste(
+      "Invalid aggregation periods:", paste(invalid_periods, collapse = ", "),
+      ". Valid options are:", paste(valid_periods, collapse = ", ")
+    ))
   }
   if (length(aggregation_periods) > 2) {
     stop("aggregation_periods can contain at most 2 periods: 'day' and/or 'hour'.")
@@ -227,9 +228,10 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
 
   # Create folder name
   newFolderName <- paste("Clarity",
-                         as.character(start_of_last_month),
-                         as.character(start_of_current_month),
-                         sep = ".")
+    as.character(start_of_last_month),
+    as.character(start_of_current_month),
+    sep = "."
+  )
 
   # Create folder paths
   folderPath <- file.path("CSV", "Clarity", newFolderName)
@@ -253,7 +255,9 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
     unlisted <- unique(clarity_data$datasourceId[!is_listed])
     if (length(unlisted)) {
       warning("Skipping unlisted Clarity datasource IDs for ", period_name, " data: ",
-              paste(unlisted, collapse = ", "), call. = FALSE)
+        paste(unlisted, collapse = ", "),
+        call. = FALSE
+      )
     }
 
     clarity_data <- clarity_data[is_listed, , drop = FALSE] %>%
@@ -264,7 +268,8 @@ save_clarity_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
 
     # Get reference sites
     clarity_reference_data <- split_clarity_reference_data_by_datasource(
-      clarity_data, records_folder = records_folder
+      clarity_data,
+      records_folder = records_folder
     ) %>%
       purrr::list_flatten()
     clarity_reference_data <- clarity_reference_data[!duplicated(names(clarity_reference_data))]

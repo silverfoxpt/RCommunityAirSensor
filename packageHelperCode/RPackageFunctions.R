@@ -25,12 +25,12 @@ report <- CreatePackageReport(
   pkg_reporters = list(FunctionReporter$new())
 )
 
-fr <- report$FunctionReporter  # <-- correct accessor
+fr <- report$FunctionReporter # <-- correct accessor
 stopifnot(inherits(fr, "FunctionReporter"))
 
 # Build igraph from reporter tables
-edges_df <- as.data.frame(fr$edges)[, c("SOURCE","TARGET")]
-colnames(edges_df) <- c("from","to")
+edges_df <- as.data.frame(fr$edges)[, c("SOURCE", "TARGET")]
+colnames(edges_df) <- c("from", "to")
 verts_df <- data.frame(name = as.data.frame(fr$nodes)$node, stringsAsFactors = FALSE)
 
 library(igraph)
@@ -64,7 +64,7 @@ igraph_to_drawio_csv <- function(g) {
 
   # --- Data frame in draw.io column order ---
   df <- data.frame(
-    id   = ids,
+    id = ids,
     name = name_col,
     refs = refs,
     stringsAsFactors = FALSE

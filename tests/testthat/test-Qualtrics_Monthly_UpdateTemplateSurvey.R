@@ -25,8 +25,10 @@ test_that("MQ-U07: a missing source workbook fails before creating a snapshot", 
   missing_workbook <- file.path(root, "missing.xlsx")
   archive <- file.path(root, "CSV", "QATimeshift")
 
-  expect_error(copy_original_QAMonitorFile(missing_workbook, archive, as.Date("2026-05-18")),
-               "Source file not found: .*missing[.]xlsx")
+  expect_error(
+    copy_original_QAMonitorFile(missing_workbook, archive, as.Date("2026-05-18")),
+    "Source file not found: .*missing[.]xlsx"
+  )
   expect_false(dir.exists(archive))
 })
 
@@ -62,7 +64,8 @@ test_that("MQ-U07 and MQ-F03-U03: the unresolved matrix preserves answers and us
   )
 
   suppressMessages(update_list_unresolved_monitor_qualtrics("dummy-token", "SV-TEMPLATE", "QID66", root,
-                                                           base_url = "https://ca1.qualtrics.com"))
+    base_url = "https://ca1.qualtrics.com"
+  ))
 
   expect_identical(captured$read, c("SV-TEMPLATE", "QID66"))
   expect_identical(captured$write, c("SV-TEMPLATE", "QID66"))

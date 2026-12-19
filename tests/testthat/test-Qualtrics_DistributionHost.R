@@ -33,9 +33,12 @@ test_that("TC-F08-001: distribution honors the host and defaults to USF", {
   capture <- f08_capture_requests()
   distribute_qualtrics_survey("dummy-token", "LIB-test", "MSG-test", "LIST-test", "Test", "SURVEY-test")
   distribute_qualtrics_survey("dummy-token", "LIB-test", "MSG-test", "LIST-test", "Test", "SURVEY-test",
-                             base_url = "https://ca1.qualtrics.com")
-  expect_identical(capture$requests, paste0("POST ",
-    c("https://usf.az1.qualtrics.com", "https://ca1.qualtrics.com"), f08_distribution_path))
+    base_url = "https://ca1.qualtrics.com"
+  )
+  expect_identical(capture$requests, paste0(
+    "POST ",
+    c("https://usf.az1.qualtrics.com", "https://ca1.qualtrics.com"), f08_distribution_path
+  ))
 })
 
 test_that("TC-F08-002: the mailing-list helper uses the chosen host for both requests", {
@@ -44,7 +47,8 @@ test_that("TC-F08-002: the mailing-list helper uses the chosen host for both req
   expect_identical(capture$requests, paste0("POST https://usf.az1.qualtrics.com", f08_list_paths))
   capture$requests <- character()
   create_and_add_contact_from_personnel_list("dummy-token", "DIR-test", "Test", f08_participants(),
-                                             base_url = "https://ca1.qualtrics.com")
+    base_url = "https://ca1.qualtrics.com"
+  )
   expect_identical(capture$requests, paste0("POST https://ca1.qualtrics.com", f08_list_paths))
 })
 

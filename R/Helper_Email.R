@@ -119,11 +119,11 @@ require_smtp2go_acceptance <- function(response) {
 #' @concept addRoxygenComments:true
 send_email_smtp2go <- function(api_key, sender, recipient, subject, text_body) {
   .send_email_smtp2go_request(list(
-      sender = sender,
-      to = list(recipient),
-      subject = subject,
-      text_body = text_body
-    ), api_key = api_key)
+    sender = sender,
+    to = list(recipient),
+    subject = subject,
+    text_body = text_body
+  ), api_key = api_key)
 }
 
 #' Send Email with Attachment via SMTP2GO API
@@ -177,21 +177,20 @@ send_email_smtp2go_attachment <- function(api_key, sender, recipient, subject, t
   mimetype <- mime::guess_type(attachment_path)
 
   .send_email_smtp2go_request(list(
-      sender = sender,
-      to = recipient,
-      subject = subject,
-      text_body = text_body,
-      attachments = list(
-        list(
-          filename = attachment_name,
-          fileblob = file_content,
-          mimetype = mimetype
-        )
+    sender = sender,
+    to = recipient,
+    subject = subject,
+    text_body = text_body,
+    attachments = list(
+      list(
+        filename = attachment_name,
+        fileblob = file_content,
+        mimetype = mimetype
       )
-    ), api_key = api_key)
+    )
+  ), api_key = api_key)
 }
 
 # Update 22/10/2025:
 # - Add httr2::, mime:: base64enc:: prefixes to function calls
 # - Add roxygen2 comments
-

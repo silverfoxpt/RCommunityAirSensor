@@ -66,7 +66,8 @@ qualtrics_workflow_files <- function() {
   root <- withr::local_tempdir(.local_envir = scope)
   roots <- list(a = file.path(root, "A"), b = file.path(root, "B"), records = file.path(root, "records"))
   withr::local_envvar(c(UPLOAD_ROOT_FOLDER = roots$a, RECORDS_ROOT_FOLDER = roots$records),
-                     .local_envir = scope)
+    .local_envir = scope
+  )
   date <- Sys.Date()
   week <- date - as.POSIXlt(date)$wday
   month <- as.Date(format(date, "%Y-%m-01"))
@@ -77,8 +78,10 @@ qualtrics_workflow_files <- function() {
       dir.create(file.path(csv, folder), recursive = TRUE, showWarnings = FALSE)
     }
     id <- if (site == "a") "555901" else "555902"
-    write_workflow_tracking_workbook(file.path(csv, "QATimeshift", paste0("CAMNMonitorTracking_", month, ".xlsx")),
-                                     id, paste0("SITE-", toupper(site)))
+    write_workflow_tracking_workbook(
+      file.path(csv, "QATimeshift", paste0("CAMNMonitorTracking_", month, ".xlsx")),
+      id, paste0("SITE-", toupper(site))
+    )
 
     for (frequency in c("Weekly", "Monthly")) {
       date_key <- if (frequency == "Weekly") week else month
@@ -87,12 +90,21 @@ qualtrics_workflow_files <- function() {
     }
     writeLines("OriginDate,Action", file.path(csv, "Exports", "QualtricsUpdateLog.csv"))
     utils::write.csv(data.frame(Role = "Analyst", Email = paste0("analyst-", site, "@example.test")),
-                     file.path(csv, "Imports", "MainPersonnel.csv"), row.names = FALSE)
+      file.path(csv, "Imports", "MainPersonnel.csv"),
+      row.names = FALSE
+    )
     utils::write.csv(data.frame(QuestionID = paste0("QID-", site), SensorType = "PurpleAir"),
-                     file.path(csv, "Imports", "MonthlyUpdateQuestion.csv"), row.names = FALSE)
-    utils::write.csv(data.frame(OriginDate = "2026-04-01", DeviceID = id, SiteName = paste("Site", site),
-                                Reason = "HealthFail", Resolved = "No"),
-                     file.path(csv, "Imports", "UnresolvedMonitor.csv"), row.names = FALSE)
+      file.path(csv, "Imports", "MonthlyUpdateQuestion.csv"),
+      row.names = FALSE
+    )
+    utils::write.csv(
+      data.frame(
+        OriginDate = "2026-04-01", DeviceID = id, SiteName = paste("Site", site),
+        Reason = "HealthFail", Resolved = "No"
+      ),
+      file.path(csv, "Imports", "UnresolvedMonitor.csv"),
+      row.names = FALSE
+    )
   }
   dir.create(roots$records)
   write_workflow_tracking_workbook(file.path(roots$records, "CAMNMonitorTracking.xlsx"), "555903", "SITE-R")
@@ -102,8 +114,10 @@ qualtrics_workflow_files <- function() {
 test_that("TC-F04-009: survey creation and sending use the same selected root", {
   roots <- qualtrics_workflow_files()
   run_date <- Sys.Date()
-  writeLines(c("OriginDate,Action", paste(run_date, "UpdateMonthlyTemplate", sep = ",")),
-             file.path(roots$b, "CSV", "Exports", "QualtricsUpdateLog.csv"))
+  writeLines(
+    c("OriginDate,Action", paste(run_date, "UpdateMonthlyTemplate", sep = ",")),
+    file.path(roots$b, "CSV", "Exports", "QualtricsUpdateLog.csv")
+  )
   created <- 0L
   recipients <- character()
   sent <- character()
@@ -126,10 +140,14 @@ test_that("TC-F04-009: survey creation and sending use the same selected root", 
     },
     .package = "CoAirSensor"
   )
-  create_args <- list(qualtrics_api_key = "dummy-key", template_id = "SV-template",
-                      current_date = run_date, upload_root_folder = roots$b)
-  send_args <- list(qualtrics_api_key = "dummy-key", directory_id = "DIR-test", library_id = "LIB-test",
-                    message_id = "MSG-test", upload_root_folder = roots$b)
+  create_args <- list(
+    qualtrics_api_key = "dummy-key", template_id = "SV-template",
+    current_date = run_date, upload_root_folder = roots$b
+  )
+  send_args <- list(
+    qualtrics_api_key = "dummy-key", directory_id = "DIR-test", library_id = "LIB-test",
+    message_id = "MSG-test", upload_root_folder = roots$b
+  )
   expect_identical(do.call(qualtrics_create_weekly_survey, create_args), "SV-created-1")
   expect_identical(do.call(qualtrics_create_monthly_survey, create_args), "SV-created-2")
   expect_null(do.call(qualtrics_create_weekly_survey, create_args))
@@ -220,9 +238,13 @@ test_that("MQ-I01: the monthly template uses the dated workbook and updates all 
       Answers = list("4" = list(Display = "Confirmed"), "7" = list(Display = "Follow up")),
       AnswerOrder = list("7", "4"), NextChoiceId = 9L, NextAnswerId = 8L,
       DisplayLogic = list(
-        "0" = list("0" = list(LogicType = "EmbeddedField", LeftOperand = "MonthlyReview",
-                              Operator = "EqualTo", RightOperand = "Yes", Type = "Expression"),
-                   Type = "If"),
+        "0" = list(
+          "0" = list(
+            LogicType = "EmbeddedField", LeftOperand = "MonthlyReview",
+            Operator = "EqualTo", RightOperand = "Yes", Type = "Expression"
+          ),
+          Type = "If"
+        ),
         Type = "BooleanExpression", inPage = FALSE
       )
     )
@@ -248,8 +270,10 @@ test_that("MQ-I01: the monthly template uses the dated workbook and updates all 
         stop("Unexpected token on the mocked Qualtrics request")
       }
       captured$calls <- c(captured$calls, paste(request$method, id))
-      reply <- list(meta = list(httpStatus = "200 - OK",
-                                requestId = sprintf("00000000-0000-4000-8000-%012d", length(captured$calls))))
+      reply <- list(meta = list(
+        httpStatus = "200 - OK",
+        requestId = sprintf("00000000-0000-4000-8000-%012d", length(captured$calls))
+      ))
       if (identical(request$method, "GET")) {
         reply$result <- templates[[id]]
       } else {
@@ -261,14 +285,18 @@ test_that("MQ-I01: the monthly template uses the dated workbook and updates all 
       if (startsWith(url, proxy_host)) {
         reply$meta$notice <- paste("Request proxied to", home_host)
       }
-      httr2::response(status_code = 200L, url = url, headers = list("Content-Type" = "application/json"),
-                      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+      httr2::response(
+        status_code = 200L, url = url, headers = list("Content-Type" = "application/json"),
+        body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+      )
     },
     .package = "httr2"
   )
 
-  expect_true(suppressMessages(qualtrics_update_monthly_template_survey(dummy_token, survey,
-                                                                          upload_root_folder = roots$b)))
+  expect_true(suppressMessages(qualtrics_update_monthly_template_survey(
+    dummy_token, survey,
+    upload_root_folder = roots$b
+  )))
 
   expect_length(captured$calls, 6L)
   expect_setequal(captured$calls, c(paste("GET", names(templates)), paste("PUT", names(templates))))
@@ -286,8 +314,10 @@ test_that("MQ-I01: the monthly template uses the dated workbook and updates all 
   expect_identical(unname(tools::md5sum(snapshot)), unname(source_hash))
   expect_identical(tools::md5sum(source_workbook), source_hash)
   expect_identical(tools::md5sum(list.files(roots$a, recursive = TRUE, full.names = TRUE)), decoy_hashes)
-  expect_identical(utils::read.csv(update_log),
-                   data.frame(OriginDate = "2026-05-18", Action = "UpdateMonthlyTemplate"))
+  expect_identical(
+    utils::read.csv(update_log),
+    data.frame(OriginDate = "2026-05-18", Action = "UpdateMonthlyTemplate")
+  )
 })
 
 test_that("MQ-I02: a failed follow-up question update leaves the template log untouched", {
@@ -305,9 +335,11 @@ test_that("MQ-I02: a failed follow-up question update leaves the template log un
     "2026-03-01,555902,Site b,HealthFail,Yes",
     "2026-04-01,555902,Site b,HealthFail,No"
   ), file.path(imports, "UnresolvedMonitor.csv"))
-  preserved_files <- c(source_workbook, list.files(imports, full.names = TRUE),
-                       list.files(exports, full.names = TRUE),
-                       list.files(roots$a, recursive = TRUE, full.names = TRUE))
+  preserved_files <- c(
+    source_workbook, list.files(imports, full.names = TRUE),
+    list.files(exports, full.names = TRUE),
+    list.files(roots$a, recursive = TRUE, full.names = TRUE)
+  )
   original_hashes <- tools::md5sum(preserved_files)
   previous_snapshot_hash <- unname(tools::md5sum(snapshot))
 
@@ -344,13 +376,16 @@ test_that("MQ-I02: a failed follow-up question update leaves the template log un
     if (status == 503L) {
       reply$meta$error <- list(errorCode = "SYNTHETIC_OUTAGE", errorMessage = "Temporary question update outage")
     }
-    httr2::response(status_code = status, url = url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+    httr2::response(
+      status_code = status, url = url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
   })
 
   expect_error(
     suppressMessages(qualtrics_update_monthly_template_survey(dummy_token, survey, upload_root_folder = roots$b)),
-    "HTTP 503", class = "httr2_http_503"
+    "HTTP 503",
+    class = "httr2_http_503"
   )
 
   expect_identical(calls, names(statuses))
@@ -389,8 +424,10 @@ test_that("MQ-I03: the monthly workflow imports the hosted QSF and publishes the
         Choices = list("1" = list(Display = "2026-04-01, 555902, Site b, HealthFail")),
         ChoiceOrder = list("1")
       )),
-      list(SurveyID = template_id, Element = "SO", PrimaryAttribute = "Survey Options",
-           Payload = list(BackButton = "true", SurveyProtection = "PublicSurvey"))
+      list(
+        SurveyID = template_id, Element = "SO", PrimaryAttribute = "Survey Options",
+        Payload = list(BackButton = "true", SurveyProtection = "PublicSurvey")
+      )
     )
   )
   expected_qsf <- hosted_qsf
@@ -437,12 +474,16 @@ test_that("MQ-I03: the monthly workflow imports the hosted QSF and publishes the
       requestId = sprintf("00000000-0000-4000-8000-%012d", length(calls))
     ))
     reply$result <- result
-    httr2::response(status_code = 200L, url = url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+    httr2::response(
+      status_code = 200L, url = url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
   })
 
-  args <- list(qualtrics_api_key = dummy_token, template_id = template_id,
-               current_date = as.Date("2026-05-18"), upload_root_folder = selected_root)
+  args <- list(
+    qualtrics_api_key = dummy_token, template_id = template_id,
+    current_date = as.Date("2026-05-18"), upload_root_folder = selected_root
+  )
   expect_identical(do.call(qualtrics_create_monthly_survey, args), new_id)
   expect_identical(calls, names(routes))
   expect_identical(request_bodies$import$name, survey_name)
@@ -479,11 +520,15 @@ test_that("MQ-I04: the sender submits the logged monthly survey to the analyst o
   log_header <- "OriginDate,Action,SaveData"
   roster_header <- "FirstName,LastName,Email,Role"
   may_survey <- "SV_MQMayNew2026"
-  writeLines(c(log_header, "2026-04-01,CreateSurvey,SV_MQApril2026",
-               paste("2026-05-01,CreateSurvey", may_survey, sep = ",")), monthly_log)
+  writeLines(c(
+    log_header, "2026-04-01,CreateSurvey,SV_MQApril2026",
+    paste("2026-05-01,CreateSurvey", may_survey, sep = ",")
+  ), monthly_log)
   writeLines(c(log_header, "2026-05-01,CreateSurvey,SV_MQDefault2026"), default_log)
-  writeLines(c(roster_header, "Taylor,Chen,analyst@example.test,Analyst",
-               "Morgan,Reed,maintainer@example.test,Maintainer"), roster)
+  writeLines(c(
+    roster_header, "Taylor,Chen,analyst@example.test,Analyst",
+    "Morgan,Reed,maintainer@example.test,Maintainer"
+  ), roster)
   writeLines(c(roster_header, "Casey,Diaz,decoy@example.test,Analyst"), default_roster)
   original_log_hash <- tools::md5sum(monthly_log)
   preserved_files <- c(roster, default_roster, default_log)
@@ -493,8 +538,10 @@ test_that("MQ-I04: the sender submits the logged monthly survey to the analyst o
   local_mocked_bindings(Sys.time = function() now, .package = "base")
   create_list_and_contact <- create_and_add_contact_from_personnel_list
   mockery::stub(create_list_and_contact, "Sys.sleep", function(seconds) invisible(NULL))
-  local_mocked_bindings(create_and_add_contact_from_personnel_list = create_list_and_contact,
-                        .package = "CoAirSensor")
+  local_mocked_bindings(
+    create_and_add_contact_from_personnel_list = create_list_and_contact,
+    .package = "CoAirSensor"
+  )
 
   origin <- "https://ca1.qualtrics.com"
   directory <- "POOL_MQTest2026"
@@ -503,10 +550,14 @@ test_that("MQ-I04: the sender submits the logged monthly survey to the analyst o
   message_id <- "MS_MQMayEmail2026"
   token <- "monthly-mock-token"
   list_url <- paste0(origin, "/API/v3/directories/", directory, "/mailinglists")
-  routes <- c(mailing_list = list_url, contact = paste0(list_url, "/", mailing_list, "/contacts"),
-              distribution = paste0(origin, "/API/v3/distributions"))
-  response_ids <- c(mailing_list = mailing_list, contact = "CID_MQAnalyst2026",
-                    distribution = "EMD_MQMayDist2026")
+  routes <- c(
+    mailing_list = list_url, contact = paste0(list_url, "/", mailing_list, "/contacts"),
+    distribution = paste0(origin, "/API/v3/distributions")
+  )
+  response_ids <- c(
+    mailing_list = mailing_list, contact = "CID_MQAnalyst2026",
+    distribution = "EMD_MQMayDist2026"
+  )
   calls <- character()
   bodies <- list()
   log_hash_at_submission <- NULL
@@ -526,12 +577,16 @@ test_that("MQ-I04: the sender submits the logged monthly survey to the analyst o
       httpStatus = "200 - OK",
       requestId = sprintf("00000000-0000-4000-8000-%012d", length(calls))
     ))
-    httr2::response(status_code = 200L, url = url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+    httr2::response(
+      status_code = 200L, url = url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
   })
 
-  args <- list(current_date = as.Date("2026-05-18"), qualtrics_api_key = token, directory_id = directory,
-               library_id = library_id, message_id = message_id, base_url = origin, upload_root_folder = selected_root)
+  args <- list(
+    current_date = as.Date("2026-05-18"), qualtrics_api_key = token, directory_id = directory,
+    library_id = library_id, message_id = message_id, base_url = origin, upload_root_folder = selected_root
+  )
   expect_null(do.call(qualtrics_send_monthly_survey, args))
   expect_identical(calls, names(routes))
   expect_match(bodies$mailing_list$name, ".+")
@@ -571,16 +626,20 @@ test_that("MQ-I05: an HTTP 500 from distribution leaves the monthly send eligibl
   local_mocked_bindings(Sys.time = function() now, .package = "base")
   create_list_and_contact <- create_and_add_contact_from_personnel_list
   mockery::stub(create_list_and_contact, "Sys.sleep", function(seconds) invisible(NULL))
-  local_mocked_bindings(create_and_add_contact_from_personnel_list = create_list_and_contact,
-                        .package = "CoAirSensor")
+  local_mocked_bindings(
+    create_and_add_contact_from_personnel_list = create_list_and_contact,
+    .package = "CoAirSensor"
+  )
 
   origin <- "https://ca1.qualtrics.com"
   directory <- "POOL_MQTest2026"
   mailing_list <- "CG_MQMayList2026"
   token <- "monthly-mock-token"
   list_url <- paste0(origin, "/API/v3/directories/", directory, "/mailinglists")
-  routes <- c(mailing_list = list_url, contact = paste0(list_url, "/", mailing_list, "/contacts"),
-              distribution = paste0(origin, "/API/v3/distributions"))
+  routes <- c(
+    mailing_list = list_url, contact = paste0(list_url, "/", mailing_list, "/contacts"),
+    distribution = paste0(origin, "/API/v3/distributions")
+  )
   response_ids <- c(mailing_list = mailing_list, contact = "CID_MQAnalyst2026")
   calls <- character()
   attempted_distribution <- NULL
@@ -597,22 +656,29 @@ test_that("MQ-I05: an HTTP 500 from distribution leaves the monthly send eligibl
       attempted_distribution <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
       status <- 500L
       reply$meta$httpStatus <- "500 - Internal Server Error"
-      reply$meta$error <- list(errorCode = "SYNTHETIC_DISTRIBUTION_ERROR",
-                              errorMessage = "Internal server error for the distribution request")
+      reply$meta$error <- list(
+        errorCode = "SYNTHETIC_DISTRIBUTION_ERROR",
+        errorMessage = "Internal server error for the distribution request"
+      )
     } else {
       status <- 200L
       reply$meta$httpStatus <- "200 - OK"
       reply$result <- list(id = response_ids[[route]])
     }
-    httr2::response(status_code = status, url = url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+    httr2::response(
+      status_code = status, url = url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
   })
 
   expect_error(
-    qualtrics_send_monthly_survey(current_date = as.Date("2026-05-18"), qualtrics_api_key = token,
-                                directory_id = directory, library_id = "UR_MQTestLib2026", message_id = "MS_MQMayEmail2026",
-                                base_url = origin, upload_root_folder = root),
-    "HTTP 500", class = "httr2_http_500"
+    qualtrics_send_monthly_survey(
+      current_date = as.Date("2026-05-18"), qualtrics_api_key = token,
+      directory_id = directory, library_id = "UR_MQTestLib2026", message_id = "MS_MQMayEmail2026",
+      base_url = origin, upload_root_folder = root
+    ),
+    "HTTP 500",
+    class = "httr2_http_500"
   )
   expect_identical(calls, names(routes))
   expect_identical(attempted_distribution$recipients$mailingListId, mailing_list)

@@ -81,7 +81,8 @@ test_that("TEST-INR-107: Clarity archive hours and colors use the UTC month", {
   )
 
   template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
   status_start <- which(startsWith(lines, "# 1. Current sensors"))

@@ -164,8 +164,10 @@ save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC")
   for (average in names(downloads)) {
     available <- !failed[[average]]
     purrr::pwalk(
-      list(sensor_ids[available], downloads[[average]][available],
-           sensor_owners[available], sensor_shortcode[available]),
+      list(
+        sensor_ids[available], downloads[[average]][available],
+        sensor_owners[available], sensor_shortcode[available]
+      ),
       save_aq_to_csv,
       average = average,
       foldername = file.path(root_folder, folderPath),

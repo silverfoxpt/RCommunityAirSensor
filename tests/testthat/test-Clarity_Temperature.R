@@ -31,8 +31,10 @@ f05_temperature_plot <- function(measurements) {
     myData = list(RecentSensorData = list(SYNTHETIC = measurements))
   )
   # Extract actual template code without rendering or running unrelated chunks.
-  script <- knitr::purl(text = readLines(template, warn = FALSE), documentation = 0,
-                       quiet = TRUE, envir = template_environment)
+  script <- knitr::purl(
+    text = readLines(template, warn = FALSE), documentation = 0,
+    quiet = TRUE, envir = template_environment
+  )
   expressions <- parse(text = script)
   for (name in c("get_lineplot_info", "generate_scatter_plot_data", "tempGraph")) {
     assignment <- Filter(function(expression) {

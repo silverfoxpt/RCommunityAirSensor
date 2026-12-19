@@ -80,7 +80,8 @@ verify_clarity_pdf <- function(source, scratch_parent) {
   )
 
   template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   inputs <- c(workbook_path, daily_csv, hourly_csv, template)
   before <- tools::md5sum(inputs)
   cat("Scratch directory:", scratch, "\n")
@@ -100,8 +101,10 @@ verify_clarity_pdf <- function(source, scratch_parent) {
   stopifnot(info$pages > 0L)
   pages <- pdftools::pdf_text(pdf)
   text <- gsub("[[:space:]]+", " ", paste(pages, collapse = " "))
-  required <- c(device_id, site_code, "Hourly data quality assessment", "completeness assessment",
-                "Appendix A", "Appendix B")
+  required <- c(
+    device_id, site_code, "Hourly data quality assessment", "completeness assessment",
+    "Appendix A", "Appendix B"
+  )
   missing <- required[!vapply(required, function(fragment) grepl(fragment, text, fixed = TRUE), logical(1L))]
   if (length(missing)) stop("Expected PDF content missing: ", paste(missing, collapse = ", "))
   appendix_page <- tail(grep("Appendix B", pages, fixed = TRUE), 1L)
@@ -112,8 +115,10 @@ verify_clarity_pdf <- function(source, scratch_parent) {
   pm25_headers <- words[words$text == "PM25" & words$y > appendix_y, ]
   if (nrow(time_header) != 1L || !nrow(pm25_headers)) stop("Could not locate the Appendix B Time column.")
   # PDF line wrapping can place the rest of the timestamp after values from other columns in the text layer.
-  time_words <- words[words$y > time_header$y & words$x >= time_header$x - 1L &
-                      words$x + words$width <= min(pm25_headers$x), ]
+  time_words <- words[
+    words$y > time_header$y & words$x >= time_header$x - 1L &
+      words$x + words$width <= min(pm25_headers$x),
+  ]
   displayed_times <- paste0(time_words$text[order(time_words$y, time_words$x)], collapse = "")
   sample_time <- "2026-03-08T03:00:00-04:00"
   if (!grepl(sample_time, displayed_times, fixed = TRUE)) {

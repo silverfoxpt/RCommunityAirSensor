@@ -31,8 +31,10 @@ test_that("TEST-DNL-965: all archive readers keep daily files daily after a pare
   flagged_root <- file.path(parent, "Hourly-Archives")
   month <- as.Date("2026-04-01")
   folders <- c(Clarity = "Clarity", `Clarity-Reference` = "Clarity", PurpleAir = "PurpleAir")
-  filenames <- c("20260401-20260430_CN_CLA001-Owner_SITE_Daily.csv", "260401-260430_R_TEST_Daily.csv",
-                 "PA_Daily_123456-Site.csv")
+  filenames <- c(
+    "20260401-20260430_CN_CLA001-Owner_SITE_Daily.csv", "260401-260430_R_TEST_Daily.csv",
+    "PA_Daily_123456-Site.csv"
+  )
   paths <- file.path(root, "CSV", names(folders), paste0(folders, ".2026-04-01.2026-04-30"), filenames)
   for (folder in dirname(paths)) dir.create(folder, recursive = TRUE)
   writeLines(c("datasourceId,startOfPeriod", "CLA001,2026-04-01T00:00:00Z"), paths[1L])
@@ -63,8 +65,10 @@ test_that("TEST-DNL-965: all archive readers keep daily files daily after a pare
     expect_identical(names(clarity_analysis$DayReference), "R_TEST")
     expect_identical(names(purpleair_analysis$PurpleAirDay), "123456")
     expect_identical(purpleair_analysis$PurpleAirDay[["123456"]]$pm2_5ConcMass24HourMean.value, 9L)
-    for (hourly in list(clarity$Hourly, purpleair$Hourly, clarity_analysis$Hour,
-                        clarity_analysis$HourReference, purpleair_analysis$PurpleAirHour)) {
+    for (hourly in list(
+      clarity$Hourly, purpleair$Hourly, clarity_analysis$Hour,
+      clarity_analysis$HourReference, purpleair_analysis$PurpleAirHour
+    )) {
       expect_length(hourly, 0L)
     }
   }

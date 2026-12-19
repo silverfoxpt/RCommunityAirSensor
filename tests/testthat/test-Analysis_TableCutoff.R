@@ -23,10 +23,12 @@ test_that("TC-F13-002: daily device and site plots identify readings with their 
   day <- as.Date("2026-04-01")
   site_info <- data.frame(DeviceID = c("TEST-A", "TEST-B"), ShortCode = "TEST")
   daily <- generate_scatter_plot_data(input, "raw", "calibrated", "PM2.5", "Daily",
-                                      start_date = day, timezone = "UTC")
+    start_date = day, timezone = "UTC"
+  )
   site <- generate_sitebase_scatter_plot_data(
     list("TEST-A" = input, "TEST-B" = transform(input, datasourceId = "TEST-B", calibrated = 20)),
-    site_info, "TEST", "calibrated", "PM2.5", "Site", start_date = day, timezone = "UTC"
+    site_info, "TEST", "calibrated", "PM2.5", "Site",
+    start_date = day, timezone = "UTC"
   )
 
   expect_match(daily$labels$caption, "Warning: 2 readings above 500", fixed = TRUE)
@@ -43,7 +45,8 @@ test_that("TC-F13-003: hourly plot groups distinguish the table cutoff from the 
   input <- f13_observations()
   diurnal <- generate_diurnal_boxplot_data(input, "calibrated", "NO2", "Hourly", type = "NO2", timezone = "UTC")
   weekly <- generate_weekly_boxplot_data(
-    input, "calibrated", "NO2", "Weekly", type = "NO2", start_date = as.Date("2026-04-01"), timezone = "UTC"
+    input, "calibrated", "NO2", "Weekly",
+    type = "NO2", start_date = as.Date("2026-04-01"), timezone = "UTC"
   )
   for (plot in list(diurnal, weekly)) {
     expect_match(plot$labels$caption, "Warning: 1 reading above 500", fixed = TRUE)
@@ -64,7 +67,8 @@ test_that("TC-F13-004: both templates print the paired boxplot warning list belo
 
   for (pollutant in c("PM2_5", "NO2")) {
     template <- system.file("report-templates", paste0("Analysis_Template", pollutant, ".Rmd"),
-                            package = "CoAirSensor", mustWork = TRUE)
+      package = "CoAirSensor", mustWork = TRUE
+    )
     testthat::skip_if_not(file.exists(template), "Source analysis templates unavailable")
     lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
     section <- grep("^## 1\\.3\\.", lines)
@@ -122,8 +126,10 @@ test_that("TC-F13-006: a table with no eligible readings can precede the warning
 
 f13_plot_range_input <- function(spacing) {
   dates <- seq.Date(as.Date("2026-04-06"), by = spacing, length.out = 4L)
-  data.frame(startOfPeriod = paste0(dates, "T07:00:00Z"), datasourceId = "TEST-A",
-             raw = c(10, 20, 60, 90), calibrated = c(20, 30, 60, 600))
+  data.frame(
+    startOfPeriod = paste0(dates, "T07:00:00Z"), datasourceId = "TEST-A",
+    raw = c(10, 20, 60, 90), calibrated = c(20, 30, 60, 600)
+  )
 }
 
 test_that("TC-F13-007: the hour-of-day plot keeps statistics above the display maximum", {
@@ -148,7 +154,8 @@ test_that("TC-F13-007: the hour-of-day plot keeps statistics above the display m
 test_that("TC-F13-008: the day-of-week plot retains out-of-range readings in its statistics", {
   input <- f13_plot_range_input("week")
   plot <- generate_weekly_boxplot_data(
-    input, "raw", "NO2", "Weekly", type = "NO2", start_date = as.Date("2026-04-01"), timezone = "UTC"
+    input, "raw", "NO2", "Weekly",
+    type = "NO2", start_date = as.Date("2026-04-01"), timezone = "UTC"
   )
   expect_null(plot$labels$colour)
   layers <- ggplot2::ggplot_build(plot)

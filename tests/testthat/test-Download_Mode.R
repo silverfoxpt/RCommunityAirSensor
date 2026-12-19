@@ -12,8 +12,10 @@ download_mode_context <- function(provider, root, .env = parent.frame()) {
     check_folder_and_file_structure = function(...) TRUE,
     check_excel_file = function(...) TRUE,
     read_monitor_info_from_monitor_tracking = function(type, ...) {
-      data.frame(DeviceID = if (type == "PurpleAir") "555001" else "D_A",
-                 Owner = "Owner", ShortCode = "SITE", OrgID = "ORG001")
+      data.frame(
+        DeviceID = if (type == "PurpleAir") "555001" else "D_A",
+        Owner = "Owner", ShortCode = "SITE", OrgID = "ORG001"
+      )
     },
     read_tracking_sheet = function(...) data.frame(`API ID` = "D_A", check.names = FALSE),
     read_reference_info_from_monitor_tracking = function(...) data.frame(DatasourceID = character()),
@@ -25,8 +27,10 @@ download_mode_context <- function(provider, root, .env = parent.frame()) {
     clarity_get_organization_data = function(orgID, clarityKey, averageTime, ...) {
       state$requests <- c(state$requests, averageTime)
       if (state$fail_hourly && averageTime == "hour") stop("Simulated hourly request failure")
-      data.frame(datasourceId = "D_A", sourceId = "NODE-1", startOfPeriod = "2026-04-01T00:00:00Z",
-                 endOfPeriod = "2026-04-02T00:00:00Z", pm25 = 12)
+      data.frame(
+        datasourceId = "D_A", sourceId = "NODE-1", startOfPeriod = "2026-04-01T00:00:00Z",
+        endOfPeriod = "2026-04-02T00:00:00Z", pm25 = 12
+      )
     },
     .package = "CoAirSensor", .env = .env
   )

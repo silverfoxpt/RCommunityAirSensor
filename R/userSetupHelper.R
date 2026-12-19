@@ -21,7 +21,7 @@ validate_input <- function(prompt, allow_empty = FALSE, variable_name = "") {
     if (allow_empty && (is.null(input) || input == "")) {
       return("")
     }
- 
+
     return(input)
   }
 }
@@ -104,10 +104,13 @@ save_setup_environment <- function(env_file, values, defaults) {
     }
     writeLines(updated, staged)
   }
-  if (file.exists(env_file) != has_original ||
-      (has_original && !identical(readLines(env_file, warn = FALSE), original))) {
+  if (
+    file.exists(env_file) != has_original ||
+      (has_original && !identical(readLines(env_file, warn = FALSE), original))
+  ) {
     stop("The environment file changed during setup. Restart setup to review the latest settings.",
-         call. = FALSE)
+      call. = FALSE
+    )
   }
   if (changed && !file.rename(staged, env_file)) {
     stop("Could not replace the environment file.", call. = FALSE)
@@ -218,12 +221,13 @@ setup_helper <- function(testing = FALSE) {
     directory_id <- validate_input("Enter your Qualtrics Directory ID: ", allow_empty = FALSE)
 
     env_vars <- c(env_vars,
-                  QUALTRICS_API_KEY = qualtrics_api,
-                  QUALTRICS_LIBRARY_ID = library_id,
-                  QUALTRICS_MESSAGE_ID = message_id,
-                  QUALTRICS_REMINDER_MESSAGE_ID = reminder_message_id,
-                  QUALTRICS_MAILINGLIST_ID = mailing_list_id,
-                  QUALTRICS_DIRECTORY_ID = directory_id)
+      QUALTRICS_API_KEY = qualtrics_api,
+      QUALTRICS_LIBRARY_ID = library_id,
+      QUALTRICS_MESSAGE_ID = message_id,
+      QUALTRICS_REMINDER_MESSAGE_ID = reminder_message_id,
+      QUALTRICS_MAILINGLIST_ID = mailing_list_id,
+      QUALTRICS_DIRECTORY_ID = directory_id
+    )
 
     # Optional Qualtrics templates
     if (ask_yes_no("Do you want to use the Qualtrics Weekly QA Template?")) {
@@ -268,13 +272,15 @@ setup_helper <- function(testing = FALSE) {
   records_root <- validate_input("Enter the RECORDS_ROOT_FOLDER path: ", allow_empty = FALSE)
 
   env_vars <- c(env_vars,
-                UPLOAD_ROOT_FOLDER = upload_root,
-                RECORDS_ROOT_FOLDER = records_root)
+    UPLOAD_ROOT_FOLDER = upload_root,
+    RECORDS_ROOT_FOLDER = records_root
+  )
 
   if (ask_yes_no("Do you want to set or reset the report template folder?")) {
     repeat {
       template_folder <- validate_input(
-        "Enter the report template folder (blank for bundled templates): ", allow_empty = TRUE
+        "Enter the report template folder (blank for bundled templates): ",
+        allow_empty = TRUE
       )
       if (!nzchar(template_folder)) {
         env_vars <- c(env_vars, REPORT_TEMPLATE_FOLDER = "''")
@@ -300,9 +306,9 @@ setup_helper <- function(testing = FALSE) {
 
   # Determine the file to save to
   if (testing) {
-    env_file <- ".RTestEnviron"  # Saves to working directory for testing
+    env_file <- ".RTestEnviron" # Saves to working directory for testing
   } else {
-    env_file <- file.path(Sys.getenv("HOME"), ".Renviron")  # Home directory for production
+    env_file <- file.path(Sys.getenv("HOME"), ".Renviron") # Home directory for production
   }
 
   accepted <- tryCatch(
@@ -324,12 +330,15 @@ setup_helper <- function(testing = FALSE) {
   if ("UPLOAD_ROOT_FOLDER" %in% accepted) {
     create_analysis_folder <- ask_yes_no("Create UPLOAD_ROOT_FOLDER/CSV/Analysis-Report now?")
     cat("Creating folder structure in UPLOAD_ROOT_FOLDER...\n")
-    tryCatch({
-      setup_folder_and_file_structure(upload_root, create_analysis_report_folder = create_analysis_folder)
-      cat("[OK] Folder structure created successfully in:", upload_root, "\n")
-    }, error = function(e) {
-      cat("[ERROR] Error creating folder structure:", e$message, "\n")
-    })
+    tryCatch(
+      {
+        setup_folder_and_file_structure(upload_root, create_analysis_report_folder = create_analysis_folder)
+        cat("[OK] Folder structure created successfully in:", upload_root, "\n")
+      },
+      error = function(e) {
+        cat("[ERROR] Error creating folder structure:", e$message, "\n")
+      }
+    )
   } else {
     cat("Kept the existing UPLOAD_ROOT_FOLDER setting.\n")
   }
@@ -337,12 +346,15 @@ setup_helper <- function(testing = FALSE) {
   # Create Excel file in RECORDS_ROOT_FOLDER
   if ("RECORDS_ROOT_FOLDER" %in% accepted) {
     cat("\nCreating Excel tracking file in RECORDS_ROOT_FOLDER...\n")
-    tryCatch({
-      setup_excel_file(records_root)
-      cat("[OK] Excel tracking file created successfully in:", records_root, "\n")
-    }, error = function(e) {
-      cat("[ERROR] Error creating Excel file:", e$message, "\n")
-    })
+    tryCatch(
+      {
+        setup_excel_file(records_root)
+        cat("[OK] Excel tracking file created successfully in:", records_root, "\n")
+      },
+      error = function(e) {
+        cat("[ERROR] Error creating Excel file:", e$message, "\n")
+      }
+    )
   } else {
     cat("Kept the existing RECORDS_ROOT_FOLDER setting.\n")
   }

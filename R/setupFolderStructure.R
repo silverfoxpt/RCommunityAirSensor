@@ -84,11 +84,14 @@ setup_folder_and_file_structure <- function(directory, create_analysis_report_fo
 
     # Only create if file doesn't exist
     if (!file.exists(full_csv_path)) {
-      tryCatch({
-        create_csv_with_columns(csv_info$columns, csv_info$directory, csv_info$filename)
-      }, error = function(e) {
-        warning("Could not create CSV file: ", full_csv_path, " - ", e$message)
-      })
+      tryCatch(
+        {
+          create_csv_with_columns(csv_info$columns, csv_info$directory, csv_info$filename)
+        },
+        error = function(e) {
+          warning("Could not create CSV file: ", full_csv_path, " - ", e$message)
+        }
+      )
     }
   }
 
@@ -177,29 +180,32 @@ check_folder_and_file_structure <- function(directory, debug = FALSE) {
     }
 
     # Check if file has correct column structure
-    tryCatch({
-      # Read only the header to check column names
-      csv_data <- utils::read.csv(full_csv_path, nrows = 0, stringsAsFactors = FALSE)
-      actual_columns <- names(csv_data)
-      expected_columns <- required_csv_files[[csv_path]]
+    tryCatch(
+      {
+        # Read only the header to check column names
+        csv_data <- utils::read.csv(full_csv_path, nrows = 0, stringsAsFactors = FALSE)
+        actual_columns <- names(csv_data)
+        expected_columns <- required_csv_files[[csv_path]]
 
-      # Check if columns match exactly (order and names)
-      if (!identical(actual_columns, expected_columns)) {
+        # Check if columns match exactly (order and names)
+        if (!identical(actual_columns, expected_columns)) {
+          if (isTRUE(debug)) {
+            message("CSV column mismatch in: ", full_csv_path)
+            message("Expected: ", paste(expected_columns, collapse = ", "))
+            message("Actual:   ", paste(actual_columns, collapse = ", "))
+          }
+          return(FALSE)
+        }
+      },
+      error = function(e) {
+        # If we can't read the file, consider it invalid
         if (isTRUE(debug)) {
-          message("CSV column mismatch in: ", full_csv_path)
-          message("Expected: ", paste(expected_columns, collapse = ", "))
-          message("Actual:   ", paste(actual_columns, collapse = ", "))
+          message("Could not read CSV file: ", full_csv_path)
+          message("Error: ", e$message)
         }
         return(FALSE)
       }
-    }, error = function(e) {
-      # If we can't read the file, consider it invalid
-      if (isTRUE(debug)) {
-        message("Could not read CSV file: ", full_csv_path)
-        message("Error: ", e$message)
-      }
-      return(FALSE)
-    })
+    )
   }
 
   return(TRUE)
@@ -299,65 +305,67 @@ check_excel_file <- function(directory, testing = FALSE, debug = FALSE) {
   )
 
   # Load and validate the Excel file structure
-  tryCatch({
-    # Load the workbook
-    wb <- openxlsx::loadWorkbook(excel_file_path)
+  tryCatch(
+    {
+      # Load the workbook
+      wb <- openxlsx::loadWorkbook(excel_file_path)
 
-    # Get all sheet names in the workbook
-    actual_sheets <- names(wb)
+      # Get all sheet names in the workbook
+      actual_sheets <- names(wb)
 
-    # For testing only
-    if (testing) {
+      # For testing only
+      if (testing) {
         myStartRow <- 10
-    } else {
+      } else {
         myStartRow <- 2
-    }
-
-    # Check if all expected sheets exist
-    for (sheet_name in names(expected_sheets)) {
-      if (!sheet_name %in% actual_sheets) {
-        if (isTRUE(debug)) {
-          message("Missing Excel sheet: ", sheet_name)
-          message("Available sheets: ", paste(actual_sheets, collapse = ", "))
-        }
-        return(FALSE)
       }
 
-      # Read the sheet to check column structure
-      # Since columns start from row 2, we need to read from row 2
-      sheet_data <- openxlsx::read.xlsx(wb, sheet = sheet_name, startRow = myStartRow, colNames = TRUE, rows = myStartRow:(myStartRow + 1))
-
-      # Get actual column names (read.xlsx converts spaces to dots)
-      actual_columns <- names(sheet_data)
-      #print(actual_columns)
-      expected_columns <- expected_sheets[[sheet_name]]
-      #print(expected_columns)
-
-      # Convert expected column names to match read.xlsx behavior (spaces to dots)
-      expected_columns_converted <- gsub(" ", ".", expected_columns)
-
-      # Check if columns match exactly (order and names)
-      if (!identical(actual_columns, expected_columns_converted)) {
-        if (isTRUE(debug)) {
-          message("Excel column mismatch in sheet: ", sheet_name)
-          message("Expected: ", paste(expected_columns, collapse = ", "))
-          message("Actual:   ", paste(actual_columns, collapse = ", "))
+      # Check if all expected sheets exist
+      for (sheet_name in names(expected_sheets)) {
+        if (!sheet_name %in% actual_sheets) {
+          if (isTRUE(debug)) {
+            message("Missing Excel sheet: ", sheet_name)
+            message("Available sheets: ", paste(actual_sheets, collapse = ", "))
+          }
+          return(FALSE)
         }
-        return(FALSE)
+
+        # Read the sheet to check column structure
+        # Since columns start from row 2, we need to read from row 2
+        sheet_data <- openxlsx::read.xlsx(wb, sheet = sheet_name, startRow = myStartRow, colNames = TRUE, rows = myStartRow:(myStartRow + 1))
+
+        # Get actual column names (read.xlsx converts spaces to dots)
+        actual_columns <- names(sheet_data)
+        # print(actual_columns)
+        expected_columns <- expected_sheets[[sheet_name]]
+        # print(expected_columns)
+
+        # Convert expected column names to match read.xlsx behavior (spaces to dots)
+        expected_columns_converted <- gsub(" ", ".", expected_columns)
+
+        # Check if columns match exactly (order and names)
+        if (!identical(actual_columns, expected_columns_converted)) {
+          if (isTRUE(debug)) {
+            message("Excel column mismatch in sheet: ", sheet_name)
+            message("Expected: ", paste(expected_columns, collapse = ", "))
+            message("Actual:   ", paste(actual_columns, collapse = ", "))
+          }
+          return(FALSE)
+        }
       }
-    }
 
-    # If we get here, all validations passed
-    return(TRUE)
-
-  }, error = function(e) {
-    # If we can't read the file or encounter any error, consider it invalid
-    if (isTRUE(debug)) {
-      message("Could not read Excel file: ", excel_file_path)
-      message("Error: ", e$message)
+      # If we get here, all validations passed
+      return(TRUE)
+    },
+    error = function(e) {
+      # If we can't read the file or encounter any error, consider it invalid
+      if (isTRUE(debug)) {
+        message("Could not read Excel file: ", excel_file_path)
+        message("Error: ", e$message)
+      }
+      return(FALSE)
     }
-    return(FALSE)
-  })
+  )
 }
 
 # ----------------------------------------- Helper Functions -----------------------------------------
@@ -420,14 +428,17 @@ create_csv_with_columns <- function(column_names_string, directory, filename = "
   names(empty_df) <- column_names
 
   # Write to CSV file
-  tryCatch({
-    utils::write.csv(empty_df, file_path, row.names = FALSE)
-    message("CSV file created successfully: ", file_path)
-    message("Columns: ", paste(column_names, collapse = ", "))
-    invisible(file_path)
-  }, error = function(e) {
-    stop("Error creating CSV file: ", e$message)
-  })
+  tryCatch(
+    {
+      utils::write.csv(empty_df, file_path, row.names = FALSE)
+      message("CSV file created successfully: ", file_path)
+      message("Columns: ", paste(column_names, collapse = ", "))
+      invisible(file_path)
+    },
+    error = function(e) {
+      stop("Error creating CSV file: ", e$message)
+    }
+  )
 }
 
 #' Create Excel File with Column Names
@@ -501,27 +512,29 @@ create_excel_with_columns <- function(column_names_string, directory, filename =
   file_path <- file.path(directory, filename)
 
   # Create Excel workbook and worksheet
-  tryCatch({
-    # Create workbook
-    wb <- openxlsx::createWorkbook()
+  tryCatch(
+    {
+      # Create workbook
+      wb <- openxlsx::createWorkbook()
 
-    # Add worksheet
-    openxlsx::addWorksheet(wb, sheet_name)
+      # Add worksheet
+      openxlsx::addWorksheet(wb, sheet_name)
 
-    # Write column names to row 2, starting from column A
-    openxlsx::writeData(wb, sheet_name, t(column_names), startCol = 1, startRow = 2, colNames = FALSE)
+      # Write column names to row 2, starting from column A
+      openxlsx::writeData(wb, sheet_name, t(column_names), startCol = 1, startRow = 2, colNames = FALSE)
 
-    # Save the workbook
-    openxlsx::saveWorkbook(wb, file_path, overwrite = TRUE)
+      # Save the workbook
+      openxlsx::saveWorkbook(wb, file_path, overwrite = TRUE)
 
-    message("Excel file created successfully: ", file_path)
-    message("Sheet: ", sheet_name)
-    message("Columns: ", paste(column_names, collapse = ", "))
-    invisible(file_path)
-
-  }, error = function(e) {
-    stop("Error creating Excel file: ", e$message)
-  })
+      message("Excel file created successfully: ", file_path)
+      message("Sheet: ", sheet_name)
+      message("Columns: ", paste(column_names, collapse = ", "))
+      invisible(file_path)
+    },
+    error = function(e) {
+      stop("Error creating Excel file: ", e$message)
+    }
+  )
 }
 
 #' Add New Sheet to Existing Excel File
@@ -580,27 +593,29 @@ add_excel_new_sheet <- function(excel_file_path, sheet_name, column_names_string
   }
 
   # Load existing workbook and add new sheet
-  tryCatch({
-    # Load existing workbook
-    wb <- openxlsx::loadWorkbook(excel_file_path)
+  tryCatch(
+    {
+      # Load existing workbook
+      wb <- openxlsx::loadWorkbook(excel_file_path)
 
-    # Add new worksheet
-    openxlsx::addWorksheet(wb, sheet_name)
+      # Add new worksheet
+      openxlsx::addWorksheet(wb, sheet_name)
 
-    # Write column names to row 2, starting from column A
-    openxlsx::writeData(wb, sheet_name, t(column_names), startCol = 1, startRow = 2, colNames = FALSE)
+      # Write column names to row 2, starting from column A
+      openxlsx::writeData(wb, sheet_name, t(column_names), startCol = 1, startRow = 2, colNames = FALSE)
 
-    # Save the workbook
-    openxlsx::saveWorkbook(wb, excel_file_path, overwrite = TRUE)
+      # Save the workbook
+      openxlsx::saveWorkbook(wb, excel_file_path, overwrite = TRUE)
 
-    message("New sheet added successfully to: ", excel_file_path)
-    message("Sheet: ", sheet_name)
-    message("Columns: ", paste(column_names, collapse = ", "))
-    invisible(excel_file_path)
-
-  }, error = function(e) {
-    stop("Error adding sheet to Excel file: ", e$message)
-  })
+      message("New sheet added successfully to: ", excel_file_path)
+      message("Sheet: ", sheet_name)
+      message("Columns: ", paste(column_names, collapse = ", "))
+      invisible(excel_file_path)
+    },
+    error = function(e) {
+      stop("Error adding sheet to Excel file: ", e$message)
+    }
+  )
 }
 
 # Update - 12/Oct/2025

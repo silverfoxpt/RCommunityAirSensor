@@ -31,7 +31,8 @@ f12_measurements <- function() {
 test_that("TC-F12-001: the daily PM2.5 plot labels the 24-hour reference", {
   build_plot <- f12_plotter_with_periods(generate_scatter_plot_data)
   plot <- build_plot(f12_measurements(), "raw", "calibrated", "PM2.5", "Daily",
-                     start_date = as.Date("2026-04-01"))
+    start_date = as.Date("2026-04-01")
+  )
   f12_expect_pm25_reference(plot)
 })
 
@@ -43,7 +44,8 @@ test_that("TC-F12-002: the PM2.5 site plot labels the 24-hour reference", {
   info <- data.frame(DeviceID = c("A", "B"), ShortCode = "TEST")
   build_plot <- f12_plotter_with_periods(generate_sitebase_scatter_plot_data)
   plot <- build_plot(sensors, info, "TEST", "calibrated", "PM2.5", "Site",
-                     start_date = as.Date("2026-04-01"))
+    start_date = as.Date("2026-04-01")
+  )
   f12_expect_pm25_reference(plot)
 })
 
@@ -51,14 +53,17 @@ test_that("TC-F12-003: the hour-of-day plot keeps the reference and labels its p
   plot <- generate_diurnal_boxplot_data(f12_measurements(), "calibrated", "PM2.5", "Hour of day")
   f12_expect_pm25_reference(plot)
   no2_plot <- generate_diurnal_boxplot_data(f12_measurements(), "calibrated", "NO2",
-                                           "Hour of day", type = "NO2")
+    "Hour of day",
+    type = "NO2"
+  )
   expect_null(no2_plot$labels$caption)
 })
 
 test_that("TC-F12-004: the day-of-week plot keeps the reference and labels its period", {
   build_plot <- f12_plotter_with_periods(generate_weekly_boxplot_data)
   plot <- build_plot(f12_measurements(), "calibrated", "PM2.5", "Day of week",
-                     start_date = as.Date("2026-04-01"))
+    start_date = as.Date("2026-04-01")
+  )
   f12_expect_pm25_reference(plot)
 })
 
@@ -67,8 +72,10 @@ test_that("TC-F12-005: the NO2 analysis labels its raw and calibrated observatio
   testthat::skip_if_not(file.exists(template), "Source NO2 report template unavailable")
   template_env <- new.env()
   template_env$params <- list(debugTurnOn = TRUE)
-  code <- knitr::purl(text = readLines(template, warn = FALSE), documentation = 0, quiet = TRUE,
-                     envir = template_env)
+  code <- knitr::purl(
+    text = readLines(template, warn = FALSE), documentation = 0, quiet = TRUE,
+    envir = template_env
+  )
   calls <- Filter(function(expr) {
     is.call(expr) && identical(expr[[1L]], as.name("generate_descriptive_stats_table"))
   }, parse(text = code))

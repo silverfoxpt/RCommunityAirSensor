@@ -116,7 +116,9 @@ generate_clarity_instant_report <- function(
       stop("No Clarity archive files for ", start_of_last_month, " under ", upload_root_folder, call. = FALSE)
     }
     stop("No usable Clarity archive measurements for ", start_of_last_month,
-         " under ", upload_root_folder, call. = FALSE)
+      " under ", upload_root_folder,
+      call. = FALSE
+    )
   }
 
   device_id <- sites_info[["DeviceID"]]
@@ -151,14 +153,13 @@ generate_clarity_instant_report <- function(
       )
     ) %>%
     dplyr::mutate(DeviceID = sapply(nodeId, function(id) {
-        result <- dict_for_device_id[[id]]
-        if (is.null(result)) {
-          paste0(id, ", DeviceID not fetchable")
-        } else {
-          result
-        }
-      })
-    ) %>%
+      result <- dict_for_device_id[[id]]
+      if (is.null(result)) {
+        paste0(id, ", DeviceID not fetchable")
+      } else {
+        result
+      }
+    })) %>%
     dplyr::ungroup()
 
   Sys.sleep(request_pause_seconds)
@@ -309,7 +310,8 @@ generate_clarity_instant_report <- function(
   count_this_month <- get_last_month_hours(date_str = report_date)
   archive_field_completeness <- function(id, field) {
     check_missing_data_report_clarity(id, field, archived_clarity$Hourly, count_this_month,
-                                      start_time = start_of_last_month)
+      start_time = start_of_last_month
+    )
   }
   complete_test <- tibble::tibble(sensor_index = device_id) %>%
     dplyr::mutate(
@@ -325,7 +327,8 @@ generate_clarity_instant_report <- function(
     )
 
   monitor_info_clarity <- read_monitor_info_from_monitor_tracking(
-    "Clarity", records_folder = records_root_folder
+    "Clarity",
+    records_folder = records_root_folder
   ) %>%
     dplyr::select(DeviceID, ShortCode)
 

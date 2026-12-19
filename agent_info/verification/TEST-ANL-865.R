@@ -3,13 +3,17 @@
 
 copy_april_archives <- function(fixture, upload) {
   platforms <- c("Clarity", "Clarity-Reference", "PurpleAir")
-  month_folders <- c("Clarity.2026-04-01.2026-04-30", "Clarity.2026-04-01.2026-04-30",
-                     "PurpleAir.2026-04-01.2026-04-30")
+  month_folders <- c(
+    "Clarity.2026-04-01.2026-04-30", "Clarity.2026-04-01.2026-04-30",
+    "PurpleAir.2026-04-01.2026-04-30"
+  )
   for (i in seq_along(platforms)) {
     source <- file.path(fixture, "upload", "CSV", platforms[[i]], month_folders[[i]])
     destination <- file.path(upload, "CSV", platforms[[i]])
-    stopifnot(dir.exists(source), dir.create(destination, recursive = TRUE),
-              file.copy(source, destination, recursive = TRUE))
+    stopifnot(
+      dir.exists(source), dir.create(destination, recursive = TRUE),
+      file.copy(source, destination, recursive = TRUE)
+    )
   }
   list.files(upload, pattern = "[.]csv$", recursive = TRUE, full.names = TRUE)
 }
@@ -18,8 +22,10 @@ check_analysis_outputs <- function(report, upload, pm25_extension) {
   output <- file.path(upload, "CSV", "Analysis-Report", "2026-04")
   expected <- file.path(output, c(paste0("Analysis_TemplatePM2_5.", pm25_extension), "Analysis_TemplateNO2.pdf"))
   actual <- c(report$pm25_output, report$no2_output)
-  testthat::expect_identical(normalizePath(actual, winslash = "/", mustWork = TRUE),
-                             normalizePath(expected, winslash = "/", mustWork = TRUE))
+  testthat::expect_identical(
+    normalizePath(actual, winslash = "/", mustWork = TRUE),
+    normalizePath(expected, winslash = "/", mustWork = TRUE)
+  )
   testthat::expect_identical(sort(list.files(output)), sort(basename(expected)))
 }
 
@@ -42,23 +48,31 @@ verify_installed_analysis <- function(library_dir, fixture, scratch_parent) {
   working_dir <- file.path(scratch, ".work outside checkout")
   stopifnot(dir.create(working_dir, recursive = TRUE))
   withr::local_dir(working_dir)
-  withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = NA_character_, RECORDS_ROOT_FOLDER = NA_character_,
-                        UPLOAD_ROOT_FOLDER = NA_character_, CLARITYAPI = NA_character_, PURPLEAPI = NA_character_))
+  withr::local_envvar(c(
+    REPORT_TEMPLATE_FOLDER = NA_character_, RECORDS_ROOT_FOLDER = NA_character_,
+    UPLOAD_ROOT_FOLDER = NA_character_, CLARITYAPI = NA_character_, PURPLEAPI = NA_character_
+  ))
   withr::local_options(list(tinytex.install_packages = FALSE, tinytex.tlmgr.path = unname(Sys.which("tlmgr"))))
   stopifnot(rmarkdown::pandoc_available(), nzchar(Sys.which("pdflatex")))
   library(CoAirSensor, lib.loc = library_dir)
-  testthat::expect_identical(normalizePath(find.package("CoAirSensor"), winslash = "/", mustWork = TRUE),
-                             file.path(library_dir, "CoAirSensor"))
+  testthat::expect_identical(
+    normalizePath(find.package("CoAirSensor"), winslash = "/", mustWork = TRUE),
+    file.path(library_dir, "CoAirSensor")
+  )
 
-  filenames <- c("Analysis_TemplatePM2_5.Rmd", "Analysis_TemplateNO2.Rmd",
-                 "Report_ClarityTemplate.Rmd", "Report_PurpleAirTemplate.Rmd",
-                 "Qualtrics_Weekly_SurveyReportTemplate.Rmd", "Qualtrics_Monthly_SurveyReportTemplate.Rmd")
+  filenames <- c(
+    "Analysis_TemplatePM2_5.Rmd", "Analysis_TemplateNO2.Rmd",
+    "Report_ClarityTemplate.Rmd", "Report_PurpleAirTemplate.Rmd",
+    "Qualtrics_Weekly_SurveyReportTemplate.Rmd", "Qualtrics_Monthly_SurveyReportTemplate.Rmd"
+  )
   installed_dir <- system.file("report-templates", package = "CoAirSensor", mustWork = TRUE)
   inventory <- sort(list.files(installed_dir, all.files = TRUE, recursive = TRUE))
   testthat::expect_identical(inventory, sort(filenames))
   bundled_paths <- vapply(filenames, CoAirSensor::default_report_template, character(1L), USE.NAMES = FALSE)
-  testthat::expect_identical(normalizePath(bundled_paths, winslash = "/", mustWork = TRUE),
-                             file.path(normalizePath(installed_dir, winslash = "/", mustWork = TRUE), filenames))
+  testthat::expect_identical(
+    normalizePath(bundled_paths, winslash = "/", mustWork = TRUE),
+    file.path(normalizePath(installed_dir, winslash = "/", mustWork = TRUE), filenames)
+  )
   installed_hashes <- tools::md5sum(bundled_paths)
   testthat::expect_false(anyNA(installed_hashes))
 
@@ -98,9 +112,13 @@ verify_installed_analysis <- function(library_dir, fixture, scratch_parent) {
   on.exit(untrace("render", where = asNamespace("rmarkdown")), add = TRUE)
 
   run_analysis <- function(upload, template_folder = NA_character_) {
-    withr::with_envvar(c(REPORT_TEMPLATE_FOLDER = template_folder),
-      CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-16"), upload_root_folder = upload,
-                                                   records_folder = records, timezone = "UTC"))
+    withr::with_envvar(
+      c(REPORT_TEMPLATE_FOLDER = template_folder),
+      CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-16"),
+        upload_root_folder = upload,
+        records_folder = records, timezone = "UTC"
+      )
+    )
   }
   cat("Scratch directory:", scratch, "\nWorking directory:", getwd(), "\nInstalled library:", library_dir, "\n")
   bundled <- run_analysis(default_upload)

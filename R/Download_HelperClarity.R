@@ -17,7 +17,8 @@
 validate_clarity_data <- function(data, description) {
   if (is.null(data) || nrow(data) == 0L) {
     stop("No ", description, " data to save. Check that the download contains rows with a datasourceId.",
-         call. = FALSE)
+      call. = FALSE
+    )
   }
 
   ids <- data[["datasourceId"]]
@@ -158,12 +159,12 @@ clarity_post_single_device_report <- function(deviceID, organization, clarityKey
 
   req <- httr2::request("https://clarity-data-api.clarity.io/v2/report-requests")
   req <- req %>%
-    httr2::req_headers("x-api-key" = clarityKey) %>%   #set headers for API_KEY
-    httr2::req_method("POST") %>%                            #set HTTP method
+    httr2::req_headers("x-api-key" = clarityKey) %>% # set headers for API_KEY
+    httr2::req_method("POST") %>% # set HTTP method
     httr2::req_body_json(body)
 
   response <- httr2::req_perform(req)
-  resp_body <- httr2::resp_body_json(response)  #get response's body
+  resp_body <- httr2::resp_body_json(response) # get response's body
 
   return(resp_body)
 }
@@ -200,9 +201,11 @@ clarity_post_single_device_report <- function(deviceID, organization, clarityKey
 #'
 #' @export
 clarity_get_single_device_data <- function(deviceID, orgID, clarityKey, averageTime, startT, endT) {
-  fetchReport <- clarity_post_single_device_report(deviceID, orgID,
-                                             clarityKey, averageTime,
-                                             startT, endT)
+  fetchReport <- clarity_post_single_device_report(
+    deviceID, orgID,
+    clarityKey, averageTime,
+    startT, endT
+  )
   print("Fetched report")
 
   clarity_download_report_csv(
@@ -326,18 +329,24 @@ clarity_download_report_csv <- function(reportId, clarityKey, fetch_csv_func) {
   }
 
   polling_guide <- "https://api-docs.clarity.io/v2/measurements/report-request-poll.html"
-  message("Clarity currently documents one download URL per report. ",
-          "Refer to the Clarity polling guide if this changes. ", polling_guide)
+  message(
+    "Clarity currently documents one download URL per report. ",
+    "Refer to the Clarity polling guide if this changes. ", polling_guide
+  )
   if (length(urls) > 1L) {
     warning("Clarity report ", reportId, " returned ", length(urls), " download URLs. ",
-            "Downloading the first URL. ", polling_guide, call. = FALSE)
+      "Downloading the first URL. ", polling_guide,
+      call. = FALSE
+    )
   }
 
   data <- tryCatch(
     fetch_csv_func(url, reportId),
     error = function(err) {
       stop("Could not download the CSV for Clarity report ", reportId, ". ",
-           conditionMessage(err), call. = FALSE)
+        conditionMessage(err),
+        call. = FALSE
+      )
     }
   )
   validate_clarity_data(data, paste("Clarity report", reportId))
@@ -375,7 +384,7 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
       filteredData <- data %>% dplyr::filter(datasourceId == x)
 
       if (nrow(filteredData) == 0) {
-        filteredData <- data.frame("Error: No data found!")  # Empty error frame
+        filteredData <- data.frame("Error: No data found!") # Empty error frame
       }
 
       return(filteredData)
@@ -408,7 +417,7 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
 #'
 #' @export
 split_clarity_reference_data_by_datasource <- function(data,
-                                                      records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+                                                       records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   referenceSiteInfo <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
   filteredData <- data %>%
     dplyr::filter(grepl("^R", sourceId)) %>% # Only take reference sites
@@ -445,12 +454,12 @@ clarity_post_organization_report <- function(organization, clarityKey, averageTi
 
   req <- httr2::request("https://clarity-data-api.clarity.io/v2/report-requests")
   req <- req %>%
-    httr2::req_headers("x-api-key" = clarityKey) %>%   #set headers for API_KEY
-    httr2::req_method("POST") %>%                            #set HTTP method
+    httr2::req_headers("x-api-key" = clarityKey) %>% # set headers for API_KEY
+    httr2::req_method("POST") %>% # set HTTP method
     httr2::req_body_json(body)
 
   response <- httr2::req_perform(req)
-  resp_body <- httr2::resp_body_json(response)  #get response's body
+  resp_body <- httr2::resp_body_json(response) # get response's body
 
   return(resp_body)
 }
@@ -492,9 +501,11 @@ clarity_post_organization_report <- function(organization, clarityKey, averageTi
 #' @export
 clarity_get_organization_data <- function(orgID, clarityKey, averageTime, startT, endT,
                                           fetch_csv_func = clarity_fetch_csv_from_url_through_httr2) {
-  fetchReport <- clarity_post_organization_report(orgID,
-                                                     clarityKey, averageTime,
-                                                     startT, endT)
+  fetchReport <- clarity_post_organization_report(
+    orgID,
+    clarityKey, averageTime,
+    startT, endT
+  )
   print("Fetched report")
 
   clarity_download_report_csv(fetchReport$reportId, clarityKey, fetch_csv_func)
@@ -535,7 +546,7 @@ clarity_get_organization_status <- function(organization, clarityKey) {
     )
 
   response <- httr2::req_perform(req)
-  resp_body <- httr2::resp_body_json(response)  #get response's body
+  resp_body <- httr2::resp_body_json(response) # get response's body
 
   return(resp_body)
 }

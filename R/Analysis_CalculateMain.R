@@ -100,11 +100,15 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
   file_names <- list.files(path = clarity_folder, pattern = "\\.csv$", full.names = TRUE)
   reference_file_names <- list.files(path = clarity_reference_folder, pattern = "\\.csv$", full.names = TRUE)
   files <- tibble::tibble(Filename = file_names, Frequency = archive_file_frequency(file_names))
-  reference_files <- tibble::tibble(Filename = reference_file_names,
-                                    Frequency = archive_file_frequency(reference_file_names))
+  reference_files <- tibble::tibble(
+    Filename = reference_file_names,
+    Frequency = archive_file_frequency(reference_file_names)
+  )
   if (all(is.na(c(files$Frequency, reference_files$Frequency)))) {
     stop("No Clarity daily or hourly archive files found in ", clarity_folder,
-         " or ", clarity_reference_folder, call. = FALSE)
+      " or ", clarity_reference_folder,
+      call. = FALSE
+    )
   }
 
   daily_files <- dplyr::filter(files, Frequency == "Daily")
@@ -206,7 +210,8 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
   )
 
   sites_info <- read_monitor_info_from_monitor_tracking(
-    "Clarity", listAvailableSensor = daily_sensor_ids, records_folder = records_folder
+    "Clarity",
+    listAvailableSensor = daily_sensor_ids, records_folder = records_folder
   )
   reference_info <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
 
@@ -340,7 +345,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
   )
 
   sites_info <- read_monitor_info_from_monitor_tracking(
-    "PurpleAir", listAvailableSensor = daily_files$DeviceID, records_folder = records_folder
+    "PurpleAir",
+    listAvailableSensor = daily_files$DeviceID, records_folder = records_folder
   ) %>%
     dplyr::filter(DeviceID %in% names(hourly_data)) %>%
     dplyr::filter(DeviceID %in% names(daily_data))
@@ -431,12 +437,12 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 render_monthly_analysis_reports <- function(start_date_of_month = Sys.time(),
-                                           upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-                                           pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
-                                           no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
-                                           debug_turn_on = TRUE,
-                                           records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
-                                           timezone = "Etc/GMT+5") {
+                                            upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+                                            pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
+                                            no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
+                                            debug_turn_on = TRUE,
+                                            records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
+                                            timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
   date <- checked_workflow_date(start_date_of_month, "start_date_of_month", timezone)
   current_date <- lubridate::floor_date(date, "month")

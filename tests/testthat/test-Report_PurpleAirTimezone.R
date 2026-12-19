@@ -46,7 +46,8 @@ test_that("TEST-INR-108: PurpleAir uses the report clock for requests, status, a
   )
 
   template <- system.file("report-templates", "Report_PurpleAirTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
   quality_start <- which(startsWith(lines, "# 2. Hourly data quality assessment"))
@@ -56,10 +57,14 @@ test_that("TEST-INR-108: PurpleAir uses the report clock for requests, status, a
   template_env$`%>%` <- magrittr::`%>%`
   template_env$element_text <- ggplot2::element_text
   template_env$params <- list(debugTurnOn = TRUE)
-  status_code <- parse(text = knitr::purl(text = lines[setup_start:(quality_start - 1L)],
-                                         documentation = 0, quiet = TRUE, envir = template_env))
-  plot_code <- parse(text = knitr::purl(text = lines[appendix_a:(appendix_b - 1L)],
-                                       documentation = 0, quiet = TRUE, envir = template_env))
+  status_code <- parse(text = knitr::purl(
+    text = lines[setup_start:(quality_start - 1L)],
+    documentation = 0, quiet = TRUE, envir = template_env
+  ))
+  plot_code <- parse(text = knitr::purl(
+    text = lines[appendix_a:(appendix_b - 1L)],
+    documentation = 0, quiet = TRUE, envir = template_env
+  ))
   pm25_assignment <- Filter(function(expr) {
     is.call(expr) && identical(expr[[1L]], quote(`<-`)) && identical(expr[[2L]], quote(pm25graph))
   }, plot_code)

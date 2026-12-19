@@ -94,7 +94,7 @@ read_tracking_sheet <- function(path, sheet, last_column) {
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = NULL,
-                                                   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+                                                    records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read monitor tracking data from Excel file and standardize column names
   readMonitorTracking <-
     read_tracking_sheet(
@@ -115,7 +115,7 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
 
     # Filter for Clarity sensors: CN prefix, device ID starts with D, valid org ID
     sitesInfo <- readMonitorTracking %>%
-      dplyr::filter(substr(Label, 1, 2) == "CN")  %>%
+      dplyr::filter(substr(Label, 1, 2) == "CN") %>%
       dplyr::filter(substr(DeviceID, 1, 1) == "D") %>%
       dplyr::filter(OrgID != "", !is.na(OrgID), nchar(OrgID) >= 6) %>%
       dplyr::rename_with(~ ifelse(stringr::str_detect(., "ID Number"), "NodeID", .)) %>%
@@ -126,13 +126,12 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
         grepl("park", SiteName, ignore.case = TRUE) ~ "Park",
         TRUE ~ "Non-park"
       ))
-  }
-  else if (type == "PurpleAir") {
+  } else if (type == "PurpleAir") {
     # Get reference site short codes for co-located identification
     reference_shortcodes <- get_reference_site_shortcodes(records_folder = records_folder)
 
     sitesInfo <- readMonitorTracking %>%
-      dplyr::filter(substr(Label, 1, 2) == "PA")  %>%
+      dplyr::filter(substr(Label, 1, 2) == "PA") %>%
       dplyr::mutate(DeviceID = normalize_purpleair_sensor_ids(DeviceID)) %>%
       dplyr::filter(!is.na(DeviceID), grepl("public", `Data Sharing Setting`)) %>%
       dplyr::mutate(Type = "PurpleAir") %>%
@@ -142,8 +141,7 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
         grepl("park", SiteName, ignore.case = TRUE) ~ "Park",
         TRUE ~ "Non-park"
       ))
-  }
-  else if (type == "Qualtrics") {
+  } else if (type == "Qualtrics") {
     # Filter for Qualtrics surveys: non-empty rows, valid short codes, public sharing
     numCol <- ncol(readMonitorTracking)
     sitesInfo <- readMonitorTracking %>%
@@ -487,4 +485,3 @@ load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 # - Added helpful inline comments to explain code chunks
 # - Created get_reference_site_shortcodes() function for dynamic co-located site identification
 # - Replaced hardcoded reference short codes with dynamic lookup from Excel file
-

@@ -7,8 +7,10 @@ test_that("MQ-F08-U01: a zero-row export preserves the saved monthly responses",
   dir.create(export_dir, recursive = TRUE)
   response_path <- file.path(export_dir, "Qualtrics_Monthly_Response_monthOf_2026-04-01.csv")
   questions_path <- file.path(export_dir, "QuestionDescription_monthOf_2026-04-01.csv")
-  writeLines(c("RecordedDate,ResponseId,RecipientEmail,Q1",
-               "2026-04-18 09:00:00,R_old,analyst@example.test,Offline"), response_path)
+  writeLines(c(
+    "RecordedDate,ResponseId,RecipientEmail,Q1",
+    "2026-04-18 09:00:00,R_old,analyst@example.test,Offline"
+  ), response_path)
   writeLines(c("qname,description", "Q1,Previous question description"), questions_path)
   saved_paths <- c(response_path, questions_path)
   saved_hashes <- tools::md5sum(saved_paths)

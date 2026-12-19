@@ -2,14 +2,20 @@ test_that("TC-F18-001: all six report defaults resolve outside the checkout", {
   scratch <- withr::local_tempdir()
   withr::local_dir(scratch)
   withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = ""))
-  reports <- list(render_monthly_analysis_reports, render_monthly_analysis_reports,
-                  generate_clarity_instant_report, generate_purple_air_instant_report,
-                  qualtrics_generate_weekly_report, qualtrics_generate_monthly_report)
-  arguments <- c("pm25_template_path", "no2_template_path", "template_path", "template_path",
-                 "rmd_template", "rmd_template")
-  filenames <- c("Analysis_TemplatePM2_5.Rmd", "Analysis_TemplateNO2.Rmd", "Report_ClarityTemplate.Rmd",
-                 "Report_PurpleAirTemplate.Rmd", "Qualtrics_Weekly_SurveyReportTemplate.Rmd",
-                 "Qualtrics_Monthly_SurveyReportTemplate.Rmd")
+  reports <- list(
+    render_monthly_analysis_reports, render_monthly_analysis_reports,
+    generate_clarity_instant_report, generate_purple_air_instant_report,
+    qualtrics_generate_weekly_report, qualtrics_generate_monthly_report
+  )
+  arguments <- c(
+    "pm25_template_path", "no2_template_path", "template_path", "template_path",
+    "rmd_template", "rmd_template"
+  )
+  filenames <- c(
+    "Analysis_TemplatePM2_5.Rmd", "Analysis_TemplateNO2.Rmd", "Report_ClarityTemplate.Rmd",
+    "Report_PurpleAirTemplate.Rmd", "Qualtrics_Weekly_SurveyReportTemplate.Rmd",
+    "Qualtrics_Monthly_SurveyReportTemplate.Rmd"
+  )
   defaults <- function() {
     vapply(seq_along(reports), function(i) {
       report <- reports[[i]]
@@ -94,9 +100,11 @@ test_that("TC-F18-003: bundled reports stage a copy and use writable output path
   knitr::opts_hooks$set(fig.path = custom_hook)
   local_mocked_bindings(
     render = function(input, params, output_file, output_dir, envir) {
-      captured <<- list(input = input, output = output_file, dir = output_dir,
-                       contents = readLines(input, warn = FALSE),
-                       figure_hook = knitr::opts_hooks$get("fig.path"))
+      captured <<- list(
+        input = input, output = output_file, dir = output_dir,
+        contents = readLines(input, warn = FALSE),
+        figure_hook = knitr::opts_hooks$get("fig.path")
+      )
       "synthetic output"
     },
     .package = "rmarkdown"
@@ -149,8 +157,10 @@ test_that("TC-F18-004: explicit analysis templates write to CSV/Analysis-Report 
   result <- render_monthly_analysis_reports(as.Date("2026-04-16"), "relative upload root", paths[[1L]], paths[[2L]])
   expect_identical(observed, paths)
   month <- file.path(root, "CSV", "Analysis-Report", "2026-04")
-  expect_identical(c(result$pm25_output, result$no2_output),
-                   file.path(month, c("Analysis_TemplatePM2_5.pdf", "Analysis_TemplateNO2.pdf")))
+  expect_identical(
+    c(result$pm25_output, result$no2_output),
+    file.path(month, c("Analysis_TemplatePM2_5.pdf", "Analysis_TemplateNO2.pdf"))
+  )
   expect_false(dir.exists(file.path(root, "Analysis-Report")))
 
   blocked <- file.path(dirname(month), "2026-05")

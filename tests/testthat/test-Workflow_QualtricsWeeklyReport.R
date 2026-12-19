@@ -50,7 +50,8 @@ test_that("TEST-WQL-668: the bundled weekly PDF can be generated and sent", {
     Role = c("Maintainer", "Admin", "Analyst")
   ), file.path(imports, "MainPersonnel.csv"), row.names = FALSE)
   shortlist <- system.file("extdata", "CSV", "Imports", "WeeklyUpdateQuestion.csv",
-                           package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   stopifnot(file.copy(shortlist, imports))
 
   responses <- data.frame(
@@ -72,19 +73,25 @@ test_that("TEST-WQL-668: the bundled weekly PDF can be generated and sent", {
   requests <- list()
   log_at_submission <- NULL
   httr2::local_mocked_responses(function(req) {
-    if (!identical(req$method, "POST") || !identical(as.character(req$url), smtp_url) ||
-        !identical(req$headers[["X-Smtp2go-Api-Key"]], smtp_token)) {
+    if (
+      !identical(req$method, "POST") || !identical(as.character(req$url), smtp_url) ||
+        !identical(req$headers[["X-Smtp2go-Api-Key"]], smtp_token)
+    ) {
       stop("Unexpected weekly report request: ", req$method, " ", req$url, call. = FALSE)
     }
     log_at_submission <<- tools::md5sum(log_path)
     requests[[length(requests) + 1L]] <<- req$body$data
-    httr2::response(status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw('{"request_id":"weekly-report","data":{"succeeded":2,"failed":0,"failures":[]}}'))
+    httr2::response(
+      status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw('{"request_id":"weekly-report","data":{"succeeded":2,"failed":0,"failures":[]}}')
+    )
   })
 
   report <- function(send_email = FALSE) {
-    qualtrics_generate_weekly_report(date, root, smtp_api = smtp_token, smtp_sender = "reports@example.test",
-                                     send_email = send_email)
+    qualtrics_generate_weekly_report(date, root,
+      smtp_api = smtp_token, smtp_sender = "reports@example.test",
+      send_email = send_email
+    )
   }
   pdf_name <- "WeeklyCommunitySensorReport - 2026-03-29.pdf"
   pdf_path <- file.path(weekly, "Reports", pdf_name)

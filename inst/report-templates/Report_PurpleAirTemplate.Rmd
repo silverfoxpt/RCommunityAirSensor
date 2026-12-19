@@ -15,7 +15,7 @@ header-includes:
 ---
 
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
-FitFlextableToPage <- function(ft, pgwidth = 6.5){
+FitFlextableToPage <- function(ft, pgwidth = 6.5) {
   ft_out <- ft %>% flextable::autofit()
   ft_out <- flextable::width(ft_out, width = dim(ft_out)$widths * pgwidth / (flextable::flextable_dim(ft_out)$widths))
   ft_out <- ft_out %>% flextable::paginate(init = FALSE, hdr_ftr = TRUE)
@@ -34,14 +34,12 @@ get_lineplot_info <- function(type) {
       Color = "darkgreen",
       MaxYValue = 110
     ))
-  }
-  else if (type == "temperature") {
+  } else if (type == "temperature") {
     return(list(
       Color = "#e4211f",
       MaxYValue = 135
     ))
-  } 
-  else if (type == "humidity") {
+  } else if (type == "humidity") {
     return(list(
       Color = "lightblue",
       MaxYValue = 101
@@ -74,27 +72,29 @@ colorColumn <- function(ft, colName, missing_prefix = "Timestamps missing:", no_
     i = stats::as.formula(paste0("~ `", colName, "` == '", no_problem_text, "'")),
     part = "body"
   )
-  
+
   # 2) Mark missing-only cells at least 75% complete yellow
   ft <- ft %>% flextable::bg(
     x = ft,
     j = colName,
     bg = "#FFEE8C",
-    i = which(vapply(ft$body$dataset[[colName]], check_yellow_highlight_condition, logical(1), 
-                     missing_prefix = missing_prefix, no_problem_text = no_problem_text)),
+    i = which(vapply(ft$body$dataset[[colName]], check_yellow_highlight_condition, logical(1),
+      missing_prefix = missing_prefix, no_problem_text = no_problem_text
+    )),
     part = "body"
   )
-  
+
   # 3) Mark remaining cells red
   ft <- ft %>% flextable::bg(
     x = ft,
     j = colName,
     bg = '#FAA0A0',
-    i = which(vapply(ft$body$dataset[[colName]], check_red_highlight_condition, logical(1), 
-                     missing_prefix = missing_prefix, no_problem_text = no_problem_text)),
+    i = which(vapply(ft$body$dataset[[colName]], check_red_highlight_condition, logical(1),
+      missing_prefix = missing_prefix, no_problem_text = no_problem_text
+    )),
     part = "body"
   )
-  
+
   return(ft)
 }
 
@@ -102,16 +102,20 @@ generate_scatter_plot_data <- function(data, columnName, renameName, newLabel, t
   timezone <- normalize_report_timezone(timezone)
   if (is.null(columnName) || !(columnName %in% names(data))) {
     warning("Invalid column name provided. Returning an empty plot.")
-    return(ggplot2::ggplot() + ggplot2::theme_void() + ggplot2::ggtitle(paste("No Data Available", "-\n", newLabel)))
+    return(
+      ggplot2::ggplot() +
+        ggplot2::theme_void() +
+        ggplot2::ggtitle(paste("No Data Available", "-\n", newLabel))
+    )
   }
-  
+
   data <- data %>%
     dplyr::mutate(y_value = !!rlang::sym(columnName)) %>%
     dplyr::mutate(y_value = as.numeric(y_value)) %>%
     dplyr::mutate(time_stamp = report_time(time_stamp, .env$timezone))
-  
+
   sideValues <- get_lineplot_info(columnName)
-  
+
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = time_stamp, y = y_value)) +
     ggplot2::geom_line(color = sideValues$Color) +
     ggplot2::theme_classic() +
@@ -128,12 +132,16 @@ generate_scatter_plot_data <- function(data, columnName, renameName, newLabel, t
 # 1. Current sensors' status
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 choosenData <- params$myData$StatusTest %>%
-  dplyr::select(sensor_index, ShortCode, last_seen, `Device Online`,
-                rssi, `Wi-Fi Bars`,
-                confidence,
-                pm2.5, `Data Collected`) %>%
-  dplyr::rename(ID = sensor_index, Code = ShortCode, `Last seen` = last_seen,
-                RSSI = rssi, Confidence = confidence, `Current PM2.5` = pm2.5) %>%
+  dplyr::select(
+    sensor_index, ShortCode, last_seen, `Device Online`,
+    rssi, `Wi-Fi Bars`,
+    confidence,
+    pm2.5, `Data Collected`
+  ) %>%
+  dplyr::rename(
+    ID = sensor_index, Code = ShortCode, `Last seen` = last_seen,
+    RSSI = rssi, Confidence = confidence, `Current PM2.5` = pm2.5
+  ) %>%
   dplyr::mutate(`Last seen` = format_report_time(`Last seen`, params$timezone))
 
 tb <- flextable::flextable(choosenData) %>%
@@ -156,11 +164,13 @@ tb
 **Notes: Please visit Appendix A below to investigate the detailed graphs.**
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 choosenData <- params$myData$GraphTest %>%
-  dplyr::select(sensor_index,
-                ShortCode,
-                `PM2.5 Graph`,
-                `Temperature Graph`,
-                `Humidity Graph`) %>%
+  dplyr::select(
+    sensor_index,
+    ShortCode,
+    `PM2.5 Graph`,
+    `Temperature Graph`,
+    `Humidity Graph`
+  ) %>%
   dplyr::rename(ID = sensor_index) %>%
   dplyr::rename(
     Code = ShortCode,
@@ -226,8 +236,12 @@ pm25graph <- purrr::map2(
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
     .x, "pm2.5_alt",
-    expression("PM 2.5 (µg/m"^{3}*")"),
-    paste("PM2.5 graph - ", .y, sep = ""), timezone = params$timezone
+    expression("PM 2.5 (µg/m"^
+      {
+        3
+      } * ")"),
+    paste("PM2.5 graph - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
@@ -235,9 +249,10 @@ tempGraph <- purrr::map2(
   .x = params$myData$RecentSensorData,
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
-    .x, "temperature", 
-    expression("Temperature ("*degree*"F)"),
-    paste("Temperature graph - ", .y, sep = ""), timezone = params$timezone
+    .x, "temperature",
+    expression("Temperature (" * degree * "F)"),
+    paste("Temperature graph - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
@@ -245,9 +260,10 @@ humidgraph <- purrr::map2(
   .x = params$myData$RecentSensorData,
   .y = names(params$myData$RecentSensorData),
   .f = ~ generate_scatter_plot_data(
-    .x, "humidity", 
+    .x, "humidity",
     "Humidity (%)",
-    paste("Humidity graph - ", .y, sep = ""), timezone = params$timezone
+    paste("Humidity graph - ", .y, sep = ""),
+    timezone = params$timezone
   )
 )
 
@@ -264,10 +280,9 @@ archive_data_sample <- purrr::map2(
   .x = params$myData$ArchivedData$Hourly,
   .y = names(params$myData$ArchivedData$Hourly),
   .f = \(x, y) {
-    
     # Check that the time_stamp column exists.
     if (!"time_stamp" %in% colnames(x)) return()
-    
+
     # Select up to five random rows for this sensor.
     sampled_x <- x %>%
       dplyr::sample_n(size = min(5, nrow(x))) %>%
@@ -280,17 +295,17 @@ archive_data_sample <- purrr::map2(
         `Humid. Value` = `humidity`
       ) %>%
       dplyr::mutate(ID = as.character(ID), Time = format_report_time(Time, params$timezone))
-    
+
     return(sampled_x)
   }
 ) %>%
-purrr::compact() %>%
-dplyr::bind_rows()
+  purrr::compact() %>%
+  dplyr::bind_rows()
 
 # Print table
 flextable::flextable(archive_data_sample) %>%
   FitFlextableToPage() %>%
   flextable::width(j = "ID", width = 1) %>%
   flextable::set_table_properties(opts_pdf = list(tabcolsep = 2)) %>%
-  flextable::bg(i = which(((seq_len(nrow(archive_data_sample)) - 1) %% 10) >= 5), bg = "#F0F0F0") 
+  flextable::bg(i = which(((seq_len(nrow(archive_data_sample)) - 1) %% 10) >= 5), bg = "#F0F0F0")
 ```

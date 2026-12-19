@@ -18,8 +18,10 @@ check_archive_field_completeness <- function(readings, field, timestamp_field, e
   timestamps <- readings[[timestamp_field]]
   if (is.null(values) || is.null(timestamps)) return("Null")
 
-  if (!is.numeric(expected_count) || length(expected_count) != 1L ||
-      !is.finite(expected_count) || expected_count < 1 || expected_count %% 1 != 0) {
+  if (
+    !is.numeric(expected_count) || length(expected_count) != 1L ||
+      !is.finite(expected_count) || expected_count < 1 || expected_count %% 1 != 0
+  ) {
     stop("countThisMonth must be a positive whole number.", call. = FALSE)
   }
 

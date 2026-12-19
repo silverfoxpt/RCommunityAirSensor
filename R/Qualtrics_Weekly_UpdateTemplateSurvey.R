@@ -1,4 +1,3 @@
-
 #' Update the Qualtrics weekly template survey
 #'
 #' Updates the weekly Qualtrics template survey by refreshing the configured

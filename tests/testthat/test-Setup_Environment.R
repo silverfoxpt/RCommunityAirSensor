@@ -54,9 +54,11 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
   )
   output <- withr::with_dir(scratch, capture.output(setup_helper(testing = TRUE)))
   upload <- file.path(scratch, "new-output")
-  list(lines = readLines(path), prompts = prompts, output = output, uploads = uploads, records = records,
-       csv_structure = check_folder_and_file_structure(upload),
-       analysis_folder = dir.exists(file.path(upload, "CSV", "Analysis-Report")))
+  list(
+    lines = readLines(path), prompts = prompts, output = output, uploads = uploads, records = records,
+    csv_structure = check_folder_and_file_structure(upload),
+    analysis_folder = dir.exists(file.path(upload, "CSV", "Analysis-Report"))
+  )
 }
 
 test_that("TC-F09-001: setup saves only approved replacements", {
@@ -72,8 +74,10 @@ test_that("TC-F09-001: setup saves only approved replacements", {
   expect_identical(result$lines, expected)
   expect_identical(
     grep("^Replace the existing ", result$prompts, value = TRUE),
-    paste("Replace the existing", c("SMTP_API", "SMTP_SENDER", "UPLOAD_ROOT_FOLDER", "RECORDS_ROOT_FOLDER"),
-          "setting with the new value?")
+    paste(
+      "Replace the existing", c("SMTP_API", "SMTP_SENDER", "UPLOAD_ROOT_FOLDER", "RECORDS_ROOT_FOLDER"),
+      "setting with the new value?"
+    )
   )
   expect_identical(result$uploads, character())
   expect_identical(result$records, "new-records")
@@ -81,8 +85,10 @@ test_that("TC-F09-001: setup saves only approved replacements", {
 })
 
 test_that("TC-F09-002: identical settings leave the existing file intact", {
-  original <- c("# Existing config", "  UPLOAD_ROOT_FOLDER  = new-output", "RECORDS_ROOT_FOLDER=new-records",
-                "SMTP_SENDER=existing@example.test")
+  original <- c(
+    "# Existing config", "  UPLOAD_ROOT_FOLDER  = new-output", "RECORDS_ROOT_FOLDER=new-records",
+    "SMTP_SENDER=existing@example.test"
+  )
   result <- f09_run_setup(original)
   expect_identical(result$lines, original)
   expect_false(any(startsWith(result$prompts, "Replace the existing ")))
@@ -91,8 +97,10 @@ test_that("TC-F09-002: identical settings leave the existing file intact", {
 })
 
 test_that("TC-F09-003: generated defaults fill missing Qualtrics settings", {
-  original <- c("QUALTRICS_BASE_URL=custom.qualtrics.com", "WEEKLY_QUALTRICS_TEMPLATE_PA_Q1_ID=CUSTOM",
-                "UPLOAD_ROOT_FOLDER=new-output", "RECORDS_ROOT_FOLDER=new-records")
+  original <- c(
+    "QUALTRICS_BASE_URL=custom.qualtrics.com", "WEEKLY_QUALTRICS_TEMPLATE_PA_Q1_ID=CUSTOM",
+    "UPLOAD_ROOT_FOLDER=new-output", "RECORDS_ROOT_FOLDER=new-records"
+  )
   result <- f09_run_setup(original, qualtrics = TRUE)
   expect_identical(result$lines[seq_along(original)], original)
   expect_true("WEEKLY_QUALTRICS_TEMPLATE_PA_Q2_ID=QID31" %in% result$lines)
@@ -102,8 +110,10 @@ test_that("TC-F09-003: generated defaults fill missing Qualtrics settings", {
 
 test_that("TC-F09-004: SMTP setup asks for the sender and explains SMTP2GO configuration", {
   result <- f09_run_setup(smtp = TRUE)
-  expect_identical(result$lines, c("SMTP_API=new-example-key", "SMTP_SENDER=new@example.test",
-                                   "UPLOAD_ROOT_FOLDER=new-output", "RECORDS_ROOT_FOLDER=new-records"))
+  expect_identical(result$lines, c(
+    "SMTP_API=new-example-key", "SMTP_SENDER=new@example.test",
+    "UPLOAD_ROOT_FOLDER=new-output", "RECORDS_ROOT_FOLDER=new-records"
+  ))
   expect_true("Enter your SMTP sender email address:" %in% result$prompts)
   expect_match(paste(result$output, collapse = "\n"), "Sending > API Keys", fixed = TRUE)
   expect_match(paste(result$output, collapse = "\n"), "Sending > Verified Senders", fixed = TRUE)

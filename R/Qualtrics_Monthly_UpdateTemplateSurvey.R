@@ -228,9 +228,11 @@ qualtrics_update_monthly_template_survey <- function(
   )
 
   update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID66",
-                                          root_folder = upload_root_folder, base_url = base_url)
+    root_folder = upload_root_folder, base_url = base_url
+  )
   update_list_unresolved_monitor_qualtrics(qualtrics_api_key, surveyId, "QID67",
-                                          root_folder = upload_root_folder, base_url = base_url)
+    root_folder = upload_root_folder, base_url = base_url
+  )
 
   write_to_monthly_template_update_log(Sys.Date(), "UpdateMonthlyTemplate", root_folder = upload_root_folder)
 

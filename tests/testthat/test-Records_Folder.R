@@ -4,8 +4,10 @@
 suppressPackageStartupMessages(library(lubridate))
 
 f04_context <- function(root) {
-  paths <- list(a = file.path(root, "A"), b = file.path(root, "B"),
-                output = file.path(root, "output"), template = file.path(root, "dummy.Rmd"))
+  paths <- list(
+    a = file.path(root, "A"), b = file.path(root, "B"),
+    output = file.path(root, "output"), template = file.path(root, "dummy.Rmd")
+  )
   for (name in c("a", "b")) {
     dir.create(paths[[name]])
     tag <- toupper(name)
@@ -77,8 +79,11 @@ test_that("TC-F04-001: monitor readers use explicit records and retain positiona
   withr::local_envvar(c(RECORDS_ROOT_FOLDER = context$a))
   for (type in c("Clarity", "PurpleAir", "Qualtrics")) {
     actual <- read_monitor_info_from_monitor_tracking(type, records_folder = context$b)
-    expected_ids <- switch(type, Clarity = "D_B", PurpleAir = "555002",
-                           Qualtrics = c("D_B", "555002"))
+    expected_ids <- switch(type,
+      Clarity = "D_B",
+      PurpleAir = "555002",
+      Qualtrics = c("D_B", "555002")
+    )
     expect_equal(actual$DeviceID, expected_ids, info = type)
     if (type != "Qualtrics") expect_equal(actual$Subtype, "Co-located", info = type)
   }
@@ -114,8 +119,10 @@ test_that("TC-F04-004: both download entry points pass the validated records fol
     capture <- new.env(parent = emptyenv())
     workflow <- if (platform == "PurpleAir") save_purpleAir_to_csv else save_clarity_to_csv
     workflow <- f04_metadata_stop(workflow, capture)
-    arguments <- list(current_date = as.Date("2026-05-02"), root_folder = context$output,
-                      records_folder = context$b)
+    arguments <- list(
+      current_date = as.Date("2026-05-02"), root_folder = context$output,
+      records_folder = context$b
+    )
     arguments[[if (platform == "PurpleAir") "purpleair_api_key" else "clarity_api_key"]] <- "unused-key"
     expect_error(do.call(workflow, arguments), "F04_STOP_BEFORE_API", fixed = TRUE)
     expect_equal(capture$selected$DeviceID, if (platform == "PurpleAir") "555002" else "D_B")
@@ -129,9 +136,11 @@ test_that("TC-F04-005: monthly analysis loaders propagate records through metada
   withr::local_envvar(c(RECORDS_ROOT_FOLDER = context$a))
   f04_write_archives(context$output)
   clarity <- load_data_from_month_clarity(as.Date("2026-04-01"), context$output,
-                                         records_folder = context$b)
+    records_folder = context$b
+  )
   purple <- load_data_from_month_purpleAir(as.Date("2026-04-01"), context$output,
-                                          records_folder = context$b)
+    records_folder = context$b
+  )
   expect_equal(clarity$Info$DeviceID, "D_B")
   expect_equal(clarity$ReferenceInfo$DatasourceID, "R_B")
   expect_equal(clarity$Info$Subtype, "Co-located")
@@ -155,13 +164,17 @@ test_that("TC-F04-006: analysis rendering passes records to both monthly loaders
   })
   mockery::stub(workflow, "duplicate_data", function(x) x)
   mockery::stub(workflow, "render_report_template", function(...) "synthetic.pdf")
-  workflow(as.Date("2026-04-01"), upload_root_folder = context$output,
-           pm25_template_path = context$template, no2_template_path = context$template,
-           records_folder = context$b)
+  workflow(as.Date("2026-04-01"),
+    upload_root_folder = context$output,
+    pm25_template_path = context$template, no2_template_path = context$template,
+    records_folder = context$b
+  )
   expect_identical(capture$clarity, context$b)
   expect_identical(capture$purple, context$b)
-  workflow(as.Date("2026-04-01"), upload_root_folder = context$output,
-           pm25_template_path = context$template, no2_template_path = context$template)
+  workflow(as.Date("2026-04-01"),
+    upload_root_folder = context$output,
+    pm25_template_path = context$template, no2_template_path = context$template
+  )
   expect_identical(capture$clarity, context$a)
   expect_identical(capture$purple, context$a)
 })
@@ -173,9 +186,11 @@ test_that("TC-F04-007: report metadata reads explicit records without changing e
     capture <- new.env(parent = emptyenv())
     workflow <- if (platform == "PurpleAir") generate_purple_air_instant_report else generate_clarity_instant_report
     workflow <- f04_metadata_stop(workflow, capture)
-    arguments <- list(current_date = as.POSIXct("2026-05-02 00:00:00", tz = "UTC"),
-                      upload_root_folder = context$output, records_root_folder = context$b,
-                      template_path = context$template)
+    arguments <- list(
+      current_date = as.POSIXct("2026-05-02 00:00:00", tz = "UTC"),
+      upload_root_folder = context$output, records_root_folder = context$b,
+      template_path = context$template
+    )
     arguments[[if (platform == "PurpleAir") "api_key" else "clarity_api_key"]] <- "unused-key"
     expect_error(do.call(workflow, arguments), "F04_STOP_BEFORE_API", fixed = TRUE)
     expect_equal(capture$selected$DeviceID, if (platform == "PurpleAir") "555002" else "D_B")
@@ -195,15 +210,20 @@ test_that("TC-F04-008: Clarity download forwards records into reference splittin
       startOfPeriod = "2026-04-01T00:00:00Z", endOfPeriod = "2026-04-02T00:00:00Z"
     )
   })
-  mockery::stub(workflow, "split_clarity_reference_data_by_datasource",
-                function(data, records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
-    capture$records <- records_folder
-    stop("F04_STOP_BEFORE_REFERENCE_EXPORT", call. = FALSE)
-  })
+  mockery::stub(
+    workflow, "split_clarity_reference_data_by_datasource",
+    function(data, records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
+      capture$records <- records_folder
+      stop("F04_STOP_BEFORE_REFERENCE_EXPORT", call. = FALSE)
+    }
+  )
   expect_error(
-    workflow(as.Date("2026-05-02"), root_folder = context$output,
-             records_folder = context$b, clarity_api_key = "unused-key"),
-    "F04_STOP_BEFORE_REFERENCE_EXPORT", fixed = TRUE
+    workflow(as.Date("2026-05-02"),
+      root_folder = context$output,
+      records_folder = context$b, clarity_api_key = "unused-key"
+    ),
+    "F04_STOP_BEFORE_REFERENCE_EXPORT",
+    fixed = TRUE
   )
   expect_identical(capture$records, context$b)
 })

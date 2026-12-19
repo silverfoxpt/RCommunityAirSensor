@@ -1,6 +1,7 @@
 test_that("TEST-INR-805: Clarity archive completeness leaves room for site codes", {
   template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   lines <- readLines(template, warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
   status_start <- which(startsWith(lines, "# 1. Current sensors"))
@@ -27,8 +28,10 @@ test_that("TEST-INR-805: Clarity archive completeness leaves room for site codes
 
   expect_identical(table$body$dataset$Code, data$ShortCode)
   expect_identical(table$body$dataset$Time, data$Time)
-  expect_identical(unname(table$body$styles$cells$background.color$data[, "Time"]),
-                   c("#80EF80", "#80EF80", "#FFEE8C", "#FAA0A0"))
+  expect_identical(
+    unname(table$body$styles$cells$background.color$data[, "Time"]),
+    c("#80EF80", "#80EF80", "#FFEE8C", "#FAA0A0")
+  )
 
   widths <- dim(table)$widths
   code_position <- match("Code", names(widths))

@@ -44,13 +44,17 @@ test_that("TC-F02-002: one tracking issue survives later empty categories", {
 test_that("TC-F02-003: each category preserves prior records while appending", {
   # Hand-specified category/input/output correspondence, independent of the helper.
   cases <- tibble::tibble(
-    question = c("PATQuestion1", "PAHQuestion1", "PADQuestion1",
-                 "CTQuestion1", "CHQuestion1", "CDQuestion1"),
+    question = c(
+      "PATQuestion1", "PAHQuestion1", "PADQuestion1",
+      "CTQuestion1", "CHQuestion1", "CDQuestion1"
+    ),
     sensor_row = c(1L, 1L, 1L, 2L, 2L, 2L),
     device = c("PA1", "PA1", "PA1", "CN1", "CN1", "CN1"),
     site = c("Site A", "Site A", "Site A", "Site B", "Site B", "Site B"),
-    reason = c("TrackingFail", "HealthFail", "DataArchiveFail",
-               "TrackingFail", "HealthFail", "DataArchiveFail")
+    reason = c(
+      "TrackingFail", "HealthFail", "DataArchiveFail",
+      "TrackingFail", "HealthFail", "DataArchiveFail"
+    )
   )
   existing <- f02_existing_issues()
 
@@ -79,8 +83,10 @@ test_that("TC-F02-004: all six categories accumulate without dropping prior rows
     OriginDate = rep("2026-04-01", 6),
     DeviceID = c("PA1", "PA1", "PA1", "CN1", "CN1", "CN1"),
     SiteName = c("Site A", "Site A", "Site A", "Site B", "Site B", "Site B"),
-    Reason = c("TrackingFail", "HealthFail", "DataArchiveFail",
-               "TrackingFail", "HealthFail", "DataArchiveFail"),
+    Reason = c(
+      "TrackingFail", "HealthFail", "DataArchiveFail",
+      "TrackingFail", "HealthFail", "DataArchiveFail"
+    ),
     Resolved = rep("No", 6)
   )
 
@@ -103,7 +109,9 @@ test_that("MQ-U06: a literal asterisk adds a health issue and preserves prior re
 
   expect_identical(
     f02_consolidate(monitors, existing),
-    rbind(existing, tibble::tibble(OriginDate = "2026-04-01", DeviceID = "654321",
-                                  SiteName = "West", Reason = "HealthFail", Resolved = "No"))
+    rbind(existing, tibble::tibble(
+      OriginDate = "2026-04-01", DeviceID = "654321",
+      SiteName = "West", Reason = "HealthFail", Resolved = "No"
+    ))
   )
 })

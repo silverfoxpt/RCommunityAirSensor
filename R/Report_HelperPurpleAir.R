@@ -110,7 +110,7 @@ test_sensor_malfunction_result_report_purpleAir <- function(
     pm25 ~ pm25_threshold,
     temperature ~ temperature_threshold,
     humidity ~ humidity_threshold,
-    TRUE ~ 100  # Default fallback
+    TRUE ~ 100 # Default fallback
   )
 
   # --- 1. Identify Data Points Exceeding Threshold ----
@@ -160,7 +160,7 @@ test_sensor_malfunction_result_report_purpleAir <- function(
       trend = dplyr::case_when(
         diff > 0 ~ "Increasing trend",
         diff < 0 ~ "Decreasing trend",
-        TRUE     ~ "constant"
+        TRUE ~ "constant"
       )
     )
 
@@ -228,14 +228,20 @@ test_sensor_malfunction_result_report_purpleAir <- function(
 test_full_timestamp_range_report_purpleAir <- function(data, timestampName, startDay, endDay, gap, returnDiff = FALSE) {
   # Convert input timestamps to POSIXct
   data <- data %>%
-    dplyr::mutate(!!timestampName := lubridate::parse_date_time(.data[[timestampName]],
-                                              orders = c("ymd_HMS", "ymd")) %>%
-                              as.numeric())
+    dplyr::mutate(
+      !!timestampName := lubridate::parse_date_time(
+        .data[[timestampName]],
+        orders = c("ymd_HMS", "ymd")
+      ) %>%
+        as.numeric()
+    )
 
   # Generate expected sequence
-  full_range <- seq(from = lubridate::force_tz(lubridate::ymd(startDay), tzone = "UTC"),
-                    to = lubridate::force_tz(lubridate::ymd(endDay), tzone = "UTC"),
-                    by = gap)
+  full_range <- seq(
+    from = lubridate::force_tz(lubridate::ymd(startDay), tzone = "UTC"),
+    to = lubridate::force_tz(lubridate::ymd(endDay), tzone = "UTC"),
+    by = gap
+  )
 
   # Get actual timestamps
   actual_timestamps <- unique(dplyr::pull(data, timestampName))
@@ -244,12 +250,18 @@ test_full_timestamp_range_report_purpleAir <- function(data, timestampName, star
   missing_timestamps <- setdiff(full_range, actual_timestamps)
 
   if (length(missing_timestamps) > 0) {
-    if (returnDiff) { return(length(missing_timestamps)) }
-    else { return(FALSE) }
+    if (returnDiff) {
+      return(length(missing_timestamps))
+    } else {
+      return(FALSE)
+    }
   }
 
-  if (returnDiff) { return(0) }
-  else { return(TRUE) }
+  if (returnDiff) {
+    return(0)
+  } else {
+    return(TRUE)
+  }
 }
 
 #' Check for Required Data Frame Columns

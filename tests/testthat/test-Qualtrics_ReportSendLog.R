@@ -5,15 +5,23 @@ f20_report_fixture <- function() {
   date <- Sys.Date()
   dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
   dir.create(file.path(root, "CSV", "Imports"))
-  writeLines("OriginDate,DeviceID,SiteName,Reason,Resolved",
-             file.path(root, "CSV", "Imports", "UnresolvedMonitor.csv"))
-  periods <- list(Weekly = lubridate::floor_date(date, "week"),
-                  Monthly = lubridate::floor_date(date, "month"))
+  writeLines(
+    "OriginDate,DeviceID,SiteName,Reason,Resolved",
+    file.path(root, "CSV", "Imports", "UnresolvedMonitor.csv")
+  )
+  periods <- list(
+    Weekly = lubridate::floor_date(date, "week"),
+    Monthly = lubridate::floor_date(date, "month")
+  )
   for (name in names(periods)) {
-    utils::write.csv(data.frame(OriginDate = periods[[name]], Action = "RetrieveResponse",
-                                SaveData = "synthetic.csv"),
-                     file.path(root, "CSV", "Exports", paste0("Qualtrics", name, "Log.csv")),
-                     row.names = FALSE)
+    utils::write.csv(
+      data.frame(
+        OriginDate = periods[[name]], Action = "RetrieveResponse",
+        SaveData = "synthetic.csv"
+      ),
+      file.path(root, "CSV", "Exports", paste0("Qualtrics", name, "Log.csv")),
+      row.names = FALSE
+    )
   }
 
   state <- new.env()
@@ -25,10 +33,14 @@ f20_report_fixture <- function() {
   local_mocked_bindings(
     qualtrics_concentrate_data_from_responses_weekly = function(...) list(),
     qualtrics_concentrate_monthly_data_from_responses = function(...) {
-      list(RawResponses = data.frame(EndDate = "2026-04-01"),
-           UnresolvedMonitor = data.frame(Resolved = character()),
-           UnresolvedUpdates = tibble::tibble(OriginDate = character(), DeviceID = character(),
-                                             Reason = character(), Resolved = character()))
+      list(
+        RawResponses = data.frame(EndDate = "2026-04-01"),
+        UnresolvedMonitor = data.frame(Resolved = character()),
+        UnresolvedUpdates = tibble::tibble(
+          OriginDate = character(), DeviceID = character(),
+          Reason = character(), Resolved = character()
+        )
+      )
     },
     concentrate_unresolved_monitor_qualtrics = function(data, original, ...) original,
     render_report_template = function(path, params, output_file) {
@@ -53,13 +65,15 @@ f20_report_fixture <- function() {
     reports = list(
       weekly = function(...) {
         qualtrics_generate_weekly_report(
-          date, root, smtp_api = "dummy", smtp_sender = "reports@example.test",
+          date, root,
+          smtp_api = "dummy", smtp_sender = "reports@example.test",
           rmd_template = "synthetic.Rmd", ...
         )
       },
       monthly = function(...) {
         qualtrics_generate_monthly_report(
-          root, rmd_template = "synthetic.Rmd", smtp_api = "dummy", smtp_sender = "reports@example.test", ...
+          root,
+          rmd_template = "synthetic.Rmd", smtp_api = "dummy", smtp_sender = "reports@example.test", ...
         )
       }
     ),
@@ -127,15 +141,21 @@ mq_april_report_fixture <- function(root) {
     SaveData = basename(c(response_path, questions_path))
   )
   utils::write.csv(log_entries, monthly_log, row.names = FALSE)
-  writeLines(c("FirstName,LastName,Email,Role",
-               "Taylor,Chen,analyst@example.test,Analyst",
-               "Morgan,Reed,maintainer@example.test,Maintainer",
-               "Casey,Diaz,admin@example.test,Admin"), roster)
-  writeLines(c("QuestionID,SensorType,QuestionTag,QuestionColumnName,NotNormalAnswer",
-               "QID1,PurpleAir,PATQuestion1,Site Check,"), shortlist)
+  writeLines(c(
+    "FirstName,LastName,Email,Role",
+    "Taylor,Chen,analyst@example.test,Analyst",
+    "Morgan,Reed,maintainer@example.test,Maintainer",
+    "Casey,Diaz,admin@example.test,Admin"
+  ), roster)
+  writeLines(c(
+    "QuestionID,SensorType,QuestionTag,QuestionColumnName,NotNormalAnswer",
+    "QID1,PurpleAir,PATQuestion1,Site Check,"
+  ), shortlist)
   writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved", "2026-03-01,555901,April site,HealthFail,No"), tracker)
-  writeLines(c("ResponseId,RecipientEmail,EndDate,PATQuestion1_1,Unresolve_3,UnresolveNotes_3",
-               "R_MQApril2026,analyst@example.test,2026-04-18 11:00:00,Online,No,Site visit pending"), response_path)
+  writeLines(c(
+    "ResponseId,RecipientEmail,EndDate,PATQuestion1_1,Unresolve_3,UnresolveNotes_3",
+    "R_MQApril2026,analyst@example.test,2026-04-18 11:00:00,Online,No,Site visit pending"
+  ), response_path)
   descriptions <- c("Response ID", "Recipient Email", "End Date", "Site Check", "Is the issue resolved?", "Follow-up notes")
   utils::write.csv(data.frame(
     qname = c("ResponseId", "RecipientEmail", "EndDate", "PATQuestion1_1", "Unresolve_3", "UnresolveNotes_3"),
@@ -155,9 +175,11 @@ mq_april_report_fixture <- function(root) {
   ), startRow = 2L)
   openxlsx::saveWorkbook(workbook, snapshot)
 
-  list(log = monthly_log, log_entries = log_entries, snapshot = snapshot,
-       inputs = c(response_path, questions_path, roster, shortlist, tracker),
-       report_path = file.path(exports, "Reports", "DataQAReport - 2026-04-01.pdf"))
+  list(
+    log = monthly_log, log_entries = log_entries, snapshot = snapshot,
+    inputs = c(response_path, questions_path, roster, shortlist, tracker),
+    report_path = file.path(exports, "Reports", "DataQAReport - 2026-04-01.pdf")
+  )
 }
 
 test_that("MQ-I11: accepted monthly report email is recorded and a repeat exits early", {
@@ -192,15 +214,19 @@ test_that("MQ-I11: accepted monthly report email is recorded and a repeat exits 
   requests <- list()
   log_at_submission <- NULL
   httr2::local_mocked_responses(function(req) {
-    if (!identical(as.character(req$url), smtp_url) || !identical(req$method, "POST") ||
-        !identical(req$headers[["X-Smtp2go-Api-Key"]], token) || length(requests)) {
+    if (
+      !identical(as.character(req$url), smtp_url) || !identical(req$method, "POST") ||
+        !identical(req$headers[["X-Smtp2go-Api-Key"]], token) || length(requests)
+    ) {
       stop("Unexpected HTTP request while sending the April report: ", req$method, " ", req$url)
     }
     log_at_submission <<- tools::md5sum(fixture$log)
     wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
     requests[[1L]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
-    httr2::response(status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw('{"request_id":"mq-i11","data":{"succeeded":2,"failed":0,"failures":[]}}'))
+    httr2::response(
+      status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw('{"request_id":"mq-i11","data":{"succeeded":2,"failed":0,"failures":[]}}')
+    )
   })
 
   send_report <- function() {
@@ -275,14 +301,18 @@ test_that("MQ-I12: processing failures and zero successes leave the April report
   requests <- list()
   httr2::local_mocked_responses(function(req) {
     attempt <- length(requests) + 1L
-    if (!identical(as.character(req$url), smtp_url) || !identical(req$method, "POST") ||
-        !identical(req$headers[["X-Smtp2go-Api-Key"]], token) || attempt > length(replies)) {
+    if (
+      !identical(as.character(req$url), smtp_url) || !identical(req$method, "POST") ||
+        !identical(req$headers[["X-Smtp2go-Api-Key"]], token) || attempt > length(replies)
+    ) {
       stop("Unexpected HTTP request while retrying the April report: ", req$method, " ", req$url)
     }
     wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
     requests[[attempt]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
-    httr2::response(status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(replies[[attempt]], auto_unbox = TRUE))))
+    httr2::response(
+      status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(replies[[attempt]], auto_unbox = TRUE)))
+    )
   })
 
   send_report <- function() {

@@ -18,10 +18,10 @@ library(rlang)
   kvs <- purrr::map(parts, function(tok) {
     if (stringr::str_detect(tok, ":")) {
       kv <- stringr::str_split_fixed(tok, ":", 2)
-      key <- kv[,1]
-      val <- kv[,2]
+      key <- kv[, 1]
+      val <- kv[, 2]
       # normalize boolean strings to logical
-      if (stringr::str_to_lower(val) %in% c("true","false")) {
+      if (stringr::str_to_lower(val) %in% c("true", "false")) {
         val <- as.logical(stringr::str_to_lower(val))
       }
       purrr::set_names(list(val), key)
@@ -31,7 +31,7 @@ library(rlang)
     }
   })
   # merge into a single named list (later entries win on duplicate keys)
-  purrr::reduce(kvs, ~base::modifyList(.x, .y))
+  purrr::reduce(kvs, ~ base::modifyList(.x, .y))
 }
 
 # Helper: extract roxygen blocks and the function name they annotate
@@ -57,11 +57,11 @@ library(rlang)
       if (j <= n) {
         # Match "name <- function(" including S3/S4-style names like "print.foo <- function("
         m <- stringr::str_match(lines[j], "^\\s*([A-Za-z][A-Za-z0-9_.]*)\\s*<-\\s*function\\s*\\(")
-        if (!is.na(m[1,2])) fun <- m[1,2]
+        if (!is.na(m[1, 2])) fun <- m[1, 2]
         # Also handle namespaced assignment "pkg:::name <- function(" (rare in packages, but safe)
         if (is.na(fun)) {
           m2 <- stringr::str_match(lines[j], "^\\s*(?:[A-Za-z][A-Za-z0-9_.]*:::+)?([A-Za-z][A-Za-z0-9_.]*)\\s*<-\\s*function\\s*\\(")
-          if (!is.na(m2[1,2])) fun <- m2[1,2]
+          if (!is.na(m2[1, 2])) fun <- m2[1, 2]
         }
       }
       out <- append(out, list(list(fun = fun, block = block, file = file)))
@@ -90,7 +90,7 @@ concept_table <- function(package_path = ".") {
 
     # Remove the "@concept" token and parse payload
     payloads <- stringr::str_remove(concept_lines, "^@concept\\s+")
-    kv <- purrr::reduce(purrr::map(payloads, .parse_concept), ~base::modifyList(.x, .y), .init = list())
+    kv <- purrr::reduce(purrr::map(payloads, .parse_concept), ~ base::modifyList(.x, .y), .init = list())
     list(fun = b$fun %||% NA_character_, file = b$file, concepts = kv)
   }) %>% purrr::compact()
 
@@ -100,7 +100,7 @@ concept_table <- function(package_path = ".") {
 
   # Discover all concept keys across the package
   all_keys <- parsed %>%
-    purrr::map(~names(.x$concepts)) %>%
+    purrr::map(~ names(.x$concepts)) %>%
     unlist(use.names = FALSE) %>%
     unique() %>%
     sort()
@@ -120,7 +120,7 @@ concept_table <- function(package_path = ".") {
 
   # Make logical columns actual logical where possible
   rows <- rows %>%
-    dplyr::mutate(dplyr::across(dplyr::where(is.character), ~ifelse(. %in% c("TRUE","FALSE"), as.logical(.), .)))
+    dplyr::mutate(dplyr::across(dplyr::where(is.character), ~ ifelse(. %in% c("TRUE", "FALSE"), as.logical(.), .)))
   rows
 }
 tbl <- concept_table(".")

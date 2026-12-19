@@ -14,7 +14,8 @@ if (args[[1L]] == "installed") {
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 fixture <- new.env()
 sys.source(file.path(dirname(script), "..", "..", "tests", "testthat", "fixtures", "monthly-qa-layout.R"),
-           envir = fixture)
+  envir = fixture
+)
 data <- fixture$monthly_qa_layout_data(utils::read.csv(questions))
 
 render_env <- new.env()
@@ -23,9 +24,13 @@ scratch <- tempfile("monthly-qa-layout-")
 dir.create(scratch)
 input <- file.path(scratch, basename(template))
 stopifnot(file.copy(template, input))
-pdf <- rmarkdown::render(input, envir = render_env, output_file = as.character(fs::path_abs(args[[2L]])),
-                        params = list(title = "Qualtrics Monthly Air Sensor Data Check Report",
-                                      subtitle = "Month of 12 - 2026", myData = data), quiet = TRUE)
+pdf <- rmarkdown::render(input,
+  envir = render_env, output_file = as.character(fs::path_abs(args[[2L]])),
+  params = list(
+    title = "Qualtrics Monthly Air Sensor Data Check Report",
+    subtitle = "Month of 12 - 2026", myData = data
+  ), quiet = TRUE
+)
 
 pages <- pdftools::pdf_data(pdf)
 right_edges <- vapply(pages, function(page) max(page$x + page$width), numeric(1))

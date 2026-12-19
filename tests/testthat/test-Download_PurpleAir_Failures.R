@@ -9,7 +9,8 @@ f03_context <- function(root, failed_requests = character(), interactive_run = T
   dir.create(dirname(log_path), recursive = TRUE)
   utils::write.csv(
     data.frame(OriginDate = "2026-03-01", Complete = "COMPLETED"),
-    log_path, row.names = FALSE
+    log_path,
+    row.names = FALSE
   )
   original_log <- f03_log_bytes(log_path)
   state <- new.env(parent = emptyenv())
@@ -49,7 +50,8 @@ f03_context <- function(root, failed_requests = character(), interactive_run = T
     messages <- character()
     withCallingHandlers(
       download(
-        as.Date("2026-05-02"), root_folder = root, records_folder = root,
+        as.Date("2026-05-02"),
+        root_folder = root, records_folder = root,
         purpleair_api_key = "synthetic-test-key", is_testing = TRUE
       ),
       message = function(condition) {

@@ -6,23 +6,33 @@ f20_archived_reports <- function(root, date) {
     dir.create(file.path(csv, folder), recursive = TRUE, showWarnings = FALSE)
   }
   write <- function(data, name) utils::write.csv(data, file.path(csv, name), row.names = FALSE)
-  write(data.frame(Role = c("Analyst", "Maintainer"), Email = c("host@example.test", "qa@example.test")),
-        "Imports/MainPersonnel.csv")
+  write(
+    data.frame(Role = c("Analyst", "Maintainer"), Email = c("host@example.test", "qa@example.test")),
+    "Imports/MainPersonnel.csv"
+  )
   write(data.frame(QuestionTag = "PATQuestion1"), "Imports/MonthlyUpdateQuestion.csv")
   write(data.frame(QuestionTag = "PAQuestion1"), "Imports/WeeklyUpdateQuestion.csv")
-  write(data.frame(OriginDate = month, DeviceID = "123456", SiteName = "Past site", Reason = "QA", Resolved = "No"),
-        "Imports/UnresolvedMonitor.csv")
+  write(
+    data.frame(OriginDate = month, DeviceID = "123456", SiteName = "Past site", Reason = "QA", Resolved = "No"),
+    "Imports/UnresolvedMonitor.csv"
+  )
 
   for (frequency in c("Weekly", "Monthly")) {
     period <- if (frequency == "Weekly") week else month
-    write(data.frame(OriginDate = period,
-                     Action = c("RetrieveResponse", "RetrieveQuestionDesc", "RetrieveResponse"),
-                     SaveData = c("superseded.csv", "questions.csv", "responses.csv")),
-          paste0("Exports/Qualtrics", frequency, "Log.csv"))
+    write(
+      data.frame(
+        OriginDate = period,
+        Action = c("RetrieveResponse", "RetrieveQuestionDesc", "RetrieveResponse"),
+        SaveData = c("superseded.csv", "questions.csv", "responses.csv")
+      ),
+      paste0("Exports/Qualtrics", frequency, "Log.csv")
+    )
     tag <- if (frequency == "Weekly") "PAQuestion1" else "PATQuestion1"
     description <- if (frequency == "Weekly") "123456,PurpleAir,OLD" else "123456, PurpleAir, OLD, QA"
-    write(data.frame(qname = tag, sub = description),
-          file.path("Qualtrics", frequency, "questions.csv"))
+    write(
+      data.frame(qname = tag, sub = description),
+      file.path("Qualtrics", frequency, "questions.csv")
+    )
     responses <- data.frame(RecipientEmail = "host@example.test", EndDate = date)
     responses[[tag]] <- "Archived response"
     write(responses, file.path("Qualtrics", frequency, "responses.csv"))
@@ -30,12 +40,16 @@ f20_archived_reports <- function(root, date) {
   workbook <- openxlsx::createWorkbook()
   openxlsx::addWorksheet(workbook, "MonitorStatus")
   openxlsx::addWorksheet(workbook, "SitesAndHosts")
-  monitors <- data.frame(Label = "PA-OLD", `API ID` = "123456",
-                         `Dashboard/API Organization ID` = "Org", `Location Short Code` = "OLD",
-                         `Deployed Site Location` = "Past site", `Data Sharing Setting` = "public",
-                         check.names = FALSE)
-  hosts <- data.frame(`Host Contact Person` = "Past Host", Email = "host@example.test",
-                      `Short Code` = "OLD", check.names = FALSE)
+  monitors <- data.frame(
+    Label = "PA-OLD", `API ID` = "123456",
+    `Dashboard/API Organization ID` = "Org", `Location Short Code` = "OLD",
+    `Deployed Site Location` = "Past site", `Data Sharing Setting` = "public",
+    check.names = FALSE
+  )
+  hosts <- data.frame(
+    `Host Contact Person` = "Past Host", Email = "host@example.test",
+    `Short Code` = "OLD", check.names = FALSE
+  )
   openxlsx::writeData(workbook, "MonitorStatus", monitors, startRow = 2L)
   openxlsx::writeData(workbook, "SitesAndHosts", hosts, startRow = 2L)
   snapshot <- file.path(csv, "QATimeshift", paste0("CAMNMonitorTracking_", month, ".xlsx"))
@@ -109,8 +123,10 @@ test_that("TC-F20-006: offline download logs select the preceding month and prev
   dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
   for (platform in c("Clarity", "PurpleAir")) {
     log_path <- file.path(root, "CSV", "Exports", paste0(platform, "Log.csv"))
-    utils::write.csv(data.frame(OriginDate = c("2026-04-01", "2026-02-01", "2026-03-01"),
-                                Complete = c("COMPLETED", "COMPLETED", "FAILED")), log_path, row.names = FALSE)
+    utils::write.csv(data.frame(
+      OriginDate = c("2026-04-01", "2026-02-01", "2026-03-01"),
+      Complete = c("COMPLETED", "COMPLETED", "FAILED")
+    ), log_path, row.names = FALSE)
     download <- if (platform == "Clarity") save_clarity_to_csv else save_purpleAir_to_csv
     expect_null(download(root_folder = root))
     expect_null(download(as.Date("2026-03-18"), root))
@@ -140,8 +156,10 @@ test_that("TC-F20-007: report workflows reject future dates and require earlier 
     mockery::stub(instant, "read_monitor_info_from_monitor_tracking", function(...) tibble::tibble())
     mockery::stub(instant, "clarity_get_organization_status", function(...) stop("Called live status"))
     mockery::stub(instant, "get_multi_sensors_status", function(...) stop("Called live status"))
-    expect_error(instant(as.Date("2026-05-02"), root, root, "synthetic-key"),
-                 paste0(platform, " archive files for 2026-04-01"))
+    expect_error(
+      instant(as.Date("2026-05-02"), root, root, "synthetic-key"),
+      paste0(platform, " archive files for 2026-04-01")
+    )
     args <- list(upload_root_folder = root, records_root_folder = root)
     args[[if (platform == "Clarity") "clarity_api_key" else "api_key"]] <- "synthetic-key"
     report_month <- as.Date(format(Sys.time(), "%Y-%m-01", tz = "Etc/GMT+5"))

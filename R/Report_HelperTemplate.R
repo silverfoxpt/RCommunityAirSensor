@@ -39,8 +39,10 @@ render_report_template <- function(template_path, params, output_file = NULL, en
   bundled <- system.file("report-templates", package = "CoAirSensor")
   output_dir <- NULL
   if (nzchar(bundled) &&
-      identical(normalizePath(dirname(template_path), winslash = "/", mustWork = FALSE),
-                normalizePath(bundled, winslash = "/"))) {
+    identical(
+      normalizePath(dirname(template_path), winslash = "/", mustWork = FALSE),
+      normalizePath(bundled, winslash = "/")
+    )) {
     # R Markdown writes beside its input while knitting.
     if (is.null(output_file)) {
       output_dir <- getwd()
@@ -63,6 +65,8 @@ render_report_template <- function(template_path, params, output_file = NULL, en
     })
     withr::defer(knitr::opts_hooks$set(fig.path = figure_path_hook))
   }
-  rmarkdown::render(template_path, params = params, output_file = output_file,
-                    output_dir = output_dir, envir = envir)
+  rmarkdown::render(template_path,
+    params = params, output_file = output_file,
+    output_dir = output_dir, envir = envir
+  )
 }

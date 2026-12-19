@@ -28,7 +28,9 @@ test_that("MQ-U04: monthly lookups use the first create ID and latest saved repo
   writeLines("RecipientEmail", file.path(output, "apr-latest.csv"))
   writeLines("qname,sub", file.path(output, "apr-questions-old.csv"))
   expect_error(get_qualtrics_report_files(log, april, TRUE, "Monthly", root),
-               "apr-questions.csv", fixed = TRUE)
+    "apr-questions.csv",
+    fixed = TRUE
+  )
   writeLines("qname,sub", file.path(output, "apr-questions.csv"))
   expect_identical(
     get_qualtrics_report_files(log, april, TRUE, "Monthly", root),
@@ -73,8 +75,10 @@ test_that("MQ-U05: monthly membership distinguishes a submitted and missing anal
   output <- file.path(root, "CSV", "Qualtrics", "Monthly")
   dir.create(imports, recursive = TRUE)
   dir.create(output, recursive = TRUE)
-  writeLines(c("Email,Role", "analyst@example.test,Analyst", "maintainer@example.test,Maintainer"),
-             file.path(imports, "MainPersonnel.csv"))
+  writeLines(
+    c("Email,Role", "analyst@example.test,Analyst", "maintainer@example.test,Maintainer"),
+    file.path(imports, "MainPersonnel.csv")
+  )
   writeLines(c("RecipientEmail", "analyst@example.test"), file.path(output, "submitted.csv"))
   writeLines("RecipientEmail", file.path(output, "empty.csv"))
 
@@ -122,12 +126,16 @@ test_that("MQ-U05: an unresolved question description preserves the full issue k
   root <- withr::local_tempdir()
   output <- file.path(root, "CSV", "Qualtrics", "Monthly")
   dir.create(output, recursive = TRUE)
-  writeLines(c('qname,sub', 'Unresolve_3,"2026-03-01, 654321, April public site, HealthFail"'),
-             file.path(output, "questions.csv"))
+  writeLines(
+    c('qname,sub', 'Unresolve_3,"2026-03-01, 654321, April public site, HealthFail"'),
+    file.path(output, "questions.csv")
+  )
 
   expect_identical(
     get_monthly_question_descriptions("questions.csv", splitLikeUnresponsed = TRUE, root_folder = root),
-    tibble::tibble(qname = "Unresolve_3", ErrorDate = "2026-03-01", DeviceID = "654321",
-                   Site = "April public site", Reason = "HealthFail")
+    tibble::tibble(
+      qname = "Unresolve_3", ErrorDate = "2026-03-01", DeviceID = "654321",
+      Site = "April public site", Reason = "HealthFail"
+    )
   )
 })

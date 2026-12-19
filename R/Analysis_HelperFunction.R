@@ -147,9 +147,10 @@ duplicate_data <- function(dataCompFile) {
     combine_and_sort(
       list(dataCompFile$Day[info_ref_coloc], dataCompFile$PurpleAirDay[info_ref_coloc], dataCompFile$DayReference[info_ref_coloc]),
       list(dataCompFile$Hour[info_ref_coloc], dataCompFile$PurpleAirHour[info_ref_coloc], dataCompFile$HourReference[info_ref_coloc]),
-      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Reference", "Co-located")),
-           dplyr::filter(dataCompFile$PurpleAirInfo, Subtype %in% c("Reference", "Co-located")),
-           dplyr::filter(dataCompFile$ReferenceInfo, Subtype %in% c("Reference", "Co-located"))
+      list(
+        dplyr::filter(dataCompFile$Info, Subtype %in% c("Reference", "Co-located")),
+        dplyr::filter(dataCompFile$PurpleAirInfo, Subtype %in% c("Reference", "Co-located")),
+        dplyr::filter(dataCompFile$ReferenceInfo, Subtype %in% c("Reference", "Co-located"))
       )
     )
 
@@ -157,8 +158,9 @@ duplicate_data <- function(dataCompFile) {
     combine_and_sort(
       list(dataCompFile$Day[info_park], dataCompFile$PurpleAirDay[info_park]),
       list(dataCompFile$Hour[info_park], dataCompFile$PurpleAirHour[info_park]),
-      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Park")),
-           dplyr::filter(dataCompFile$PurpleAirInfo, Subtype %in% c("Park"))
+      list(
+        dplyr::filter(dataCompFile$Info, Subtype %in% c("Park")),
+        dplyr::filter(dataCompFile$PurpleAirInfo, Subtype %in% c("Park"))
       )
     )
 
@@ -166,8 +168,9 @@ duplicate_data <- function(dataCompFile) {
     combine_and_sort(
       list(dataCompFile$Day[info_nonpark], dataCompFile$PurpleAirDay[info_nonpark]),
       list(dataCompFile$Hour[info_nonpark], dataCompFile$PurpleAirHour[info_nonpark]),
-      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Non-park")),
-           dplyr::filter(dataCompFile$PurpleAirInfo, Subtype %in% c("Non-park"))
+      list(
+        dplyr::filter(dataCompFile$Info, Subtype %in% c("Non-park")),
+        dplyr::filter(dataCompFile$PurpleAirInfo, Subtype %in% c("Non-park"))
       )
     )
 
@@ -176,8 +179,9 @@ duplicate_data <- function(dataCompFile) {
     combine_and_sort(
       list(dataCompFile$Day[info_ref_coloc], dataCompFile$DayReference[info_ref_coloc]),
       list(dataCompFile$Hour[info_ref_coloc], dataCompFile$HourReference[info_ref_coloc]),
-      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Reference", "Co-located")),
-           dplyr::filter(dataCompFile$ReferenceInfo, Subtype %in% c("Reference", "Co-located"))
+      list(
+        dplyr::filter(dataCompFile$Info, Subtype %in% c("Reference", "Co-located")),
+        dplyr::filter(dataCompFile$ReferenceInfo, Subtype %in% c("Reference", "Co-located"))
       )
     )
 
@@ -185,16 +189,14 @@ duplicate_data <- function(dataCompFile) {
     combine_and_sort(
       list(dataCompFile$Day[info_park]),
       list(dataCompFile$Hour[info_park]),
-      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Park"))
-      )
+      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Park")))
     )
 
   dataCompFile[c("CombinedDayNonParkNoPA", "CombinedHourNonParkNoPA", "CombinedInfoNonParkNoPA")] <-
     combine_and_sort(
       list(dataCompFile$Day[info_nonpark]),
       list(dataCompFile$Hour[info_nonpark]),
-      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Non-park"))
-      )
+      list(dplyr::filter(dataCompFile$Info, Subtype %in% c("Non-park")))
     )
 
   return(dataCompFile)
@@ -267,8 +269,13 @@ CheckNotEmptyString <- function(x) {
 GetAnnotateInfoForScatterplot <- function(type) {
   if (type == "PM25") {
     return(list(
-      hourlyLabel = expression("EPA 24-hour reference (35 " * mu * "g/m"^{3} * ")"),
-      annualLabel = expression("Annual standard (9 \u00b5g/m"^{3}*")"),
+      hourlyLabel = expression("EPA 24-hour reference (35 " * mu * "g/m"^{
+        3
+      } * ")"),
+      annualLabel = expression("Annual standard (9 \u00b5g/m"^
+        {
+          3
+        } * ")"),
       hourlyValue = 35.0,
       annualValue = 9.0,
       referenceNote = "35 \u00b5g/m\u00b3 is the EPA 24-hour limit.\nShown for reference only."
@@ -376,17 +383,21 @@ add_analysis_cutoff_warning <- function(plot, readings, type) {
   timestamp <- readings$timestamp
   timestamp[is.na(timestamp) | !nzchar(timestamp)] <- "Timestamp unavailable"
   device <- ifelse(!is.na(readings$device) & nzchar(readings$device),
-                   paste0(escape_markdown(readings$device), ", "), "")
+    paste0(escape_markdown(readings$device), ", "), ""
+  )
   series <- ifelse(!is.na(readings$series) & nzchar(readings$series),
-                   paste0(escape_markdown(readings$series), ", "), "")
+    paste0(escape_markdown(readings$series), ", "), ""
+  )
   entries <- paste0("- ", escape_markdown(timestamp), " - ", device, series, readings$value, " ", unit)
   format_entries <- function(entries, heading) {
     if (!length(entries)) return("")
     paste0("\n\n**", heading, title, "**\n\n", paste(entries, collapse = "\n"), "\n\n")
   }
   attr(plot, "analysis_cutoff_details") <- paste0(
-    format_entries(entries[!above_table_cutoff],
-                   sprintf("Readings above %s (up to %s)", analysis_plot_max, analysis_table_cutoff)),
+    format_entries(
+      entries[!above_table_cutoff],
+      sprintf("Readings above %s (up to %s)", analysis_plot_max, analysis_table_cutoff)
+    ),
     format_entries(entries[above_table_cutoff], paste("Readings above", analysis_table_cutoff))
   )
   plot
@@ -416,7 +427,7 @@ PrintGraphsTwoColumns <- function(myGraph, show_cutoff_details = FALSE) {
     return(invisible(NULL))
   }
 
-  i <- 1  # Initialize the iterator
+  i <- 1 # Initialize the iterator
   while (i <= length(myGraph)) {
     graph1 <- myGraph[[i]]
     graph2 <- if (i + 1 <= length(myGraph)) myGraph[[i + 1]] else NULL
@@ -451,8 +462,10 @@ PrintGraphsTwoColumns <- function(myGraph, show_cutoff_details = FALSE) {
 
     plots <- list(graph1)
     if (!is.null(graph2)) {
-      plots[[2L]] <- graph2 + ggplot2::theme(axis.title.y = ggplot2::element_blank(),
-                                            axis.text.y = ggplot2::element_blank())
+      plots[[2L]] <- graph2 + ggplot2::theme(
+        axis.title.y = ggplot2::element_blank(),
+        axis.text.y = ggplot2::element_blank()
+      )
     }
     print(patchwork::wrap_plots(plots, ncol = 2, nrow = 1))
     if (show_cutoff_details) {
@@ -486,7 +499,8 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
   dataTb <- purrr::map_dfr(
     .x = datafiles,
     .f = function(x) {
-      x %>% dplyr::select(datasourceId, !!rlang::sym(columnName)) %>%
+      x %>%
+        dplyr::select(datasourceId, !!rlang::sym(columnName)) %>%
         dplyr::rename(y_value = !!rlang::sym(columnName))
     }
   )
@@ -498,10 +512,12 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
     ggplot2::theme_classic() +
     ggplot2::labs(x = "Short Code", y = renameName, title = newLabel) +
     ggplot2::ylim(0, 60) +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
-                   legend.position = c(0.8, 0.82),
-                   legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
-                   legend.key.height = grid::unit(0.35, 'cm')) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
+      legend.position = c(0.8, 0.82),
+      legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
+      legend.key.height = grid::unit(0.35, 'cm')
+    ) +
     ggplot2::scale_x_discrete(labels = label_map)
   return(plot)
 }
@@ -553,8 +569,10 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     dplyr::filter(variable != .env$columnName1 | !(datasourceId %in% .env$reference_ids))
 
   dataInfo <- dataInfo %>%
-    dplyr::mutate(BoxLabel = paste(DeviceID, "\n", ShortCode, sep = ""),
-                  BoxLabel = ifelse(Type == "Reference", paste0(BoxLabel, " (ref)"), BoxLabel))
+    dplyr::mutate(
+      BoxLabel = paste(DeviceID, "\n", ShortCode, sep = ""),
+      BoxLabel = ifelse(Type == "Reference", paste0(BoxLabel, " (ref)"), BoxLabel)
+    )
 
   label_map <- stats::setNames(dataInfo$BoxLabel, dataInfo$DeviceID)
   variable_labels <- stats::setNames(c(renameLegend1, renameLegend2), c(columnName1, columnName2))
@@ -566,10 +584,12 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
     ggplot2::theme_classic() +
     ggplot2::labs(x = "Short Code", y = renameName, fill = "Legend", title = newLabel) +
     analysis_plot_window() +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 55, vjust = 0.5),
-                   legend.position = c(0.8, 0.9),
-                   legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
-                   legend.key.height = grid::unit(0.35, 'cm')) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 55, vjust = 0.5),
+      legend.position = c(0.8, 0.9),
+      legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
+      legend.key.height = grid::unit(0.35, 'cm')
+    ) +
     ggplot2::scale_fill_discrete(labels = variable_labels, na.translate = FALSE) +
     ggplot2::scale_x_discrete(labels = label_map)
   if (!is.null(type)) {
@@ -601,16 +621,36 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
 generate_descriptive_stats_table <- function(datafiles, columnName, renameName, monitorInfo, title = "Sample Title - Please fill") {
   datafiles <- purrr::map(
     .x = datafiles,
-    .f = function(x) { return(dplyr::filter(x, !!rlang::sym(columnName) <= !!analysis_table_cutoff)) }
+    .f = function(x) {
+      return(dplyr::filter(x, !!rlang::sym(columnName) <= !!analysis_table_cutoff))
+    }
   )
 
   result <- data.frame(
     as.character(names(datafiles)),
     purrr::map_int(datafiles, function(x) nrow(x)),
     purrr::map_dbl(datafiles, function(x) if (nrow(x)) min(x[[columnName]]) else NA_real_),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% stats::na.omit() %>% stats::quantile(probs = 0.25)),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% stats::na.omit() %>% stats::quantile(probs = 0.50)),
-    purrr::map_dbl(datafiles, function(x) x %>% dplyr::pull(!!rlang::sym(columnName)) %>% stats::na.omit() %>% stats::quantile(probs = 0.75)),
+    purrr::map_dbl(
+      datafiles,
+      function(x) x %>%
+        dplyr::pull(!!rlang::sym(columnName)) %>%
+        stats::na.omit() %>%
+        stats::quantile(probs = 0.25)
+    ),
+    purrr::map_dbl(
+      datafiles,
+      function(x) x %>%
+        dplyr::pull(!!rlang::sym(columnName)) %>%
+        stats::na.omit() %>%
+        stats::quantile(probs = 0.50)
+    ),
+    purrr::map_dbl(
+      datafiles,
+      function(x) x %>%
+        dplyr::pull(!!rlang::sym(columnName)) %>%
+        stats::na.omit() %>%
+        stats::quantile(probs = 0.75)
+    ),
     purrr::map_dbl(datafiles, function(x) if (nrow(x)) max(x[[columnName]]) else NA_real_)
   ) %>%
     tibble::as_tibble() %>%
@@ -684,9 +724,11 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
   variable_labels <- stats::setNames(names(series), columns)
   data <- data %>%
     dplyr::mutate(dplyr::across(dplyr::all_of(columns), as.double)) %>%
-    tidyr::pivot_longer(cols = dplyr::all_of(columns),
-                        names_to = "variable",
-                        values_to = "y_value")
+    tidyr::pivot_longer(
+      cols = dplyr::all_of(columns),
+      names_to = "variable",
+      values_to = "y_value"
+    )
 
   cutoff_readings <- analysis_out_of_range_readings(data, timezone, variable_labels)
 
@@ -716,25 +758,33 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
 
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = startOfPeriod, y = y_value, color = variable)) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$hourlyValue), color = "orange") +
-    ggplot2::annotate("text", x = min(data$startOfPeriod, na.rm = TRUE),
-                      y = annotateInfo$hourlyValue,
-                      label = annotateInfo$hourlyLabel,
-                      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
+    ggplot2::annotate("text",
+      x = min(data$startOfPeriod, na.rm = TRUE),
+      y = annotateInfo$hourlyValue,
+      label = annotateInfo$hourlyLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$annualValue), color = "orange") +
-    ggplot2::annotate("text", x = min(data$startOfPeriod, na.rm = TRUE),
-                      y = annotateInfo$annualValue,
-                      label = annotateInfo$annualLabel,
-                      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
+    ggplot2::annotate("text",
+      x = min(data$startOfPeriod, na.rm = TRUE),
+      y = annotateInfo$annualValue,
+      label = annotateInfo$annualLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
     ggplot2::geom_point() +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
-                  caption = annotateInfo$referenceNote) +
+    ggplot2::labs(
+      x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
+      caption = annotateInfo$referenceNote
+    ) +
     analysis_plot_window() +
     ggplot2::scale_color_discrete(labels = variable_labels, na.translate = FALSE) +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
-                   legend.position = c(0.8, 0.82),
-                   legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
-                   legend.key.height = grid::unit(0.35, 'cm')) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
+      legend.position = c(0.8, 0.82),
+      legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
+      legend.key.height = grid::unit(0.35, 'cm')
+    ) +
     ggplot2::scale_x_date(breaks = seq.Date(startDate, endDate, by = "5 days"), date_labels = "%m / %d")
 
   add_analysis_cutoff_warning(plot, cutoff_readings, type)
@@ -773,22 +823,30 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
   cutoff_readings <- analysis_out_of_range_readings(data, timezone)
 
   data <- data %>%
-    dplyr::mutate(startOfPeriod = report_time(startOfPeriod, .env$timezone),
-                  hourTime = factor(lubridate::hour(startOfPeriod), levels = 0:23, labels = lev))
+    dplyr::mutate(
+      startOfPeriod = report_time(startOfPeriod, .env$timezone),
+      hourTime = factor(lubridate::hour(startOfPeriod), levels = 0:23, labels = lev)
+    )
 
   annotateInfo <- GetAnnotateInfoForScatterplot(type)
 
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = hourTime, y = y_value)) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$annualValue), color = "orange") +
-    ggplot2::annotate("text", x = "0", y = annotateInfo$annualValue, label = annotateInfo$annualLabel,
-                      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
+    ggplot2::annotate("text",
+      x = "0", y = annotateInfo$annualValue, label = annotateInfo$annualLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$hourlyValue), color = "orange") +
-    ggplot2::annotate("text", x = "0", y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
-                      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
+    ggplot2::annotate("text",
+      x = "0", y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = paste0("Time of Day (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel,
-                  caption = annotateInfo$referenceNote) +
+    ggplot2::labs(
+      x = paste0("Time of Day (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel,
+      caption = annotateInfo$referenceNote
+    ) +
     analysis_plot_window() +
     ggplot2::theme_classic() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
@@ -823,7 +881,7 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25", start_date = NULL,
-                                        timezone = "Etc/GMT+5") {
+                                         timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
   lev = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
   data <- data %>%
@@ -850,21 +908,28 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
 
   # Group data by days in week
   data <- dplyr::mutate(data, dayTime = factor(lubridate::wday(startOfPeriod, week_start = 1),
-                                              levels = seq_along(lev), labels = lev))
+    levels = seq_along(lev), labels = lev
+  ))
 
   annotateInfo <- GetAnnotateInfoForScatterplot(type)
 
   plot <- ggplot2::ggplot(data, ggplot2::aes(x = dayTime, y = y_value)) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$annualValue), color = "orange") +
-    ggplot2::annotate("text", x = "Mon", y = annotateInfo$annualValue, label = annotateInfo$annualLabel,
-                      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
+    ggplot2::annotate("text",
+      x = "Mon", y = annotateInfo$annualValue, label = annotateInfo$annualLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$hourlyValue), color = "orange") +
-    ggplot2::annotate("text", x = "Mon", y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
-                      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
+    ggplot2::annotate("text",
+      x = "Mon", y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
     ggplot2::geom_boxplot(size = 0.5) +
     ggplot2::stat_summary(fun = mean, geom = "line", ggplot2::aes(group = 1), color = "blue", size = 0.5) +
-    ggplot2::labs(x = paste0("Day of Week (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel,
-                  caption = annotateInfo$referenceNote) +
+    ggplot2::labs(
+      x = paste0("Day of Week (", report_timezone_label(timezone), ")"), y = renameName, title = newLabel,
+      caption = annotateInfo$referenceNote
+    ) +
     analysis_plot_window() +
     ggplot2::theme_classic() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5)) +
@@ -902,65 +967,72 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, columnName, renameName, newLabel, type = "PM25", start_date = NULL,
-                                               timezone = "Etc/GMT+5") {
-    timezone <- normalize_report_timezone(timezone)
-    sitesInfo <- infoData %>%
-      dplyr::filter(ShortCode == shortToFilter) %>%
-      dplyr::pull(DeviceID)
+                                                timezone = "Etc/GMT+5") {
+  timezone <- normalize_report_timezone(timezone)
+  sitesInfo <- infoData %>%
+    dplyr::filter(ShortCode == shortToFilter) %>%
+    dplyr::pull(DeviceID)
 
-    sitesData <- data[sitesInfo] %>%
-      dplyr::bind_rows() %>%
-      dplyr::mutate(y_value = !!rlang::sym(columnName))
+  sitesData <- data[sitesInfo] %>%
+    dplyr::bind_rows() %>%
+    dplyr::mutate(y_value = !!rlang::sym(columnName))
 
-    if (unique(sitesData %>% dplyr::pull(datasourceId)) %>% length() <= 1) {
-      return(NULL);
-    }
-    cutoff_readings <- analysis_out_of_range_readings(sitesData, timezone)
-
-    sitesData <- sitesData %>%
-      dplyr::mutate(Label = dplyr::if_else(grepl("^R", sourceId),
-                                    paste(datasourceId, " (ref)", sep = ""),
-                                    datasourceId
-      )
-      )
-
-    # Define the full date range for the month and normalize dates
-    sitesData <- dplyr::mutate(sitesData, startOfPeriod = as.Date(report_time(startOfPeriod, .env$timezone), tz = .env$timezone))
-
-    if (is.null(start_date)) {
-      if (exists("params", envir = .GlobalEnv)) {
-        prm <- get("params", envir = .GlobalEnv)
-        if (!is.null(prm$myData$Date)) {
-          startDate <- report_date_in_timezone(prm$myData$Date, timezone)
-        } else stop("start_date required when params$myData$Date is not available")
-      } else stop("start_date required when params is not present in the global environment")
-    } else {
-      startDate <- report_date_in_timezone(start_date, timezone)
-    }
-    endDate <- (startDate + lubridate::period(month = 1)) - 1L
-    tmpDf <- data.frame(startOfPeriod = seq.Date(startDate, endDate, by = "day"))
-    sitesData <- dplyr::full_join(tmpDf, sitesData, by = "startOfPeriod")
-
-    annotateInfo <- GetAnnotateInfoForScatterplot(type)
-
-    plot <- ggplot2::ggplot(sitesData, ggplot2::aes(x = startOfPeriod, y = y_value, color = Label)) +
-      ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$annualValue), color = "orange") +
-      ggplot2::annotate("text", x = min(sitesData$startOfPeriod, na.rm = TRUE), y = annotateInfo$annualValue, label = annotateInfo$annualLabel,
-                        vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
-      ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$hourlyValue), color = "orange") +
-      ggplot2::annotate("text", x = min(sitesData$startOfPeriod, na.rm = TRUE), y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
-                        vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE) +
-      ggplot2::geom_point() +
-      ggplot2::labs(x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
-                    caption = annotateInfo$referenceNote) +
-      analysis_plot_window() +
-      ggplot2::theme_classic() +
-      ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
-                     legend.position = c(0.8, 0.85),
-                     legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
-                     legend.key.height = grid::unit(0.35, 'cm')) +
-      ggplot2::scale_color_discrete(na.translate = FALSE) +
-      ggplot2::scale_x_date(breaks = seq.Date(startDate, endDate, by = "5 days"), date_labels = "%m / %d")
-
-    add_analysis_cutoff_warning(plot, cutoff_readings, type)
+  if (unique(sitesData %>% dplyr::pull(datasourceId)) %>% length() <= 1) {
+    return(NULL);
   }
+  cutoff_readings <- analysis_out_of_range_readings(sitesData, timezone)
+
+  sitesData <- sitesData %>%
+    dplyr::mutate(Label = dplyr::if_else(grepl("^R", sourceId),
+      paste(datasourceId, " (ref)", sep = ""),
+      datasourceId
+    ))
+
+  # Define the full date range for the month and normalize dates
+  sitesData <- dplyr::mutate(sitesData, startOfPeriod = as.Date(report_time(startOfPeriod, .env$timezone), tz = .env$timezone))
+
+  if (is.null(start_date)) {
+    if (exists("params", envir = .GlobalEnv)) {
+      prm <- get("params", envir = .GlobalEnv)
+      if (!is.null(prm$myData$Date)) {
+        startDate <- report_date_in_timezone(prm$myData$Date, timezone)
+      } else stop("start_date required when params$myData$Date is not available")
+    } else stop("start_date required when params is not present in the global environment")
+  } else {
+    startDate <- report_date_in_timezone(start_date, timezone)
+  }
+  endDate <- (startDate + lubridate::period(month = 1)) - 1L
+  tmpDf <- data.frame(startOfPeriod = seq.Date(startDate, endDate, by = "day"))
+  sitesData <- dplyr::full_join(tmpDf, sitesData, by = "startOfPeriod")
+
+  annotateInfo <- GetAnnotateInfoForScatterplot(type)
+
+  plot <- ggplot2::ggplot(sitesData, ggplot2::aes(x = startOfPeriod, y = y_value, color = Label)) +
+    ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$annualValue), color = "orange") +
+    ggplot2::annotate("text",
+      x = min(sitesData$startOfPeriod, na.rm = TRUE), y = annotateInfo$annualValue, label = annotateInfo$annualLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
+    ggplot2::geom_hline(ggplot2::aes(yintercept = annotateInfo$hourlyValue), color = "orange") +
+    ggplot2::annotate("text",
+      x = min(sitesData$startOfPeriod, na.rm = TRUE), y = annotateInfo$hourlyValue, label = annotateInfo$hourlyLabel,
+      vjust = -0.5, hjust = +0.02, color = "black", size = 3, parse = TRUE
+    ) +
+    ggplot2::geom_point() +
+    ggplot2::labs(
+      x = paste0("Date (", report_timezone_label(timezone), ")"), y = renameName, color = "Legend", title = newLabel,
+      caption = annotateInfo$referenceNote
+    ) +
+    analysis_plot_window() +
+    ggplot2::theme_classic() +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5),
+      legend.position = c(0.8, 0.85),
+      legend.background = ggplot2::element_rect(fill = "white", color = "black", size = 0.5),
+      legend.key.height = grid::unit(0.35, 'cm')
+    ) +
+    ggplot2::scale_color_discrete(na.translate = FALSE) +
+    ggplot2::scale_x_date(breaks = seq.Date(startDate, endDate, by = "5 days"), date_labels = "%m / %d")
+
+  add_analysis_cutoff_warning(plot, cutoff_readings, type)
+}

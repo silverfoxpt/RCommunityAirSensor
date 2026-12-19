@@ -40,10 +40,14 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
   omitted_daily <- sub("1HourMean", "24HourMean", omitted_hourly, fixed = TRUE)
 
   write_archive <- function(index, frequency, data, omitted) {
-    filename <- paste0("20260301-20260331_CN_", device_ids[index], "-Test_", site_codes[index],
-                       "_", frequency, ".csv")
+    filename <- paste0(
+      "20260301-20260331_CN_", device_ids[index], "-Test_", site_codes[index],
+      "_", frequency, ".csv"
+    )
     utils::write.csv(data[index, setdiff(names(data), omitted), drop = FALSE],
-                     file.path(archive_folder, filename), row.names = FALSE)
+      file.path(archive_folder, filename),
+      row.names = FALSE
+    )
   }
   for (index in 1:5) {
     write_archive(index, "Daily", daily, c("", omitted_daily)[index])
@@ -53,7 +57,8 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
   write_archive(7, "Daily", daily, "")
   writeLines("datasourceId,startOfPeriod", file.path(archive_folder, "CL_Hourly_DTEST006-Test.csv"))
   utils::write.csv(hourly[0L, ], file.path(archive_folder, "20260301-20260331_CN_DTEST007-Test_LAB7_Hourly.csv"),
-                   row.names = FALSE)
+    row.names = FALSE
+  )
 
   status_requests <- character()
   history_requests <- list()
@@ -107,6 +112,8 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
   }
   expect_identical(matched$`Hourly Headers`[6:7], c("Missing", "Normal"))
   expect_identical(completeness$Time[match(device_ids[6:7], completeness$sensor_index)], rep("Miss: 100.00 %", 2L))
-  expect_identical(completeness$`PM25 Raw`[match(device_ids[6:7], completeness$sensor_index)],
-                   c("Null", "Miss: 100.00 %"))
+  expect_identical(
+    completeness$`PM25 Raw`[match(device_ids[6:7], completeness$sensor_index)],
+    c("Null", "Miss: 100.00 %")
+  )
 })

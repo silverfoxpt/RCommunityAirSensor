@@ -42,8 +42,10 @@ test_that("MQ-F02-U01: monthly creation completes only after confirmed publicati
     .package = "CoAirSensor"
   )
   create_may <- function() {
-    qualtrics_create_monthly_survey(qualtrics_api_key = "mock-token", template_id = template_id,
-                                   current_date = as.Date("2026-05-18"), upload_root_folder = root)
+    qualtrics_create_monthly_survey(
+      qualtrics_api_key = "mock-token", template_id = template_id,
+      current_date = as.Date("2026-05-18"), upload_root_folder = root
+    )
   }
 
   expect_error(create_may(), "Activation failed", fixed = TRUE)
@@ -124,15 +126,18 @@ test_that("MQ-F07-U01: a new monthly import requires at least one update in the 
 
   create_may <- function() {
     qualtrics_create_monthly_survey("mock-token", "SV_MQTemplate2026",
-                                   current_date = as.Date("2026-05-18"), upload_root_folder = root)
+      current_date = as.Date("2026-05-18"), upload_root_folder = root
+    )
   }
   expect_error(create_may(), "2026-05.*Template update log missing at .*QualtricsUpdateLog\\.csv")
   no_update <- "2026-05.*No successful UpdateMonthlyTemplate entry in .*QualtricsUpdateLog\\.csv"
   writeLines(header, update_log)
   expect_error(create_may(), no_update)
 
-  other_updates <- c(header, "2026-04-30,UpdateMonthlyTemplate", "2026-06-01,UpdateMonthlyTemplate",
-                     "2025-05-18,UpdateMonthlyTemplate", "2026-05-18,UpdateWeeklyTemplate")
+  other_updates <- c(
+    header, "2026-04-30,UpdateMonthlyTemplate", "2026-06-01,UpdateMonthlyTemplate",
+    "2025-05-18,UpdateMonthlyTemplate", "2026-05-18,UpdateWeeklyTemplate"
+  )
   writeLines(other_updates, update_log)
   expect_error(create_may(), no_update)
   expect_length(api_calls, 0L)

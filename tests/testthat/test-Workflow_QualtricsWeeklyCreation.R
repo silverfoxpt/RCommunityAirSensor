@@ -3,8 +3,10 @@ test_that("TEST-WQL-667: weekly survey creation completes after confirmed public
   exports <- file.path(root, "CSV", "Exports")
   dir.create(exports, recursive = TRUE)
   writeLines("OriginDate,Action,SaveData", file.path(exports, "QualtricsWeeklyLog.csv"))
-  writeLines(c("OriginDate,Action", "2026-04-02,UpdateWeeklyTemplate"),
-             file.path(exports, "QualtricsUpdateLog.csv"))
+  writeLines(
+    c("OriginDate,Action", "2026-04-02,UpdateWeeklyTemplate"),
+    file.path(exports, "QualtricsUpdateLog.csv")
+  )
   withr::local_options(lubridate.week.start = 7L)
 
   token <- "weekly-mock-token"
@@ -48,19 +50,25 @@ test_that("TEST-WQL-667: weekly survey creation completes after confirmed public
       import = list(result = list(id = survey_id)),
       activate = list(meta = list(httpStatus = "200 - OK")),
       publish = if (status == 503L) {
-        list(meta = list(httpStatus = "503 - Service Unavailable",
-                         error = list(errorMessage = "Synthetic publication outage")))
+        list(meta = list(
+          httpStatus = "503 - Service Unavailable",
+          error = list(errorMessage = "Synthetic publication outage")
+        ))
       } else {
         list(result = list(metadata = list(surveyID = survey_id, published = TRUE)))
       }
     )
-    httr2::response(status_code = status, url = req$url, headers = list("Content-Type" = "application/json"),
-                    body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
+    httr2::response(
+      status_code = status, url = req$url, headers = list("Content-Type" = "application/json"),
+      body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE)))
+    )
   })
 
   create <- function(selected_date = date) {
-    qualtrics_create_weekly_survey(current_date = selected_date, qualtrics_api_key = token,
-                                   template_id = template_id, upload_root_folder = root)
+    qualtrics_create_weekly_survey(
+      current_date = selected_date, qualtrics_api_key = token,
+      template_id = template_id, upload_root_folder = root
+    )
   }
   initial_files <- list.files(exports)
   expect_error(create(date + 1L), "cannot select a future date")
@@ -94,7 +102,9 @@ test_that("TEST-WQL-667: weekly survey creation completes after confirmed public
     expect_length(requests[requests == routes[["import"]]], 1L)
     expect_identical(requests[requests == routes[["publish"]]], rep(routes[["publish"]], 2L))
     expect_identical(completion_at_publication, c(FALSE, FALSE))
-    expect_identical(as.data.frame(completed_creation()),
-                     data.frame(OriginDate = week, Action = "CreateSurvey", SaveData = survey_id))
+    expect_identical(
+      as.data.frame(completed_creation()),
+      data.frame(OriginDate = week, Action = "CreateSurvey", SaveData = survey_id)
+    )
   }
 })

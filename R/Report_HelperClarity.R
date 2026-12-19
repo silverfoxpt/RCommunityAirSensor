@@ -89,60 +89,60 @@ test_sensor_malfunction_result_report_clarity <- function(
     warning(paste("Timestamp column", timestampName, "not found in data. Returning empty result."))
     return(list(error = "Timestamp column missing"))
   }
-  
+
   if (!(valueName %in% names(data))) {
     warning(paste("Value column", valueName, "not found in data. Returning empty result."))
     return(list(error = "Value column missing"))
   }
-  
+
   data <- data %>%
     dplyr::rename(`timestamp` := !!timestampName) %>%
     dplyr::rename(`value` := !!valueName) %>%
     dplyr::mutate(timestamp = report_time(timestamp, .env$timezone)) %>%
     dplyr::arrange(timestamp)
-  
+
   # Type boolean check
   pm25 <- grepl("pm2_5", valueName, ignore.case = TRUE)
   no2 <- grepl("no2", valueName, ignore.case = TRUE)
   temperature <- grepl("temperature", valueName, ignore.case = TRUE)
   humidity <- grepl("humidity|^relHumidInternal1HourMean[.]raw$", valueName, ignore.case = TRUE)
-  
+
   # Decide which threshold applies based on the sensor type
   spike_threshold <- dplyr::case_when(
     pm25 ~ pm25_threshold,
     no2 ~ no2_threshold,
     temperature ~ temperature_threshold,
     humidity ~ humidity_threshold,
-    TRUE ~ 100  # Default fallback
+    TRUE ~ 100 # Default fallback
   )
-  
+
   # --- 1. Identify Data Points Exceeding Threshold ----
   spikes <- data %>%
     dplyr::filter(value > spike_threshold)
-  
+
   ## --- 1.1. Detect Duplicates Timestamps ----
   timestamp_diff_df <- data %>%
     dplyr::mutate(
       time_diff = as.numeric(difftime(timestamp, dplyr::lag(timestamp), units = "hours")),
       duplicate_flag = time_diff == 0
     )
-  
+
   duplicate_timestamps <- timestamp_diff_df %>%
     dplyr::filter(duplicate_flag) %>%
     dplyr::select(timestamp, time_diff)
-  
+
   ## --- 1.2. Detect Missing Timestamps ----
   # Ensure rounding to full hours
   start_time <- lubridate::ceiling_date(report_time(start_time, "UTC"), unit = "hour")
   current_time <- lubridate::floor_date(report_time(current_time, "UTC") - 1, unit = "hour")
-  
+
   # Generate expected timestamps
   expected_timestamps <- tibble::tibble(timestamp = report_time(seq(from = start_time, to = current_time, by = 3600), timezone))
-  
+
   # Identify missing timestamps by performing an anti-join
   missing_timestamps <- expected_timestamps %>%
     dplyr::anti_join(data, by = "timestamp")
-  
+
   # Only check prolonged sequences if sensor is PM2.5, NO2, or temperature
   prolonged_sequences <- if (pm25 || temperature || no2) {
     find_prolonged_hourly_runs(data$value, data$timestamp, prolonged_seq_hours)
@@ -150,7 +150,7 @@ test_sensor_malfunction_result_report_clarity <- function(
     # If humidity (or unknown sensor), skip or return an empty tibble
     tibble::tibble()
   }
-  
+
   # --- 3. Check for Dominant Trend Over Entire Dataset ----
   # Classify every reading as inc/dec/constant (but don't group by consecutive runs)
   trend_check_raw <- data %>%
@@ -159,33 +159,33 @@ test_sensor_malfunction_result_report_clarity <- function(
       trend = dplyr::case_when(
         diff > 0 ~ "Increasing trend",
         diff < 0 ~ "Decreasing trend",
-        TRUE     ~ "constant"
+        TRUE ~ "constant"
       )
     )
-  
+
   # Calculate trend category percentages
   n_total <- nrow(trend_check_raw)
-  
+
   dominant_trend_flag <- FALSE
   dominant_trend_type <- NA
-  
+
   if (n_total > 0) {
     trend_counts <- trend_check_raw %>%
       dplyr::filter(!is.na(trend)) %>%
       dplyr::group_by(trend) %>%
       dplyr::summarize(count = dplyr::n(), .groups = "drop") %>%
       dplyr::mutate(percent = count / n_total)
-    
+
     # Check if increasing or decreasing trend dominates (>= trend_domination_threshold)
     dominating_trend <- trend_counts %>%
       dplyr::filter(trend %in% c("Increasing trend", "Decreasing trend"), percent >= trend_domination_threshold)
-    
+
     if (nrow(dominating_trend) > 0) {
       dominant_trend_flag <- TRUE
       dominant_trend_type <- paste(dominating_trend$trend, collapse = ", ")
     }
   }
-  
+
   # Output results
   test <- list(
     error = NA,
@@ -221,14 +221,14 @@ test_sensor_malfunction_result_report_clarity <- function(
 test_full_headers_report_clarity <- function(data, headers, debug = F) {
   if (debug) {
     missing_headers <- headers[!headers %in% colnames(data)]
-    
+
     if (length(missing_headers) > 0) {
       message("Debug: Missing headers -> ", paste(missing_headers, collapse = ", "))
     } else {
       message("Debug: All headers present.")
     }
   }
-  
+
   return(all(headers %in% colnames(data)))
 }
 

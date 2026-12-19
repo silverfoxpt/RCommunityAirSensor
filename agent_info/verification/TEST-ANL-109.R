@@ -29,8 +29,10 @@ write_analysis_archives <- function(upload, month, last_day, reading_sets, measu
   month_label <- paste0(month, "-01.", month, "-", last_day)
   readouts <- c("Clarity", "Clarity", "Clarity-Reference", "PurpleAir")
   ids <- c("DTEST001", "DTEST002", "RTEST001", "123456")
-  folders <- file.path(upload, "CSV", readouts,
-                       paste(ifelse(readouts == "PurpleAir", "PurpleAir", "Clarity"), month_label, sep = "."))
+  folders <- file.path(
+    upload, "CSV", readouts,
+    paste(ifelse(readouts == "PurpleAir", "PurpleAir", "Clarity"), month_label, sep = ".")
+  )
   for (folder in unique(folders)) stopifnot(dir.create(folder, recursive = TRUE))
 
   paths <- character()
@@ -44,8 +46,10 @@ write_analysis_archives <- function(upload, month, last_day, reading_sets, measu
       id <- ids[[i]]
       if (readouts[[i]] == "PurpleAir") {
         path <- file.path(folders[[i]], paste0("PA_", frequency, "_", id, "-MNR.csv"))
-        rows <- data.frame(time_stamp = start, sensor_index = id, temperature = 70, humidity = 45,
-                           pm2.5_atm = values[1L, ], pm2.5_alt = values[2L, ], pm2.5_cf_1 = values[1L, ] + 1)
+        rows <- data.frame(
+          time_stamp = start, sensor_index = id, temperature = 70, humidity = 45,
+          pm2.5_atm = values[1L, ], pm2.5_alt = values[2L, ], pm2.5_cf_1 = values[1L, ] + 1
+        )
       } else {
         path <- file.path(folders[[i]], paste0("CN_", id, "_", frequency, ".csv"))
         rows <- data.frame(
@@ -67,8 +71,10 @@ analysis_template_section <- function(lines, start, end, environment) {
   first <- grep(start, lines)
   last <- grep(end, lines)
   stopifnot(length(first) == 1L, length(last) == 1L, last > first)
-  parse(text = knitr::purl(text = lines[seq.int(first, last - 1L)], documentation = 0, quiet = TRUE,
-                          envir = environment))
+  parse(text = knitr::purl(
+    text = lines[seq.int(first, last - 1L)], documentation = 0, quiet = TRUE,
+    envir = environment
+  ))
 }
 
 verify_template <- function(path, reports, pm25, raw_summary, calibrated_summary) {
@@ -144,8 +150,10 @@ verify_analysis_reports <- function(source, scratch_parent) {
   scratch <- tempfile("analysis-report-", tmpdir = normalizePath(scratch_parent, winslash = "/", mustWork = TRUE))
   stopifnot(dir.create(scratch))
   withr::local_dir(scratch)
-  withr::local_envvar(c(REPORT_TEMPLATE_FOLDER = NA_character_, UPLOAD_ROOT_FOLDER = NA_character_,
-                        CLARITYAPI = NA_character_, PURPLEAPI = NA_character_, SMTP_API = NA_character_))
+  withr::local_envvar(c(
+    REPORT_TEMPLATE_FOLDER = NA_character_, UPLOAD_ROOT_FOLDER = NA_character_,
+    CLARITYAPI = NA_character_, PURPLEAPI = NA_character_, SMTP_API = NA_character_
+  ))
   withr::local_options(list(tinytex.install_packages = FALSE, tinytex.tlmgr.path = unname(Sys.which("tlmgr"))))
   pkgload::load_all(source, quiet = TRUE, export_all = FALSE, helpers = FALSE)
   stopifnot(rmarkdown::pandoc_available(), nzchar(Sys.which("pdflatex")))
@@ -157,14 +165,18 @@ verify_analysis_reports <- function(source, scratch_parent) {
   default_workbook <- write_tracking_workbook(default_records, rep("WRONG", 3L), "WRONG")
   withr::local_envvar(c(RECORDS_ROOT_FOLDER = default_records))
   readings <- list(
-    Daily = list(rbind(c(0, 10, 20), c(1, 11, 21), c(7, 8, 9), c(8, 9, 10)),
-                 rbind(c(45, 46, 47), c(46, 47, 48), c(15, 16, 17), c(16, 17, 18)),
-                 rbind(c(91, 901, 92), c(37, 41, 87), c(92, 903, 93), c(23, 24, 25)),
-                 rbind(c(12, 22, 32), c(9, 19, 29))),
-    Hourly = list(rbind(c(4, 5, 6), c(5, 6, 7), c(5, 50, 501), c(6, 51, 55)),
-                  rbind(c(46, 47, 48), c(47, 48, 49), c(16, 17, 18), c(17, 18, 19)),
-                  rbind(c(93, 904, 94), c(28, 29, 30), c(94, 902, 95), c(27, 31, 35)),
-                  rbind(c(13, 23, 33), c(11, 21, 31)))
+    Daily = list(
+      rbind(c(0, 10, 20), c(1, 11, 21), c(7, 8, 9), c(8, 9, 10)),
+      rbind(c(45, 46, 47), c(46, 47, 48), c(15, 16, 17), c(16, 17, 18)),
+      rbind(c(91, 901, 92), c(37, 41, 87), c(92, 903, 93), c(23, 24, 25)),
+      rbind(c(12, 22, 32), c(9, 19, 29))
+    ),
+    Hourly = list(
+      rbind(c(4, 5, 6), c(5, 6, 7), c(5, 50, 501), c(6, 51, 55)),
+      rbind(c(46, 47, 48), c(47, 48, 49), c(16, 17, 18), c(17, 18, 19)),
+      rbind(c(93, 904, 94), c(28, 29, 30), c(94, 902, 95), c(27, 31, 35)),
+      rbind(c(13, 23, 33), c(11, 21, 31))
+    )
   )
   april <- write_analysis_archives(upload, "2026-04", "30", readings)
   march <- write_analysis_archives(upload, "2026-03", "31", readings, measurement_offset = 700L)
@@ -173,17 +185,23 @@ verify_analysis_reports <- function(source, scratch_parent) {
   inputs <- c(workbook, default_workbook, april, march, templates)
   before <- tools::md5sum(inputs)
   cat("Scratch directory:", scratch, "\n")
-  cat("R:", R.version.string, "Pandoc:", as.character(rmarkdown::pandoc_version()),
-      "pdftools:", as.character(utils::packageVersion("pdftools")), "\n")
+  cat(
+    "R:", R.version.string, "Pandoc:", as.character(rmarkdown::pandoc_version()),
+    "pdftools:", as.character(utils::packageVersion("pdftools")), "\n"
+  )
 
-  reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-16"), upload_root_folder = upload,
-                                                         records_folder = records, timezone = "UTC")
+  reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-16"),
+    upload_root_folder = upload,
+    records_folder = records, timezone = "UTC"
+  )
   testthat::expect_false(anyNA(before))
   testthat::expect_identical(tools::md5sum(inputs), before)
   ids <- c("123456", "DTEST001", "DTEST002", "RTEST001")
   expected_sites <- data.frame(DeviceID = ids, ShortCode = c("MNR", "MNR", "PARK", "MNR"))
-  testthat::expect_equal(as.data.frame(dplyr::arrange(reports$data$CombinedInfo[names(expected_sites)], DeviceID)),
-                         expected_sites)
+  testthat::expect_equal(
+    as.data.frame(dplyr::arrange(reports$data$CombinedInfo[names(expected_sites)], DeviceID)),
+    expected_sites
+  )
   for (frequency in c("CombinedDay", "CombinedHour")) {
     actual <- reports$data[[frequency]]
     testthat::expect_identical(sort(names(actual)), ids)
@@ -197,24 +215,38 @@ verify_analysis_reports <- function(source, scratch_parent) {
   testthat::expect_equal(reports$data$CombinedHour[["123456"]]$pm2_5ConcMass1HourMean.raw, c(13, 23, 33))
   testthat::expect_identical(sort(names(reports$data$CombinedHourNoPPA)), ids[-1L])
 
-  verify_template(templates[[1L]], reports, pm25 = TRUE,
+  verify_template(templates[[1L]], reports,
+    pm25 = TRUE,
     raw_summary = data.frame(Datasource = ids[-4L], Site = c("MNR", "MNR", "PARK"), Count = 3L, Median = c(22, 10, 46)),
-    calibrated_summary = data.frame(Datasource = ids, Site = c("MNR", "MNR", "PARK", "MNR"), Count = 3L,
-                                    Median = c(19, 11, 47, 41)))
-  verify_template(templates[[2L]], reports, pm25 = FALSE,
+    calibrated_summary = data.frame(
+      Datasource = ids, Site = c("MNR", "MNR", "PARK", "MNR"), Count = 3L,
+      Median = c(19, 11, 47, 41)
+    )
+  )
+  verify_template(templates[[2L]], reports,
+    pm25 = FALSE,
     raw_summary = data.frame(Datasource = ids[2:3], Site = c("MNR", "PARK"), Count = c(2L, 3L), Median = c(27.5, 17)),
-    calibrated_summary = data.frame(Datasource = ids[2:4], Site = c("MNR", "PARK", "MNR"), Count = 3L,
-                                    Median = c(51, 18, 31)))
+    calibrated_summary = data.frame(
+      Datasource = ids[2:4], Site = c("MNR", "PARK", "MNR"), Count = 3L,
+      Median = c(51, 18, 31)
+    )
+  )
   verify_pm25_links(templates[[1L]], scratch)
 
   outputs <- c(reports$pm25_output, reports$no2_output)
   output_dir <- file.path(upload, "CSV", "Analysis-Report", "2026-04")
   expected_paths <- file.path(normalizePath(output_dir, winslash = "/", mustWork = TRUE), paste0(filenames, ".pdf"))
-  testthat::expect_identical(normalizePath(outputs, winslash = "/", mustWork = TRUE),
-                             expected_paths)
-  required_text <- list(c("ALT-CF3", "pm2.5_alt", "Statistics of raw daily", "Readings above 60",
-                          "EPA 24-hour reference (35", "Shown for reference only."),
-                        c("Statistics of raw hourly", "Statistics of calibrated hourly", "Readings above 500"))
+  testthat::expect_identical(
+    normalizePath(outputs, winslash = "/", mustWork = TRUE),
+    expected_paths
+  )
+  required_text <- list(
+    c(
+      "ALT-CF3", "pm2.5_alt", "Statistics of raw daily", "Readings above 60",
+      "EPA 24-hour reference (35", "Shown for reference only."
+    ),
+    c("Statistics of raw hourly", "Statistics of calibrated hourly", "Readings above 500")
+  )
   for (i in seq_along(outputs)) {
     pdf <- outputs[[i]]
     testthat::expect_identical(rawToChar(readBin(pdf, "raw", n = 5L)), "%PDF-")

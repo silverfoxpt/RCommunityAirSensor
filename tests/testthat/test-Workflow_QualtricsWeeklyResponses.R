@@ -201,10 +201,13 @@ test_that("TEST-WQL-111: an empty weekly re-fetch preserves saved data and permi
   httr2::local_mocked_responses(function(req) unexpected_call(req))
 
   expected_fetch <- list(surveyID = survey_id, verbose = FALSE, settings = caller_settings)
-  export_error <- tryCatch({
-    qualtrics_retrieve_weekly_response(selected_date, root)
-    ""
-  }, error = conditionMessage)
+  export_error <- tryCatch(
+    {
+      qualtrics_retrieve_weekly_response(selected_date, root)
+      ""
+    },
+    error = conditionMessage
+  )
   after_hashes <- tools::md5sum(saved_paths)
   empty_error_pattern <- "no responses|zero rows|empty (response|export)"
   expect_identical(fetch_calls, list(expected_fetch))

@@ -81,7 +81,8 @@ test_that("TC-F01-003: snapshot personnel read canonical host and code headings"
   )
 
   personnel <- get_weekly_personnel_list(
-    as.Date("2026-04-15"), root_folder = upload_root
+    as.Date("2026-04-15"),
+    root_folder = upload_root
   )
 
   expect_equal(

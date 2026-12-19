@@ -8,7 +8,8 @@ use_purpleair <- nzchar(Sys.getenv("PURPLEAPI"))
 project_folders <- Sys.getenv(c("UPLOAD_ROOT_FOLDER", "RECORDS_ROOT_FOLDER"))
 if (!all(nzchar(project_folders)) || !(use_clarity || use_purpleair)) {
   stop("Run CoAirSensor::setup_helper() to set your project folders and API keys, then restart R.",
-       call. = FALSE)
+    call. = FALSE
+  )
 }
 
 if (!rmarkdown::pandoc_available("2.8")) {

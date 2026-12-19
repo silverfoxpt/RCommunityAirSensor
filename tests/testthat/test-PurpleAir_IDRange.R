@@ -8,17 +8,21 @@ f15_workbook <- function(root, ids) {
     `Deployed Site Location` = "Synthetic site", `Data Sharing Setting` = "public", Owner = "Test owner",
     check.names = FALSE
   )
-  references <- data.frame(`Datasource ID` = "R_TEST", `Site Name` = "Reference site",
-                           `Short Code` = "REF", `Collect PM2.5` = TRUE, `Collect NO2` = TRUE,
-                           check.names = FALSE)
+  references <- data.frame(
+    `Datasource ID` = "R_TEST", `Site Name` = "Reference site",
+    `Short Code` = "REF", `Collect PM2.5` = TRUE, `Collect NO2` = TRUE,
+    check.names = FALSE
+  )
   openxlsx::writeData(workbook, "MonitorStatus", monitors, startRow = 2L)
   openxlsx::writeData(workbook, "ReferenceSiteData", references, startRow = 2L)
   openxlsx::saveWorkbook(workbook, file.path(root, "CAMNMonitorTracking.xlsx"))
 }
 
 f15_readings <- function() {
-  data.frame(time_stamp = "2026-04-01T00:00:00Z", pm2.5_atm = 12, pm2.5_alt = 10, pm2.5_cf_1 = 8,
-             temperature = 70, humidity = 42)
+  data.frame(
+    time_stamp = "2026-04-01T00:00:00Z", pm2.5_atm = 12, pm2.5_alt = 10, pm2.5_cf_1 = 8,
+    temperature = 70, humidity = 42
+  )
 }
 
 f15_archives <- function(root, ids) {
@@ -90,8 +94,10 @@ test_that("TC-F15-003: the instant report does not mistake a longer ID for a sho
     output_file
   })
 
-  workflow(current_date = as.Date("2026-05-02"), upload_root_folder = root, records_root_folder = root,
-           api_key = "synthetic", template_path = template, rate_delay_seconds = 0, request_pause_seconds = 0)
+  workflow(
+    current_date = as.Date("2026-05-02"), upload_root_folder = root, records_root_folder = root,
+    api_key = "synthetic", template_path = template, rate_delay_seconds = 0, request_pause_seconds = 0
+  )
   expect_identical(archive_checks$`Daily Label`[match(ids, archive_checks$sensor_index)], c("Non-exist", "Exist"))
   expect_identical(archive_checks$`Hourly Label`[match(ids, archive_checks$sensor_index)], c("Non-exist", "Exist"))
 })

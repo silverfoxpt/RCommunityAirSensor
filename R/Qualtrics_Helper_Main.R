@@ -305,8 +305,8 @@ distribute_qualtrics_survey <- function(
       type = if (isMultiple) "Multiple" else "Individual"
     ),
     sendDate = strftime(now + lubridate::minutes(2), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-  ) 
-  
+  )
+
   req <- glue::glue("{base_url}/API/v3/distributions") %>%
     httr2::request() %>%
     httr2::req_headers("X-API-TOKEN" = qualtrics_api_key) %>%
@@ -543,7 +543,6 @@ create_matrix_body <- function(questionStatements, questionText, questionColumns
     Choices = Choice,
     AnswerOrder = StatementOrder,
     Answers = Statement,
-
     Configuration = list(
       QuestionDescriptionOption = "UseText",
       TextPosition = "inline",

@@ -17,8 +17,10 @@ library. [Download R](https://cran.r-project.org/)
 
 ``` r
 install.packages("remotes", repos = "https://cloud.r-project.org")
-remotes::install_local(".", build = FALSE, upgrade = "never",
-                       repos = "https://cloud.r-project.org")
+remotes::install_local(".",
+  build = FALSE, upgrade = "never",
+  repos = "https://cloud.r-project.org"
+)
 ```
 
 ## User demo

@@ -79,7 +79,8 @@ test_that("TEST-INR-808: Clarity Appendix B samples up to five archive rows per 
   expect_identical(history_requests, list(c(organization, "hour", "2026-03-01T05:00:00Z", "2026-04-01T04:00:00Z")))
 
   template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   expect_identical(captured$template, template)
   lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
@@ -93,8 +94,10 @@ test_that("TEST-INR-808: Clarity Appendix B samples up to five archive rows per 
   defaults <- flextable::get_flextable_defaults()
   withr::defer(do.call(flextable::set_flextable_defaults, defaults))
 
-  large_times <- c(sprintf("2026-03-07T%02d:00:00-05:00", 19:23),
-                   "2026-03-08T00:00:00-05:00", "2026-03-08T01:00:00-05:00", "2026-03-08T03:00:00-04:00")
+  large_times <- c(
+    sprintf("2026-03-07T%02d:00:00-05:00", 19:23),
+    "2026-03-08T00:00:00-05:00", "2026-03-08T01:00:00-05:00", "2026-03-08T03:00:00-04:00"
+  )
   small_times <- c("2026-03-08T01:00:00-05:00", "2026-03-08T03:00:00-04:00", "2026-03-08T04:00:00-04:00")
   source_rows <- rbind(archives[[1L]], archives[[2L]])
   source_keys <- paste(source_rows$datasourceId, c(large_times, small_times))
@@ -107,7 +110,8 @@ test_that("TEST-INR-808: Clarity Appendix B samples up to five archive rows per 
 
   draws <- lapply(c(101L, 202L), function(seed) {
     appendix <- withr::with_seed(seed, eval(code, envir = new.env(parent = template_env)),
-                                 .rng_kind = "Mersenne-Twister", .rng_sample_kind = "Rejection")
+      .rng_kind = "Mersenne-Twister", .rng_sample_kind = "Rejection"
+    )
     sampled <- appendix$body$dataset
     expect_identical(as.integer(table(factor(sampled$ID, levels = device_ids))), c(5L, 3L))
     keys <- paste(sampled$ID, sampled$Time)
@@ -117,7 +121,8 @@ test_that("TEST-INR-808: Clarity Appendix B samples up to five archive rows per 
     expect_setequal(sampled$Time[sampled$ID == device_ids[2L]], small_times)
     for (column in names(fields)) {
       expect_identical(as.numeric(sampled[[column]]), as.numeric(source_rows[[fields[[column]]]][matched]),
-                       info = column)
+        info = column
+      )
     }
     sort(sampled$Time[sampled$ID == device_ids[1L]])
   })
@@ -127,5 +132,7 @@ test_that("TEST-INR-808: Clarity Appendix B samples up to five archive rows per 
     datasourceId = character(), startOfPeriod = character()
   ))
   expect_output(eval(code, envir = new.env(parent = template_env)),
-                "No archived hourly readings are available for this month.", fixed = TRUE)
+    "No archived hourly readings are available for this month.",
+    fixed = TRUE
+  )
 })

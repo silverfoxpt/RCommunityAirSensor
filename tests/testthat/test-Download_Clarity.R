@@ -133,7 +133,8 @@ test_that("IT-005a: empty and unidentified Clarity CSV rows leave the month inco
   local_clarity_report_csv(function() payload)
   local_mocked_bindings(interactive = function() FALSE, .package = "base")
 
-  invalid <- paste0(header,
+  invalid <- paste0(
+    header,
     "DBBZF7614,NODE-1,2026-04-01T00:00:00Z,2026-04-01T01:00:00Z\n",
     ",NODE-2,2026-04-01T00:00:00Z,2026-04-01T01:00:00Z\n"
   )
@@ -260,7 +261,8 @@ test_that("Clarity leaves the month unlogged when there are no eligible organiza
   root <- clarity_tracking_root(withr::local_tempdir(), "D_A", "")
   expect_error(
     save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic"),
-    "No eligible Clarity organizations", fixed = TRUE
+    "No eligible Clarity organizations",
+    fixed = TRUE
   )
   expect_equal(nrow(utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv"))), 0L)
 })
@@ -286,11 +288,15 @@ test_that("TC-CLARITY-TRACKING-001: unlisted Clarity datasources warn and stay o
   month <- "Clarity.2026-04-01.2026-04-30"
   files <- list.files(file.path(root, "CSV", "Clarity", month), full.names = TRUE)
   expect_identical(basename(files), "20260401-20260430_CN_D_TRACKED-Owner_SITE_Hourly.csv")
-  expect_equal(utils::read.csv(files)[c("datasourceId", "pm25")],
-               data.frame(datasourceId = "D_TRACKED", pm25 = 12))
+  expect_equal(
+    utils::read.csv(files)[c("datasourceId", "pm25")],
+    data.frame(datasourceId = "D_TRACKED", pm25 = 12)
+  )
   expect_length(list.files(file.path(root, "CSV", "Clarity-Reference", month)), 0L)
-  expect_equal(utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv")),
-               data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED"))
+  expect_equal(
+    utils::read.csv(file.path(root, "CSV", "Exports", "ClarityLog.csv")),
+    data.frame(OriginDate = "2026-04-01", Complete = "COMPLETED")
+  )
 })
 
 # White-box. REQ-IT-005 requires partial downloads to complete and preserve
@@ -321,8 +327,10 @@ test_that("IT-005b: Clarity archives abnormal readings and completes a partial m
   expect_equal(actual$pm2_5ConcMass1HourMean.value, c(NA_real_, 8.25))
   expect_equal(actual$no2Conc1HourMean.value, c(-2.5, 0))
 
-  error_csv <- file.path(root, "CSV", "Clarity", "Clarity.2024-02-01.2024-02-29",
-                         "20240201-20240229_CN_D_B-Owner_SITE_Hourly.csv")
+  error_csv <- file.path(
+    root, "CSV", "Clarity", "Clarity.2024-02-01.2024-02-29",
+    "20240201-20240229_CN_D_B-Owner_SITE_Hourly.csv"
+  )
   expect_match(utils::read.csv(error_csv)[[1L]], "No data found", fixed = TRUE)
 
   expect_identical(csv_requests, 1L)

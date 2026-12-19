@@ -21,8 +21,10 @@ test_that("TC-F14-001: synthetic edge case where a duplicate cannot replace a mi
 })
 
 test_that("TC-F14-002: archive completeness uses the expected UTC grid and month boundaries", {
-  outside_grid <- c(f14_expected_hours[c(1L, 2L, 4L)], "2026-04-30T19:00:00Z",
-                    "2026-05-01T00:00:00Z", "2026-04-30T22:30:00Z", "unparseable")
+  outside_grid <- c(
+    f14_expected_hours[c(1L, 2L, 4L)], "2026-04-30T19:00:00Z",
+    "2026-05-01T00:00:00Z", "2026-04-30T22:30:00Z", "unparseable"
+  )
   for (field in c("timestamp", "pm25")) {
     expect_identical(unname(f14_completeness(outside_grid, field)), rep("Miss: 25.00 %", 2L))
     expect_identical(unname(f14_completeness(c(outside_grid, f14_expected_hours[3L]), field)), rep("Full", 2L))
@@ -49,8 +51,10 @@ test_that("TC-F14-004: an absent source field and an empty measured series remai
 
 test_that("TEST-INR-009: archive coverage is invariant to row order and duplicate readings", {
   readings <- data.frame(
-    timestamp = c(f14_expected_hours, f14_expected_hours[2L], "invalid",
-                  "2026-04-30T22:30:00Z", "2026-05-01T00:00:00Z"),
+    timestamp = c(
+      f14_expected_hours, f14_expected_hours[2L], "invalid",
+      "2026-04-30T22:30:00Z", "2026-05-01T00:00:00Z"
+    ),
     pm25 = c(12, 8, NA, 5, 8, 12, 9, 9)
   )
   coverage <- function(data) {

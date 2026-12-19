@@ -94,8 +94,10 @@ qualtrics_create_monthly_survey <- function(
   }
 
   exports <- file.path(upload_root_folder, "CSV", "Exports")
-  pending_survey_path <- file.path(exports,
-                                   paste0("QualtricsMonthlySurveyPending_", start_of_current_month, ".txt"))
+  pending_survey_path <- file.path(
+    exports,
+    paste0("QualtricsMonthlySurveyPending_", start_of_current_month, ".txt")
+  )
   if (file.exists(pending_survey_path)) {
     newSurveyId <- readLines(pending_survey_path, warn = FALSE)
     if (length(newSurveyId) != 1L || !nzchar(trimws(newSurveyId))) {
@@ -106,14 +108,18 @@ qualtrics_create_monthly_survey <- function(
     target_month <- format(start_of_current_month, "%Y-%m")
     if (!file.exists(update_log_path)) {
       stop("Cannot create the monthly survey for ", target_month, ". Template update log missing at ",
-           update_log_path, ". Set up the upload folder and run the monthly template update.", call. = FALSE)
+        update_log_path, ". Set up the upload folder and run the monthly template update.",
+        call. = FALSE
+      )
     }
     update_log <- get_update_log(root_folder = upload_root_folder)
     update_dates <- update_log[["OriginDate"]][update_log[["Action"]] %in% "UpdateMonthlyTemplate"]
     update_months <- lubridate::floor_date(as.Date(as.character(update_dates), format = "%Y-%m-%d"), unit = "month")
     if (!start_of_current_month %in% update_months) {
       stop("Cannot create the monthly survey for ", target_month, ". No successful UpdateMonthlyTemplate entry in ",
-           update_log_path, " for that month. Run the monthly template update and retry.", call. = FALSE)
+        update_log_path, " for that month. Run the monthly template update and retry.",
+        call. = FALSE
+      )
     }
 
     qsf_name <- paste0("Monthly Community Sensor Data Quality Assurance survey - Month of ", start_of_current_month)

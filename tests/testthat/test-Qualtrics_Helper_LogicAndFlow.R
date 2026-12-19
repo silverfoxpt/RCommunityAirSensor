@@ -29,8 +29,10 @@ test_that("MQ-U03: replacing matrix rows preserves answers and question-level lo
 test_that("MQ-U03: recipient display logic tests equality and maps a missing address to zero", {
   expected <- list(
     "0" = list(
-      "0" = list(LogicType = "EmbeddedField", LeftOperand = "RecipientEmail",
-                 Operator = "EqualTo", RightOperand = "analyst@example.test", Type = "Expression"),
+      "0" = list(
+        LogicType = "EmbeddedField", LeftOperand = "RecipientEmail",
+        Operator = "EqualTo", RightOperand = "analyst@example.test", Type = "Expression"
+      ),
       Type = "If"
     ),
     Type = "BooleanExpression",

@@ -1,4 +1,3 @@
-
 #' Concentrate weekly Qualtrics responses into structured lists
 #'
 #' This function collects weekly Qualtrics response artifacts recorded in the
@@ -50,8 +49,10 @@ qualtrics_concentrate_data_from_responses_weekly <- function(
   current_date <- checked_workflow_date(current_date)
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
   historical <- start_of_current_week < lubridate::floor_date(Sys.Date(), unit = "week")
-  files <- get_qualtrics_report_files(get_weekly_log(upload_root_folder), start_of_current_week,
-                                      historical, "Weekly", upload_root_folder)
+  files <- get_qualtrics_report_files(
+    get_weekly_log(upload_root_folder), start_of_current_week,
+    historical, "Weekly", upload_root_folder
+  )
   if (is.null(files)) {
     return(invisible(NULL))
   }
@@ -174,8 +175,10 @@ qualtrics_generate_weekly_report <- function(
   current_date <- checked_workflow_date(current_date)
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
 
-  data <- qualtrics_concentrate_data_from_responses_weekly(current_date = current_date,
-                                                          upload_root_folder = upload_root_folder)
+  data <- qualtrics_concentrate_data_from_responses_weekly(
+    current_date = current_date,
+    upload_root_folder = upload_root_folder
+  )
   if (is.null(data)) {
     return(invisible(NULL))
   }
@@ -184,8 +187,10 @@ qualtrics_generate_weekly_report <- function(
     stop("upload_root_folder must be provided (or set via UPLOAD_ROOT_FOLDER environment variable)")
   }
 
-  pdfFilePath <- file.path(upload_root_folder, "CSV", "Qualtrics", "Weekly", "Reports",
-                           paste("WeeklyCommunitySensorReport - ", start_of_current_week, ".pdf", sep = ""))
+  pdfFilePath <- file.path(
+    upload_root_folder, "CSV", "Qualtrics", "Weekly", "Reports",
+    paste("WeeklyCommunitySensorReport - ", start_of_current_week, ".pdf", sep = "")
+  )
 
   # ensure directory exists
   dir.create(dirname(pdfFilePath), recursive = TRUE, showWarnings = FALSE)

@@ -29,8 +29,8 @@ flextable::set_flextable_defaults(
 )
 
 generate_descriptive_stats_table(
-  params$myData[["CombinedHourNoPPARef"]], 
-  "no2Conc1HourMean.raw", 
+  params$myData[["CombinedHourNoPPARef"]],
+  "no2Conc1HourMean.raw",
   "NO2 Raw, Hourly",
   monitorInfo = params$myData[["CombinedInfoNoPPARef"]],
   title = "Cumulative distributions of raw NO2 levels"
@@ -40,8 +40,8 @@ generate_descriptive_stats_table(
 ## 1.2 Statistics of calibrated hourly NO2 levels
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 generate_descriptive_stats_table(
-  params$myData[["CombinedHourNoPPA"]], 
-  "no2Conc1HourMean.value", 
+  params$myData[["CombinedHourNoPPA"]],
+  "no2Conc1HourMean.value",
   "NO2 Calibrated, Hourly",
   monitorInfo = params$myData[["CombinedInfoNoPPA"]],
   title = "Cumulative distributions of calibrated NO2 levels"
@@ -70,8 +70,12 @@ PrintGraphsTwoColumns(plot, show_cutoff_details = TRUE)
 uniqueSites <- unique(params$myData$Info$ShortCode)
 uniqueNames <- purrr::map(
   .x = uniqueSites,
-  .f = \(x) { params$myData$Info %>% dplyr::filter(ShortCode == x) %>% 
-              dplyr::slice(1) %>% dplyr::pull(SiteName)}
+  .f = \(x) {
+    params$myData$Info %>%
+      dplyr::filter(ShortCode == x) %>%
+      dplyr::slice(1) %>%
+      dplyr::pull(SiteName)
+  }
 )
 
 # Generate the graphs
@@ -80,12 +84,13 @@ trends_graph <- purrr::map2(
   .y = uniqueNames,
   .f = function(x, y) {
     plot <- generate_sitebase_scatter_plot_data(
-      c(params$myData[["Day"]], 
-       params$myData[["DayReference"]] 
-      ), 
+      c(
+        params$myData[["Day"]],
+        params$myData[["DayReference"]]
+      ),
       dplyr::bind_rows(params$myData[["Info"]], params$myData$ReferenceInfo),
       x,
-      "no2Conc24HourMean.value", 
+      "no2Conc24HourMean.value",
       expression("NO"[2] * " Concentrations (ppb)"),
       paste(x, " - ", y, sep = ""),
       type = "NO2",
@@ -113,13 +118,13 @@ trends_graph <- purrr::map(
     suffix <- if (is_reference) " - Reference" else ""
 
     plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCoNoPA"]][[x]],
-                                   raw_column,
-                                   "no2Conc24HourMean.value",
-                                   expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", site$SiteName, suffix, sep = ""),
-                                   type = "NO2",
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+      raw_column,
+      "no2Conc24HourMean.value",
+      expression("NO"[2] * " Concentrations (ppb)"),
+      paste(x, " - ", site$SiteName, suffix, sep = ""),
+      type = "NO2",
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -135,16 +140,20 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayParkNoPA"]]),
   .f = function(x) {
-    plot <- generate_scatter_plot_data(params$myData[["CombinedDayParkNoPA"]][[x]] , 
-                                   "no2Conc24HourMean.raw", 
-                                   "no2Conc24HourMean.value",
-                                   expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", params$myData[["CombinedInfoParkNoPA"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
-                                         , sep = ""),
-                                   type = "NO2",
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_scatter_plot_data(params$myData[["CombinedDayParkNoPA"]][[x]],
+      "no2Conc24HourMean.raw",
+      "no2Conc24HourMean.value",
+      expression("NO"[2] * " Concentrations (ppb)"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoParkNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      type = "NO2",
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -160,16 +169,20 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayNonParkNoPA"]]),
   .f = function(x) {
-    plot <- generate_scatter_plot_data(params$myData[["CombinedDayNonParkNoPA"]][[x]] , 
-                                   "no2Conc24HourMean.raw", 
-                                   "no2Conc24HourMean.value",
-                                   expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", params$myData[["CombinedInfoNonParkNoPA"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
-                                         , sep = ""),
-                                   type = "NO2",
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_scatter_plot_data(params$myData[["CombinedDayNonParkNoPA"]][[x]],
+      "no2Conc24HourMean.raw",
+      "no2Conc24HourMean.value",
+      expression("NO"[2] * " Concentrations (ppb)"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoNonParkNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      type = "NO2",
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -186,18 +199,25 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourRefCoNoPA"]]),
   .f = function(x) {
-    sub <- params$myData[["CombinedInfoRefCoNoPA"]] %>% dplyr::filter(DeviceID == !!x) %>% dplyr::pull(Subtype)
-    if (sub != "Reference") { sub <- "" }
-    else { sub <- " - Reference"}
-    
+    sub <- params$myData[["CombinedInfoRefCoNoPA"]] %>%
+      dplyr::filter(DeviceID == !!x) %>%
+      dplyr::pull(Subtype)
+    if (sub != "Reference") {
+      sub <- ""
+    } else {
+      sub <- " - Reference"
+    }
+
     plot <- generate_diurnal_boxplot_data(
-      params$myData[["CombinedHourRefCoNoPA"]][[x]] , 
+      params$myData[["CombinedHourRefCoNoPA"]][[x]],
       "no2Conc1HourMean.value",
       expression("NO"[2] * " Concentrations (ppb)"),
-      paste(x, " - ", 
-                     params$myData[["CombinedInfoRefCoNoPA"]] %>% 
-                     dplyr::filter(DeviceID == !!x) %>% 
-                     dplyr::pull(SiteName), sub, sep = ""),
+      paste(x, " - ",
+        params$myData[["CombinedInfoRefCoNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName), sub,
+        sep = ""
+      ),
       type = "NO2",
       timezone = params$timezone
     )
@@ -216,13 +236,15 @@ diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourParkNoPA"]]),
   .f = function(x) {
     plot <- generate_diurnal_boxplot_data(
-      params$myData[["CombinedHourParkNoPA"]][[x]] , 
+      params$myData[["CombinedHourParkNoPA"]][[x]],
       "no2Conc1HourMean.value",
       expression("NO"[2] * " Concentrations (ppb)"),
-      paste(x, " - ", 
-                     params$myData[["CombinedInfoParkNoPA"]] %>% 
-                     dplyr::filter(DeviceID == !!x) %>% 
-                     dplyr::pull(SiteName), sep = ""),
+      paste(x, " - ",
+        params$myData[["CombinedInfoParkNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
       type = "NO2",
       timezone = params$timezone
     )
@@ -241,13 +263,15 @@ diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourNonParkNoPA"]]),
   .f = function(x) {
     plot <- generate_diurnal_boxplot_data(
-      params$myData[["CombinedHourNonParkNoPA"]][[x]] , 
+      params$myData[["CombinedHourNonParkNoPA"]][[x]],
       "no2Conc1HourMean.value",
       expression("NO"[2] * " Concentrations (ppb)"),
-      paste(x, " - ", 
-                     params$myData[["CombinedInfoNonParkNoPA"]] %>% 
-                     dplyr::filter(DeviceID == !!x) %>% 
-                     dplyr::pull(SiteName), sep = ""),
+      paste(x, " - ",
+        params$myData[["CombinedInfoNonParkNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
       type = "NO2",
       timezone = params$timezone
     )
@@ -266,20 +290,27 @@ PrintGraphsTwoColumns(diurnal_graph, show_cutoff_details = TRUE)
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourRefCoNoPA"]]),
   .f = function(x) {
-    sub <- params$myData[["CombinedInfoRefCoNoPA"]] %>% dplyr::filter(DeviceID == !!x) %>% dplyr::pull(Subtype)
-    if (sub != "Reference") { sub <- "" }
-    else { sub <- " - Reference"}
-    
-    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourRefCoNoPA"]][[x]], 
-                                   "no2Conc1HourMean.value",
-                                   expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", 
-                                                   params$myData[["CombinedInfoRefCoNoPA"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% 
-                                                   dplyr::pull(SiteName), sub, sep = ""),
-                                   type = "NO2",
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    sub <- params$myData[["CombinedInfoRefCoNoPA"]] %>%
+      dplyr::filter(DeviceID == !!x) %>%
+      dplyr::pull(Subtype)
+    if (sub != "Reference") {
+      sub <- ""
+    } else {
+      sub <- " - Reference"
+    }
+
+    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourRefCoNoPA"]][[x]],
+      "no2Conc1HourMean.value",
+      expression("NO"[2] * " Concentrations (ppb)"),
+      paste(x, " - ",
+        params$myData[["CombinedInfoRefCoNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName), sub,
+        sep = ""
+      ),
+      type = "NO2",
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -294,16 +325,18 @@ PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourParkNoPA"]]),
   .f = function(x) {
-    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourParkNoPA"]][[x]], 
-                                   "no2Conc1HourMean.value",
-                                   expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", 
-                                                   params$myData[["CombinedInfoParkNoPA"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% 
-                                                   dplyr::pull(SiteName), sep = ""),
-                                   type = "NO2",
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourParkNoPA"]][[x]],
+      "no2Conc1HourMean.value",
+      expression("NO"[2] * " Concentrations (ppb)"),
+      paste(x, " - ",
+        params$myData[["CombinedInfoParkNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      type = "NO2",
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -318,16 +351,18 @@ PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourNonParkNoPA"]]),
   .f = function(x) {
-    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourNonParkNoPA"]][[x]], 
-                                   "no2Conc1HourMean.value",
-                                   expression("NO"[2] * " Concentrations (ppb)"),
-                                   paste(x, " - ", 
-                                                   params$myData[["CombinedInfoNonParkNoPA"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% 
-                                                   dplyr::pull(SiteName), sep = ""),
-                                   type = "NO2",
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourNonParkNoPA"]][[x]],
+      "no2Conc1HourMean.value",
+      expression("NO"[2] * " Concentrations (ppb)"),
+      paste(x, " - ",
+        params$myData[["CombinedInfoNonParkNoPA"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      type = "NO2",
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }

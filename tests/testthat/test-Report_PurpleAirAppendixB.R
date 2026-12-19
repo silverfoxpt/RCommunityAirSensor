@@ -41,8 +41,10 @@ test_that("TEST-INR-809: PurpleAir Appendix B samples up to five archive rows pe
       stopifnot(identical(ids, "12345,123456"), identical(api_key, "synthetic"))
       status_requests <<- c(status_requests, ids)
       last_seen <- as.numeric(as.POSIXct("2026-04-02 03:55:00", tz = "UTC"))
-      data.frame(sensor_index = sensor_ids, last_seen = last_seen, rssi = c(-40, -60),
-                 pm2.5 = c(55, 65), confidence = c(80, 90))
+      data.frame(
+        sensor_index = sensor_ids, last_seen = last_seen, rssi = c(-40, -60),
+        pm2.5 = c(55, 65), confidence = c(80, 90)
+      )
     },
     get_single_sensor_data_custom = function(id, neededFields, starting, ending, gap, api_key) {
       stopifnot(id %in% sensor_ids, identical(api_key, "synthetic"))
@@ -66,7 +68,8 @@ test_that("TEST-INR-809: PurpleAir Appendix B samples up to five archive rows pe
   }))
 
   template <- system.file("report-templates", "Report_PurpleAirTemplate.Rmd",
-                          package = "CoAirSensor", mustWork = TRUE)
+    package = "CoAirSensor", mustWork = TRUE
+  )
   expect_identical(captured$template, template)
   lines <- readLines(template, encoding = "UTF-8", warn = FALSE)
   setup_start <- which(startsWith(lines, "```{r"))[[1L]]
@@ -80,17 +83,22 @@ test_that("TEST-INR-809: PurpleAir Appendix B samples up to five archive rows pe
   defaults <- flextable::get_flextable_defaults()
   withr::defer(do.call(flextable::set_flextable_defaults, defaults))
 
-  large_times <- c(sprintf("2026-03-07T%02d:00:00-05:00", 19:23),
-                   "2026-03-08T00:00:00-05:00", "2026-03-08T01:00:00-05:00", "2026-03-08T03:00:00-04:00")
+  large_times <- c(
+    sprintf("2026-03-07T%02d:00:00-05:00", 19:23),
+    "2026-03-08T00:00:00-05:00", "2026-03-08T01:00:00-05:00", "2026-03-08T03:00:00-04:00"
+  )
   small_times <- c("2026-03-08T01:00:00-05:00", "2026-03-08T03:00:00-04:00", "2026-03-08T04:00:00-04:00")
   source_rows <- rbind(archives[[1L]], archives[[2L]])
   source_keys <- paste(source_rows$sensor_index, c(large_times, small_times))
-  fields <- c(`PM25 Raw` = "pm2.5_atm", `PM25 Value` = "pm2.5_alt",
-              `Temp Value` = "temperature", `Humid. Value` = "humidity")
+  fields <- c(
+    `PM25 Raw` = "pm2.5_atm", `PM25 Value` = "pm2.5_alt",
+    `Temp Value` = "temperature", `Humid. Value` = "humidity"
+  )
 
   draws <- lapply(c(101L, 202L), function(seed) {
     appendix <- withr::with_seed(seed, eval(code, envir = new.env(parent = template_env)),
-                                 .rng_kind = "Mersenne-Twister", .rng_sample_kind = "Rejection")
+      .rng_kind = "Mersenne-Twister", .rng_sample_kind = "Rejection"
+    )
     sampled <- appendix$body$dataset
     expect_identical(sort(unique(sampled$ID)), sensor_ids)
     expect_identical(as.integer(table(factor(sampled$ID, levels = sensor_ids))), c(5L, 3L))
@@ -101,7 +109,8 @@ test_that("TEST-INR-809: PurpleAir Appendix B samples up to five archive rows pe
     expect_setequal(sampled$Time[sampled$ID == sensor_ids[2L]], small_times)
     for (column in names(fields)) {
       expect_identical(as.numeric(sampled[[column]]), as.numeric(source_rows[[fields[[column]]]][matched]),
-                       info = column)
+        info = column
+      )
     }
     sort(sampled$Time[sampled$ID == sensor_ids[1L]])
   })

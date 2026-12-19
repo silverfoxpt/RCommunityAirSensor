@@ -5,10 +5,12 @@ temp_test_root_folder <- withr::local_tempdir()
 
 # copy extdata file into the temp folder to not muddle the original extdata
 test_data_path <- system.file("extdata", package = "CoAirSensor")
-file.copy(from = test_data_path,
-          to = temp_test_root_folder,
-          recursive = TRUE,
-          copy.mode = TRUE)
+file.copy(
+  from = test_data_path,
+  to = temp_test_root_folder,
+  recursive = TRUE,
+  copy.mode = TRUE
+)
 
 # set env
 env_path <- system.file("extdata", ".RExtEnvTest", package = "CoAirSensor")
@@ -85,13 +87,15 @@ real_key <- "redacted_bleh"
 # })
 
 httptest2::with_mock_api({
-  hourly_data_fetch <- purrr::map(.x = sensor_ids,
-                                       .f = purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE),
-                                       neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
-                                       starting = start_timestamp,
-                                       ending = end_timestamp,
-                                       gap = "60",
-                                       api_key = "blep-blep-bloop-bloop")
+  hourly_data_fetch <- purrr::map(
+    .x = sensor_ids,
+    .f = purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE),
+    neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
+    starting = start_timestamp,
+    ending = end_timestamp,
+    gap = "60",
+    api_key = "blep-blep-bloop-bloop"
+  )
 })
 
 newFolderName <- paste("PurpleAir.", as.character(start_of_last_month), ".", as.character(start_of_current_month), sep = "")
@@ -99,29 +103,35 @@ folderPath <- file.path("CSV", "PurpleAir", newFolderName)
 create_new_folder(folderPath, root_path = root_folder)
 
 # save daily CSVs
-purrr::pwalk(.l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
-             .f = save_aq_to_csv,
-             average = "Daily",
-             foldername = file.path(root_folder, folderPath),
-             current_date = current_date)
+purrr::pwalk(
+  .l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
+  .f = save_aq_to_csv,
+  average = "Daily",
+  foldername = file.path(root_folder, folderPath),
+  current_date = current_date
+)
 
 # fetch hourly data (gap = 60 -> hourly)
 httptest2::capture_requests({
-  temp_list_sensors_data <- purrr::map(.x = sensor_ids,
-                                       .f = purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE),
-                                       neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
-                                       starting = start_timestamp,
-                                       ending = end_timestamp,
-                                       gap = "60",
-                                       api_key = real_key)
+  temp_list_sensors_data <- purrr::map(
+    .x = sensor_ids,
+    .f = purrr::possibly(slow_get, otherwise = NULL, quiet = FALSE),
+    neededFields = "temperature,humidity,pm2.5_alt,pm2.5_atm,pm2.5_cf_1",
+    starting = start_timestamp,
+    ending = end_timestamp,
+    gap = "60",
+    api_key = real_key
+  )
 })
 
 # save hourly CSVs
-purrr::pwalk(.l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
-             .f = save_aq_to_csv,
-             average = "Hourly",
-             foldername = file.path(root_folder, folderPath),
-             current_date = current_date)
+purrr::pwalk(
+  .l = list(sensor_ids, temp_list_sensors_data, sensor_owners, sensor_shortcode),
+  .f = save_aq_to_csv,
+  average = "Hourly",
+  foldername = file.path(root_folder, folderPath),
+  current_date = current_date
+)
 
 # append to log to mark completion
 write.table(
@@ -132,4 +142,3 @@ write.table(
   row.names = FALSE,
   append = TRUE
 )
-

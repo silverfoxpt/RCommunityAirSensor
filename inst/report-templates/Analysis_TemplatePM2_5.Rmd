@@ -28,9 +28,9 @@ flextable::set_flextable_defaults(
 )
 
 generate_descriptive_stats_table(
-  params$myData[["CombinedDayNoRef"]], 
-  "pm2_5ConcMass24HourMean.raw", 
-  "PM 2.5 Raw, Daily", 
+  params$myData[["CombinedDayNoRef"]],
+  "pm2_5ConcMass24HourMean.raw",
+  "PM 2.5 Raw, Daily",
   monitorInfo = params$myData[["CombinedInfoNoRef"]],
   title = "Cumulative distributions of raw PM2.5 levels"
 )
@@ -42,9 +42,9 @@ PurpleAir's calibrated PM2.5 values use the ALT-CF3 estimate returned by its `pm
 
 ```{r, echo = FALSE, warning = FALSE, eval = params$debugTurnOn}
 generate_descriptive_stats_table(
-  params$myData[["CombinedDay"]], 
-  "pm2_5ConcMass24HourMean.value", 
-  "PM 2.5 Calibrated, Daily", 
+  params$myData[["CombinedDay"]],
+  "pm2_5ConcMass24HourMean.value",
+  "PM 2.5 Calibrated, Daily",
   monitorInfo = params$myData[["CombinedInfo"]],
   title = "Cumulative distributions of calibrated PM2.5 levels"
 )
@@ -56,7 +56,9 @@ plot <- generate_double_box_plot(
   datafiles = params$myData[["CombinedDay"]],
   columnName1 = "pm2_5ConcMass24HourMean.raw",
   columnName2 = "pm2_5ConcMass24HourMean.value",
-  renameName = expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
+  renameName = expression("PM"[2.5] * " Concentrations (µg/m"^{
+    3
+  } * ")"),
   newLabel = expression("Boxplots of PM"[2.5] * " Raw & Calibrated Concentrations"),
   dataInfo = params$myData[["CombinedInfo"]],
   renameLegend1 = "Raw",
@@ -72,8 +74,12 @@ PrintGraphsTwoColumns(plot, show_cutoff_details = TRUE)
 uniqueSites <- unique(params$myData$Info$ShortCode)
 uniqueNames <- purrr::map(
   .x = uniqueSites,
-  .f = \(x) { params$myData$Info %>% dplyr::filter(ShortCode == x) %>% 
-              dplyr::slice(1) %>% dplyr::pull(SiteName)}
+  .f = \(x) {
+    params$myData$Info %>%
+      dplyr::filter(ShortCode == x) %>%
+      dplyr::slice(1) %>%
+      dplyr::pull(SiteName)
+  }
 )
 
 # Generate the graphs
@@ -82,17 +88,20 @@ trends_graph <- purrr::map2(
   .y = uniqueNames,
   .f = function(x, y) {
     plot <- generate_sitebase_scatter_plot_data(
-     c(params$myData[["Day"]],
-       params$myData[["DayReference"]],
-       params$myData[["PurpleAirDay"]]
-    ),
-    dplyr::bind_rows(params$myData[["Info"]], params$myData[["PurpleAirInfo"]], params$myData$ReferenceInfo),
-     x,
-     "pm2_5ConcMass24HourMean.value",
-     expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-     paste(x, " - ", y, sep = ""),
-     start_date = params$start_date,
-     timezone = params$timezone
+      c(
+        params$myData[["Day"]],
+        params$myData[["DayReference"]],
+        params$myData[["PurpleAirDay"]]
+      ),
+      dplyr::bind_rows(params$myData[["Info"]], params$myData[["PurpleAirInfo"]], params$myData$ReferenceInfo),
+      x,
+      "pm2_5ConcMass24HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(x, " - ", y, sep = ""),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -112,12 +121,14 @@ trends_graph <- purrr::map(
     site <- params$myData[["CombinedInfoRefCo"]] %>% dplyr::filter(DeviceID == .env$x)
     raw_column <- if ("Reference" %in% site$Type) NULL else "pm2_5ConcMass24HourMean.raw"
     plot <- generate_scatter_plot_data(params$myData[["CombinedDayRefCo"]][[x]],
-                                   raw_column,
-                                   "pm2_5ConcMass24HourMean.value",
-                                   expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", site$SiteName, sep = ""),
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+      raw_column,
+      "pm2_5ConcMass24HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(x, " - ", site$SiteName, sep = ""),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -133,15 +144,21 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayPark"]]),
   .f = function(x) {
-    plot <- generate_scatter_plot_data(params$myData[["CombinedDayPark"]][[x]] , 
-                                   "pm2_5ConcMass24HourMean.raw", 
-                                   "pm2_5ConcMass24HourMean.value",
-                                   expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", params$myData[["CombinedInfoPark"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
-                                         , sep = ""),
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_scatter_plot_data(params$myData[["CombinedDayPark"]][[x]],
+      "pm2_5ConcMass24HourMean.raw",
+      "pm2_5ConcMass24HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoPark"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -157,15 +174,21 @@ PrintGraphsTwoColumns(trends_graph, show_cutoff_details = TRUE)
 trends_graph <- purrr::map(
   .x = names(params$myData[["CombinedDayNonPark"]]),
   .f = function(x) {
-    plot <- generate_scatter_plot_data(params$myData[["CombinedDayNonPark"]][[x]] , 
-                                   "pm2_5ConcMass24HourMean.raw", 
-                                   "pm2_5ConcMass24HourMean.value",
-                                   expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", params$myData[["CombinedInfoNonPark"]] %>% 
-                                                   dplyr::filter(DeviceID == !!x) %>% dplyr::pull(SiteName)
-                                         , sep = ""),
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_scatter_plot_data(params$myData[["CombinedDayNonPark"]][[x]],
+      "pm2_5ConcMass24HourMean.raw",
+      "pm2_5ConcMass24HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoNonPark"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -183,12 +206,18 @@ diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourRefCo"]]),
   .f = function(x) {
     plot <- generate_diurnal_boxplot_data(
-      params$myData[["CombinedHourRefCo"]][[x]] , 
+      params$myData[["CombinedHourRefCo"]][[x]],
       "pm2_5ConcMass1HourMean.value",
-      expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-      paste(x, " - ", params$myData[["CombinedInfoRefCo"]] %>% 
-           dplyr::filter(DeviceID == !!x) %>% 
-           dplyr::pull(SiteName), sep = ""),
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoRefCo"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
       timezone = params$timezone
     )
     return(plot)
@@ -206,12 +235,18 @@ diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourPark"]]),
   .f = function(x) {
     plot <- generate_diurnal_boxplot_data(
-      params$myData[["CombinedHourPark"]][[x]] , 
+      params$myData[["CombinedHourPark"]][[x]],
       "pm2_5ConcMass1HourMean.value",
-      expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-      paste(x, " - ", params$myData[["CombinedInfoPark"]] %>% 
-           dplyr::filter(DeviceID == !!x) %>% 
-           dplyr::pull(SiteName), sep = ""),
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoPark"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
       timezone = params$timezone
     )
     return(plot)
@@ -229,12 +264,18 @@ diurnal_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourNonPark"]]),
   .f = function(x) {
     plot <- generate_diurnal_boxplot_data(
-      params$myData[["CombinedHourNonPark"]][[x]] , 
+      params$myData[["CombinedHourNonPark"]][[x]],
       "pm2_5ConcMass1HourMean.value",
-      expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-      paste(x, " - ", params$myData[["CombinedInfoNonPark"]] %>% 
-           dplyr::filter(DeviceID == !!x) %>% 
-           dplyr::pull(SiteName), sep = ""),
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoNonPark"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
       timezone = params$timezone
     )
     return(plot)
@@ -252,14 +293,20 @@ PrintGraphsTwoColumns(diurnal_graph, show_cutoff_details = TRUE)
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourRefCo"]]),
   .f = function(x) {
-    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourRefCo"]][[x]] , 
-                                   "pm2_5ConcMass1HourMean.value",
-                                   expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", params$myData[["CombinedInfoRefCo"]] %>% 
-                                            dplyr::filter(DeviceID == !!x) %>% 
-                                            dplyr::pull(SiteName), sep = ""),
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourRefCo"]][[x]],
+      "pm2_5ConcMass1HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoRefCo"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -274,14 +321,20 @@ PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourPark"]]),
   .f = function(x) {
-    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourPark"]][[x]] , 
-                                   "pm2_5ConcMass1HourMean.value",
-                                   expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", params$myData[["CombinedInfoPark"]] %>% 
-                                            dplyr::filter(DeviceID == !!x) %>% 
-                                            dplyr::pull(SiteName), sep = ""),
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourPark"]][[x]],
+      "pm2_5ConcMass1HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoPark"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
@@ -296,14 +349,20 @@ PrintGraphsTwoColumns(weekly_graph, show_cutoff_details = TRUE)
 weekly_graph <- purrr::map(
   .x = names(params$myData[["CombinedHourNonPark"]]),
   .f = function(x) {
-    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourNonPark"]][[x]] , 
-                                   "pm2_5ConcMass1HourMean.value",
-                                   expression("PM"[2.5] * " Concentrations (µg/m"^{3}*")"),
-                                   paste(x, " - ", params$myData[["CombinedInfoNonPark"]] %>% 
-                                            dplyr::filter(DeviceID == !!x) %>% 
-                                            dplyr::pull(SiteName), sep = ""),
-                                   start_date = params$start_date,
-                                   timezone = params$timezone
+    plot <- generate_weekly_boxplot_data(params$myData[["CombinedHourNonPark"]][[x]],
+      "pm2_5ConcMass1HourMean.value",
+      expression("PM"[2.5] * " Concentrations (µg/m"^{
+        3
+      } * ")"),
+      paste(
+        x, " - ",
+        params$myData[["CombinedInfoNonPark"]] %>%
+          dplyr::filter(DeviceID == !!x) %>%
+          dplyr::pull(SiteName),
+        sep = ""
+      ),
+      start_date = params$start_date,
+      timezone = params$timezone
     )
     return(plot)
   }
