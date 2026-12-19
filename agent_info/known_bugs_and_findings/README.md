@@ -60,11 +60,11 @@ Legacy alias `ISSUE-08`.
 
 ### BUG-GEN-110
 
-**Open. The PDF reference manual fails on Unicode box-drawing characters.** The full package check on Windows R 4.6.2 with TeX Live 2026 pdfTeX 1.40.29 reported a warning on the first manual build and an error on the retry without an index. The LaTeX log identifies `U+2500`, `U+2502`, `U+2514`, and `U+251C` in the help pages' directory trees. The result reproduced before and after formatting. Both Qualtrics report PDFs rendered in the offline tests. [VER-GEN-309](../verification/README.md#ver-gen-309) · [Clarity archive help](../../man/load_data_from_month_clarity.Rd) · [PurpleAir archive help](../../man/load_data_from_month_purpleAir.Rd) · [Clarity save help](../../man/save_clarity_to_csv.Rd) · [PurpleAir save help](../../man/save_purpleAir_to_csv.Rd)
+**Resolved. The PDF reference manual failed on Unicode box-drawing characters.** The full Windows package check reported a warning on the first manual build and an error on the retry without an index. The LaTeX log identified `U+2500`, `U+2502`, `U+2514`, and `U+251C` in the help pages' directory trees. The roxygen source now uses ASCII trees, and roxygen2 regenerated the four affected topics. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [Clarity archive help](../../man/load_data_from_month_clarity.Rd) · [PurpleAir archive help](../../man/load_data_from_month_purpleAir.Rd) · [Clarity save help](../../man/save_clarity_to_csv.Rd) · [PurpleAir save help](../../man/save_purpleAir_to_csv.Rd)
 
 ### BUG-GEN-111
 
-**Open. Five document paths trigger the filename portability warning.** The source package contains the minimum R version note and four versioned SOPs with filenames that `R CMD check` flags. [VER-GEN-309](../verification/README.md#ver-gen-309) · [INFO-GEN-004](<../other information/README.md#info-gen-004>)
+**Resolved. Five document paths triggered the filename portability warning.** The source package previously contained the minimum R version note and four versioned SOPs with filenames flagged by `R CMD check`. The package build now excludes `human_doc/`. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [INFO-GEN-004](<../other information/README.md#info-gen-004>)
 
 - `human_doc/CoAirSensor minimum R version.txt`
 - `human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v3 Full Automation .docx`
@@ -74,23 +74,23 @@ Legacy alias `ISSUE-08`.
 
 ### BUG-GEN-112
 
-**Open. `archive_file_frequency()` lacks package help.** The package exports the helper through `exportPattern(".*")`. `R CMD check` lists it as the sole undocumented code object on both revisions. The archive-frequency regression passed in the offline suite. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-DNL-308](../verification/README.md#ver-dnl-308) · [Helper_File.R](../../R/Helper_File.R) · [NAMESPACE](../../NAMESPACE)
+**Resolved. `archive_file_frequency()` lacked package help.** The package exports the helper through `exportPattern(".*")`. The roxygen source now documents the accepted paths, filename conventions, and result, and roxygen2 generated its installed help topic. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [Help topic](../../man/archive_file_frequency.Rd)
 
 ### BUG-GEN-113
 
-**Open. The package archive includes hidden files.** The hidden-files note lists `.lintr.R` and eight `.keep` files under `inst/extdata/CSV`. The placeholders are in `Clarity-Reference`, `Clarity`, `Instant-Report`, `PurpleAir`, `QATimeshift`, `Qualtrics`, `Qualtrics/Monthly`, and `Qualtrics/Weekly`. [VER-GEN-309](../verification/README.md#ver-gen-309)
+**Resolved. The package archive included hidden files.** The build now excludes `.lintr.R`. The eight empty `.keep` files under `inst/extdata/CSV` were removed, and `setup_folder_and_file_structure()` creates all eight directories under the user's upload root. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310)
 
 ### BUG-GEN-114
 
-**Open. The package check reports an invalid license stub.** `DESCRIPTION` declares `MIT + file LICENSE` and `LICENSE` contains the full MIT license text. The metadata check reports `License stub is invalid DCF` on both revisions. [VER-GEN-309](../verification/README.md#ver-gen-309) · [DESCRIPTION](../../DESCRIPTION) · [LICENSE](../../LICENSE)
+**Resolved. The package check reported an invalid license stub.** With `MIT + file LICENSE`, R expects a DCF stub. `LICENSE` now records the original year and holder, and `LICENSE.md` preserves the full text in the repository. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [LICENSE](../../LICENSE) · [LICENSE.md](../../LICENSE.md)
 
 ### BUG-GEN-115
 
-**Open. The dependency check flags 13 declared imports.** The note lists `data.table`, `DT`, `formattable`, `geometry`, `ggExtra`, `ggforce`, `ggthemes`, `here`, `kableExtra`, `mailR`, `officer`, `shiny`, and `tinytex` as namespaces in `Imports` without detected imports. Package installation passed on both revisions. The dependencies' use across package code and report templates remains to be reviewed. [VER-GEN-309](../verification/README.md#ver-gen-309) · [DESCRIPTION](../../DESCRIPTION)
+**Resolved. The dependency check flagged 13 declared imports.** The audit found no executable package use of `data.table`, `DT`, `formattable`, `geometry`, `ggExtra`, `ggforce`, `ggthemes`, `here`, `kableExtra`, `mailR`, or `shiny`. The bundled Qualtrics templates call `officer::fp_border()`, so `officer` remains a direct import. `rmarkdown` supplies `tinytex` for PDF rendering. The 11 unused packages and the duplicate `tinytex` declaration were removed from `Imports`. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [DESCRIPTION](../../DESCRIPTION)
 
 ### BUG-GEN-116
 
-**Open. Static analysis reports unresolved R bindings.** The code check flags `OriginDate` and `Action` in the log helpers and reports `.data`, `.env`, `:=`, and other names in its undefined-symbol summary. It also suggests an import for `methods::Summary`. The same note appeared on both revisions, with the installed tests passing. [VER-GEN-309](../verification/README.md#ver-gen-309) · [Qualtrics_Helper_Secondary.R](../../R/Qualtrics_Helper_Secondary.R)
+**Resolved. Static analysis reported names supplied by data masks and pipes.** The namespace imports `.data`, `.env`, and `:=` from `rlang`. A package-level declaration identifies the pipe placeholder and the audited column names, including `OriginDate`, `Action`, `timestamp`, and `Tracking Summary`. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [Column declarations](../../R/globals.R)
 
 ## download
 

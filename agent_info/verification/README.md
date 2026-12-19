@@ -185,6 +185,18 @@ The baseline used `rcmdcheck::rcmdcheck()` 1.4.0. The formatted copy used `pkgch
 | Dependencies in R code | Note | [BUG-GEN-115](../known_bugs_and_findings/README.md#bug-gen-115) |
 | R code for possible problems | Note | [BUG-GEN-116](../known_bugs_and_findings/README.md#bug-gen-116) |
 
+### VER-GEN-310
+
+**Package check findings from December 18.** On December 19, 2026, roxygen2 7.3.2 regenerated the four help topics with ASCII directory trees and generated `archive_file_frequency.Rd`. All five topics passed `tools::checkRd()`. The source tarball contained the new help topic and MIT stub and excluded `human_doc/`, `.lintr.R`, the local cache, the full license text kept in the repository, and the eight removed placeholders. An installed-package smoke check verified the frequency helper, help lookup, license fields, and setup of all eight CSV directories under a fresh upload root. [BUG-GEN-110 through BUG-GEN-116](../known_bugs_and_findings/README.md#bug-gen-110)
+
+The dependency audit covered package code, the bundled R Markdown templates, examples, tests, the vignette, and repository helper scripts. The report templates use `officer::fp_border()`, while PDF rendering uses `tinytex` through `rmarkdown`. The `geometry` YAML entries control LaTeX page layout. The static binding review matched 69 reported names to data columns and the magrittr placeholder and recorded them in `R/globals.R`.
+
+With the same TeX Live 2026 configuration and `makeindex`, `R CMD Rd2pdf` reproduced the Unicode failures on the formatted baseline and built the corrected 131-page reference manual with an index. The focused monthly acceptance and weekly report suites rendered both Qualtrics PDFs.
+
+`R CMD build` and an unfiltered `R CMD check` of the resulting tarball on Windows R 4.6.2 finished with `Status: OK` and zero errors, warnings, or notes. The installed test suite passed 1,712 assertions with 65 test warnings and zero failures or skips. Installation, examples, vignette rebuilds, the indexed PDF reference manual, and both Qualtrics report PDFs passed.
+
+`pkgcheck::pkgcheck(goodpractice = TRUE, use_cache = FALSE)` 0.3.4 also ran against the corrected source. It used the previously downloaded public CRAN benchmark data. Its underlying `R CMD check` finished with `Status: OK`. The broader goodpractice report still lists lint, documentation, and metadata findings.
+
 ## download
 
 ### VER-DNL-003

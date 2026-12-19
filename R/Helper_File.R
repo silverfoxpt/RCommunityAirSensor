@@ -251,6 +251,24 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
   return(readReferenceTracking)
 }
 
+#' Identify the sampling frequency of archive files
+#'
+#' Reads the frequency from the filename in current and legacy Clarity and
+#' PurpleAir archive formats. For other names, a single distinct `Daily` or
+#' `Hourly` token is enough. Directory names are ignored, and matching is
+#' case-sensitive.
+#'
+#' @param path Character vector of archive filenames or paths.
+#' @return A character vector in the same order as `path`. Values are
+#'   `"Daily"`, `"Hourly"`, or `NA_character_` when the filename is missing
+#'   or has no recognizable frequency.
+#' @export
+#' @examples
+#' archive_file_frequency(c(
+#'   "CSV/Clarity/20260401-20260430_CN_NY036_Daily.csv",
+#'   "PA_Hourly_12345.csv",
+#'   "unknown.csv"
+#' ))
 archive_file_frequency <- function(path) {
   filenames <- basename(path)
   # Older exports place the frequency before the ID. Current PurpleAir exports

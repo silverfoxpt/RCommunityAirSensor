@@ -8,3 +8,7 @@
 ^\.claude$
 ^AGENT\.md$
 ^agent_info$
+^cache$
+^human_doc$
+^\.lintr\.R$
+^LICENSE\.md$

@@ -21,11 +21,11 @@
 #' **File structure:**
 #' \preformatted{
 #' root_folder/
-#' └── CSV/
-#'     └── PurpleAir/
-#'         └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
-#'             ├── [sensor files]
-#' └── CSV/Exports/PurpleAirLog.csv
+#' +-- CSV/
+#'     +-- PurpleAir/
+#'         +-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
+#'             +-- [sensor files]
+#' +-- CSV/Exports/PurpleAirLog.csv
 #' }
 #'
 #' @param current_date Date, date string, or timestamp used to select the

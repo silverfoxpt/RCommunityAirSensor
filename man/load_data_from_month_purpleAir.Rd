@@ -56,11 +56,11 @@ the data structures used by the analysis reports.
 \strong{File structure:}
 \preformatted{
 upload_root_folder/
-└── CSV/
-    └── PurpleAir/
-        └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
-            ├── *Daily*.csv
-            └── *Hourly*.csv
++-- CSV/
+    +-- PurpleAir/
+        +-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
+            +-- *Daily*.csv
+            +-- *Hourly*.csv
 }
 }
 \section{Error handling}{

@@ -21,15 +21,15 @@
 #' **File structure:**
 #' \preformatted{
 #' upload_root_folder/
-#' └── CSV/
-#'     ├── Clarity/
-#'     │   └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-#'     │       ├── *Daily*.csv
-#'     │       └── *Hourly*.csv
-#'     └── Clarity-Reference/
-#'         └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-#'             ├── *Daily*.csv
-#'             └── *Hourly*.csv
+#' +-- CSV/
+#'     +-- Clarity/
+#'     |   +-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+#'     |       +-- *Daily*.csv
+#'     |       +-- *Hourly*.csv
+#'     +-- Clarity-Reference/
+#'         +-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+#'             +-- *Daily*.csv
+#'             +-- *Hourly*.csv
 #' }
 #'
 #' @param start_date_of_month Date or date-like value used to select the target month.
@@ -253,11 +253,11 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
 #' **File structure:**
 #' \preformatted{
 #' upload_root_folder/
-#' └── CSV/
-#'     └── PurpleAir/
-#'         └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
-#'             ├── *Daily*.csv
-#'             └── *Hourly*.csv
+#' +-- CSV/
+#'     +-- PurpleAir/
+#'         +-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
+#'             +-- *Daily*.csv
+#'             +-- *Hourly*.csv
 #' }
 #'
 #' @param start_date_of_month Date or date-like value used to select the target month.

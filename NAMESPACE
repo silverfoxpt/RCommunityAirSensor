@@ -1,2 +1,5 @@
 exportPattern(".*")
 importFrom(magrittr,"%>%")
+importFrom(rlang,.data,.env,":=")
+# Used by the bundled Qualtrics PDF templates.
+importFrom(officer,fp_border)

@@ -62,11 +62,11 @@ CSV exports for each sensor, and records a log entry to avoid duplicate runs.
 \strong{File structure:}
 \preformatted{
 root_folder/
-└── CSV/
-    └── PurpleAir/
-        └── PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
-            ├── [sensor files]
-└── CSV/Exports/PurpleAirLog.csv
++-- CSV/
+    +-- PurpleAir/
+        +-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
+            +-- [sensor files]
++-- CSV/Exports/PurpleAirLog.csv
 }
 }
 \section{Error handling}{

@@ -10,10 +10,9 @@ monitoring and quality assurance.
 ## Installation
 
 Install R 4.4.2 or later and download or clone the CoAirSensor source.
-The `mailR` dependency requires Java through `rJava`. Set `JAVA_HOME` to
-your Java installation if R cannot locate it. Open R in the repository
-root and run the following once to install CoAirSensor in your usual R
-library. [Download R](https://cran.r-project.org/)
+Open R in the repository root and run the following once to install
+CoAirSensor in your usual R library. [Download
+R](https://cran.r-project.org/)
 
 ``` r
 install.packages("remotes", repos = "https://cloud.r-project.org")
@@ -45,7 +44,7 @@ providers configured, it also generates the combined monthly analysis
 reports. It writes the downloads and reports under `UPLOAD_ROOT_FOLDER`.
 See the download guide for the automation modes that control incomplete
 archives. [Monthly download
-automation](human_doc/Monthly_Download_Automation.md)
+automation](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/human_doc/Monthly_Download_Automation.md)
 
 Instant reports use saved archives and query live provider status, even
 when you select an earlier month. By default they write to
@@ -139,7 +138,8 @@ CoAirSensor::qualtrics_send_monthly_survey()
 After the analyst submits a response, retrieve it and render the QA
 report. Set `send_email = TRUE` on the report call to send the PDF
 through SMTP2GO to the Maintainer and Admin contacts. [Monthly Qualtrics
-template guide](human_doc/Qualtrics_Monthly_Template_Naming.md)
+template
+guide](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/human_doc/Qualtrics_Monthly_Template_Naming.md)
 
 ``` r
 CoAirSensor::qualtrics_retrieve_monthly_response()

@@ -31,6 +31,8 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 **Current testing handoff.** The full offline suite passed after the archive-frequency fix, covering 225 cases and 1,712 assertions in 59 files. Both Qualtrics PDF cases ran. The earlier Clarity PDF replay covered a header-only hourly archive. The user previously confirmed ordinary live downloads and monthly Qualtrics operation in their setup. [VER-DNL-308](../verification/README.md#ver-dnl-308) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
 
+The package-check follow-up records the fixes and verification for the seven findings from the formatting run. [VER-GEN-310](../verification/README.md#ver-gen-310)
+
 ### INFO-GEN-003
 
 **Legacy sources and exact run evidence.** The predecessor files are available at commit `37204127bbc663f1afafcf95dc44ad990ad8127f`. The working registries retain expectations, results, decisions and provenance. Exact historical logs, mutation scripts, one-off R probes and CSV traceability snapshots remain retrievable by the original path. The old testing policy was at `AGENT.md` and `TESTING_PROTOCOL.md`; plans and their CSVs were under `test-plan/`; requirements, findings, the decision log, source investigations and execution evidence were under `verification/`. Paths named as provenance in a registry refer to this commit.

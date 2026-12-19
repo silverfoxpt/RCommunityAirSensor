@@ -28,14 +28,14 @@
 #' **File structure:**
 #' \preformatted{
 #' root_folder/
-#' ├── CSV/
-#' │   ├── Clarity/
-#' │   │   └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-#' │   │       ├── [sensor files with Daily/Hourly data]
-#' │   └── Clarity-Reference/
-#' │       └── Clarity.YYYY-MM-DD.YYYY-MM-DD/
-#' │           ├── [reference station files with Daily/Hourly data]
-#' └── CSV/Exports/ClarityLog.csv (processing log)
+#' +-- CSV/
+#' |   +-- Clarity/
+#' |   |   +-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+#' |   |       +-- [sensor files with Daily/Hourly data]
+#' |   +-- Clarity-Reference/
+#' |       +-- Clarity.YYYY-MM-DD.YYYY-MM-DD/
+#' |           +-- [reference station files with Daily/Hourly data]
+#' +-- CSV/Exports/ClarityLog.csv (processing log)
 #' }
 #'
 #' @param current_date Date, date string, or timestamp used to select the
