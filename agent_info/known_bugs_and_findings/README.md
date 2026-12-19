@@ -58,6 +58,40 @@ Legacy alias `ISSUE-08`.
 
 **Resolved offline. Qualtrics send logs record the attached PDF basename.** The April baseline attached `DataQAReport - 2026-04-01.pdf` and `WeeklyCommunitySensorReport - 2026-04-12.pdf` and logged different hard-coded names. Both generators now record the attachment basename in `SendReport` after confirmed SMTP2GO acceptance. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [TEST-MQL-901](../testing/README.md#test-mql-901)
 
+### BUG-GEN-110
+
+**Open. The PDF reference manual fails on Unicode box-drawing characters.** The full package check on Windows R 4.6.2 with TeX Live 2026 pdfTeX 1.40.29 reported a warning on the first manual build and an error on the retry without an index. The LaTeX log identifies `U+2500`, `U+2502`, `U+2514`, and `U+251C` in the help pages' directory trees. The result reproduced before and after formatting. Both Qualtrics report PDFs rendered in the offline tests. [VER-GEN-309](../verification/README.md#ver-gen-309) · [Clarity archive help](../../man/load_data_from_month_clarity.Rd) · [PurpleAir archive help](../../man/load_data_from_month_purpleAir.Rd) · [Clarity save help](../../man/save_clarity_to_csv.Rd) · [PurpleAir save help](../../man/save_purpleAir_to_csv.Rd)
+
+### BUG-GEN-111
+
+**Open. Five document paths trigger the filename portability warning.** The source package contains the minimum R version note and four versioned SOPs with filenames that `R CMD check` flags. [VER-GEN-309](../verification/README.md#ver-gen-309) · [INFO-GEN-004](<../other information/README.md#info-gen-004>)
+
+- `human_doc/CoAirSensor minimum R version.txt`
+- `human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v3 Full Automation .docx`
+- `human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v4 Full Automation.docx`
+- `human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v5 Full Automation.docx`
+- `human_doc/F1c_SOP-MonthlyAirSensorDataCheck - v6 Full Automation.docx`
+
+### BUG-GEN-112
+
+**Open. `archive_file_frequency()` lacks package help.** The package exports the helper through `exportPattern(".*")`. `R CMD check` lists it as the sole undocumented code object on both revisions. The archive-frequency regression passed in the offline suite. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-DNL-308](../verification/README.md#ver-dnl-308) · [Helper_File.R](../../R/Helper_File.R) · [NAMESPACE](../../NAMESPACE)
+
+### BUG-GEN-113
+
+**Open. The package archive includes hidden files.** The hidden-files note lists `.lintr.R` and eight `.keep` files under `inst/extdata/CSV`. The placeholders are in `Clarity-Reference`, `Clarity`, `Instant-Report`, `PurpleAir`, `QATimeshift`, `Qualtrics`, `Qualtrics/Monthly`, and `Qualtrics/Weekly`. [VER-GEN-309](../verification/README.md#ver-gen-309)
+
+### BUG-GEN-114
+
+**Open. The package check reports an invalid license stub.** `DESCRIPTION` declares `MIT + file LICENSE` and `LICENSE` contains the full MIT license text. The metadata check reports `License stub is invalid DCF` on both revisions. [VER-GEN-309](../verification/README.md#ver-gen-309) · [DESCRIPTION](../../DESCRIPTION) · [LICENSE](../../LICENSE)
+
+### BUG-GEN-115
+
+**Open. The dependency check flags 13 declared imports.** The note lists `data.table`, `DT`, `formattable`, `geometry`, `ggExtra`, `ggforce`, `ggthemes`, `here`, `kableExtra`, `mailR`, `officer`, `shiny`, and `tinytex` as namespaces in `Imports` without detected imports. Package installation passed on both revisions. The dependencies' use across package code and report templates remains to be reviewed. [VER-GEN-309](../verification/README.md#ver-gen-309) · [DESCRIPTION](../../DESCRIPTION)
+
+### BUG-GEN-116
+
+**Open. Static analysis reports unresolved R bindings.** The code check flags `OriginDate` and `Action` in the log helpers and reports `.data`, `.env`, `:=`, and other names in its undefined-symbol summary. It also suggests an import for `methods::Summary`. The same note appeared on both revisions, with the installed tests passing. [VER-GEN-309](../verification/README.md#ver-gen-309) · [Qualtrics_Helper_Secondary.R](../../R/Qualtrics_Helper_Secondary.R)
+
 ## download
 
 ### BUG-DNL-003

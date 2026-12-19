@@ -12,3 +12,5 @@ The current handoff links to the full offline suite results and open findings. [
 | [known_bugs_and_findings](known_bugs_and_findings/README.md) | Defects, findings, decisions and dispositions |
 | [requirements](requirements/README.md) | Approved, inferred and open expectations |
 | [other information](<other information/README.md>) | ID rules, SOP revision policy, handoff and archive access |
+
+Formatting runs have lint totals and source-level diagnostics. [formatting](formatting/README.md)

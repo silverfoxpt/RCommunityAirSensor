@@ -168,6 +168,23 @@ The original source reproduced all five failures under the updated regression ca
 
 An additional Clarity PDF replay used the fixture and mocked provider responses from `TEST-INR-810.R` with a valid daily export and a two-column header-only hourly export. The rendered PDF showed `100.00 %` missing hourly timestamps and the Appendix B message about unavailable hourly readings. The user deferred [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) for review.
 
+### VER-GEN-309
+
+**Formatting and full package verification.** On December 18, 2026, the baseline at `03c1111` and the formatting diff now recorded at `ee2f85b` were checked in disposable tracked copies. The parsed expressions and executable tokens matched in 110 R files, 74 R Markdown chunks, and six rendered README examples. Roxygen2 7.3.2 regenerated the analysis cutoff topic. Both offline runs passed 225 cases and 1,712 assertions across 59 files with 65 warnings and zero failures, errors, or skips. Both Qualtrics PDFs rendered. [TEST-GEN-903](../testing/README.md#test-gen-903) · [Formatting and lint records](../formatting/README.md)
+
+The baseline used `rcmdcheck::rcmdcheck()` 1.4.0. The formatted copy used `pkgcheck::pkgcheck(goodpractice = TRUE, use_cache = FALSE)` 0.3.4, which ran the full package check. Both used Windows R 4.6.2, Pandoc 3.14, and TeX Live 2026 pdfTeX 1.40.29. Installation, examples, installed tests, and vignette rebuilds passed. The raw `R CMD check` logs both reported one error, three warnings, and four notes. The `pkgcheck` summary omitted the manual retry error shown in the raw check log.
+
+| R CMD check section | Severity | Finding |
+| --- | --- | --- |
+| PDF version of manual without index | Error | [BUG-GEN-110](../known_bugs_and_findings/README.md#bug-gen-110) |
+| PDF version of manual | Warning | [BUG-GEN-110](../known_bugs_and_findings/README.md#bug-gen-110) |
+| Portable file names | Warning | [BUG-GEN-111](../known_bugs_and_findings/README.md#bug-gen-111) |
+| Missing documentation entries | Warning | [BUG-GEN-112](../known_bugs_and_findings/README.md#bug-gen-112) |
+| Hidden files and directories | Note | [BUG-GEN-113](../known_bugs_and_findings/README.md#bug-gen-113) |
+| DESCRIPTION meta-information | Note | [BUG-GEN-114](../known_bugs_and_findings/README.md#bug-gen-114) |
+| Dependencies in R code | Note | [BUG-GEN-115](../known_bugs_and_findings/README.md#bug-gen-115) |
+| R code for possible problems | Note | [BUG-GEN-116](../known_bugs_and_findings/README.md#bug-gen-116) |
+
 ## download
 
 ### VER-DNL-003
