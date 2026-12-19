@@ -1,3 +1,18 @@
+#' Check hourly archive coverage for one measurement
+#'
+#' Counts distinct whole UTC hours with a nonmissing measurement. With a
+#' start time, coverage is restricted to the expected hourly interval.
+#'
+#' @param readings Data frame with archive timestamps and measurements.
+#' @param field Name of the measurement column to check.
+#' @param timestamp_field Name of the timestamp column. Values are parsed
+#'   with [report_time()].
+#' @param expected_count Positive integer number of expected hours.
+#' @param start_time First expected whole UTC hour, included in the interval.
+#'   Supply `NULL` to count valid hours anywhere in the supplied data.
+#' @return One string, either `"Null"` for an absent column, `"Full"` for
+#'   complete coverage, or missing coverage in the form `"Miss: 25.00 %"`.
+#' @keywords internal
 check_archive_field_completeness <- function(readings, field, timestamp_field, expected_count, start_time) {
   values <- readings[[field]]
   timestamps <- readings[[timestamp_field]]
@@ -28,6 +43,19 @@ check_archive_field_completeness <- function(readings, field, timestamp_field, e
   paste0("Miss: ", missing_pct, " %")
 }
 
+#' Find prolonged runs of repeated hourly values
+#'
+#' Splits runs when the value changes or the gap between readings exceeds
+#' one hour. Missing measurements are represented by `-9999`.
+#'
+#' @param values Numeric measurements in chronological order.
+#' @param timestamps Corresponding POSIX timestamps or epoch seconds, ordered
+#'   from earliest to latest.
+#' @param threshold_hours Minimum elapsed run duration in hours. Runs must
+#'   strictly exceed this value.
+#' @return A tibble with the value, length, start and end indices, start and
+#'   end timestamps, and elapsed hours for each qualifying run.
+#' @keywords internal
 find_prolonged_hourly_runs <- function(values, timestamps, threshold_hours) {
   values <- tidyr::replace_na(as.numeric(values), -9999)
   seconds <- as.numeric(timestamps)

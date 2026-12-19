@@ -5,6 +5,15 @@
 
 # CSV export functionalities ----
 
+#' Validate identifying fields in a Clarity download
+#'
+#' Checks that the export has at least one row and a nonblank `datasourceId`
+#' for every row. Measurement quality is checked separately by reporting workflows.
+#'
+#' @param data Data frame containing the Clarity export.
+#' @param description Label identifying the export in error messages.
+#' @return Invisibly returns `NULL` on success. Invalid exports raise an error.
+#' @keywords internal
 validate_clarity_data <- function(data, description) {
   if (is.null(data) || nrow(data) == 0L) {
     stop("No ", description, " data to save. Check that the download contains rows with a datasourceId.",
@@ -223,6 +232,8 @@ clarity_fetch_csv_from_url <- function(clarityURL) {
 #' Downloads CSV data from a Clarity API-provided URL.
 #'
 #' @param clarityURL Character string URL to the CSV data file
+#' @param clarityReportId Report ID accepted for compatibility with the historical
+#'   report download callback. The request uses `clarityURL`.
 #'
 #' @return Data frame with the downloaded data
 #'
@@ -288,6 +299,19 @@ clarity_poll_report_status <- function(reportId, clarityKey) {
   stop("Clarity report ", reportId, " timed out after ", max_attempts, " status checks.", call. = FALSE)
 }
 
+#' Download the CSV for a completed Clarity report
+#'
+#' Polls a historical report, passes its first download URL to the supplied
+#' fetch callback, and validates the returned data. Warns if the report contains
+#' additional URLs.
+#'
+#' @param reportId Nonempty Clarity historical report ID.
+#' @param clarityKey Clarity API key used for polling.
+#' @param fetch_csv_func Function taking the download URL and report ID, in that
+#'   order, and returning a data frame.
+#' @return A nonempty data frame with a usable `datasourceId` on every row.
+#'   Polling, download, and validation failures raise errors.
+#' @keywords internal
 clarity_download_report_csv <- function(reportId, clarityKey, fetch_csv_func) {
   if (!is.character(reportId) || !isTRUE(nzchar(reportId, keepNA = TRUE))) {
     stop("Clarity did not return a historical report ID.", call. = FALSE)

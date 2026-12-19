@@ -29,7 +29,7 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 ### INFO-GEN-002
 
-**Current testing handoff.** The last recorded full offline testthat run passed at `f9b0e09`. Focused Instant Report, Analysis Report and Weekly Qualtrics verification is complete. The user confirmed ordinary live downloads and monthly Qualtrics operation in their setup. The monthly handoff tracks outstanding workflow evidence. [VER-GEN-303](../verification/README.md#ver-gen-303) · [INFO-INR-001](#info-inr-001) · [INFO-ANL-001](#info-anl-001) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
+**Current testing handoff.** The full offline testthat suite passed at `ddbcee6`, covering 222 cases and 1,663 assertions in 59 files. Both monthly and weekly Qualtrics PDF cases ran. The final review reproduced edge cases with scratch workbooks, archives, and workflow logs. The user previously confirmed ordinary live downloads and monthly Qualtrics operation in their setup. [VER-GEN-305](../verification/README.md#ver-gen-305) · [VER-GEN-306](../verification/README.md#ver-gen-306) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
 
 ### INFO-GEN-003
 
@@ -56,19 +56,19 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-MQL-001
 
-**Monthly handoff.** The user confirmed normal live monthly API operation in their setup, covering the existing creation, distribution and retrieval path at workflow level. The live no-response export and the scheduler's response-availability check remain open. The historical unit scan at `f53b16c` recorded 45 selected cases and 175 passing assertions. `b3116fa` contains the earlier integration and acceptance evidence. The last two acceptance cases ran against `cd758fb` plus worktree cases. The handoff tracks focused replays for creation after the updated gate and publication logic, issue carry-forward after the tracker assertion changed, and the default host in template updates. [TEST-MQL-990](../testing/README.md#test-mql-990) · [TEST-MQL-223](../testing/README.md#test-mql-223) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208)
+**Monthly handoff.** The full offline run passed creation with the template and publication gates, retrieval, the updated issue carry-forward acceptance case, and PDF rendering. The final review found a tracker issue when a follow-up answer is absent or a report is generated again. The user previously confirmed live creation, distribution, and retrieval in their setup. The live no-response export and scheduler's response-availability check remain open. [VER-GEN-305](../verification/README.md#ver-gen-305) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208)
 
 ## weekly_qualtrics
 
 ### INFO-WQL-001
 
-**Weekly handoff.** The focused offline verification is complete through `c596298`. It covers template root selection, publication and invitation retry, reminder routing, retrieval and PDF generation and delivery. The user approved each integration case individually and required a decision before changing production behavior for a finding. Unit tests could run within scope. Remaining weekly policy questions are tracked in the requirements, and the unfiltered offline run and live provider checks remain pending. [VER-WQL-314](../verification/README.md#ver-wql-314) · [REQ-WQL-410](../requirements/README.md#req-wql-410) · [VER-WQL-301](../verification/README.md#ver-wql-301)
+**Weekly handoff.** Focused offline verification and the later unfiltered run passed. They cover template root selection, publication and invitation retry, reminder routing, retrieval, PDF generation, and mocked delivery. The final review reproduced a roster mismatch for earlier periods and a future-date validation gap. Weekly live provider checks and the policy questions in the requirements remain open. [VER-WQL-314](../verification/README.md#ver-wql-314) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [BUG-WQL-109](../known_bugs_and_findings/README.md#bug-wql-109) · [REQ-WQL-410](../requirements/README.md#req-wql-410)
 
 ## analysis_report
 
 ### INFO-ANL-001
 
-**Analysis Report handoff.** Offline verification is complete for the focused Analysis Report suite. It covers helpers, records-folder precedence and forwarding, report clock and month selection, output provisioning, archive-to-PDF replay and installed template fallback. [VER-ANL-029](../verification/README.md#ver-anl-029) records the final regression selection, package-check comparison, coverage and mutation results. The subsequent unfiltered package suite also passed. [VER-GEN-303](../verification/README.md#ver-gen-303) · [Archive-to-PDF replay](../verification/README.md#ver-anl-026) · [Installed template replay](../verification/README.md#ver-anl-027) · [Open scientific comparability policy](../requirements/README.md#req-anl-407)
+**Analysis Report handoff.** Offline verification is complete for the focused Analysis Report suite. It covers helpers, records-folder precedence and forwarding, report clock and month selection, output provisioning, archive-to-PDF replay and installed template fallback. [VER-ANL-029](../verification/README.md#ver-anl-029) records the final regression selection, package-check comparison, coverage and mutation results. The subsequent unfiltered package suite also passed. Archive paths containing a frequency word can affect file selection. [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) · [Archive-to-PDF replay](../verification/README.md#ver-anl-026) · [Installed template replay](../verification/README.md#ver-anl-027) · [Open scientific comparability policy](../requirements/README.md#req-anl-407)
 
 ## instant_report
 

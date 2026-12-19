@@ -56,10 +56,6 @@ and the first \code{RecipientEmail} column is used.
 The function stops with a clear message if \code{upload_root_folder} or the
 session's \code{QUALTRICS_API_KEY} is missing or empty. If the export returns no response
 rows, it raises an error before writing either CSV or recording retrieval.
-It assumes helper functions used
-below (e.g. \code{get_monthly_log}, \code{get_first_save_data_from_monthly_log},
-\code{check_not_exist_in_log}, \code{write_to_monthly_log}) exist in
-the package and will error if they are not available.
 }
 
 \examples{

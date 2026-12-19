@@ -22,6 +22,10 @@ Download logs use `OriginDate,Complete`. Qualtrics monthly and weekly logs use `
 
 **SMTP2GO contract.** The December review used the provider's v3.0.4 send contract. Requests carry the API key header, a flat address array in `to`, and attachment `filename`, Base64 `fileblob` and `mimetype`. Response counts and processing errors appear under `data`. The recorded replays cover acceptance, partial rejection and a reply without confirmed success. [REQ-GEN-019](../requirements/README.md#req-gen-019) · [REQ-GEN-119](../requirements/README.md#req-gen-119) · [VER-MQL-321](../verification/README.md#ver-mql-321) · [VER-MQL-322](../verification/README.md#ver-mql-322) · [SMTP2GO send](https://developers.smtp2go.com/reference/send-standard-email) · [Attachments](https://developers.smtp2go.com/docs/adding-attachments) · [Response examples](https://developers.smtp2go.com/docs/send-an-email#responses)
 
+### DOC-GEN-004
+
+**Package help and developer entry points.** Maintain package help in the roxygen comments in `R/` and generate the Rd topics in `man/`. Generate the top-level README from `README.Rmd`. It covers setup, archive and report paths, offline tests, and the live sandbox's Qualtrics and SMTP2GO stages. [README](../../README.md) · [Roxygen sources](../../R/) · [Package help](../../man/) · [TEST-GEN-903](../testing/README.md#test-gen-903)
+
 ## download
 
 ### DOC-DNL-001
@@ -62,7 +66,7 @@ The template updater and sender accept a `base_url` override. Monthly creation u
 
 ### DOC-WQL-001
 
-**Weekly flow.** The template updater changes its designated questions, then creation, sending, reminders, response retrieval and reporting use the period's actions and roster. Retrieval saves the latest recorded response per recipient, question descriptions and log pointers. Weekly evidence determines timing, recipients, expiry and prerequisites. [REQ-WQL-410](../requirements/README.md#req-wql-410) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [Weekly updater](../../R/Qualtrics_Weekly_UpdateTemplateSurvey.R) · [Retrieval help](../../man/qualtrics_retrieve_weekly_response.Rd) · [Weekly report](../../R/Qualtrics_Weekly_GenerateReport.R)
+**Weekly flow.** The template updater changes its designated questions. Creation, sending, reminders, retrieval, and reporting select log entries by week. Retrieval saves the latest response per recipient and the matching question descriptions. The report joins those files to the workbook snapshot for the selected date's calendar month. Invitations and reminders currently default to the system date's snapshot. Weekly authority governs timing, recipients, expiry, and prerequisites. [REQ-WQL-410](../requirements/README.md#req-wql-410) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [Weekly updater](../../R/Qualtrics_Weekly_UpdateTemplateSurvey.R) · [Retrieval help](../../man/qualtrics_retrieve_weekly_response.Rd) · [Weekly report](../../R/Qualtrics_Weekly_GenerateReport.R)
 
 ### DOC-WQL-002
 

@@ -61,6 +61,16 @@
   response
 }
 
+#' Check that SMTP2GO confirmed acceptance
+#'
+#' Checks the parsed reply from a successful send request before a report
+#' workflow records a send in its log.
+#'
+#' @param response Parsed SMTP2GO response returned by [send_email_smtp2go()]
+#'   or [send_email_smtp2go_attachment()].
+#' @return Invisibly returns `NULL` when `data$succeeded` is a finite positive
+#'   number. Raises an error when acceptance could not be confirmed.
+#' @keywords internal
 require_smtp2go_acceptance <- function(response) {
   data <- if (is.list(response)) response[["data"]] else NULL
   succeeded <- if (is.list(data)) data[["succeeded"]] else NULL

@@ -2,7 +2,7 @@
 % Please edit documentation in R/userSetupHelper.R
 \name{validate_input}
 \alias{validate_input}
-\title{User Setup Helper for RCommunityAirSensor Package}
+\title{Read a trimmed value during interactive setup}
 \usage{
 validate_input(prompt, allow_empty = FALSE, variable_name = "")
 }
@@ -13,7 +13,10 @@ validate_input(prompt, allow_empty = FALSE, variable_name = "")
 
 \item{variable_name}{Character label kept for compatibility with callers.}
 }
-\description{
-This file contains functions to help users set up their environment variables
-and folder structures for the RCommunityAirSensor package.
+\value{
+One character string with surrounding whitespace removed.
 }
+\description{
+Repeats the prompt for a required value until the user enters nonblank text.
+}
+\keyword{internal}

@@ -2,20 +2,19 @@
 #'
 #' Collects and merges monthly Qualtrics question descriptions, responses,
 #' personnel and monitor information into a single named list for downstream
-#' reporting. This function performs in-package data consolidation and does
-#' not perform any side-effecting I/O (files are not written here).
+#' reporting. It reads saved inputs from the upload folder.
 #'
 #' @param upload_root_folder Character. Root folder for uploads/exports. Defaults
 #'   to the environment variable `UPLOAD_ROOT_FOLDER` if set.
 #' @param current_date Date used to select the reporting month. Defaults to today.
 #' @return A named list with elements: `PersonnelInfo`, `Responsed`,
 #'   `Unresponsed`, `QuestionDesc`, `RawResponses`, `Monitors`,
-#'   `QuestionOtherInfo`, `UnresolvedMonitor`, `UnresolvedNotes`.
+#'   `QuestionOtherInfo`, `UnresolvedMonitor`, `UnresolvedNotes`, or `NULL`
+#'   when the current month has no saved response or the report was already sent.
 #' @details
-#' This helper collects monthly Qualtrics data previously saved by other
-#' utilities (referenced via helper functions). It expects those helper
-#' functions (e.g. `get_monthly_log`, `get_monthly_responses_list`) to be
-#' available in the package namespace.
+#' Uses the latest response and question-description filenames in the monthly
+#' log and the workbook snapshot for the selected month. The analyst roster
+#' and unresolved-monitor list come from the current import CSVs.
 #'
 #' @export
 #' @concept role:helper
@@ -121,19 +120,15 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
 
 #' Qualtrics monthly — generate and send PDF report
 #'
-#' Generates a monthly Qualtrics Data QA PDF report using consolidated
-#' responses produced by `qualtrics_concentrate_monthly_data_from_responses()`
-#' and emails the report to maintainers. File paths and email configuration
-#' are parameterized to avoid hard-coded credentials in package code.
+#' Generates a monthly Qualtrics Data QA PDF from saved responses. Optionally
+#' emails the report to the Maintainer and Admin roles in the personnel roster.
 #'
 #' @details
-#' **Run:**
-#' 1. Call `qualtrics_concentrate_monthly_data_from_responses()` to collect data
-#' 2. Render the RMarkdown report to PDF using `rmarkdown::render()`
-#' 3. For the current month, save unresolved monitor records via
-#'    `concentrate_unresolved_monitor_qualtrics()`
-#' 4. Email the PDF to maintainers and admins
-#' 5. Record the SendReport action to the monthly log
+#' The PDF is written to `CSV/Qualtrics/Monthly/Reports/DataQAReport - YYYY-MM-01.pdf`
+#' under the upload folder. A current-month run also updates
+#' `CSV/Imports/UnresolvedMonitor.csv`. A historical run reads the tracker for
+#' report context. A `SendReport` entry is written only after SMTP2GO confirms
+#' acceptance.
 #'
 #' **File structure:**
 #' \preformatted{
@@ -154,7 +149,8 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
 #' @param current_date Date used to select the reporting month. Defaults to today.
 #'   Earlier months require saved response and question files and a monitor
 #'   snapshot for the selected month.
-#' @return NULL. Called for side effects: writes files and sends email.
+#' @return Invisibly returns `NULL`. The function writes the report and, when
+#'   requested, sends it and records delivery acceptance.
 #' @section Error handling:
 #' The function stops with clear messages if required data is missing, if the
 #' RMarkdown render fails, or if email sending fails (helper email functions

@@ -1,12 +1,12 @@
-#' User Setup Helper for RCommunityAirSensor Package
+#' Read a trimmed value during interactive setup
 #'
-#' This file contains functions to help users set up their environment variables
-#' and folder structures for the RCommunityAirSensor package.
-
-# Helper function for input validation
+#' Repeats the prompt for a required value until the user enters nonblank text.
+#'
 #' @param prompt Text shown to the user.
 #' @param allow_empty Logical. If TRUE, returns an empty string for blank input.
 #' @param variable_name Character label kept for compatibility with callers.
+#' @return One character string with surrounding whitespace removed.
+#' @keywords internal
 validate_input <- function(prompt, allow_empty = FALSE, variable_name = "") {
   repeat {
     cat(prompt)
@@ -26,7 +26,14 @@ validate_input <- function(prompt, allow_empty = FALSE, variable_name = "") {
   }
 }
 
-# Helper function to ask yes/no questions
+#' Read a yes or no answer during interactive setup
+#'
+#' Accepts `y`, `yes`, `n`, or `no`, ignoring case and surrounding
+#' whitespace. Other answers prompt again.
+#'
+#' @param prompt Text shown before the yes or no prompt.
+#' @return `TRUE` for yes or `FALSE` for no.
+#' @keywords internal
 ask_yes_no <- function(prompt) {
   repeat {
     cat(paste0(prompt, " (y/n): "))
@@ -42,6 +49,19 @@ ask_yes_no <- function(prompt) {
   }
 }
 
+#' Save settings selected during interactive setup
+#'
+#' Preserves other lines in the environment file. Ask before replacing a
+#' different value, and apply defaults only for keys absent from both the file
+#' and the supplied values. A change to the file detected during setup raises
+#' an error before replacement.
+#'
+#' @param env_file Path to the environment file.
+#' @param values Named character vector of settings selected during setup,
+#'   with values formatted for an R environment file.
+#' @param defaults Named character vector of fallback settings.
+#' @return Character vector of the keys accepted during this run.
+#' @keywords internal
 save_setup_environment <- function(env_file, values, defaults) {
   env_file <- normalizePath(env_file, mustWork = FALSE)
   has_original <- file.exists(env_file)
@@ -98,7 +118,7 @@ save_setup_environment <- function(env_file, values, defaults) {
 #' Setup Helper Function
 #'
 #' Interactive setup function that walks users through the complete setup process
-#' for the RCommunityAirSensor package. Sets up environment variables, creates
+#' for CoAirSensor. Sets up environment variables, creates
 #' necessary folder structures, and initializes tracking files.
 #'
 #' @details On a rerun, setup adds missing settings and asks before replacing an
@@ -122,8 +142,9 @@ save_setup_environment <- function(env_file, values, defaults) {
 #'   [API keys](https://support.smtp2go.com/hc/en-gb/articles/20733554340249-API-Keys)
 #'   and [verified senders](https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails).
 #'
-#' @param testing Logical. If TRUE, saves environment variables to .RTestEnviron
-#'   instead of .Renviron. Should only be used for package development. Default: FALSE.
+#' @param testing Logical. If `TRUE`, saves settings to `.RTestEnviron` in
+#'   the working directory for development. The default saves settings to
+#'   `.Renviron` in the home directory.
 #' @return NULL (invisible). Function is called for its side effects.
 #' @export
 #' @examples

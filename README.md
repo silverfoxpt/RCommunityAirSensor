@@ -9,10 +9,11 @@ monitoring and quality assurance.
 
 ## Installation
 
-Install [R 4.4.2 or later](https://cran.r-project.org/) and download or
-clone the CoAirSensor source. Open R in the repository root and run the
-following once to install CoAirSensor and its required packages in your
-usual R library.
+Install R 4.4.2 or later and download or clone the CoAirSensor source.
+The `mailR` dependency requires Java through `rJava`. Set `JAVA_HOME` to
+your Java installation if R cannot locate it. Open R in the repository
+root and run the following once to install CoAirSensor in your usual R
+library. [Download R](https://cran.r-project.org/)
 
 ``` r
 install.packages("remotes", repos = "https://cloud.r-project.org")
@@ -37,15 +38,24 @@ source("packageHelperCode/userDemo.R")
 ```
 
 The demo makes live requests for each configured provider, downloads the
-previous complete month, and generates instant reports. With both
+previous UTC calendar month, and generates instant reports. With both
 providers configured, it also generates the combined monthly analysis
 reports. It writes the downloads and reports under `UPLOAD_ROOT_FOLDER`.
+See the download guide for the automation modes that control incomplete
+archives. [Monthly download
+automation](human_doc/Monthly_Download_Automation.md)
+
+Instant reports use saved archives and query live provider status, even
+when you select an earlier month. By default they write to
+`UPLOAD_ROOT_FOLDER/CSV/Instant-Report/YYYY-MM/`, where `YYYY-MM` is the
+month of the report’s reference date.
 
 ### PDF report tools
 
-Install [Pandoc 2.8 or later](https://pandoc.org/installing.html) and
-make it available on `PATH`. RStudio can supply Pandoc in its console.
-[Pandoc discovery in R
+Install Pandoc 2.8 or later and make it available on `PATH`. RStudio can
+supply Pandoc in its console. [Pandoc
+installation](https://pandoc.org/installing.html) · [Pandoc discovery in
+R
 Markdown](https://rmarkdown.rstudio.com/docs/reference/find_pandoc.html)
 
 The bundled PDF templates also require LaTeX. Run
@@ -56,43 +66,80 @@ setup](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
 
 ## Monthly analysis reports
 
-During `setup_helper()`, you can create
-`UPLOAD_ROOT_FOLDER/CSV/Analysis-Report` in advance. The report workflow
-creates the base directory and month subfolder as needed. The report
-timezone defaults to fixed UTC−05:00.
+Select a month with Clarity and PurpleAir archives under
+`UPLOAD_ROOT_FOLDER`. The workflow also reads the Clarity reference
+archive folder and the tracking workbook. It creates
+`CSV/Analysis-Report` and the month subfolder as needed.
 
 ``` r
 reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-01"))
 ```
 
-With the bundled templates, April’s reports are
-`Analysis_TemplatePM2_5.pdf` and `Analysis_TemplateNO2.pdf` in
+The example writes `Analysis_TemplatePM2_5.pdf` and
+`Analysis_TemplateNO2.pdf` to
 `UPLOAD_ROOT_FOLDER/CSV/Analysis-Report/2026-04/`. The returned
-`pm25_output` and `no2_output` give their full paths. Custom templates
-use the same monthly destination and their configured output formats.
+`pm25_output` and `no2_output` give their full paths. Instant and
+analysis reports default to fixed UTC-05:00. Pass
+`timezone = "America/New_York"` for Eastern time with daylight saving.
+To customize a report, place an R Markdown file with the bundled
+filename in `REPORT_TEMPLATE_FOLDER`. [Bundled report
+templates](inst/report-templates/)
+
+## Offline test suite
+
+From the repository root, run the following in R after installing the
+package dependencies. The suite uses local fixtures and mocked services.
+Install the PDF tools above to include the Qualtrics PDF cases.
+
+``` r
+install.packages(c("testthat", "pkgload", "httptest2", "mockery"))
+testthat::test_local(".")
+```
+
+See the project test catalog for a fresh-session runner and the
+verification record for the latest results. [Test
+catalog](agent_info/testing/README.md#test-gen-903) · [Verification
+record](agent_info/verification/README.md#ver-gen-305)
 
 ## Sandbox for developers and reviewers
 
-Run [liveTest.R](packageHelperCode/liveTest.R) from the repository root
-to verify a fresh installation in a temporary R library.
+Run the sandbox script from the repository root to verify a fresh
+installation in a temporary R library. [Sandbox
+script](packageHelperCode/liveTest.R)
 
 ``` sh
 Rscript --vanilla packageHelperCode/liveTest.R
 ```
 
-On Windows, you can use the full path to `Rscript.exe` in your R
-installation’s `bin` directory. Without `.RTestEnviron`, the script
-verifies that CoAirSensor installs and loads. Create `.RTestEnviron`
-with `CoAirSensor::setup_helper(testing = TRUE)` in interactive R. Keep
-the file local because it contains API keys.
+On Windows, use the full path to `Rscript.exe` in your R installation’s
+`bin` directory if it is outside `PATH`. The script installs and loads
+CoAirSensor in a temporary library. The presence of `.RTestEnviron`
+enables live downloads, report rendering, Qualtrics updates and
+invitations, and SMTP2GO email in the same run. Create that local
+credentials file with `CoAirSensor::setup_helper(testing = TRUE)` in
+interactive R.
 
-With `.RTestEnviron` present, the script makes live calls. The download
-and PDF steps use both sensor API keys, the configured folders and the
-monitor workbook. The script checks for Pandoc 2.8 or later, and the
-PDFs also require LaTeX.
+The live download and PDF stages use both sensor API keys, the
+configured folders, the monitor workbook, and the PDF tools above.
 
-Run the monthly Qualtrics commands in two stages for a new survey.
-Configure the test Qualtrics account and roster, then run the update,
-create and send commands. After the analyst submits a response, run
-retrieval and PDF generation. The final `send_email = TRUE` call sends
-the QA report using the configured SMTP2GO settings and recipients.
+For a new monthly survey, run the Qualtrics stages separately in an
+interactive R session. Load the test configuration and set one `Analyst`
+in `CSV/Imports/MainPersonnel.csv`, then update, create, and send the
+survey.
+
+``` r
+readRenviron(".RTestEnviron")
+CoAirSensor::qualtrics_update_monthly_template_survey()
+CoAirSensor::qualtrics_create_monthly_survey()
+CoAirSensor::qualtrics_send_monthly_survey()
+```
+
+After the analyst submits a response, retrieve it and render the QA
+report. Set `send_email = TRUE` on the report call to send the PDF
+through SMTP2GO to the Maintainer and Admin contacts. [Monthly Qualtrics
+template guide](human_doc/Qualtrics_Monthly_Template_Naming.md)
+
+``` r
+CoAirSensor::qualtrics_retrieve_monthly_response()
+CoAirSensor::qualtrics_generate_monthly_report()
+```

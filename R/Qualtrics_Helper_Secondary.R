@@ -103,6 +103,15 @@ get_main_personnel_list <- function(role = NULL, root_folder = Sys.getenv("UPLOA
   dplyr::filter(participants, Role %in% role)
 }
 
+#' Read the monthly Qualtrics analyst roster
+#'
+#' Selects rows with the `Analyst` role from `CSV/Imports/MainPersonnel.csv`.
+#' The monthly workflow supports a single analyst.
+#'
+#' @param root_folder Project upload folder containing the roster CSV.
+#' @return A tibble with zero or one analyst rows. More than one raises an error.
+#' @seealso [get_main_personnel_list()]
+#' @keywords internal
 get_monthly_analysts <- function(root_folder) {
   analysts <- get_main_personnel_list(role = "Analyst", root_folder = root_folder)
   if (nrow(analysts) > 1L) {
@@ -538,6 +547,16 @@ get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOA
   tib
 }
 
+#' Locate a monthly monitor workbook snapshot
+#'
+#' Selects `CSV/QATimeshift/CAMNMonitorTracking_YYYY-MM-01.xlsx` under the
+#' upload folder using the calendar month of the supplied date.
+#'
+#' @param date Workflow date used to identify the snapshot month.
+#' @param root_folder Project upload folder containing the workbook snapshots.
+#' @return The workbook path. Invalid or future dates and missing snapshots
+#'   raise errors.
+#' @keywords internal
 monitor_snapshot_path <- function(date, root_folder) {
   date <- checked_workflow_date(date, "date")
   date_suffix <- lubridate::floor_date(date, unit = "month")
@@ -549,6 +568,22 @@ monitor_snapshot_path <- function(date, root_folder) {
   path
 }
 
+#' Locate saved Qualtrics report inputs
+#'
+#' Reads the latest response and question-description filenames for a period
+#' from the Qualtrics log and checks that both files exist in the selected
+#' upload folder.
+#'
+#' @param logfile Workflow log with `OriginDate`, `Action`, and `SaveData`.
+#' @param period_start Date identifying the survey week or month in the log.
+#' @param historical Logical. Require both inputs for a prior period.
+#' @param frequency Qualtrics subfolder, either `"Weekly"` or `"Monthly"`.
+#' @param root_folder Project upload folder containing the saved exports.
+#' @return A character vector named `RetrieveResponse` and
+#'   `RetrieveQuestionDesc` with the two filenames. Returns `NULL` when the
+#'   report was already sent or when a current period has no saved response
+#'   entry. Missing required log entries or files raise errors.
+#' @keywords internal
 get_qualtrics_report_files <- function(logfile, period_start, historical, frequency, root_folder) {
   if (check_exist_in_log(logfile, period_start, "SendReport")) {
     return(NULL)

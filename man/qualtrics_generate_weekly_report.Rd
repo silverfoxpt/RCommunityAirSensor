@@ -26,10 +26,12 @@ qualtrics_generate_weekly_report(
 file in \code{REPORT_TEMPLATE_FOLDER} if configured and present, or the bundled
 weekly Qualtrics template otherwise.}
 
-\item{send_email}{Logical. If \code{TRUE}, the rendered PDF will be sent via SMTP using \code{smtp_api}/\code{smtp_sender}. Defaults to \code{FALSE}.}
+\item{send_email}{Logical. If \code{TRUE}, submit the rendered PDF to SMTP2GO
+for the Maintainer and Admin recipients. Defaults to \code{FALSE}.}
 }
 \value{
-NULL. Called for side effects: writes a PDF, sends email, and logs the action.
+Invisibly returns \code{NULL}. The function writes the PDF and records
+a \code{SendReport} action after a requested email is accepted.
 }
 \description{
 This workflow collects the weekly consolidated Qualtrics data (via

@@ -17,13 +17,15 @@
 #'
 #' **Data processing details:**
 #' - Uses the latest retrieved weekly response file recorded in the weekly log.
-#' - Derives the reminder recipient list from `get_unresponsed_personnel_list()`.
-#' - Keeps the reminder distribution aligned to the same weekly survey identifier used for creation.
+#' - Checks that response file against the current calendar month's workbook
+#'   snapshot to find recipients.
+#' - Uses the survey ID recorded for the selected week. If everyone on the
+#'   selected roster responded, records `SendReminder` without sending a message.
 #'
 #' **File structure:**
 #' \preformatted{
 #' [upload_root_folder]/CSV/Exports/QualtricsWeeklyLog.csv
-#' [upload_root_folder]/CSV/Imports/MainPersonnel.csv
+#' [upload_root_folder]/CSV/QATimeshift/
 #' [upload_root_folder]/CSV/Qualtrics/Weekly/
 #' }
 #'

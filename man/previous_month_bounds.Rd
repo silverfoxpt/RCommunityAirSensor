@@ -13,7 +13,7 @@ previous_month_bounds(
 )
 }
 \arguments{
-\item{time}{POSIXct or character string of the reference date}
+\item{time}{Date, POSIXct timestamp, or date string used to select a month.}
 
 \item{tz}{Character string specifying timezone (default: "UTC")}
 
@@ -21,7 +21,9 @@ previous_month_bounds(
 
 \item{date_only}{Logical indicating whether to return only date strings (default: FALSE)}
 
-\item{nextMonth}{Logical indicating whether end should be current month start (default: FALSE)}
+\item{nextMonth}{Logical. If \code{TRUE}, use the first instant of the reference
+month as the exclusive end. By default, use the last second of the
+preceding month.}
 }
 \value{
 List with 'start' and 'end' elements containing formatted timestamps

@@ -18,19 +18,18 @@ to the environment variable \code{UPLOAD_ROOT_FOLDER} if set.}
 \value{
 A named list with elements: \code{PersonnelInfo}, \code{Responsed},
 \code{Unresponsed}, \code{QuestionDesc}, \code{RawResponses}, \code{Monitors},
-\code{QuestionOtherInfo}, \code{UnresolvedMonitor}, \code{UnresolvedNotes}.
+\code{QuestionOtherInfo}, \code{UnresolvedMonitor}, \code{UnresolvedNotes}, or \code{NULL}
+when the current month has no saved response or the report was already sent.
 }
 \description{
 Collects and merges monthly Qualtrics question descriptions, responses,
 personnel and monitor information into a single named list for downstream
-reporting. This function performs in-package data consolidation and does
-not perform any side-effecting I/O (files are not written here).
+reporting. It reads saved inputs from the upload folder.
 }
 \details{
-This helper collects monthly Qualtrics data previously saved by other
-utilities (referenced via helper functions). It expects those helper
-functions (e.g. \code{get_monthly_log}, \code{get_monthly_responses_list}) to be
-available in the package namespace.
+Uses the latest response and question-description filenames in the monthly
+log and the workbook snapshot for the selected month. The analyst roster
+and unresolved-monitor list come from the current import CSVs.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

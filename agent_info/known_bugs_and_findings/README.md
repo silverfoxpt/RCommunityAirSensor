@@ -26,9 +26,9 @@ A second probe used upload folder B for a weekly update log while the generated 
 
 ### BUG-GEN-018
 
-**Template packaging resolved. Release documentation deferred until testing is complete.** The baseline installation could not find the repository-relative templates for any of the six report types outside the checkout. The templates are now installed under `inst/report-templates/`. Callers may choose an explicit file or use the matching override in `REPORT_TEMPLATE_FOLDER` and the bundled fallback, in that order. Blank setup input can reset the configured folder, and rendering stages bundled templates in a writable temporary directory. The isolated installation and render checks exercised the six defaults and custom fallback.
+**Template packaging and README guidance updated.** The baseline installation could not find the repository-relative templates for any of the six report types outside the checkout. The templates are now installed under `inst/report-templates/`. Callers may choose an explicit file or use the matching override in `REPORT_TEMPLATE_FOLDER` and the bundled fallback, in that order. Blank setup input can reset the configured folder, and rendering stages bundled templates in a writable temporary directory. The isolated installation and render checks exercised the six defaults and custom fallback.
 
-The package README still needs its installation and first-run material. At the original review it used starter examples and a placeholder installation section. The historical document scan also recorded obsolete generated-site topics and an absent CI or lockfile. The user deferred release documentation and code comments until testing is complete. [VER-GEN-018](../verification/README.md#ver-gen-018) · [BUG-ANL-022](#bug-anl-022) · [BUG-DNL-025](#bug-dnl-025) [REQ-GEN-018](../requirements/README.md#req-gen-018) · [TEST-GEN-861](../testing/README.md#test-gen-861) · [TEST-MQL-234](../testing/README.md#test-mql-234)
+The current README covers installation, first use, report paths, the offline suite, and the live sandbox. The original scan recorded placeholder installation text, obsolete generated-site topics, and an absent CI or lockfile. [DOC-GEN-004](../documentation/README.md#doc-gen-004) · [VER-GEN-018](../verification/README.md#ver-gen-018) · [BUG-ANL-022](#bug-anl-022) · [BUG-DNL-025](#bug-dnl-025) · [REQ-GEN-018](../requirements/README.md#req-gen-018) · [TEST-GEN-861](../testing/README.md#test-gen-861) · [TEST-MQL-234](../testing/README.md#test-mql-234)
 
 ### BUG-GEN-019
 
@@ -38,7 +38,7 @@ The package README still needs its installation and first-run material. At the o
 
 **Approved workflow corrections verified offline.** PDF-only weekly and monthly Qualtrics runs originally wrote `SendReport`, blocking a later email run. Both now append the marker only after accepted SMTP2GO submission with a positive success count and no detected processing failure. A successful marker stops a repeat before reading archived inputs. Unconfirmed or rejected email raises an error before logging.
 
-Explicit dates now select period-specific logs, saved responses, question descriptions, snapshots, and output filenames. A weekly report uses the selected date's calendar month for its snapshot even when the week crosses into another month. A historical monthly run reads the current issue log without editing it. The roster remains a current operational input. Analysis defaults to the current calendar month in its reporting timezone. Downloads and instant reports use the month before their reference date. Date-driven entry points reject future dates, and a completed sensor download stops before credentials or monitor metadata are needed. Historical instant reports still use live provider status.
+Explicit dates select period-specific inputs and outputs for reporting. A weekly report uses the selected date's calendar month for its snapshot even when the week crosses into another month. A historical monthly run reads the current issue log and roster. Analysis defaults to the current calendar month in its reporting timezone. Downloads and instant reports use the month before their reference date, and historical instant reports still use live provider status. Downloads, report entry points, and response retrieval validate dates. A completed sensor download stops before credentials or monitor metadata are needed. [BUG-WQL-108](#bug-wql-108) · [BUG-WQL-109](#bug-wql-109)
 
 Four workbook readers now read through the last populated row with existing row-2 headings and column boundaries. Real XLSX checks covered data at rows 100, 101, and a lone row at 1101. The user retained a literal `*` as the abnormal-answer flag and selected up to five random archive rows per sensor on each Appendix B render. The investigation recorded locale warnings, with the effect on locale-sensitive report content still unmeasured. [VER-GEN-020](../verification/README.md#ver-gen-020) · [BUG-GEN-004](#bug-gen-004) · [BUG-GEN-019](#bug-gen-019) [REQ-GEN-020](../requirements/README.md#req-gen-020) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [REQ-GEN-220](../requirements/README.md#req-gen-220) · [TEST-MQL-901](../testing/README.md#test-mql-901) · [TEST-GEN-910](../testing/README.md#test-gen-910)
 
@@ -53,6 +53,10 @@ Legacy alias `ISSUE-06`.
 **Attachment assertions shared the production encoder.** The original test used the same Base64 and MIME-type calls as production. It could miss a shared serialization error and left its file until session cleanup. A case-scoped file containing the exact bytes `abc` now checks literal `YWJj` and `text/plain`. Tested by [TEST-GEN-014](../testing/README.md#test-gen-014). Related verification [VER-GEN-302](../verification/README.md#ver-gen-302). [Test file](../../tests/testthat/test-Helper_Email.R)
 
 Legacy alias `ISSUE-08`.
+
+### BUG-GEN-109
+
+**Open. Qualtrics send logs name PDFs that were never written.** Weekly and monthly reports attach the generated file but write a different, hard-coded name to the `SendReport` row. An accepted April replay attached `DataQAReport - 2026-04-01.pdf` and `WeeklyCommunitySensorReport - 2026-04-12.pdf`, while the recorded names began with `Qualtrics Monthly Data Assurance Report` and `Qualtrics Weekly Sensor Health Report`. The send marker still gates duplicate delivery, but the logged filename cannot locate its corresponding PDF. [VER-GEN-306](../verification/README.md#ver-gen-306) · [Monthly report](../../R/Qualtrics_Monthly_GenerateReport.R) · [Weekly report](../../R/Qualtrics_Weekly_GenerateReport.R)
 
 ## download
 
@@ -136,6 +140,10 @@ Legacy alias `ISSUE-12`.
 
 Legacy alias `ISSUE-13`.
 
+### BUG-DNL-114
+
+**Open. Text in an archive path can determine the reported averaging period.** The archive readers match `Daily` and `Hourly` anywhere in the full path. In a scratch upload folder beginning with `Hourly-Archives`, both providers' archive readers returned a daily-only CSV as both daily and hourly data. The analysis loaders use the same full-path filters. This can make daily measurements appear in hourly plots and completeness checks. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-DNL-305](../requirements/README.md#req-dnl-305) · [Instant archive readers](../../R/Helper_File.R) · [Analysis loaders](../../R/Analysis_CalculateMain.R)
+
 ## monthly_qualtrics
 
 ### BUG-MQL-001
@@ -156,7 +164,7 @@ Legacy alias `ISSUE-13`.
 
 ### BUG-MQL-202
 
-**Resolved. Creation completion follows confirmed publication.** The original `CreateSurvey` marker was written immediately after import, so failed activation or publication could suppress a retry and let distribution proceed. The workflow now records an imported ID in a per-month pending file under `CSV/Exports`. A retry reuses that ID. The completion marker is appended and the pending file removed after the version response identifies the survey and reports `published = true`. The user confirmed the ordinary live monthly workflow. The synthetic failure and pending-ID retry passed, and the consolidated integration rerun remains pending. [VER-MQL-202](../verification/README.md#ver-mql-202) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-207](#bug-mql-207) · [REQ-MQL-202](../requirements/README.md#req-mql-202) · [TEST-MQL-261](../testing/README.md#test-mql-261) · [TEST-MQL-223](../testing/README.md#test-mql-223)
+**Resolved. Creation completion follows confirmed publication.** The original `CreateSurvey` marker was written immediately after import, so failed activation or publication could suppress a retry and let distribution proceed. The workflow now records an imported ID in a per-month pending file under `CSV/Exports`. A retry reuses that ID. The completion marker is appended and the pending file removed after the version response identifies the survey and reports `published = true`. The user confirmed the ordinary live monthly workflow. The synthetic failure and pending-ID retry passed. The creation integration case also passed in the later full offline run. [VER-MQL-202](../verification/README.md#ver-mql-202) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-MQL-207](#bug-mql-207) · [REQ-MQL-202](../requirements/README.md#req-mql-202) · [TEST-MQL-261](../testing/README.md#test-mql-261) · [TEST-MQL-223](../testing/README.md#test-mql-223)
 
 ### BUG-MQL-203
 
@@ -164,7 +172,7 @@ Legacy alias `ISSUE-13`.
 
 ### BUG-MQL-204
 
-**Closed as acceptable issue-log behavior.** `UnresolvedMonitor.csv` can retain rows marked `Yes`. The next survey offers only open rows. In the May probe, the analyst resolved March's `HealthFail` for sensor `1234` and left April's occurrence open. The May PDF rendered, the written tracker retained both rows, and both June question payloads contained April alone. The original assertion required deleting March. The user approved retaining it, consistent with the CSV's role as an issue log. The revised tracker assertion was checked separately against recorded rows and incorrect alternatives. The full case rerun remains pending. [VER-MQL-204](../verification/README.md#ver-mql-204) · [BUG-MQL-002](#bug-mql-002) [REQ-MQL-208](../requirements/README.md#req-mql-208) · [TEST-MQL-244](../testing/README.md#test-mql-244)
+**Closed as acceptable issue-log behavior.** `UnresolvedMonitor.csv` can retain rows marked `Yes`. The next survey offers only open rows. In the May probe, the analyst resolved March's `HealthFail` for sensor `1234` and left April's occurrence open. The May PDF rendered, the written tracker retained both rows, and both June question payloads contained April alone. The original assertion required deleting March. The user approved retaining it, consistent with the CSV's role as an issue log. The revised acceptance case passed in the full offline run. [VER-MQL-204](../verification/README.md#ver-mql-204) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-MQL-002](#bug-mql-002) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [TEST-MQL-244](../testing/README.md#test-mql-244)
 
 ### BUG-MQL-205
 
@@ -210,7 +218,11 @@ Legacy alias `ISSUE-10`.
 
 ### BUG-MQL-214
 
-**Monthly retrieval changed session credentials through client setup. Corrected and unit-verified.** The original workflow passed its key argument and the fixed USF host to `qualtRics::qualtrics_api_credentials(install = FALSE)` before fetching. An isolated call in qualtRics 3.3.0 changed the synthetic caller key and host to the supplied values. Monthly retrieval now uses the caller's configured session. The four existing integration cases that retrieve data have updated credential fixtures and await individual replay approval. [REQ-MQL-406](../requirements/README.md#req-mql-406) · [TEST-MQL-992](../testing/README.md#test-mql-992) · [VER-MQL-337](../verification/README.md#ver-mql-337) · [BUG-WQL-105](#bug-wql-105)
+**Monthly retrieval changed session credentials through client setup. Corrected and verified offline.** The original workflow passed its key argument and the fixed USF host to `qualtRics::qualtrics_api_credentials(install = FALSE)` before fetching. An isolated call in qualtRics 3.3.0 changed the synthetic caller key and host to the supplied values. Monthly retrieval now uses the caller's configured session. The updated retrieval integration cases passed in the unfiltered offline run. [REQ-MQL-406](../requirements/README.md#req-mql-406) · [TEST-MQL-992](../testing/README.md#test-mql-992) · [VER-MQL-337](../verification/README.md#ver-mql-337) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-WQL-105](#bug-wql-105)
+
+### BUG-MQL-215
+
+**Open. Monthly reports can drop unanswered issues and duplicate current issues on rerun.** The collector replaces each open row's `Resolved` value with its exported answer. An open row without a matching answer becomes `NA` and falls outside the next survey's open-issue filter. The next report also drops it from the tracker when it overwrites the CSV. In the same May PDF-only rerun, one starred May issue appeared twice, with `NA` and `No` dispositions. The current-month write happens on PDF-only and email runs. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [Monthly report](../../R/Qualtrics_Monthly_GenerateReport.R)
 
 ## weekly_qualtrics
 
@@ -229,6 +241,14 @@ Legacy alias `ISSUE-05`.
 ### BUG-WQL-107
 
 **Weekly creation recorded completion before publication. Corrected and verified offline.** The original replay logged `CreateSurvey` before publication returned HTTP 503. The sender trusted the entry and attempted to create a mailing list. Weekly creation now saves the imported ID for retry and logs `CreateSurvey` after Qualtrics confirms publication of that ID. The corrected replay blocked mailing during the failure, retried `SV-week` without reimporting, and logged completion once. [REQ-WQL-412](../requirements/README.md#req-wql-412) · [TEST-WQL-667](../testing/README.md#test-wql-667) · [VER-WQL-308](../verification/README.md#ver-wql-308) · [Weekly creation](../../R/Qualtrics_Weekly_CreateSurvey.R)
+
+### BUG-WQL-108
+
+**Open. Historical weekly invitations and reminders can use the wrong host roster.** With the system date in May, a call for April 16 selected the April survey and response log, while both recipient lists came from the May snapshot. The April and May workbooks contained distinct hosts. This can send an older survey or reminder to people outside its selected period. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [Weekly invitations](../../R/Qualtrics_Weekly_SendSurvey.R) · [Weekly reminders](../../R/Qualtrics_Weekly_SendReminder.R)
+
+### BUG-WQL-109
+
+**Open. Weekly creation accepts a future date.** With the system date fixed at May 18, passing June 14 invoked the mocked import, activation, and publication calls and wrote a future `CreateSurvey` row. The selected-period requirement calls for rejection before requests or writes. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [Weekly creation](../../R/Qualtrics_Weekly_CreateSurvey.R)
 
 ## analysis_report
 
@@ -314,6 +334,10 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 **Resolved. The PurpleAir Appendix B timestamp comment named the wrong column.** The guard checks `time_stamp`, and the table uses that field for its Time column. The user approved correcting the adjacent comment to name `time_stamp`. The sampling test verified that the original archive instants appear in the selected report timezone. [PurpleAir guard](../../inst/report-templates/Report_PurpleAirTemplate.Rmd#L268) · [TEST-INR-809](../testing/README.md#test-inr-809) · [VER-INR-026](../verification/README.md#ver-inr-026)
 
+### BUG-INR-022
+
+**Open. A header-only Clarity archive can halt an instant report.** With a valid daily CSV and an hourly CSV containing only the `datasourceId,startOfPeriod` headers, `load_clarity_data_from_archive()` attempts to name the empty hourly table from its first row. The reader stops with `Result must be length 1, not 0` before the report can show missing hourly measurements. [VER-GEN-306](../verification/README.md#ver-gen-306) · [Clarity archive reader](../../R/Helper_File.R) · [Clarity instant report](../../R/Report_GenerateClarity.R)
+
 ## miscellaneous
 
-The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks. The deferred release-documentation finding is [BUG-GEN-018](#bug-gen-018).
+The open-specification register covers legacy archive handling, malformed provider payloads, retry and concurrent-writer policies, and QA/QC cases beyond the approved benchmarks.

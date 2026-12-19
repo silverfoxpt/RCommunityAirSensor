@@ -6,7 +6,8 @@
 #' @param folderPath Character string specifying the folder path to create
 #' @param root_path Character string specifying root directory (default: current working directory)
 #'
-#' @return NULL (function called for side effects)
+#' @return Invisibly returns the result of [dir.create()] when creating a
+#'   directory, or `NULL` when the path already exists.
 #'
 #' @details
 #' If root_path is NULL, uses current working directory as base.
@@ -38,6 +39,16 @@ create_new_folder <- function(folderPath, root_path = NULL) {
   }
 }
 
+#' Read a worksheet from a monitor tracking workbook
+#'
+#' Uses row 2 as the header, starts at column A, and reads through the last
+#' populated row. Blank and duplicate header names are repaired.
+#'
+#' @param path Path to the tracking XLSX file.
+#' @param sheet Worksheet name or index.
+#' @param last_column One-based index of the last column to read.
+#' @return A tibble containing the selected worksheet range.
+#' @keywords internal
 read_tracking_sheet <- function(path, sheet, last_column) {
   worksheet_row_limit <- 1048576L
   readxl::read_xlsx(
@@ -242,6 +253,25 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
   return(readReferenceTracking)
 }
 
+#' Identify and read PurpleAir archive files
+#'
+#' These helpers recognize four- to six-digit PurpleAir sensor IDs. Numeric
+#' integer IDs are written as digits. For archive filenames, the ID is read
+#' from the standard PurpleAir filename or extracted from the legacy filename.
+#'
+#' @param ids Vector of sensor IDs, typically character or numeric.
+#' @param path One or more archive filenames or paths.
+#' @param folder Directory to scan for `.csv` files.
+#' @param files Table with `Filename` and `DeviceID` as returned by
+#'   `purpleair_archive_files()`.
+#' @return `normalize_purpleair_sensor_ids()` and `purpleair_id_from_filename()`
+#'   return character vectors with `NA` for invalid IDs.
+#'   `purpleair_archive_files()` returns a tibble of paths and valid IDs.
+#'   `read_purpleair_archive_data()` returns a list named by sensor ID. CSVs with
+#'   `time_stamp` are read into tibbles with `startOfPeriod` and `datasourceId`
+#'   added. CSVs without that column are skipped.
+#' @seealso [load_purple_air_data_from_archive()]
+#' @keywords internal
 normalize_purpleair_sensor_ids <- function(ids) {
   if (is.numeric(ids)) {
     # Workbook cells can be numeric, including indexes R would print in scientific notation.
@@ -253,6 +283,7 @@ normalize_purpleair_sensor_ids <- function(ids) {
   ids
 }
 
+#' @rdname normalize_purpleair_sensor_ids
 purpleair_id_from_filename <- function(path) {
   filenames <- basename(as.character(path))
   # Read the ID token in the standard filename before looking elsewhere in legacy names.
@@ -263,12 +294,14 @@ purpleair_id_from_filename <- function(path) {
   normalize_purpleair_sensor_ids(ids)
 }
 
+#' @rdname normalize_purpleair_sensor_ids
 purpleair_archive_files <- function(folder) {
   filenames <- list.files(folder, pattern = "\\.csv$", full.names = TRUE)
   tibble::tibble(Filename = filenames, DeviceID = purpleair_id_from_filename(filenames)) %>%
     dplyr::filter(!is.na(DeviceID))
 }
 
+#' @rdname normalize_purpleair_sensor_ids
 read_purpleair_archive_data <- function(files) {
   paths <- purrr::set_names(files$Filename, files$DeviceID)
   data <- purrr::map(paths, function(path) {

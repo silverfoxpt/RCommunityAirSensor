@@ -1,3 +1,12 @@
+#' Resolve a report template path
+#'
+#' Looks for the named template in the directory set by
+#' `REPORT_TEMPLATE_FOLDER`, then in the installed package.
+#'
+#' @param filename Basename of the report template.
+#' @return The template path. The override folder must be an existing directory
+#'   if set. A missing bundled template raises an error when no override applies.
+#' @keywords internal
 default_report_template <- function(filename) {
   folder <- Sys.getenv("REPORT_TEMPLATE_FOLDER")
   if (nzchar(folder)) {
@@ -13,6 +22,19 @@ default_report_template <- function(filename) {
   system.file("report-templates", filename, package = "CoAirSensor", mustWork = TRUE)
 }
 
+#' Render a CoAirSensor report template
+#'
+#' Stages bundled templates in a temporary directory before knitting.
+#' R Markdown renders custom templates from their supplied paths.
+#'
+#' @param template_path Path to the R Markdown input file.
+#' @param params Named list of template parameters.
+#' @param output_file Output filename or path. With `NULL`, use the template's
+#'   default filename. Bundled templates write to the working directory in that
+#'   case.
+#' @param envir Environment in which to evaluate the report chunks.
+#' @return The rendered output path from [rmarkdown::render()].
+#' @keywords internal
 render_report_template <- function(template_path, params, output_file = NULL, envir = parent.frame()) {
   bundled <- system.file("report-templates", package = "CoAirSensor")
   output_dir <- NULL

@@ -7,15 +7,16 @@
 setup_helper(testing = FALSE)
 }
 \arguments{
-\item{testing}{Logical. If TRUE, saves environment variables to .RTestEnviron
-instead of .Renviron. Should only be used for package development. Default: FALSE.}
+\item{testing}{Logical. If \code{TRUE}, saves settings to \code{.RTestEnviron} in
+the working directory for development. The default saves settings to
+\code{.Renviron} in the home directory.}
 }
 \value{
 NULL (invisible). Function is called for its side effects.
 }
 \description{
 Interactive setup function that walks users through the complete setup process
-for the RCommunityAirSensor package. Sets up environment variables, creates
+for CoAirSensor. Sets up environment variables, creates
 necessary folder structures, and initializes tracking files.
 }
 \details{

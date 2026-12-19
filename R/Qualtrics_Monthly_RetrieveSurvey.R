@@ -36,10 +36,6 @@
  #' The function stops with a clear message if `upload_root_folder` or the
  #' session's `QUALTRICS_API_KEY` is missing or empty. If the export returns no response
  #' rows, it raises an error before writing either CSV or recording retrieval.
- #' It assumes helper functions used
- #' below (e.g. `get_monthly_log`, `get_first_save_data_from_monthly_log`,
- #' `check_not_exist_in_log`, `write_to_monthly_log`) exist in
- #' the package and will error if they are not available.
  #'
  #' @examples
  #' \dontrun{

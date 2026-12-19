@@ -4,6 +4,8 @@ Jump to [general](#general_instruction_and_info), [download](#download), [monthl
 
 Each entry keeps the current tracking ID, test or plan, and available requirement or execution references. Old labels are kept as search values for source tests and Git history. A planned scenario has an independent oracle even when execution is pending. Run evidence and limitations live in the [verification register](../verification/README.md).
 
+The final unfiltered offline run passed all 222 cases, including the monthly and weekly Qualtrics PDF cases. [VER-GEN-305](../verification/README.md#ver-gen-305)
+
 ## general_instruction_and_info
 
 ### TEST-GEN-901
@@ -45,7 +47,7 @@ Start from the current handoff and finish the relevant helper tests before addin
 
 ### TEST-GEN-903
 
-**Offline R runner.** Set `$agentRscript` to your Rscript executable and `$agentSourceCopy` to the disposable tracked source tree. To select test files, set `$agentTestFilter` to an anchored testthat file filter, such as `'^Helper_Time$'`. Leave the filter unset for a requested full run. To isolate an existing case in a file with other tests, stage the selected `test_that()` block and its fixture helpers in a case-only file in the disposable copy, then select that file and verify the expected case and assertions ran. The file filter applies to test files.
+**Offline R runner.** Set `$agentRscript` to your Rscript executable and `$agentSourceCopy` to the disposable tracked source tree. Use a UTF-8 locale and a local Pandoc and pdfLaTeX installation for the PDF cases. To select test files, set `$agentTestFilter` to an anchored testthat file filter, such as `'^Helper_Time$'`. Leave the filter unset for a requested full run. To isolate an existing case in a file with other tests, stage the selected `test_that()` block and its fixture helpers in a case-only file in the disposable copy, then select that file and verify the expected case and assertions ran. The file filter applies to test files.
 
 ```powershell
 $agentRunner = @'
@@ -63,6 +65,10 @@ Sys.unsetenv(c(
   "WEEKLY_QUALTRICS_TEMPLATE_CL_Q2_ID", "WEEKLY_QUALTRICS_TEMPLATE_CL_Q3_ID",
   "SMTP_API", "SMTP_SENDER", "UPLOAD_ROOT_FOLDER", "RECORDS_ROOT_FOLDER", "REPORT_TEMPLATE_FOLDER"
 ))
+
+options(tinytex.install_packages = FALSE)
+tlmgr <- unname(Sys.which("tlmgr"))
+if (nzchar(tlmgr)) options(tinytex.tlmgr.path = tlmgr)
 
 cat("R runtime:", R.version.string, "\n")
 cat("Source copy:", normalizePath(arguments[[1]], winslash = "/"), "\n")
@@ -1048,7 +1054,7 @@ Black-box acceptance. Previous label `MQ-B03`. Requirements [REQ-MQL-207](../req
 
 **The next survey offers only open issues.**
 
-- **Status.** In the original run, the May PDF rendered and both June follow-up questions offered the April issue. The tracker also retained March with `Resolved = Yes`, which failed the original assertion and is allowed under the clarified rule. The revised tracker assertion was checked separately using the recorded rows. A rerun of the full case is pending. [VER-MQL-334](../verification/README.md#ver-mql-334) · [BUG-MQL-204](../known_bugs_and_findings/README.md#bug-mql-204)
+- **Status.** In the original run, the May PDF rendered and both June follow-up questions offered the April issue. The tracker also retained March with `Resolved = Yes`, which failed the original assertion and is allowed under the clarified rule. The revised full case passed 10 assertions at `ddbcee6`. [VER-MQL-334](../verification/README.md#ver-mql-334) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-MQL-204](../known_bugs_and_findings/README.md#bug-mql-204)
 - **Requirement and oracle.** Seed two prior occurrences of the same monitor problem. The analyst marks the March row `Yes` and the April row `No`. After the current-month report, April must remain in the tracker as `No`, and both June follow-up questions must offer April alone. The CSV serves as an issue log and may also retain March as `Yes`. [REQ-MQL-208](../requirements/README.md#req-mql-208) · [SOP section D](../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck%20-%20v5%20Full%20Automation.docx)
 - **API mock.** Supply both dispositions in a saved synthetic export. Run report generation with email disabled and block external calls during rendering. Limit the June replay to GET and PUT for `QID1`, `QID66` and `QID67` and use the success envelopes already recorded for TEST-MQL-242. [VER-MQL-332](../verification/README.md#ver-mql-332)
 - **File access.** Use the May response and question-description CSVs, roster, full shortlist, monthly log, dated tracking snapshot and active `UnresolvedMonitor.csv` in scratch space. Generate the May PDF through the local toolchain verified in TEST-MQL-234. Read the tracker produced by the May run and pass that file to the June updater, which writes the June snapshot and update log. [VER-MQL-324](../verification/README.md#ver-mql-324)

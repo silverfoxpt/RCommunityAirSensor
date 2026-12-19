@@ -136,9 +136,11 @@ qualtrics_concentrate_data_from_responses_weekly <- function(
 #' @param rmd_template Path to the R Markdown template. Defaults to the matching
 #'   file in `REPORT_TEMPLATE_FOLDER` if configured and present, or the bundled
 #'   weekly Qualtrics template otherwise.
-#' @param send_email Logical. If `TRUE`, the rendered PDF will be sent via SMTP using `smtp_api`/`smtp_sender`. Defaults to `FALSE`.
+#' @param send_email Logical. If `TRUE`, submit the rendered PDF to SMTP2GO
+#'   for the Maintainer and Admin recipients. Defaults to `FALSE`.
 #'
-#' @return NULL. Called for side effects: writes a PDF, sends email, and logs the action.
+#' @return Invisibly returns `NULL`. The function writes the PDF and records
+#'   a `SendReport` action after a requested email is accepted.
 #'
 #' @section Error handling:
 #' Stops with informative messages when required inputs or folders are missing. Creates target folders when necessary.

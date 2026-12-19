@@ -8,6 +8,9 @@ clarity_fetch_csv_from_url_through_httr2(clarityURL, clarityReportId = NULL)
 }
 \arguments{
 \item{clarityURL}{Character string URL to the CSV data file}
+
+\item{clarityReportId}{Report ID accepted for compatibility with the historical
+report download callback. The request uses \code{clarityURL}.}
 }
 \value{
 Data frame with the downloaded data

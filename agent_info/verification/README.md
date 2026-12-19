@@ -129,6 +129,29 @@ The full baseline at `3eb42ed` passed with warnings. Strengthened checks for met
 
 **Removal of obsolete Qualtrics retrieval arguments.** The repository caller scan found the old arguments only in the credential compatibility unit cases. The workflows and scripts already supplied only the remaining arguments. After removing the API key argument from both retrieval functions and the base URL argument from weekly retrieval, the [VER-MQL-337](#ver-mql-337) unit selection passed 27 cases and 118 assertions across six files with zero failures, errors, warnings or skips. Both regenerated help topics passed `tools::checkRd()`. The updated unit cases verify the signatures and caller-owned session settings. [TEST-MQL-992](../testing/README.md#test-mql-992) · [TEST-WQL-666](../testing/README.md#test-wql-666)
 
+### VER-GEN-305
+
+**Final unfiltered offline suite.** The December 18, 2026 run used a tracked-only copy of `ddbcee6`. All 222 cases and 1,663 assertions passed across 59 files, with zero failures, errors, or skips. The 62 warnings comprised 35 ggplot2 deprecations, two missing-value plot notices, and 25 Qualtrics field-splitting warnings. Both monthly and weekly Qualtrics PDF cases rendered. The monthly template update, creation, and issue carry-forward cases passed 20, 15, and 10 assertions respectively. [TEST-MQL-221](../testing/README.md#test-mql-221) · [TEST-MQL-223](../testing/README.md#test-mql-223) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [TEST-WQL-668](../testing/README.md#test-wql-668)
+
+Use [TEST-GEN-903](../testing/README.md#test-gen-903) without a file filter. The run used Windows R 4.6.2 with a UTF-8 locale, testthat 3.3.2, dplyr 1.2.1, ggplot2 4.0.5, flextable 0.10.5, rmarkdown 2.32, mockery 0.4.5, httptest2 1.2.2, Pandoc 3.14, local TeX Live 2026, and a JDK for `mailR`.
+
+### VER-GEN-306
+
+**Final review reproductions.** These probes used the same tracked source as [VER-GEN-305](#ver-gen-305), with synthetic XLSX and CSV inputs. Survey import, distribution, publication, report rendering and email were stubbed where needed. The report probes kept the actual CSV readers and log writers.
+
+| Finding | Reproduction |
+| --- | --- |
+| [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215) | Fix the date at May 18, 2026. Seed an unanswered March issue, an April issue answered `No`, and a starred May health answer. Generate the May report twice. Verify the March issue becomes `NA` then disappears and the May issue appears twice on the second run. |
+| [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) | Use two workbook snapshots with distinct hosts for April and May. Fix the system date in May, seed the April survey and retrieval logs, and capture the mailing-list recipients from an April 16 invitation and reminder. Both select May's address. |
+| [BUG-WQL-109](../known_bugs_and_findings/README.md#bug-wql-109) | Fix the system date at May 18 and call weekly creation with June 14 and a mock that confirms publication of the imported ID. Read the resulting `2026-06-14,CreateSurvey` row. |
+| [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) | Put one daily CSV per provider under an upload root with `Hourly` in its name. Read each monthly archive and compare the IDs in the daily and hourly lists. The same ID appears in both. |
+| [BUG-INR-022](../known_bugs_and_findings/README.md#bug-inr-022) | Add one valid daily Clarity CSV and one header-only hourly CSV to an otherwise ordinary archive folder. The hourly list cannot be named from an empty first row. |
+| [BUG-GEN-109](../known_bugs_and_findings/README.md#bug-gen-109) | Generate saved-input April reports using a renderer stub that creates the requested output path and an accepted email stub that records its attachment. Compare the basenames of the attachments with the two `SendReport` rows. Both differ. |
+
+### VER-GEN-307
+
+**Documentation build and package check.** Compared parsed source expressions with `ddbcee6` across all 34 files under `R/` and confirmed they match. Regenerated the Rd topics with roxygen2 and the README with R Markdown. The added topics cover 29 functions and two analysis cutoffs, bringing help coverage to all 175 non-hidden exports. `R CMD build --no-manual` built the source archive and vignette. `R CMD check --no-tests --no-examples --no-manual` passed the documentation, usage, cross-reference, and vignette checks. It reported zero errors, one existing warning for portable filenames under `human_doc/`, and four existing notes on hidden files, the license stub, imports, and visible bindings. The full source suite ran separately. [VER-GEN-305](#ver-gen-305) · [Prior package check](#ver-wql-313)
+
 ## download
 
 ### VER-DNL-003
@@ -321,7 +344,7 @@ The pre-change reader filter passed 14 assertions. The corrected focused offline
 
 [BUG-MQL-202](../known_bugs_and_findings/README.md#bug-mql-202) · [TEST-MQL-261](../testing/README.md#test-mql-261).
 
-At `f7ccb87` the baseline helper run passed 60 assertions. Corrected focused run passed 77, including 17 for activation failure, publication failure, unpublished/wrong-survey responses, pending retry, and final logging. Three mutations detected premature logging, ignored publication status, and repeated import. Build passed. The post-change integration rerun remains pending under [VER-MQL-304](#ver-mql-304).
+At `f7ccb87` the baseline helper run passed 60 assertions. Corrected focused run passed 77, including 17 for activation failure, publication failure, unpublished/wrong-survey responses, pending retry, and final logging. Three mutations detected premature logging, ignored publication status, and repeated import. Build passed. The later creation integration case passed in the unfiltered run. [VER-GEN-305](#ver-gen-305)
 
 **Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F02.md` and matching entries in `verification/TEST_SUITE/RESULTS.md` and `verification/MUTATION_REPORT.md`.
 
@@ -345,7 +368,7 @@ The baseline focused run passed 58 assertions and the corrected run passed 81, i
 
 [BUG-MQL-204](../known_bugs_and_findings/README.md#bug-mql-204) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [VER-MQL-334](#ver-mql-334).
 
-The revised assertion passed an isolated evaluation against the original captured rows, rows in reverse order, and the April-only control. It rejected a missing April issue, an incorrectly open March issue, and a duplicate April issue. The original PDF and replay outputs were retained, and a full updated run remains pending.
+The revised assertion passed an isolated evaluation against the original captured rows, rows in reverse order, and the April-only control. It rejected a missing April issue, an incorrectly open March issue, and a duplicate April issue. The updated full case later passed with PDF rendering. [VER-GEN-305](#ver-gen-305)
 
 **Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F04.md`, `verification/TEST_SUITE/RESULTS.md` under Revised tracker assertion, and `verification/TEST_SUITE/monthly-qualtrics-mq-b04.log`.
 
@@ -379,7 +402,7 @@ The shared import helper passed 43 assertions, source build and a captured produ
 
 [BUG-MQL-207](../known_bugs_and_findings/README.md#bug-mql-207) · [TEST-MQL-286](../testing/README.md#test-mql-286).
 
-The focused offline run passed 79 baseline and 89 corrected assertions. The ten new assertions checked missing, empty and stale selected logs and one or two valid May markers. Three mutants allowing stale dates, requiring exactly one update, or accepting the weekly action were detected. The build passed. The creation integration rerun remains pending under [VER-MQL-304](#ver-mql-304).
+The focused offline run passed 79 baseline and 89 corrected assertions. The ten new assertions checked missing, empty and stale selected logs and one or two valid May markers. Three mutants allowing stale dates, requiring exactly one update, or accepting the weekly action were detected. The build passed, as did the creation integration case in the later unfiltered run. [VER-GEN-305](#ver-gen-305)
 
 **Provenance.** `verification/MONTHLY_QUALTRICS/MQ-F07.md` and matching entries in `verification/TEST_SUITE/RESULTS.md` and `verification/MUTATION_REPORT.md`.
 
@@ -443,11 +466,11 @@ Three isolated mutations were detected and source hashes matched after restorati
 
 ### VER-MQL-304
 
-**Final unit scan and pending checks**
+**Monthly unit scan and subsequent integration evidence**
 
 On 2026-12-13 at `f53b16c`, 45 unit cases with 175 assertions across 12 contexts passed, and the isolated source package built on Windows R 4.4.2. The scan confirmed mappings for all 18 numbered integration and acceptance cases. Independent probes aligned two monthly template-update help topics with `invisible(TRUE)`; both passed `checkRd()`. Existing locale and testthat build-version warnings remained. The selected host, workbook and template-path units were extracted unchanged from files that also contain workflow cases.
 
-The original individual results are [VER-MQL-311](#ver-mql-311) through [VER-MQL-324](#ver-mql-324) and [VER-MQL-331](#ver-mql-331) through [VER-MQL-334](#ver-mql-334). A full mixed rerun remains pending under the monthly testing procedure and user approvals. Prioritize [TEST-MQL-223](../testing/README.md#test-mql-223) after both publication and update gates changed, [TEST-MQL-244](../testing/README.md#test-mql-244) after the revised issue-log assertion, and explicit default-host verification if rerunning [TEST-MQL-221](../testing/README.md#test-mql-221). Four proposed integration mutations are pending review. They cover host propagation ([TEST-MQL-224](../testing/README.md#test-mql-224)), latest response ([TEST-MQL-226](../testing/README.md#test-mql-226)), unresolved preservation ([TEST-MQL-230](../testing/README.md#test-mql-230)), and premature send logging ([TEST-MQL-232](../testing/README.md#test-mql-232)). Provider checks remain in [VER-MQL-206](#ver-mql-206), [VER-MQL-209](#ver-mql-209), and [VER-MQL-208](#ver-mql-208).
+The original individual results are [VER-MQL-311](#ver-mql-311) through [VER-MQL-324](#ver-mql-324) and [VER-MQL-331](#ver-mql-331) through [VER-MQL-334](#ver-mql-334). The later unfiltered suite passed the updated creation and issue carry-forward cases. The template update fixture accepts both the default and proxy host. Explicit default-host verification and the four proposed integration mutations remain open. The mutations cover host propagation ([TEST-MQL-224](../testing/README.md#test-mql-224)), latest response ([TEST-MQL-226](../testing/README.md#test-mql-226)), unresolved preservation ([TEST-MQL-230](../testing/README.md#test-mql-230)), and premature send logging ([TEST-MQL-232](../testing/README.md#test-mql-232)). [VER-GEN-305](#ver-gen-305) · [TEST-MQL-221](../testing/README.md#test-mql-221) · [VER-MQL-206](#ver-mql-206) · [VER-MQL-209](#ver-mql-209) · [VER-MQL-208](#ver-mql-208)
 
 **Provenance.** `verification/SESSION_HANDOFF.md`, `verification/TRACEABILITY.csv`, `verification/TEST_SUITE/RESULTS.md` under Monthly Qualtrics final scan, `verification/MUTATION_REPORT.md` under Monthly Qualtrics Survey mutations, and history at `f53b16c` with the traceability and suite inputs.
 
@@ -629,7 +652,7 @@ The original individual results are [VER-MQL-311](#ver-mql-311) through [VER-MQL
 
 [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-209](../requirements/README.md#req-mql-209)
 
-[TEST-MQL-244](../testing/README.md#test-mql-244) passed nine assertions and failed the original tracker expectation. It rendered a May PDF, and both June follow-up questions offered only the open April issue. The tracker retained the March resolved row. The user confirmed that retention is allowed. The revised assertion-only evaluation passed under [VER-MQL-204](#ver-mql-204). The full updated workflow remains pending under [VER-MQL-304](#ver-mql-304), with the same full-path PDF toolchain as [VER-MQL-324](#ver-mql-324).
+[TEST-MQL-244](../testing/README.md#test-mql-244) passed nine assertions and failed the original tracker expectation. It rendered a May PDF, and both June follow-up questions offered only the open April issue. The tracker retained the March resolved row. The user confirmed that retention is allowed. The revised assertion-only evaluation and the later full case both passed. [VER-MQL-204](#ver-mql-204) · [VER-GEN-305](#ver-gen-305)
 
 **Provenance.** `verification/TEST_SUITE/monthly-qualtrics-mq-b04.log`, `verification/TEST_SUITE/RESULTS.md` under the acceptance and revised assertion entries, and `verification/SESSION_HANDOFF.md` under Monthly verification still pending.
 
@@ -661,7 +684,7 @@ The wider offline run passed 126 cases and 872 assertions across 27 files with 3
 
 **Monthly retrieval credential regression.** On `d649d16` plus the new unit case, [TEST-MQL-992](../testing/README.md#test-mql-992) stopped at the unexpected credential-setup guard before reaching the mocked fetch. With the correction, the monthly credential and empty-export cases passed all 14 assertions. The focused run passed 27 cases and 120 assertions across six files with zero failures, errors, warnings or skips. Windows R 4.6.2 and testthat 3.3.2 used the local dependencies from [VER-WQL-302](#ver-wql-302). The regenerated monthly help passed `tools::checkRd()`.
 
-**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with the filter `^(Qualtrics_(Monthly|Weekly)_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The updated fixtures for [TEST-MQL-226](../testing/README.md#test-mql-226), [TEST-MQL-227](../testing/README.md#test-mql-227), [TEST-MQL-228](../testing/README.md#test-mql-228), and [TEST-MQL-243](../testing/README.md#test-mql-243) passed R parsing. Their integration replays await individual review.
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with the filter `^(Qualtrics_(Monthly|Weekly)_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The updated fixtures for [TEST-MQL-226](../testing/README.md#test-mql-226), [TEST-MQL-227](../testing/README.md#test-mql-227), [TEST-MQL-228](../testing/README.md#test-mql-228), and [TEST-MQL-243](../testing/README.md#test-mql-243) passed R parsing at that revision and later ran in the full suite. [VER-GEN-305](#ver-gen-305)
 
 ## weekly_qualtrics
 
@@ -669,7 +692,7 @@ The wider offline run passed 126 cases and 872 assertions across 27 files with 3
 
 **Weekly suite handoff and existing shared checks**
 
-The 2026-12-13 handoff selects weekly Qualtrics as the next planned suite. Review weekly authority for period, roster, link expiry and creation/retry gates before using monthly expectations. Carry forward host, selected upload root and confirmed-send regressions in [VER-MQL-008](#ver-mql-008), [VER-GEN-004](#ver-gen-004), and [VER-GEN-020](#ver-gen-020). Reusable fixture contracts cover shared matrix/JSON questions, multipart QSF import, invitation requests, latest responses and SMTP2GO acceptance. The weekly empty-export plan calls for pre-seeded CSVs/log, a zero-row re-fetch and a valid retry. The user approved using the caller's configuration and having callers configure an alternate account before retrieval. Correction and verification remain pending for [REQ-WQL-409](../requirements/README.md#req-wql-409) and [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105). The planned weekly workflow suite has no execution result in the handoff.
+The 2026-12-13 handoff called for reviewing weekly period, roster, link expiry, and creation and retry gates before applying monthly expectations. It carried forward the host, selected-root, and confirmed-send cases and proposed a zero-row re-fetch with seeded CSVs and a valid retry. The user approved caller-owned Qualtrics credentials. The later focused and unfiltered runs provide the execution evidence for the implemented cases. [VER-MQL-008](#ver-mql-008) · [VER-GEN-004](#ver-gen-004) · [VER-GEN-020](#ver-gen-020) · [VER-WQL-314](#ver-wql-314) · [VER-GEN-305](#ver-gen-305) · [REQ-WQL-409](../requirements/README.md#req-wql-409)
 
 **Provenance.** `verification/SESSION_HANDOFF.md` under Start here and Weekly cases to carry forward, `verification/EXTERNAL_INTERFACES.md` under Qualtrics API findings for weekly testing, and `verification/TRACEABILITY.csv`.
 
@@ -755,7 +778,7 @@ The same case passed all 12 assertions with the correction. The 503 left creatio
 
 **Focused weekly verification closeout.** The reminder case [TEST-WQL-665](../testing/README.md#test-wql-665) passed all four assertions again at `c596298` on Windows R 4.6.2 and testthat 3.3.2 with zero failures, errors, warnings or skips. It used the isolated fixture and filter from [VER-WQL-306](#ver-wql-306). Both instances selected the saved response file for the target week. The mailing-list, contact and distribution requests all used the expected origin on each call.
 
-The nine individually approved offline integration cases passed 100 assertions across their recorded runs. The cases cover template root selection, survey creation and publication retry, invitation rejection and retry, reminder routing, response retention, empty re-fetch, bundled PDF generation, and accepted and rejected report sends. The focused unit run passed 28 cases and 124 assertions. The package comparison used `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes`. The next unfiltered package suite and live weekly provider checks remain pending. [VER-WQL-303](#ver-wql-303) · [VER-WQL-304](#ver-wql-304) · [VER-WQL-305](#ver-wql-305) · [VER-WQL-307](#ver-wql-307) · [VER-WQL-308](#ver-wql-308) · [VER-WQL-309](#ver-wql-309) · [VER-WQL-310](#ver-wql-310) · [VER-WQL-312](#ver-wql-312) · [VER-WQL-313](#ver-wql-313)
+The nine individually approved offline integration cases passed 100 assertions across their recorded runs. The cases cover template root selection, survey creation and publication retry, invitation rejection and retry, reminder routing, response retention, empty re-fetch, bundled PDF generation, and accepted and rejected report sends. The focused unit run passed 28 cases and 124 assertions. The package comparison used `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes`. The later unfiltered suite passed. Live weekly provider checks remain open. [VER-GEN-305](#ver-gen-305) · [VER-WQL-303](#ver-wql-303) · [VER-WQL-304](#ver-wql-304) · [VER-WQL-305](#ver-wql-305) · [VER-WQL-307](#ver-wql-307) · [VER-WQL-308](#ver-wql-308) · [VER-WQL-309](#ver-wql-309) · [VER-WQL-310](#ver-wql-310) · [VER-WQL-312](#ver-wql-312) · [VER-WQL-313](#ver-wql-313)
 
 ## analysis_report
 

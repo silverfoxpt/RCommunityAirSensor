@@ -35,24 +35,19 @@ Earlier months require saved response and question files and a monitor
 snapshot for the selected month.}
 }
 \value{
-NULL. Called for side effects: writes files and sends email.
+Invisibly returns \code{NULL}. The function writes the report and, when
+requested, sends it and records delivery acceptance.
 }
 \description{
-Generates a monthly Qualtrics Data QA PDF report using consolidated
-responses produced by \code{qualtrics_concentrate_monthly_data_from_responses()}
-and emails the report to maintainers. File paths and email configuration
-are parameterized to avoid hard-coded credentials in package code.
+Generates a monthly Qualtrics Data QA PDF from saved responses. Optionally
+emails the report to the Maintainer and Admin roles in the personnel roster.
 }
 \details{
-\strong{Run:}
-\enumerate{
-\item Call \code{qualtrics_concentrate_monthly_data_from_responses()} to collect data
-\item Render the RMarkdown report to PDF using \code{rmarkdown::render()}
-\item For the current month, save unresolved monitor records via
-\code{concentrate_unresolved_monitor_qualtrics()}
-\item Email the PDF to maintainers and admins
-\item Record the SendReport action to the monthly log
-}
+The PDF is written to \verb{CSV/Qualtrics/Monthly/Reports/DataQAReport - YYYY-MM-01.pdf}
+under the upload folder. A current-month run also updates
+\code{CSV/Imports/UnresolvedMonitor.csv}. A historical run reads the tracker for
+report context. A \code{SendReport} entry is written only after SMTP2GO confirms
+acceptance.
 
 \strong{File structure:}
 \preformatted{

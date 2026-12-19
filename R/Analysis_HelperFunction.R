@@ -285,8 +285,45 @@ GetAnnotateInfoForScatterplot <- function(type) {
   return(NULL)
 }
 
+#' Monthly analysis display and summary cutoffs
+#'
+#' Descriptive tables include readings at or below `analysis_table_cutoff`
+#' (500). Plots use a visible y-axis range from 0 to `analysis_plot_max` (60)
+#' and annotate readings above that range. The plot window is applied after
+#' the plotted statistics are calculated.
+#'
+#' @format Numeric scalars expressed in the units of the plotted or summarized
+#'   measurement.
+#' @keywords internal
 analysis_table_cutoff <- 500
+
+#' @rdname analysis_table_cutoff
 analysis_plot_max <- 60
+
+#' Display and annotate analysis plot cutoffs
+#'
+#' Set the visible plot window and record observations above its upper limit.
+#' Readings above the descriptive table cutoff appear in a separate warning
+#' and detail group.
+#'
+#' @param data Data frame with `y_value` and optional `startOfPeriod` and
+#'   `datasourceId` columns. Supply `variable` when using `series_labels`.
+#' @param timezone IANA timezone or fixed UTC-05:00 alias for the displayed
+#'   timestamps.
+#' @param series_labels Optional character vector mapping variable names to
+#'   display labels.
+#' @param plot A ggplot object to annotate.
+#' @param readings A data frame from `analysis_out_of_range_readings()` or
+#'   `NULL` when there are no readings above the plot maximum.
+#' @param type Pollutant code used to label units, either `"PM25"` or `"NO2"`.
+#' @return `analysis_plot_window()` returns a list of ggplot2 layers.
+#'   `analysis_out_of_range_readings()` returns a data frame with
+#'   `timestamp`, `device`, `series`, and `value`, or `NULL` when no readings
+#'   exceed the plot maximum. `add_analysis_cutoff_warning()` returns the plot
+#'   with a warning caption and Markdown details in its `analysis_cutoff_details`
+#'   attribute when readings are supplied.
+#' @seealso [analysis_table_cutoff], [generate_descriptive_stats_table()]
+#' @keywords internal
 
 analysis_plot_window <- function() {
   # Apply the display range after computing boxplots and summaries.
@@ -296,6 +333,7 @@ analysis_plot_window <- function() {
   )
 }
 
+#' @rdname analysis_plot_window
 analysis_out_of_range_readings <- function(data, timezone, series_labels = NULL) {
   values <- data$y_value
   if (!is.numeric(values)) {
@@ -313,6 +351,7 @@ analysis_out_of_range_readings <- function(data, timezone, series_labels = NULL)
   )
 }
 
+#' @rdname analysis_plot_window
 add_analysis_cutoff_warning <- function(plot, readings, type) {
   if (is.null(readings)) return(plot)
 

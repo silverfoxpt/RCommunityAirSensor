@@ -60,14 +60,16 @@ records completion in the weekly log.
 \strong{Data processing details:}
 \itemize{
 \item Uses the latest retrieved weekly response file recorded in the weekly log.
-\item Derives the reminder recipient list from \code{get_unresponsed_personnel_list()}.
-\item Keeps the reminder distribution aligned to the same weekly survey identifier used for creation.
+\item Checks that response file against the current calendar month's workbook
+snapshot to find recipients.
+\item Uses the survey ID recorded for the selected week. If everyone on the
+selected roster responded, records \code{SendReminder} without sending a message.
 }
 
 \strong{File structure:}
 \preformatted{
 [upload_root_folder]/CSV/Exports/QualtricsWeeklyLog.csv
-[upload_root_folder]/CSV/Imports/MainPersonnel.csv
+[upload_root_folder]/CSV/QATimeshift/
 [upload_root_folder]/CSV/Qualtrics/Weekly/
 }
 }

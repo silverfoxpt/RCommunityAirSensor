@@ -26,7 +26,9 @@ qualtrics_send_weekly_survey(
 
 \item{message_id}{Qualtrics message/template ID to use for distribution. Defaults to \code{Sys.getenv("QUALTRICS_MESSAGE_ID")}.}
 
-\item{participants}{Optional participant data frame. If NULL, \code{get_weekly_personnel_list()} will be used.}
+\item{participants}{Optional data frame with \code{FirstName}, \code{LastName}, and
+\code{Email} columns. If \code{NULL}, loads the snapshot for the system date's
+calendar month using \code{\link[=get_weekly_personnel_list]{get_weekly_personnel_list()}}.}
 
 \item{base_url}{HTTPS origin for mailing-list, contact and distribution requests.
 Defaults to \verb{https://usf.az1.qualtrics.com}.}

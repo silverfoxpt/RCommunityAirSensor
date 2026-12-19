@@ -11,11 +11,14 @@ convert_to_time(
 )
 }
 \arguments{
-\item{timestamp}{Character string timestamp to convert}
+\item{timestamp}{Timestamp strings, POSIX timestamps, dates, or numeric
+seconds since the Unix epoch.}
 
 \item{tz}{Character string specifying output timezone (default: "UTC")}
 
-\item{original_format}{Character string specifying input format (default: "\%Y-\%m-\%dT\%H:\%M:\%SZ")}
+\item{original_format}{Format for character input. Defaults to ISO timestamps
+ending in \code{Z}. For a numeric offset in the input, use a matching format
+with \verb{\%z}.}
 }
 \value{
 POSIXct object in specified timezone

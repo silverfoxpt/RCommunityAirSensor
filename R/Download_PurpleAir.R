@@ -28,11 +28,13 @@
 #' └── CSV/Exports/PurpleAirLog.csv
 #' }
 #'
-#' @param current_date Date used to select the preceding month. Defaults to today in UTC.
+#' @param current_date Date, date string, or timestamp used to select the
+#'   preceding UTC calendar month. Defaults to today in UTC.
 #' @param root_folder Character string specifying the root folder path for file operations. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param records_folder Character string specifying the folder path where the monitor tracking Excel file is located. Defaults to `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #' @param purpleair_api_key Character string containing the PurpleAir API key. Defaults to `Sys.getenv("PURPLEAPI")`.
-#' @param is_testing Logical flag indicating whether the function is being run in a testing environment. Defaults to `FALSE`. 
+#' @param is_testing Logical. When `TRUE`, remove the rate-limiter delay.
+#'   Requests use the configured provider endpoint unless intercepted by tests.
 #' @param automatic_download Mode for incomplete downloads. `"AUTO_ACCEPT"`
 #'   saves the available data and marks the month complete, `"AUTO_REJECT"`
 #'   leaves the archive and log untouched, and `"MANUAL"` prompts for Y/N in an

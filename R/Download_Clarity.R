@@ -38,8 +38,8 @@
 #' └── CSV/Exports/ClarityLog.csv (processing log)
 #' }
 #'
-#' @param current_date Date used to select the preceding month. Defaults to today in UTC.
-#'   The function calculates the previous month's boundaries from this date.
+#' @param current_date Date, date string, or timestamp used to select the
+#'   preceding UTC calendar month. Defaults to today in UTC.
 #' @param root_folder Character string specifying the root folder path for all file operations.
 #'   Defaults to the UPLOAD_ROOT_FOLDER environment variable. Must be a valid directory path.
 #' @param records_folder Character string specifying the folder path where CAMNMonitorTracking.xlsx is located.

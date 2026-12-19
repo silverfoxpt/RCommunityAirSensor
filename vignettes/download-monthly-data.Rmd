@@ -18,7 +18,8 @@ example_records <- system.file("extdata", package = "CoAirSensor", mustWork = TR
 
 Run `setup_helper()` to set `UPLOAD_ROOT_FOLDER` and `RECORDS_ROOT_FOLDER`,
 then populate `CAMNMonitorTracking.xlsx` in the records folder. Set
-`CLARITYAPI` for Clarity and `PURPLEAPI` for PurpleAir. The monthly download
+`CLARITYAPI` for Clarity and `PURPLEAPI` for PurpleAir during setup and restart
+R to load the saved settings. The monthly download
 functions use the previous UTC calendar month relative to `current_date` and
 write the archive CSVs under `UPLOAD_ROOT_FOLDER`.
 

@@ -1,4 +1,21 @@
-# Report clocks use IANA zones. The fixed UTC-05 alias is independent of DST.
+#' Validate, convert, and format report timestamps
+#'
+#' Reports use IANA timezones. The aliases `"UTC-5"`, `"UTC-05"`, and
+#' `"UTC-05:00"` select fixed UTC-05:00 (`"Etc/GMT+5"`) year-round.
+#' Use `"America/New_York"` for Eastern time with daylight saving.
+#'
+#' @param timezone One timezone name. Pass the value from
+#'   `normalize_report_timezone()` to `report_time()` or
+#'   `report_timezone_label()`.
+#' @param timestamp A vector of POSIX timestamps, dates, Unix epoch seconds,
+#'   or timestamp strings with or without a numeric offset. Strings without
+#'   an offset are interpreted in UTC.
+#' @return `normalize_report_timezone()` returns a validated timezone name
+#'   and errors for unsupported input. `report_timezone_label()` returns its
+#'   display label. `report_time()` returns a POSIXct vector in the requested
+#'   timezone. `format_report_time()` returns ISO 8601 strings with their offset
+#'   or a trailing `Z` for UTC.
+#' @keywords internal
 normalize_report_timezone <- function(timezone) {
   if (is.character(timezone) && length(timezone) == 1L && !is.na(timezone)) {
     if (timezone %in% c("UTC-5", "UTC-05", "UTC-05:00")) return("Etc/GMT+5")
@@ -7,10 +24,12 @@ normalize_report_timezone <- function(timezone) {
   stop('timezone must be an IANA name such as "America/New_York", "UTC", or "UTC-5".', call. = FALSE)
 }
 
+#' @rdname normalize_report_timezone
 report_timezone_label <- function(timezone) {
   if (timezone == "Etc/GMT+5") "UTC-05:00" else timezone
 }
 
+#' @rdname normalize_report_timezone
 report_time <- function(timestamp, timezone) {
   # Provider timestamps without an explicit offset and epochs are in UTC.
   instant <- if (is.character(timestamp) || is.factor(timestamp)) {
@@ -22,10 +41,26 @@ report_time <- function(timestamp, timezone) {
   lubridate::with_tz(instant, tzone = timezone)
 }
 
+#' Convert and check workflow dates
+#'
+#' `report_date_in_timezone()` takes the calendar date of a POSIX timestamp
+#' in the requested timezone and converts other date inputs with
+#' [lubridate::as_date()]. `checked_workflow_date()` also rejects invalid
+#' and future dates.
+#'
+#' @param date Date, date string, or POSIX timestamp. Supply one value to
+#'   `checked_workflow_date()`.
+#' @param timezone IANA timezone used to interpret POSIX timestamps and
+#'   determine today's date. When `NULL` in `checked_workflow_date()`, use
+#'   [lubridate::as_date()] and compare to [Sys.Date()].
+#' @param argument Name of the date parameter to show in validation errors.
+#' @return A Date vector. `checked_workflow_date()` returns one Date.
+#' @keywords internal
 report_date_in_timezone <- function(date, timezone) {
   if (inherits(date, "POSIXt")) as.Date(date, tz = timezone) else lubridate::as_date(date)
 }
 
+#' @rdname report_date_in_timezone
 checked_workflow_date <- function(date, argument = "current_date", timezone = NULL) {
   if (length(date) != 1L || !(is.character(date) || inherits(date, c("Date", "POSIXt")))) {
     stop(argument, " must specify one valid date.", call. = FALSE)
@@ -45,11 +80,22 @@ checked_workflow_date <- function(date, argument = "current_date", timezone = NU
   date_value
 }
 
+#' @rdname normalize_report_timezone
 format_report_time <- function(timestamp, timezone) {
   timezone <- normalize_report_timezone(timezone)
   format_timestamp(report_time(timestamp, "UTC"), tz = timezone)
 }
 
+#' Supply the timezone to a report template
+#'
+#' Adds the timezone parameter if the template declares it in its YAML
+#' front matter. This also supports older templates with fewer parameters.
+#'
+#' @param path Path to the R Markdown template.
+#' @param params Named list of parameters to pass to the template.
+#' @param timezone Timezone value for the report.
+#' @return The parameter list, including `timezone` when the template declares it.
+#' @keywords internal
 report_template_params <- function(path, params, timezone) {
   # Older custom templates can still render with their original parameter list.
   if ("timezone" %in% names(rmarkdown::yaml_front_matter(path)$params)) {
@@ -63,11 +109,13 @@ report_template_params <- function(path, params, timezone) {
 #' Calculates the start and end timestamps for the previous month relative
 #' to a given date, with flexible formatting options.
 #'
-#' @param time POSIXct or character string of the reference date
+#' @param time Date, POSIXct timestamp, or date string used to select a month.
 #' @param tz Character string specifying timezone (default: "UTC")
 #' @param iso8601 Logical indicating whether to format as ISO 8601 strings (default: TRUE)
 #' @param date_only Logical indicating whether to return only date strings (default: FALSE)
-#' @param nextMonth Logical indicating whether end should be current month start (default: FALSE)
+#' @param nextMonth Logical. If `TRUE`, use the first instant of the reference
+#'   month as the exclusive end. By default, use the last second of the
+#'   preceding month.
 #'
 #' @return List with 'start' and 'end' elements containing formatted timestamps
 #'
@@ -143,9 +191,11 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
 #' Converts timestamps to standardized ISO 8601 format with proper timezone handling.
 #' Handles both UTC (with 'Z' suffix) and other timezones (with offset).
 #'
-#' @param timestamp Character string or POSIXct timestamp to format
+#' @param timestamp Timestamp vector accepted by [convert_to_time()].
 #' @param tz Character string specifying target timezone (default: "UTC")
-#' @param original_format Character string specifying input format (default: "%Y-%m-%dT%H:%M:%SZ")
+#' @param original_format Format for character input. Defaults to ISO timestamps
+#'   ending in `Z`. For a numeric offset in the input, use a matching format
+#'   with `%z`.
 #'
 #' @return Character string in ISO 8601 format
 #'
@@ -191,9 +241,12 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
 #' Parses timestamp strings as UTC instants and returns them in the requested
 #' output timezone. Input strings without a numeric offset are interpreted in UTC.
 #'
-#' @param timestamp Character string timestamp to convert
+#' @param timestamp Timestamp strings, POSIX timestamps, dates, or numeric
+#'   seconds since the Unix epoch.
 #' @param tz Character string specifying output timezone (default: "UTC")
-#' @param original_format Character string specifying input format (default: "%Y-%m-%dT%H:%M:%SZ")
+#' @param original_format Format for character input. Defaults to ISO timestamps
+#'   ending in `Z`. For a numeric offset in the input, use a matching format
+#'   with `%z`.
 #'
 #' @return POSIXct object in specified timezone
 #'

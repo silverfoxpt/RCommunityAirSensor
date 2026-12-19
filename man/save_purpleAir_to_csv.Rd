@@ -14,7 +14,8 @@ save_purpleAir_to_csv(
 )
 }
 \arguments{
-\item{current_date}{Date used to select the preceding month. Defaults to today in UTC.}
+\item{current_date}{Date, date string, or timestamp used to select the
+preceding UTC calendar month. Defaults to today in UTC.}
 
 \item{root_folder}{Character string specifying the root folder path for file operations. Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 
@@ -22,7 +23,8 @@ save_purpleAir_to_csv(
 
 \item{purpleair_api_key}{Character string containing the PurpleAir API key. Defaults to \code{Sys.getenv("PURPLEAPI")}.}
 
-\item{is_testing}{Logical flag indicating whether the function is being run in a testing environment. Defaults to \code{FALSE}.}
+\item{is_testing}{Logical. When \code{TRUE}, remove the rate-limiter delay.
+Requests use the configured provider endpoint unless intercepted by tests.}
 
 \item{automatic_download}{Mode for incomplete downloads. \code{"AUTO_ACCEPT"}
 saves the available data and marks the month complete, \code{"AUTO_REJECT"}

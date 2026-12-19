@@ -25,7 +25,9 @@
 #' @param directory_id Qualtrics directory ID for contact lists. Defaults to `Sys.getenv("QUALTRICS_DIRECTORY_ID")`.
 #' @param library_id Qualtrics library ID that contains the survey. Defaults to `Sys.getenv("QUALTRICS_LIBRARY_ID")`.
 #' @param message_id Qualtrics message/template ID to use for distribution. Defaults to `Sys.getenv("QUALTRICS_MESSAGE_ID")`.
-#' @param participants Optional participant data frame. If NULL, `get_weekly_personnel_list()` will be used.
+#' @param participants Optional data frame with `FirstName`, `LastName`, and
+#'   `Email` columns. If `NULL`, loads the snapshot for the system date's
+#'   calendar month using [get_weekly_personnel_list()].
 #' @param base_url HTTPS origin for mailing-list, contact and distribution requests.
 #'   Defaults to `https://usf.az1.qualtrics.com`.
 #' @param upload_root_folder Root folder for the personnel snapshot and weekly log.

@@ -12,7 +12,8 @@ create_new_folder(folderPath, root_path = NULL)
 \item{root_path}{Character string specifying root directory (default: current working directory)}
 }
 \value{
-NULL (function called for side effects)
+Invisibly returns the result of \code{\link[=dir.create]{dir.create()}} when creating a
+directory, or \code{NULL} when the path already exists.
 }
 \description{
 Creates a new folder directory with optional root path specification.

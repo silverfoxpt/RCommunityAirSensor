@@ -11,11 +11,13 @@ format_timestamp(
 )
 }
 \arguments{
-\item{timestamp}{Character string or POSIXct timestamp to format}
+\item{timestamp}{Timestamp vector accepted by \code{\link[=convert_to_time]{convert_to_time()}}.}
 
 \item{tz}{Character string specifying target timezone (default: "UTC")}
 
-\item{original_format}{Character string specifying input format (default: "\%Y-\%m-\%dT\%H:\%M:\%SZ")}
+\item{original_format}{Format for character input. Defaults to ISO timestamps
+ending in \code{Z}. For a numeric offset in the input, use a matching format
+with \verb{\%z}.}
 }
 \value{
 Character string in ISO 8601 format
