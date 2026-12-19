@@ -29,7 +29,7 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 ### INFO-GEN-002
 
-**Current testing handoff.** The full offline suite passed after the five approved final review fixes, covering 223 cases and 1,680 assertions in 59 files. Both Qualtrics PDF cases ran, and a separate Clarity PDF replay covered a header-only hourly archive. The archive-frequency finding remains open for review. The user previously confirmed ordinary live downloads and monthly Qualtrics operation in their setup. [VER-GEN-308](../verification/README.md#ver-gen-308) · [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
+**Current testing handoff.** The full offline suite passed after the archive-frequency fix, covering 225 cases and 1,712 assertions in 59 files. Both Qualtrics PDF cases ran. The earlier Clarity PDF replay covered a header-only hourly archive. The user previously confirmed ordinary live downloads and monthly Qualtrics operation in their setup. [VER-DNL-308](../verification/README.md#ver-dnl-308) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
 
 ### INFO-GEN-003
 
@@ -68,7 +68,7 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-ANL-001
 
-**Analysis Report handoff.** Offline verification is complete for the focused Analysis Report suite. It covers helpers, records-folder precedence and forwarding, report clock and month selection, output provisioning, archive-to-PDF replay and installed template fallback. [VER-ANL-029](../verification/README.md#ver-anl-029) records the final regression selection, package-check comparison, coverage and mutation results. The subsequent unfiltered package suite also passed. Archive paths containing a frequency word can affect file selection. [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) · [Archive-to-PDF replay](../verification/README.md#ver-anl-026) · [Installed template replay](../verification/README.md#ver-anl-027) · [Open scientific comparability policy](../requirements/README.md#req-anl-407)
+**Analysis Report handoff.** Offline verification is complete for the focused Analysis Report suite. It covers helpers, records-folder precedence and forwarding, report clock and month selection, output provisioning, archive-to-PDF replay and installed template fallback. [VER-ANL-029](../verification/README.md#ver-anl-029) records the final regression selection, package-check comparison, coverage and mutation results. The subsequent unfiltered suite and the archive-frequency regression passed. The analysis loaders select frequency from the filenames for Clarity sensors, Clarity reference stations, and PurpleAir. [VER-DNL-308](../verification/README.md#ver-dnl-308) · [Archive-to-PDF replay](../verification/README.md#ver-anl-026) · [Installed template replay](../verification/README.md#ver-anl-027) · [Open scientific comparability policy](../requirements/README.md#req-anl-407)
 
 ## instant_report
 

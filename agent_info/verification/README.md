@@ -302,6 +302,14 @@ At `82ad770`, the existing download suite passed. The updated focused run includ
 
 **User-confirmed live downloads.** The user reported that ordinary Clarity and PurpleAir downloads worked in their setup. The download handoff records the confirmation at workflow level. Calendar boundaries and incomplete-download handling have separate offline replay evidence. [INFO-DNL-001](<../other information/README.md#info-dnl-001>) · [VER-DNL-301](#ver-dnl-301) · [VER-DNL-306](#ver-dnl-306)
 
+### VER-DNL-308
+
+**Archive frequency comes from the filename.** The integration regression used three daily CSVs and a folder rename from `Archives` to `Hourly-Archives`. On the original `3fae0c4` source, the rename caused seven failures. Both Instant Report hourly label lists and all five hourly data lists contained one file each. With the fix, both folder names produced the expected daily IDs, filenames, and PurpleAir PM2.5 value, and all hourly results were empty. The regression passed all 30 assertions. [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) · [TEST-DNL-965](../testing/README.md#test-dnl-965)
+
+The filename unit test passed two assertions covering the supported positions in current and legacy names, a custom PurpleAir suffix, unrelated frequency text, an ambiguous name, and empty input. Restoring the full-path filters in an isolated copy reproduced the seven integration failures. Giving the trailing token precedence over the current PurpleAir and legacy frequency fields failed the unit test. The four regenerated help topics had the same `tools::checkRd()` diagnostics as the baseline. [TEST-DNL-966](../testing/README.md#test-dnl-966)
+
+The unfiltered [TEST-GEN-903](../testing/README.md#test-gen-903) run used a disposable tracked copy of `3fae0c4` with the fix and tests. Windows R 4.6.2, Pandoc 3.14, and TeX Live 2026 ran 225 cases and 1,712 assertions in 59 files. The run reported zero failures, errors, or skips, and the same 65 warnings as [VER-GEN-308](#ver-gen-308). Both Qualtrics PDF cases rendered. The tested source, test, and generated help files matched the workspace files by SHA-256.
+
 ## monthly_qualtrics
 
 ### VER-MQL-001

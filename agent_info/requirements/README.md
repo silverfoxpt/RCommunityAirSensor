@@ -166,6 +166,8 @@ Legacy alias `REQ-UT-004`. Mapped cases [TEST-DNL-006](../testing/README.md#test
 
 **Archive file dates. Documented.** Use the first and last dates of the preceding UTC calendar month. Clarity reference filenames use two-digit years. Clarity and PurpleAir sensor names use four-digit years. [VER-DNL-301](../verification/README.md#ver-dnl-301)
 
+**Archive frequency. User-approved.** Daily and hourly selection for Clarity sensors, Clarity reference stations, and PurpleAir uses the filename's averaging-period field. Renaming an upload folder preserves the file's frequency. Readers support the current and legacy layouts and can use a single unambiguous frequency token in other archive filenames. [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) · [TEST-DNL-965](../testing/README.md#test-dnl-965) · [TEST-DNL-966](../testing/README.md#test-dnl-966)
+
 Legacy alias `REQ-UT-005`. Mapped cases [TEST-DNL-006](../testing/README.md#test-dnl-006) · [TEST-DNL-008](../testing/README.md#test-dnl-008) · [TEST-DNL-361](../testing/README.md#test-dnl-361) · [TEST-DNL-381](../testing/README.md#test-dnl-381).
 
 ### REQ-DNL-306

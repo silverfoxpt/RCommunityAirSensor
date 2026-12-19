@@ -28,8 +28,8 @@ A named list containing \code{PurpleAirDay}, \code{PurpleAirHour}, and \code{Pur
 }
 \description{
 Loads the PurpleAir monthly CSV exports for a target month. The function reads
-the daily and hourly files, keys them by datasource ID extracted from the file
-names, and returns the data structures used by the analysis reports.
+the CSVs using the frequency and datasource ID in each filename, and returns
+the data structures used by the analysis reports.
 }
 \details{
 \strong{Run:}

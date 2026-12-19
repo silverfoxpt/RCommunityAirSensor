@@ -44,7 +44,7 @@ returns the data structures used by the analysis reports.
 
 \strong{Data processing details:}
 \itemize{
-\item Daily and hourly files are filtered from the monthly CSV export folders.
+\item Daily and hourly files are identified by their filenames in the monthly CSV export folders.
 \item Files are kept only when they include a \code{datasourceId} column.
 \item The returned lists are named by the first \code{datasourceId} value in each file.
 \item Reference data are loaded from the \code{Clarity-Reference} export folder.

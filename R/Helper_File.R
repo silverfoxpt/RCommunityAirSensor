@@ -253,6 +253,29 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
   return(readReferenceTracking)
 }
 
+archive_file_frequency <- function(path) {
+  filenames <- basename(path)
+  # Older exports place the frequency before the ID. Current PurpleAir exports
+  # can add a suffix after the frequency, while Clarity exports end with it.
+  legacy_prefix <- "^(?:(?:[0-9]{8}-[0-9]{8}_)?(?:PA|PurpleAir)|CN|CL|Clarity)_(Daily|Hourly)_"
+  purpleair_field <- "^[0-9]{8}-[0-9]{8}_(?:PA|PurpleAir)_[0-9]{4,6}-[^_]*_[^_]*_(Daily|Hourly)(?=[_.-])"
+  export_suffix <- "_(Daily|Hourly)(?:_PM25-atm-alt-T-H)?\\.csv$"
+  frequency <- dplyr::coalesce(
+    stringr::str_match(filenames, legacy_prefix)[, 2L],
+    stringr::str_match(filenames, purpleair_field)[, 2L],
+    stringr::str_match(filenames, export_suffix)[, 2L]
+  )
+
+  # Other archive names can supply a single unambiguous frequency token.
+  unmatched <- is.na(frequency)
+  tokens <- stringr::str_extract_all(filenames[unmatched], "(?<![[:alnum:]])(?:Daily|Hourly)(?![[:alnum:]])")
+  frequency[unmatched] <- vapply(tokens, function(matches) {
+    matches <- unique(matches)
+    if (length(matches) == 1L) matches else NA_character_
+  }, character(1))
+  frequency
+}
+
 #' Identify and read PurpleAir archive files
 #'
 #' These helpers recognize four- to six-digit PurpleAir sensor IDs. Numeric
@@ -324,7 +347,8 @@ read_purpleair_archive_data <- function(files) {
 #'
 #' @details
 #' Loads daily and hourly CSVs with a four- to six-digit sensor index in the
-#' filename and a `time_stamp` column. The returned lists are named by sensor index.
+#' filename and a `time_stamp` column. The filename also determines the frequency.
+#' The returned lists are named by sensor index.
 #'
 #' @examples
 #' \dontrun{
@@ -356,9 +380,10 @@ load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
     paste(sensorType, startDate, endDate, sep = ".")
   )
 
-  files <- purpleair_archive_files(folderName)
-  dailyFiles <- dplyr::filter(files, grepl("Daily", Filename))
-  hourlyFiles <- dplyr::filter(files, grepl("Hourly", Filename))
+  files <- purpleair_archive_files(folderName) %>%
+    dplyr::mutate(Frequency = archive_file_frequency(Filename))
+  dailyFiles <- dplyr::filter(files, Frequency == "Daily")
+  hourlyFiles <- dplyr::filter(files, Frequency == "Hourly")
 
   list(
     Daily = read_purpleair_archive_data(dailyFiles),
@@ -380,7 +405,8 @@ load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 #'
 #' @details
 #' Searches for CSV files in the Clarity archive folder and loads data
-#' that contains valid `datasourceId` columns. Header-only files with a recognized
+#' that contains valid `datasourceId` columns. The filename determines the frequency.
+#' Header-only files with a recognized
 #' Clarity sensor filename retain their headers under the ID in the filename.
 #' File labels include archives without usable readings.
 #'
@@ -416,10 +442,10 @@ load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 
   # Get list of CSV files in the archive folder
   fileNames <- list.files(path = folderName, pattern = "\\.csv$", full.names = TRUE)
-  files <- data.frame(Filename = fileNames) %>% dplyr::as_tibble()
+  files <- tibble::tibble(Filename = fileNames, Frequency = archive_file_frequency(fileNames))
 
-  dailyFiles <- dplyr::filter(files, grepl("Daily", Filename))
-  hourlyFiles <- dplyr::filter(files, grepl("Hourly", Filename))
+  dailyFiles <- dplyr::filter(files, Frequency == "Daily")
+  hourlyFiles <- dplyr::filter(files, Frequency == "Hourly")
 
   read_archives <- function(paths) {
     tables <- lapply(paths, utils::read.csv)
@@ -440,9 +466,9 @@ load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 
   return(list(
     Daily = read_archives(dailyFiles$Filename),
-    DailyLabel = dailyFiles,
+    DailyLabel = dplyr::select(dailyFiles, Filename),
     Hourly = read_archives(hourlyFiles$Filename),
-    HourlyLabel = hourlyFiles
+    HourlyLabel = dplyr::select(hourlyFiles, Filename)
   ))
 }
 

@@ -13,7 +13,7 @@
 #' 5. Loads monitor metadata for the Clarity sensors and reference sites.
 #'
 #' **Data processing details:**
-#' - Daily and hourly files are filtered from the monthly CSV export folders.
+#' - Daily and hourly files are identified by their filenames in the monthly CSV export folders.
 #' - Files are kept only when they include a `datasourceId` column.
 #' - The returned lists are named by the first `datasourceId` value in each file.
 #' - Reference data are loaded from the `Clarity-Reference` export folder.
@@ -99,13 +99,15 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
 
   file_names <- list.files(path = clarity_folder, pattern = "\\.csv$", full.names = TRUE)
   reference_file_names <- list.files(path = clarity_reference_folder, pattern = "\\.csv$", full.names = TRUE)
-  files <- tibble::as_tibble(data.frame(Filename = file_names))
-  if (!any(grepl("Daily|Hourly", basename(c(file_names, reference_file_names))))) {
+  files <- tibble::tibble(Filename = file_names, Frequency = archive_file_frequency(file_names))
+  reference_files <- tibble::tibble(Filename = reference_file_names,
+                                    Frequency = archive_file_frequency(reference_file_names))
+  if (all(is.na(c(files$Frequency, reference_files$Frequency)))) {
     stop("No Clarity daily or hourly archive files found in ", clarity_folder,
          " or ", clarity_reference_folder, call. = FALSE)
   }
 
-  daily_files <- dplyr::filter(files, grepl("Daily", Filename))
+  daily_files <- dplyr::filter(files, Frequency == "Daily")
   daily_data <- purrr::map(
     dplyr::pull(daily_files, Filename),
     function(x) {
@@ -130,7 +132,7 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
   )
   names(daily_data) <- daily_sensor_ids
 
-  hourly_files <- dplyr::filter(files, grepl("Hourly", Filename))
+  hourly_files <- dplyr::filter(files, Frequency == "Hourly")
   hourly_data <- purrr::map(
     dplyr::pull(hourly_files, Filename),
     function(x) {
@@ -155,9 +157,7 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
   )
   names(hourly_data) <- hourly_sensor_ids
 
-  reference_files <- tibble::as_tibble(data.frame(Filename = reference_file_names))
-
-  reference_daily_files <- dplyr::filter(reference_files, grepl("Daily", Filename))
+  reference_daily_files <- dplyr::filter(reference_files, Frequency == "Daily")
   daily_reference_data <- purrr::map(
     dplyr::pull(reference_daily_files, Filename),
     function(x) {
@@ -181,7 +181,7 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
     }
   )
 
-  reference_hourly_files <- dplyr::filter(reference_files, grepl("Hourly", Filename))
+  reference_hourly_files <- dplyr::filter(reference_files, Frequency == "Hourly")
   hourly_reference_data <- purrr::map(
     dplyr::pull(reference_hourly_files, Filename),
     function(x) {
@@ -224,8 +224,8 @@ load_data_from_month_clarity <- function(start_date_of_month = Sys.time(),
 #' Load monthly PurpleAir CSV exports
 #'
 #' Loads the PurpleAir monthly CSV exports for a target month. The function reads
-#' the daily and hourly files, keys them by datasource ID extracted from the file
-#' names, and returns the data structures used by the analysis reports.
+#' the CSVs using the frequency and datasource ID in each filename, and returns
+#' the data structures used by the analysis reports.
 #'
 #' @details
 #' **Run:**
@@ -310,11 +310,12 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
     stop("PurpleAir export folder not found: ", purple_air_folder)
   }
 
-  files <- purpleair_archive_files(purple_air_folder)
-  if (!any(grepl("Daily|Hourly", basename(files$Filename)))) {
+  files <- purpleair_archive_files(purple_air_folder) %>%
+    dplyr::mutate(Frequency = archive_file_frequency(Filename))
+  if (all(is.na(files$Frequency))) {
     stop("No PurpleAir daily or hourly archive files found: ", purple_air_folder, call. = FALSE)
   }
-  daily_files <- dplyr::filter(files, grepl("Daily", Filename))
+  daily_files <- dplyr::filter(files, Frequency == "Daily")
   daily_data <- purrr::map(
     read_purpleair_archive_data(daily_files),
     function(x) {
@@ -326,7 +327,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
     }
   )
 
-  hourly_files <- dplyr::filter(files, grepl("Hourly", Filename))
+  hourly_files <- dplyr::filter(files, Frequency == "Hourly")
   hourly_data <- purrr::map(
     read_purpleair_archive_data(hourly_files),
     function(x) {

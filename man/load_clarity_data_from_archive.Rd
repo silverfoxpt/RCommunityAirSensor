@@ -23,7 +23,8 @@ Processes both daily and hourly data for the specified month.
 }
 \details{
 Searches for CSV files in the Clarity archive folder and loads data
-that contains valid \code{datasourceId} columns. Header-only files with a recognized
+that contains valid \code{datasourceId} columns. The filename determines the frequency.
+Header-only files with a recognized
 Clarity sensor filename retain their headers under the ID in the filename.
 File labels include archives without usable readings.
 }

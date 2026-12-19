@@ -134,3 +134,20 @@ test_that("load_clarity_data_from_archive reads clarity CSVs and names lists by 
     expect_s3_class(res$Daily$D200, "tbl_df")
   })
 })
+
+test_that("TEST-DNL-966: the archive frequency field takes precedence over other filename text", {
+  filenames <- c(
+    "20260401-20260430_CN_Daily_NODE-Owner_Daily_Hourly.csv",
+    "260401-260430_R_Hourly_Daily.csv",
+    "20260401-20260430_PA_123456-Owner_Hourly_Daily_PM25-atm-alt-T-H.csv",
+    "20260401-20260430_PA_123456-Owner_SITE_Daily_Hourly.csv",
+    "CL_Hourly_CLA002-Field_Daily.csv",
+    "PurpleAir_Daily_123456-Site_Hourly.csv",
+    "Export-Hourly-LAB.csv",
+    "HourlyBackup.csv",
+    "Notes_Daily_Hourly_backup.csv"
+  )
+  expected <- c("Hourly", "Daily", "Daily", "Daily", "Hourly", "Daily", "Hourly", NA, NA)
+  expect_identical(archive_file_frequency(file.path("Daily-Archives", "Hourly", filenames)), expected)
+  expect_identical(archive_file_frequency(character()), character())
+})

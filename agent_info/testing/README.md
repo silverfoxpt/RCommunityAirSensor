@@ -676,6 +676,14 @@ Both entry points reject invalid environment and argument values without provide
 
 Previous label `TC-DL-MODE-004`. Requirements [REQ-DNL-103](../requirements/README.md#req-dnl-103). Related records [VER-DNL-306](../verification/README.md#ver-dnl-306). Source [test-Download_Mode.R](../../tests/testthat/test-Download_Mode.R). Recorded status. Offline regression passed.
 
+### TEST-DNL-965
+
+**Archive frequency after an upload folder rename.** Black-box offline integration regression. Write one daily CSV each for a Clarity sensor, a Clarity reference station, and a PurpleAir sensor. Use the actual CSV readers and mock only workbook metadata. Exercise both Instant Report archive readers and both monthly analysis loaders before and after renaming the upload root from `Archives` to `Hourly-Archives`. Both runs must return the specified daily IDs, the original daily filenames and PM2.5 value, and empty hourly data and label lists. [REQ-DNL-305](../requirements/README.md#req-dnl-305) · [VER-DNL-308](../verification/README.md#ver-dnl-308) · [Test code](../../tests/testthat/test-Analysis_CalculateMain.R)
+
+### TEST-DNL-966
+
+**Archive filename frequency positions.** White-box unit regression with hand-specified expected frequencies for current Clarity sensor, Clarity reference and PurpleAir filenames, including a custom PurpleAir suffix. Check legacy frequency prefixes, a single standalone token in another export filename, a substring without a frequency token, an ambiguous filename, and empty input. Include `Daily` and `Hourly` in other parts of the filenames and in parent folder names. [REQ-DNL-305](../requirements/README.md#req-dnl-305) · [VER-DNL-308](../verification/README.md#ver-dnl-308) · [Test code](../../tests/testthat/test-Helper_File.R)
+
 ## monthly_qualtrics
 
 The header regressions use real temporary XLSX files with hand-written row-2 headings, two eligible sites, a private row and a short-code exclusion. The carry-forward regressions use literal incoming rows and all six monitor/reason combinations against a fixed April 2026 date. Compare entire tables and preserve classes and zero-row schema. The SOP acceptance cases use the current review cycle, public device checklist and prior-issue review in SOP F1c v5. [TEST-MQL-521](#test-mql-521) · [TEST-MQL-541](#test-mql-541) · [TEST-MQL-241](#test-mql-241) · [TEST-MQL-242](#test-mql-242) · [TEST-MQL-243](#test-mql-243) · [TEST-MQL-244](#test-mql-244)

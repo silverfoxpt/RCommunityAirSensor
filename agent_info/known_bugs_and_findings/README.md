@@ -142,7 +142,7 @@ Legacy alias `ISSUE-13`.
 
 ### BUG-DNL-114
 
-**Open. Text in an archive path can determine the reported averaging period.** The archive readers match `Daily` and `Hourly` anywhere in the full path. In a scratch upload folder beginning with `Hourly-Archives`, both providers' archive readers returned a daily-only CSV as both daily and hourly data. The analysis loaders use the same full-path filters. This can make daily measurements appear in hourly plots and completeness checks. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-DNL-305](../requirements/README.md#req-dnl-305) · [Instant archive readers](../../R/Helper_File.R) · [Analysis loaders](../../R/Analysis_CalculateMain.R)
+**Resolved offline. Archive filenames determine the averaging period.** The baseline returned daily-only CSVs as both daily and hourly after the upload folder was renamed `Hourly-Archives`. The defect reached both Instant Report archive readers and the monthly analysis paths for Clarity, Clarity reference stations, and PurpleAir. A shared filename classifier now uses the archive frequency field and recognizes the tested legacy layouts. The rename regression returned each daily CSV only in the daily results. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-DNL-308](../verification/README.md#ver-dnl-308) · [REQ-DNL-305](../requirements/README.md#req-dnl-305)
 
 ## monthly_qualtrics
 

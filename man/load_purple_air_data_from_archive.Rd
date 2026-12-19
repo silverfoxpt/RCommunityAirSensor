@@ -23,7 +23,8 @@ Processes both daily and hourly data for the specified month.
 }
 \details{
 Loads daily and hourly CSVs with a four- to six-digit sensor index in the
-filename and a \code{time_stamp} column. The returned lists are named by sensor index.
+filename and a \code{time_stamp} column. The filename also determines the frequency.
+The returned lists are named by sensor index.
 }
 \examples{
 \dontrun{
