@@ -172,6 +172,29 @@ test_that("MQ-U02: a monthly distribution links the requested survey, list and m
   payload <- qualtrics_request_json(request)
   expect_identical(payload$message, list(libraryId = "LIB-TEST", messageId = "MSG-TEST"))
   expect_identical(payload$recipients, list(mailingListId = "LIST-MAY"))
+  expect_identical(payload$header$subject, "May QA - month of 05-2026")
+  expect_identical(payload$sendDate, "2026-05-18T12:02:00Z")
   expect_identical(payload$surveyLink$surveyId, "SV-MAY")
   expect_identical(payload$surveyLink$type, "Multiple")
+  expect_identical(payload$surveyLink$expirationDate, "2026-06-18T12:00:00Z")
+})
+
+test_that("Qualtrics link expiry rolls back to the last day of the next UTC month", {
+  captured <- local_qualtrics_requests(list(result = list(id = "DIST-test")))
+  # The New York instant is already March 1 in UTC.
+  cases <- data.frame(
+    time = c("2026-01-31 12:00:00", "2024-01-31 12:00:00", "2026-02-28 19:30:00"),
+    timezone = c("UTC", "UTC", "America/New_York"),
+    expiry = c("2026-02-28T12:00:00Z", "2024-02-29T12:00:00Z", "2026-04-01T00:30:00Z")
+  )
+  local_mocked_bindings(Sys.time = function() now, .package = "base")
+
+  for (i in seq_len(nrow(cases))) {
+    now <- as.POSIXct(cases$time[[i]], tz = cases$timezone[[i]])
+    distribute_qualtrics_survey("dummy-token", "LIB-test", "MSG-test", "LIST-test", "Test", "SV-test",
+                               isMultiple = TRUE)
+    payload <- qualtrics_request_json(captured$requests[[i]])
+    expect_identical(payload$surveyLink$expirationDate, cases$expiry[[i]],
+                     info = paste(cases$time[[i]], cases$timezone[[i]]))
+  }
 })

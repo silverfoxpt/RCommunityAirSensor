@@ -250,8 +250,9 @@ publish_survey <- function(qualtrics_api_key, surveyID, base_url = "https://usf.
 #' Distribute a Qualtrics survey via mailing list
 #'
 #' Schedule a distribution using mailing lists, message/library references and a
-#' survey link. Times are computed relative to the current system time. The
-#' `base_url` parameter allows using different data centers.
+#' survey link. Links expire one calendar month from the current UTC time. If
+#' the next month lacks that day, the link expires on its last day at the same
+#' UTC time. The `base_url` parameter allows using different data centers.
 #'
 #' @param qualtrics_api_key API token for Qualtrics.
 #' @param libraryID Library identifier for the message template.
@@ -290,7 +291,9 @@ distribute_qualtrics_survey <- function(
   reply_to_email = "noreply@qualtrics.com",
   base_url = "https://usf.az1.qualtrics.com"
 ) {
-  header_subject <- paste0(qualtricsEmailSubject, " - month of ", strftime(Sys.time(), "%m-%Y", tz = "UTC"))
+  now <- lubridate::with_tz(Sys.time(), tzone = "UTC")
+  expiry <- lubridate::add_with_rollback(now, lubridate::period(months = 1))
+  header_subject <- paste0(qualtricsEmailSubject, " - month of ", strftime(now, "%m-%Y", tz = "UTC"))
 
   body <- list(
     message = list(libraryId = libraryID, messageId = messageID),
@@ -298,13 +301,10 @@ distribute_qualtrics_survey <- function(
     header = list(fromName = from_name, replyToEmail = reply_to_email, fromEmail = from_email, subject = header_subject),
     surveyLink = list(
       surveyId = surveyID,
-      expirationDate = strftime(
-        Sys.time() + lubridate::period(months = 1), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"
-      ) %>% as.character(),
+      expirationDate = strftime(expiry, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
       type = if (isMultiple) "Multiple" else "Individual"
     ),
-    #safeguards
-    sendDate = strftime(Sys.time() + lubridate::minutes(2), "%Y-%m-%dT%H:%M:%SZ", tz="UTC") %>% as.character()
+    sendDate = strftime(now + lubridate::minutes(2), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
   ) 
   
   req <- glue::glue("{base_url}/API/v3/distributions") %>%

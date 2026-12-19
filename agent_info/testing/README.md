@@ -720,7 +720,7 @@ Source review informed the unit and integration designs. The acceptance cases us
 
 **Qualtrics API helpers.**
 
-Cover request helpers in `Qualtrics_Helper_Main.R` with a table of hand-authored URL paths, HTTP methods, selected hosts and expected request bodies by action. Include survey/QSF, question, flow, contact and distribution operations. For distribution, pin the clock on an ordinary day and check the subject month, delayed send time and individual/multiple setting using literal expected strings. Exercise documented errors and check that a failed request stays a failure at the helper boundary. This detects routing to the default host despite an explicit choice, misplacing the survey ID, or dropping question fields. [BUG-MQL-008](../known_bugs_and_findings/README.md#bug-mql-008) · [Distribution help](../../man/distribute_qualtrics_survey.Rd)
+Cover request helpers in `Qualtrics_Helper_Main.R` with a table of hand-authored URL paths, HTTP methods, selected hosts and expected request bodies by action. Include survey/QSF, question, flow, contact and distribution operations. For distribution, pin the clock on an ordinary day and check the subject month, delayed send time and individual/multiple setting using literal expected strings. The expiry regression captures JSON for January 31 in a leap and a non-leap year and for an instant whose local and UTC months differ. Exercise documented errors and check that a failed request stays a failure at the helper boundary. This detects routing to the default host despite an explicit choice, misplacing the survey ID, or dropping question fields. [BUG-MQL-008](../known_bugs_and_findings/README.md#bug-mql-008) · [VER-WQL-312](../verification/README.md#ver-wql-312) · [Distribution help](../../man/distribute_qualtrics_survey.Rd)
 
 Unit plan. Previous label `UT-015`. Requirements [REQ-MQL-008](../requirements/README.md#req-mql-008) · [REQ-GEN-017](../requirements/README.md#req-gen-017) · [REQ-MQL-312](../requirements/README.md#req-mql-312) · [REQ-WQL-322](../requirements/README.md#req-wql-322). Related records [BUG-MQL-110](../known_bugs_and_findings/README.md#bug-mql-110). Relevant test code [test-Qualtrics_Helper_Main.R](../../tests/testthat/test-Qualtrics_Helper_Main.R).
 
@@ -1222,7 +1222,7 @@ Previous label `TC-F20-001`. Requirements [REQ-GEN-020](../requirements/README.m
 
 Both report workflows raise errors for a rejected submission, a zero success count and a response with no success count. Neither log gains a send entry.
 
-Previous label `TC-F20-002`. Requirements [REQ-GEN-020](../requirements/README.md#req-gen-020). Related records [VER-GEN-020](../verification/README.md#ver-gen-020). Source [test-Qualtrics_ReportSendLog.R](../../tests/testthat/test-Qualtrics_ReportSendLog.R). Recorded status. Offline regression passed.
+Previous label `TC-F20-002`. Requirements [REQ-GEN-020](../requirements/README.md#req-gen-020). Related records [VER-GEN-020](../verification/README.md#ver-gen-020) · [VER-WQL-310](../verification/README.md#ver-wql-310). Source [test-Qualtrics_ReportSendLog.R](../../tests/testthat/test-Qualtrics_ReportSendLog.R). Isolated offline replay passed 13 assertions.
 
 ### TEST-MQL-903
 
@@ -1252,7 +1252,7 @@ Previous label `TC-F20-005`. Requirements [REQ-GEN-120](../requirements/README.m
 
 ## weekly_qualtrics
 
-Follow the recorded weekly handoff and apply the caller-owned credentials rule. The weekly month-end expiry date still needs a decision. Design the zero-row retrieval replay using both previously saved CSVs and log entries, then attempt a valid retry. Reuse SMTP response oracles where the weekly report observes the same acceptance rule. [INFO-GEN-002](<../other information/README.md#info-gen-002>) · [VER-WQL-301](../verification/README.md#ver-wql-301) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [BUG-MQL-110](../known_bugs_and_findings/README.md#bug-mql-110)
+Follow the recorded weekly handoff and apply the caller-owned credentials rule. The shared month-end expiry uses the approved UTC rollover. The zero-row retrieval replay seeds both saved CSVs and log entries and verifies a valid retry. Weekly reporting uses the shared SMTP acceptance rule. [INFO-GEN-002](<../other information/README.md#info-gen-002>) · [VER-WQL-301](../verification/README.md#ver-wql-301) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [REQ-WQL-322](../requirements/README.md#req-wql-322) · [TEST-WQL-111](#test-wql-111)
 
 ### TEST-WQL-110
 
@@ -1293,6 +1293,14 @@ White-box unit regression. Requirements [REQ-WQL-409](../requirements/README.md#
 ### TEST-WQL-667
 
 **Weekly creation waits for confirmed publication.** For April 2, 2026, use a scratch weekly log and template update marker. Replay QSF export, multipart import returning `SV-week`, activation, and publication returning HTTP 503. Check the weekly log at publication time and after the error, and require the send entry point to skip while publication is pending. Follow with a successful publication of the same survey and verify one import and one completion across the run. Offline integration regression. The original run reproduced [BUG-WQL-107](../known_bugs_and_findings/README.md#bug-wql-107). The corrected replay passed 12 assertions, including the valid retry. [REQ-WQL-412](../requirements/README.md#req-wql-412) · [VER-WQL-308](../verification/README.md#ver-wql-308) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyCreation.R)
+
+### TEST-WQL-668
+
+**Generate and deliver the bundled weekly PDF.** Seed scratch weekly response and question-description CSVs, the April workbook with two monitors, the packaged weekly question shortlist and a roster with Maintainer, Admin and Analyst roles. Render the bundled template for April 2, 2026. Verify the PDF header and week-of-March-29 filename, zero send requests and an unchanged weekly log on the PDF-only call. A later call captures a single SMTP2GO request with the same PDF bytes as an attachment and the Maintainer and Admin as recipients. Return confirmed acceptance and check that exactly one `SendReport` is appended after the request. Offline integration regression. Passed 16 assertions. [REQ-GEN-020](../requirements/README.md#req-gen-020) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [VER-WQL-309](../verification/README.md#ver-wql-309) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyReport.R)
+
+### TEST-WQL-669
+
+**Retry a rejected weekly invitation.** Seed a published survey and an April snapshot with two eligible hosts. Replay accepted mailing-list and contact requests, a first distribution returning HTTP 500, and a second distribution returning HTTP 200. Verify the survey ID and both contact addresses on both attempts, byte-for-byte preservation of the log after the error, one `SendSurvey` entry after acceptance, and zero requests on a third call. Offline integration regression. Passed 10 assertions. [REQ-WQL-413](../requirements/README.md#req-wql-413) · [VER-WQL-311](../verification/README.md#ver-wql-311) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyInvitations.R)
 
 ## analysis_report
 

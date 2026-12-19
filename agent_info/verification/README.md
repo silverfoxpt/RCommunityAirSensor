@@ -719,6 +719,30 @@ The same case passed all 12 assertions with the correction. The 503 left creatio
 
 **Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with `^Workflow_QualtricsWeeklyCreation$`.
 
+### VER-WQL-309
+
+**Bundled weekly PDF and accepted email.** [TEST-WQL-668](../testing/README.md#test-wql-668) passed all 16 assertions at `e281825` plus the new case, with zero failures, errors, warnings or skips. Both calls rendered `CSV/Qualtrics/Weekly/Reports/WeeklyCommunitySensorReport - 2026-03-29.pdf` from the real saved CSV readers and April workbook. The first run preserved the log and made no send request. The second captured one SMTP2GO POST with the Maintainer and Admin addresses, the expected subject, and an attachment whose decoded bytes matched the PDF. The weekly log still matched its original hash when the request was submitted. The mock returned two accepted recipients, and the workflow appended one March 29 `SendReport` entry.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Workflow_QualtricsWeeklyReport$`. The run used Windows R 4.6.2, testthat 3.3.2, Pandoc 3.14 and local TeX Live 2026. Set `tinytex.install_packages = FALSE` and `tinytex.tlmgr.path` to the local `tlmgr`. The case renders the actual PDF twice and intercepts HTTP execution.
+
+### VER-WQL-310
+
+**Report send failures leave both send markers absent.** The existing [TEST-MQL-902](../testing/README.md#test-mql-902) passed all 13 assertions at `e281825` on Windows R 4.6.2 with testthat 3.3.2 and zero failures, errors, warnings or skips. The weekly and monthly report entry points raised the expected errors for an explicit rejection, a zero accepted count, and a reply missing the count. The weekly and monthly log actions remained `RetrieveResponse` after all six attempts. The case used real scratch logs and stubbed collectors, rendering, and SMTP2GO submission.
+
+**Reproduce.** Stage `TC-F20-002` and its `f20_report_fixture()` helper from [test-Qualtrics_ReportSendLog.R](../../tests/testthat/test-Qualtrics_ReportSendLog.R) in `test-Workflow_ReportSendFailureIsolated.R`. Run [TEST-GEN-903](../testing/README.md#test-gen-903) in the disposable copy with `^Workflow_ReportSendFailureIsolated$`.
+
+### VER-WQL-311
+
+**Weekly invitation rejection and retry.** [TEST-WQL-669](../testing/README.md#test-wql-669) passed all 10 assertions at `e281825` plus the new case, with zero failures, errors, warnings or skips on Windows R 4.6.2 and testthat 3.3.2. Both captured distributions targeted `SV_week_published` and the two contacts read from the April workbook. HTTP 500 left the weekly log hash unchanged, the accepted retry appended exactly one `SendSurvey` for March 29, and the third call made no requests. The workbook and log were real scratch files. HTTP execution and the mailing-list settling wait were stubbed.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable copy with `^Workflow_QualtricsWeeklyInvitations$`.
+
+### VER-WQL-312
+
+**Shared distribution link expiry.** On `e281825` plus the unit regression, the original helper failed all three new assertions. Both January 31 payloads contained a null expiry. February 28, 2026 at 19:30 New York time produced `2026-03-28T23:30:00Z` even though the UTC start date was March 1. With the UTC rollover correction, the captured expiries were `2026-02-28T12:00:00Z`, `2024-02-29T12:00:00Z` and `2026-04-01T00:30:00Z`, respectively. The ordinary-day replay also verified the subject month, the two-minute send delay and the June 18 expiry. The focused offline unit run passed 28 cases and 124 assertions across six files with zero failures, errors, warnings or skips. The regenerated distribution help passed `tools::checkRd()`. [TEST-MQL-015](../testing/README.md#test-mql-015) · [REQ-WQL-322](../requirements/README.md#req-wql-322)
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with `^(Qualtrics_(Monthly|Weekly)_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The run used Windows R 4.6.2 and testthat 3.3.2. HTTP execution was mocked.
+
 ## analysis_report
 
 ### VER-ANL-012

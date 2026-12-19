@@ -368,13 +368,13 @@ Legacy alias `REQ-IT-004`. Mapped cases [TEST-MQL-226](../testing/README.md#test
 
 ### REQ-WQL-322
 
-**Month-end link expiry. Open.** Decide the expiry when the next month lacks the current day. A lookup on January 31 reproduced a missing date. This also applies to shared distribution where its link type uses the expiry. [BUG-MQL-110](../known_bugs_and_findings/README.md#bug-mql-110)
+**Month-end link expiry. User-approved.** The shared distribution helper sets expiry one calendar month from the current UTC date and time. If the next month lacks that day, use its last day and keep the same UTC time. Use the UTC calendar even when R is configured for a different time zone. [BUG-MQL-110](../known_bugs_and_findings/README.md#bug-mql-110) · [TEST-MQL-015](../testing/README.md#test-mql-015) · [VER-WQL-312](../verification/README.md#ver-wql-312)
 
 Legacy alias `REQ-UT-022`.
 
 ### REQ-WQL-409
 
-**Caller-owned credentials. User-approved December 15, 2026.** Weekly retrieval uses the session's preconfigured Qualtrics credentials and base URL and leaves them unchanged on success or failure. The caller configures the desired account before retrieval. The retrieval entry point takes the date and upload root. The unit regression passed. The retrieval-to-report replay remains planned. [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [TEST-WQL-666](../testing/README.md#test-wql-666) · [TEST-WQL-110](../testing/README.md#test-wql-110)
+**Caller-owned credentials. User-approved December 15, 2026.** Weekly retrieval uses the session's preconfigured Qualtrics credentials and base URL and leaves them unchanged on success or failure. The caller configures the desired account before retrieval. The retrieval entry point takes the date and upload root. Both the unit regression and retrieval-to-report replay passed offline. [BUG-WQL-105](../known_bugs_and_findings/README.md#bug-wql-105) · [TEST-WQL-666](../testing/README.md#test-wql-666) · [TEST-WQL-110](../testing/README.md#test-wql-110)
 
 Legacy alias `REQ-IT-009`.
 
@@ -389,6 +389,10 @@ Legacy alias `REQ-IT-009`.
 ### REQ-WQL-412
 
 **Confirm publication before completing weekly creation. User-approved.** Keep the survey ID returned by a successful QSF import for retry. Record `CreateSurvey` only after Qualtrics confirms publication of that ID. Sending stays ineligible while publication is pending. A retry uses the saved ID and records one completion after confirmed publication. [TEST-WQL-667](../testing/README.md#test-wql-667) · [BUG-WQL-107](../known_bugs_and_findings/README.md#bug-wql-107) · [REQ-MQL-202](#req-mql-202)
+
+### REQ-WQL-413
+
+**Retry rejected weekly invitations. User-approved.** A distribution request rejected with HTTP 500 leaves the weekly send log unchanged. A later accepted distribution for the published survey and eligible hosts records one `SendSurvey` entry. Subsequent calls for that week skip distribution. [TEST-WQL-669](../testing/README.md#test-wql-669) · [VER-WQL-311](../verification/README.md#ver-wql-311)
 
 ## analysis_report
 

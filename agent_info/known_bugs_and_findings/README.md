@@ -200,7 +200,7 @@ Legacy alias `ISSUE-13`.
 
 ### BUG-MQL-110
 
-**A month-end distribution calculation can produce a missing expiry. Status awaiting a weekly expiry policy.** Adding one calendar month to `2024-01-31T12:00:00Z` can yield `NA` because February lacks day 31. The approved monthly Multiple Completes workflow places the cutoff in its retrieval schedule. Weekly rollover needs a requested rule before asserting an exact value. Required decision [REQ-WQL-322](../requirements/README.md#req-wql-322). Planned helper scope [TEST-MQL-015](../testing/README.md#test-mql-015). Related finding [BUG-MQL-210](#bug-mql-210). [Distribution helper](../../R/Qualtrics_Helper_Main.R) [Distribution contract](../../man/distribute_qualtrics_survey.Rd)
+**The distribution calculation produced a missing month-end expiry. Corrected and unit-verified.** Adding a calendar month to January 31 produced a missing date. Calculating in the caller's local time could also select the wrong UTC date. The shared helper now uses the UTC calendar and rolls back to the next month's last day when needed. The monthly Multiple Completes workflow places its operational cutoff in the retrieval schedule. [REQ-WQL-322](../requirements/README.md#req-wql-322) · [TEST-MQL-015](../testing/README.md#test-mql-015) · [VER-WQL-312](../verification/README.md#ver-wql-312) · [BUG-MQL-210](#bug-mql-210) · [Distribution contract](../../man/distribute_qualtrics_survey.Rd)
 
 Legacy alias `ISSUE-10`.
 

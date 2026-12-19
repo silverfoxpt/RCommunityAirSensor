@@ -47,8 +47,9 @@ Parsed JSON response from the distribution request.
 }
 \description{
 Schedule a distribution using mailing lists, message/library references and a
-survey link. Times are computed relative to the current system time. The
-\code{base_url} parameter allows using different data centers.
+survey link. Links expire one calendar month from the current UTC time. If
+the next month lacks that day, the link expires on its last day at the same
+UTC time. The \code{base_url} parameter allows using different data centers.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
