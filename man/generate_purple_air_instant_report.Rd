@@ -20,8 +20,8 @@ generate_purple_air_instant_report(
 }
 \arguments{
 \item{current_date}{Date or timestamp used to select the preceding month.
-Defaults to today in the report timezone. The selected month requires saved
-archive data.}
+Defaults to the current instant. The reference date in the report timezone
+also dates the output path. The selected month requires saved archive data.}
 
 \item{upload_root_folder}{Character string specifying the root folder for report output. Defaults to the \code{UPLOAD_ROOT_FOLDER} environment variable.}
 
@@ -47,31 +47,19 @@ PurpleAir instant-report template otherwise.}
 Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} for Eastern time with daylight saving.}
 }
 \value{
-NULL. The function is called for its side effects.
+Invisibly returns \code{NULL}. The function writes the report PDF.
 }
 \description{
-Creates the monthly PurpleAir sensor health report, including current status,
-recent hourly data checks, archive validation, and completeness checks, then
-renders the result to a PDF report.
+The PurpleAir instant report combines live device status with hourly
+quality checks and coverage of the saved monthly archive.
 }
 \details{
-\strong{Run:}
-\enumerate{
-\item Validates the output root folder, records root folder, API key, and report template.
-\item Determines the previous month reporting window and output location.
-\item Reads PurpleAir monitor metadata from the tracking workbook.
-\item Retrieves current status and recent hourly measurements from the PurpleAir API.
-\item Evaluates sensor malfunction indicators, archive coverage, and completeness.
-\item Renders the report template to a PDF file.
-}
-
-\strong{Data processing details:}
-\itemize{
-\item Uses the tracked sensor IDs to request status and hourly PurpleAir data.
-\item Normalizes timestamps and quality checks before report rendering.
-\item Splits recent hourly data by sensor ID for per-sensor QA/QC summaries.
-\item Joins monitor short codes into each summary table for display in the report.
-}
+The function requests hourly history for the previous calendar month in
+\code{timezone} and checks coverage against the corresponding UTC archive
+month. Its online check compares the provider's current last-seen
+timestamp with \code{current_date}. A Date represents midnight in
+\code{timezone}, so a status check for a historical month can use a reference
+time earlier than the latest reading.
 
 \strong{File structure:}
 \preformatted{
@@ -81,16 +69,19 @@ renders the result to a PDF report.
 }
 \section{Error handling}{
 
-Stops with a clear message if folders, credentials, the Excel tracking file, or the report template are missing or invalid.
+Stops if required folders, credentials, the tracking workbook, or the
+template are missing or invalid, or if the selected archive has no usable data.
 }
 
 \examples{
 \dontrun{
-generate_purple_air_instant_report()
+# Requires PurpleAir credentials, May archives, Pandoc, and LaTeX.
+generate_purple_air_instant_report(current_date = as.Date("2026-06-01"))
 }
 
 }
 \seealso{
+\code{\link{save_purpleAir_to_csv}},
 \code{\link{read_monitor_info_from_monitor_tracking}},
 \code{\link{test_sensor_malfunction_result_report_purpleAir}},
 \code{\link{test_full_headers_report_purpleAir}},

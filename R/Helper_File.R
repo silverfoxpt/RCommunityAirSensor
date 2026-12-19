@@ -60,29 +60,43 @@ read_tracking_sheet <- function(path, sheet, last_column) {
   )
 }
 
-#' Read Monitor Information from Tracking File
+#' Read monitor metadata from the tracking workbook
 #'
-#' Extracts sensor information from CAMNMonitorTracking.xlsx based on sensor type.
-#' Filters and processes data according to type-specific criteria.
+#' The `MonitorStatus` sheet of `CAMNMonitorTracking.xlsx` identifies the
+#' monitors eligible for each provider or survey workflow. The function
+#' uses row 2 as the header before applying the selection rules.
 #'
-#' @param type Character string specifying sensor type ("Clarity", "PurpleAir", "Qualtrics")
-#' @param listAvailableSensor Character vector to filter sensors (optional)
+#' @param type One of `"Clarity"`, `"PurpleAir"`, or `"Qualtrics"`.
+#' @param listAvailableSensor Optional character vector of API IDs. Only
+#'   matching `DeviceID` rows are retained. The default `NULL` keeps all
+#'   eligible rows.
 #' @param records_folder Folder containing CAMNMonitorTracking.xlsx. Defaults to
 #'   `Sys.getenv("RECORDS_ROOT_FOLDER")`.
 #'
-#' @return Tibble containing filtered monitor information with standardized columns
+#' @return A tibble with one row per eligible workbook row in workbook order.
+#'   It includes `DeviceID` (API ID), `OrgID`, `ShortCode`, `SiteName`, the
+#'   sharing setting, and owner. Clarity and PurpleAir results also include
+#'   `Type` and `Subtype`. A workbook with no matching rows yields a
+#'   zero-row tibble.
 #'
 #' @details
-#' Reads from MonitorStatus sheet and applies type-specific filtering:
-#' - Clarity: CN prefix, device ID starts with "D", valid organization ID
-#' - PurpleAir: PA prefix, four- to six-digit sensor index, public data sharing
-#' - Qualtrics: Non-empty rows, valid short codes, public sharing
+#' Clarity selects labels beginning with `CN`, API IDs beginning with `D`,
+#' and organization IDs of at least six characters. PurpleAir selects
+#' labels beginning with `PA`, valid four- to six-digit sensor indices, and
+#' a sharing setting containing lowercase `public`. Qualtrics selects
+#' nonempty rows with a short code of at least three characters and the
+#' same sharing rule.
+#'
+#' A Clarity or PurpleAir monitor with a short code in the reference-site
+#' sheet is classified as co-located. For the remaining monitors from those
+#' providers, the function checks for `park` in the site name, ignoring case,
+#' to assign park or non-park status.
 #'
 #' @examples
-#' \dontrun{
-#' clarity_sensors <- read_monitor_info_from_monitor_tracking("Clarity")
-#' pa_sensors <- read_monitor_info_from_monitor_tracking("PurpleAir")
-#' }
+#' example_records <- system.file("extdata", package = "CoAirSensor", mustWork = TRUE)
+#' monitors <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = example_records)
+#' nrow(monitors)
+#' @seealso [setup_excel_file()], [read_reference_info_from_monitor_tracking()]
 #'
 #' @export
 #' @concept role:helper

@@ -1,72 +1,108 @@
 ---
-title: "Downloading Monthly Clarity & PurpleAir Data"
+title: "Download a month of sensor data"
+description: "Prepare the tracking workbook and build a UTC archive for Clarity or PurpleAir."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Downloading Monthly Clarity & PurpleAir Data}
+  %\VignetteIndexEntry{Download a month of sensor data}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = TRUE, warning = TRUE)
+CoAirSensor uses the tracking workbook to decide which monitors to request
+from Clarity and PurpleAir. It stores the hourly and daily measurements in
+monthly archives that you can inspect in R or use to generate reports.
+
+## Set up the project folders
+
+Run `CoAirSensor::setup_helper()` in interactive R to enter the credentials
+for your provider. Clarity uses `CLARITYAPI`, and PurpleAir uses
+`PURPLEAPI`. The setup prompts also prepare the records folder
+(`RECORDS_ROOT_FOLDER`) for the tracking workbook and the upload folder
+(`UPLOAD_ROOT_FOLDER`) for the archives and other outputs. Restart R to load
+the saved settings.
+
+Fill in `CAMNMonitorTracking.xlsx` in the records folder, keeping the
+worksheet names and row 2 headers that setup creates. To check the upload
+folder, pass its path and `debug = TRUE` to
+`CoAirSensor::check_folder_and_file_structure()`. The check identifies
+missing folders, files, or headings.
+
+| Sheet | What to record |
+| --- | --- |
+| `MonitorStatus` | One row per monitor, including the label, API ID, site short code, deployed location, sharing setting and owner. Enter the organization ID for Clarity. |
+| `ReferenceSiteData` | Any reference station datasource IDs, site names, short codes, and collection flags for PM2.5 and NO2. A shared short code identifies a co-located sensor and reference site in analysis. |
+| `SitesAndHosts` | Site short codes and host information for workflows that use contact details. |
+
+The package selects Clarity rows with labels beginning with `CN`, API IDs
+beginning with `D`, and organization IDs of at least six characters.
+PurpleAir rows need a label beginning with `PA`, a four- to six-digit
+sensor index, and a sharing setting containing lowercase `public`. The API
+ID connects each workbook row to its measurements.
+
+## Preview which monitors are eligible
+
+The bundled workbook illustrates how many rows meet the selection rules for
+each provider. The example reads it locally and prints the counts. Omit
+`records_folder` to run the same check against the workbook you configured
+during setup.
+
+```{r check-monitor-selection}
 library(CoAirSensor)
 
 example_records <- system.file("extdata", package = "CoAirSensor", mustWork = TRUE)
+clarity <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = example_records)
+purpleair <- read_monitor_info_from_monitor_tracking("PurpleAir", records_folder = example_records)
+c(Clarity = nrow(clarity), PurpleAir = nrow(purpleair))
 ```
 
-## Set up a monthly download
+A count of zero for a provider means the workbook supplied no eligible rows.
+Compare the result with the expected monitor list before requesting data.
 
-Run `setup_helper()` to set `UPLOAD_ROOT_FOLDER` and `RECORDS_ROOT_FOLDER`,
-then populate `CAMNMonitorTracking.xlsx` in the records folder. Set
-`CLARITYAPI` for Clarity and `PURPLEAPI` for PurpleAir during setup and restart
-R to load the saved settings. The monthly download
-functions use the previous UTC calendar month relative to `current_date` and
-write the archive CSVs under `UPLOAD_ROOT_FOLDER`.
+## Download and locate the files
 
-The following live calls request May 2026 by using a June reference date.
+A download with June 1, 2026 as `current_date` requests all of May in UTC.
+Run the call for each configured provider. The downloader authenticates
+with that provider and writes the measurements under the upload folder.
 
-```{r live-download, eval=FALSE}
-save_clarity_to_csv(current_date = as.Date("2026-06-01"))
-save_purpleAir_to_csv(current_date = as.Date("2026-06-01"))
+```{r live-download, eval = FALSE}
+reference_date <- as.Date("2026-06-01")
+save_clarity_to_csv(current_date = reference_date)
+save_purpleAir_to_csv(current_date = reference_date)
 ```
 
-## Incomplete downloads
+Clarity requests daily and hourly measurements by default, and the monthly
+analysis reports use both frequencies. PurpleAir requests 1,440-minute
+and 60-minute histories on every download. The paths below are relative to
+`UPLOAD_ROOT_FOLDER`.
 
-If any request fails during `save_clarity_to_csv()` or `save_purpleAir_to_csv()`,
-the function finishes the remaining requests and lists the failures. Set
-`AUTOMATIC_DOWNLOAD` in your environment, or pass `automatic_download` to
-either function to override it.
+| Data | May 2026 folder | Identifiers and timestamps |
+| --- | --- | --- |
+| Clarity monitors | `CSV/Clarity/Clarity.2026-05-01.2026-05-31/` | `datasourceId`, `startOfPeriod`, `endOfPeriod` |
+| Clarity reference stations | `CSV/Clarity-Reference/Clarity.2026-05-01.2026-05-31/` | The same fields, keyed to station datasource IDs |
+| PurpleAir monitors | `CSV/PurpleAir/PurpleAir.2026-05-01.2026-05-31/` | `sensor_index`, `time_stamp` (formatted in UTC) |
+
+Clarity uses period-specific names for PM2.5 (µg/m³) and NO2 (ppb), so the
+names differ between hourly and daily files. PurpleAir includes several
+PM2.5 estimates (µg/m³) and records the temperature inside the sensor
+housing in °F.
+[Clarity metrics dictionary](https://api-docs.clarity.io/v2/measurements/metrics-dictionary.html) ·
+[PurpleAir field descriptions](https://community.purpleair.com/t/api-fields-descriptions/4652)
+
+## Choose how to handle incomplete requests
+
+When some requests fail, the downloader attempts the remaining requests and
+lists the failures. Choose a setting for `AUTOMATIC_DOWNLOAD` in the job
+environment or pass `automatic_download` to override it for one call.
 
 | Mode | Action when a request fails |
 | --- | --- |
-| `AUTO_ACCEPT` | Saves available data and marks the month `COMPLETED`. |
+| `AUTO_ACCEPT` | Saves available data and records `COMPLETED`, including when every request failed. Subsequent calls skip the month. |
 | `AUTO_REJECT` | Leaves the archive and log untouched so the month can be retried. |
-| `MANUAL` | Asks for `Y` or `N` in interactive R. A non-interactive run follows `AUTO_REJECT`. |
+| `MANUAL` | Prompts for `Y` or `N` in interactive R. Scheduled or other non-interactive runs follow `AUTO_REJECT`. |
 
-The mode defaults to `MANUAL` when `AUTOMATIC_DOWNLOAD` is unset. Use the exact
-spelling and capitalization shown above. `AUTO_ACCEPT` and a manual `Y` mark
-the month complete even if every request failed. Later runs skip completed
-months. All three modes save and log fully successful downloads as usual.
-
-## Inspect the tracking workbook offline
-
-The following examples read monitor metadata from the workbook bundled in
-`extdata`. They run without API keys. The package's HTTP fixtures are used by
-the automated download tests.
-
-```{r load-clarity-metadata}
-clarity_sensors <- read_monitor_info_from_monitor_tracking(
-  type = "Clarity", records_folder = example_records
-)
-clarity_sensors
-```
-
-Read the PurpleAir metadata from the same workbook.
-
-```{r load-purpleair-metadata}
-purple_air_sensors <- read_monitor_info_from_monitor_tracking(
-  type = "PurpleAir", records_folder = example_records
-)
-purple_air_sensors
-```
-
+Mode names are case-sensitive and the default is `MANUAL` when
+`AUTOMATIC_DOWNLOAD` is unset. A `COMPLETED` entry in `ClarityLog.csv` or
+`PurpleAirLog.csv` under `CSV/Exports/` prevents a retry. An archive can
+still have gaps after a successful run, and the coverage tables in
+`vignette("sensor-reports", package = "CoAirSensor")` show which sensors and
+fields have missing data.

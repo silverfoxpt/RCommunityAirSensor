@@ -1,0 +1,128 @@
+---
+title: "Run Qualtrics quality assurance surveys"
+description: "Prepare a hosted survey, collect responses, and render the weekly or monthly QA report."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Run Qualtrics quality assurance surveys}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The monthly survey records an analyst's review of sensor data and follow-up
+issues, while the weekly survey collects health checks from site contacts.
+CoAirSensor creates each period's survey from a hosted template. The report
+uses the saved responses and tracking workbook snapshot to associate answers
+with monitors.
+
+## Prepare the project
+
+Run `CoAirSensor::setup_helper()` in interactive R to configure the project
+folders, Qualtrics credentials, and template IDs, then restart R to load
+the settings. The survey creation functions use the USF Qualtrics host.
+Template and distribution functions that accept a `base_url` argument use
+it for their requests. Response retrieval reads `QUALTRICS_BASE_URL` and
+`QUALTRICS_API_KEY` from the R session.
+
+The CSV files and workbook snapshots live under the upload root. Keep the
+headings created by setup when entering project data.
+
+| File or folder | Role in the workflow |
+| --- | --- |
+| `CSV/Imports/MainPersonnel.csv` | Lists the monthly analyst and the contacts with `Maintainer` or `Admin` roles for optional PDF email. |
+| `CSV/Imports/MonthlyUpdateQuestion.csv` and `WeeklyUpdateQuestion.csv` | Map hosted question IDs and export tags to the questions used in reports. Populate them to match your templates. |
+| `CSV/Imports/UnresolvedMonitor.csv` | Tracks monthly follow-up issues by origin date, device and reason. |
+| `CSV/QATimeshift/` | Holds dated copies of the tracking workbook. The reports read the snapshot for the selected calendar month. The weekly mailing list also uses site and host information from a snapshot. |
+| `CSV/Exports/` | Holds the update, weekly and monthly logs used to find the prior stages and saved files. |
+
+The invitation examples change hosted surveys and send messages to the
+configured recipients. Use a Qualtrics sandbox and test recipients for a
+trial run. PDF rendering uses the tools described in
+`vignette("sensor-reports", package = "CoAirSensor")`.
+
+## Run a monthly data review
+
+Fill in the tracking workbook, add one recipient with the `Analyst` role,
+and match the monthly question CSV to the hosted template. A tag such as
+`PATQuestion1` identifies matrix export columns such as `PATQuestion1_1`.
+The response map uses
+the numbered subquestion to link the answer to a monitor or follow-up
+issue. [Monthly template naming guide](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/human_doc/Qualtrics_Monthly_Template_Naming.md)
+
+Run the template update in the month of the survey. The updater saves a
+workbook snapshot and logs a successful update, which the creation function
+checks before publishing the survey. The invitation function reads the
+published survey's ID from the creation log.
+
+```{r monthly-invitation, eval = FALSE}
+library(CoAirSensor)
+
+survey_date <- Sys.Date()
+qualtrics_update_monthly_template_survey()
+qualtrics_create_monthly_survey(current_date = survey_date)
+qualtrics_send_monthly_survey(current_date = survey_date)
+```
+
+After the analyst submits a response, retrieve it and render the report
+using a date in the original survey month. That date selects the Qualtrics
+log entries and the report month, even if retrieval takes place later.
+The sensor download and instant report functions use their own date
+conventions to select the measurement month.
+
+```{r monthly-report, eval = FALSE}
+qualtrics_retrieve_monthly_response(current_date = survey_date)
+qualtrics_generate_monthly_report(current_date = survey_date)
+```
+
+Retrieval stores the responses and question descriptions as CSVs under
+`CSV/Qualtrics/Monthly/`. The report joins both files to the workbook
+snapshot and writes
+`CSV/Qualtrics/Monthly/Reports/DataQAReport - YYYY-MM-DD.pdf`, with the first
+day of the survey month in the filename. When the survey month is current,
+the submitted answers can also update the unresolved monitor tracker.
+
+## Run a weekly health check
+
+The weekly workflow uses its own question mapping and needs a workbook
+snapshot for the current month. The monthly template update saves that
+snapshot in `CSV/QATimeshift/`. For a project that runs only weekly
+surveys, `CoAirSensor::copy_original_QAMonitorFile()` creates the snapshot
+directly. A repeat copy replaces the saved workbook for that month.
+
+```{r weekly-invitation, eval = FALSE}
+library(CoAirSensor)
+
+survey_date <- Sys.Date()
+qualtrics_update_weekly_template_survey()
+qualtrics_create_weekly_survey(current_date = survey_date)
+qualtrics_send_weekly_survey(current_date = survey_date)
+```
+
+Use a date in the same week for creation, distribution, retrieval, and
+reporting. The default mailing list draws from the current workbook
+snapshot, so send invitations during the active cycle to reach the intended
+sites. After at least one response arrives, retrieve the available
+responses so the report can use them. The optional
+`qualtrics_send_reminder_email()` uses the same records to identify
+contacts who have yet to respond.
+
+```{r weekly-report, eval = FALSE}
+qualtrics_retrieve_weekly_response(current_date = survey_date)
+qualtrics_generate_weekly_report(current_date = survey_date)
+```
+
+The CSVs in `CSV/Qualtrics/Weekly/` contain the saved answers and question
+descriptions. The report uses them to write a PDF in the `Reports/`
+subfolder, with the week's start date in its filename.
+
+## Refresh or email a report
+
+Both retrieval functions require a `SendSurvey` entry for the selected
+period, even when you pass a monthly survey ID directly. A successful
+repeat fetch keeps the latest submission per recipient email and replaces
+the CSVs for that period. An empty export stops before writing either
+file, so the saved responses remain available while you wait and retry.
+
+The report functions write a local PDF by default. With SMTP2GO configured,
+`send_email = TRUE` submits the PDF to the `Maintainer` and `Admin`
+contacts. SMTP2GO must accept the submission before the report function
+records `SendReport`.

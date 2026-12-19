@@ -360,25 +360,20 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 
 #' Render monthly analysis reports
 #'
-#' Loads the monthly Clarity and PurpleAir data, combines them into the report
-#' structure, and renders the PM2.5 and NO2 analysis templates.
+#' The monthly analysis reports summarize archived PM2.5 and NO2
+#' measurements across site groups.
 #'
 #' @details
-#' **Run:**
-#' 1. Validates the upload root folder and template paths.
-#' 2. Loads the monthly Clarity, Clarity reference, and PurpleAir CSV exports.
-#' 3. Combines the loaded data with `duplicate_data()`.
-#' 4. Renders both reports into `CSV/Analysis-Report/YYYY-MM` under the upload root.
+#' The renderer reads daily and hourly CSVs from the Clarity monitor,
+#' Clarity reference, and PurpleAir archive folders for the selected month.
+#' It joins measurements to the tracking workbook by device or station ID
+#' before rendering descriptive statistics and plots from the local data.
 #'
-#' **Data processing details:**
-#' - Monthly data are read from the Clarity and PurpleAir export folders.
-#' - The combined list is passed to the report templates as `myData`.
-#' - The `debug_turn_on` flag is forwarded to both report templates.
-#'
-#' The output month is selected in `timezone`. The renderer creates the output
-#' folder when needed. It uses the filenames `Analysis_TemplatePM2_5` and
-#' `Analysis_TemplateNO2` with the extension selected by each template's output
-#' format. Both bundled templates produce PDFs.
+#' The selected month in `timezone` names the output folder,
+#' `CSV/Analysis-Report/YYYY-MM`, under the upload root. The renderer creates
+#' the folder if needed and writes `Analysis_TemplatePM2_5` and
+#' `Analysis_TemplateNO2` with the extension specified by each template.
+#' The bundled templates produce PDFs.
 #'
 #' **File structure:**
 #' \preformatted{
@@ -394,8 +389,8 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #'         `-- PurpleAir.YYYY-MM-DD.YYYY-MM-DD/
 #' }
 #'
-#' @param start_date_of_month Date or date-like value used to select the target month.
-#'   Defaults to today in `timezone`.
+#' @param start_date_of_month One Date, date string, or timestamp in the data
+#'   month. Defaults to today in `timezone`. Dates in the future raise an error.
 #' @param upload_root_folder Character string specifying the root upload folder.
 #'   Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param pm25_template_path Path to the PM2.5 R Markdown template. Defaults to
@@ -419,7 +414,9 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #'
 #' @examples
 #' \dontrun{
-#' render_monthly_analysis_reports(as.Date("2025-01-01"))
+#' # Requires May archives, the tracking workbook, Pandoc, and LaTeX.
+#' reports <- render_monthly_analysis_reports(as.Date("2026-05-01"))
+#' reports$pm25_output
 #' }
 #'
 #' @seealso

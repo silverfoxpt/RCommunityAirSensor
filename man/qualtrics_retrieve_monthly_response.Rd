@@ -2,7 +2,7 @@
 % Please edit documentation in R/Qualtrics_Monthly_RetrieveSurvey.R
 \name{qualtrics_retrieve_monthly_response}
 \alias{qualtrics_retrieve_monthly_response}
-\title{Retrieve Monthly Survey Responses from Qualtrics API}
+\title{Retrieve monthly Qualtrics survey responses}
 \usage{
 qualtrics_retrieve_monthly_response(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
@@ -22,24 +22,21 @@ requires a \code{SendSurvey} log entry.}
 to \code{Sys.Date()}.}
 }
 \value{
-A named list with paths to the written files (invisibly). NULL is
-returned invisibly on early exit (e.g. when survey has not been sent).
+Invisibly returns a list with character paths \code{main} (responses)
+and \code{question_desc} (the question map), or \code{NULL} if the survey has
+yet to be sent.
 }
 \description{
-Download the latest monthly responses for a Qualtrics survey, keep only the
-most recent response per recipient, and save both the response table and a
-question description file to the specified upload folder.
+Monthly report generation uses a saved response table and a question
+description file. The function fetches the Qualtrics export and saves
+its question descriptions alongside the latest submission per recipient
+email.
 }
 \details{
-\strong{Run:}
-\enumerate{
-\item Validates required parameters and environment values
-\item Uses \code{current_date} to select a month with a \code{SendSurvey} log entry
-\item Looks up the survey id from the monthly log unless \code{surveyId} is provided
-\item Retrieves the survey responses using the caller's Qualtrics configuration
-\item Keeps only the latest response per \code{RecipientEmail}
-\item Writes response and question description CSVs to the upload folder
-}
+Retrieval requires a \code{SendSurvey} entry for the selected month. The
+function selects submissions by \code{RecordedDate}, writes both CSVs to
+\verb{CSV/Qualtrics/Monthly/} under the upload root, and records their names in
+the monthly log. A successful fetch replaces existing CSVs for that month.
 
 During package setup, \code{\link[=setup_helper]{setup_helper()}} saves \code{QUALTRICS_API_KEY} and
 \code{QUALTRICS_BASE_URL}. Restart R after setup to load the saved settings.
@@ -60,12 +57,14 @@ rows, it raises an error before writing either CSV or recording retrieval.
 
 \examples{
 \dontrun{
-qualtrics_retrieve_monthly_response(upload_root_folder = "C:/project/uploads")
+# After the analyst submits a response for the selected month.
+files <- qualtrics_retrieve_monthly_response(current_date = as.Date("2026-06-01"))
+files$main
 }
 
 }
 \seealso{
-\code{get_monthly_log}, \code{write_to_monthly_log}
+\code{\link[=qualtrics_send_monthly_survey]{qualtrics_send_monthly_survey()}}, \code{\link[=qualtrics_generate_monthly_report]{qualtrics_generate_monthly_report()}}
 }
 \concept{addCheckSetupFolder:true}
 \concept{addRoxygenComments:true}

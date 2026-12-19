@@ -3,145 +3,78 @@
 
 # CoAirSensor
 
-CoAirSensor downloads and archives Clarity and PurpleAir sensor data and
-generates air quality reports. It also supports Qualtrics workflows for
-monitoring and quality assurance.
+CoAirSensor archives Clarity and PurpleAir measurements for community
+air monitoring networks. The package saves hourly and daily measurements
+as CSV files that feed sensor health checks and monthly air quality
+reports. Its Qualtrics workflows collect weekly health checks from site
+contacts and monthly data reviews from an analyst.
 
-## Installation
+## Install from source
 
-Install R 4.4.2 or later and download or clone the CoAirSensor source.
-Open R in the repository root and run the following once to install
-CoAirSensor in your usual R library. [Download
-R](https://cran.r-project.org/)
+Install R 4.4.2 or later and make Pandoc available to R so the
+installation can build the user guides. Clone or download the source
+repository, then run the following from its root directory. [Source
+repository](https://github.com/silverfoxpt/RCommunityAirSensor) ·
+[Download R](https://cran.r-project.org/) · [Install
+Pandoc](https://pandoc.org/installing.html)
 
 ``` r
 install.packages("remotes", repos = "https://cloud.r-project.org")
-remotes::install_local(".",
-  build = FALSE, upgrade = "never",
+remotes::install_local(
+  ".", build_vignettes = TRUE, upgrade = "never",
   repos = "https://cloud.r-project.org"
 )
 ```
 
-## User demo
+## Preview an archive month
 
-Run `CoAirSensor::setup_helper()` in your regular R session. Enter the
-API key for each provider you use and set the upload and records
-folders. Populate `CAMNMonitorTracking.xlsx` in the records folder with
-your monitor information. Restart R so it loads the settings from your
-`.Renviron`.
-
-After installing the report tools below, run the [user
-demo](packageHelperCode/userDemo.R) from the repository root in your
-regular R session.
+Both download functions use the UTC calendar month before the reference
+date. A reference date of June 1 selects May, and
+`previous_month_bounds()` shows the date range without contacting either
+provider.
 
 ``` r
-source("packageHelperCode/userDemo.R")
+bounds <- CoAirSensor::previous_month_bounds(as.Date("2026-06-01"), date_only = TRUE)
+writeLines(paste(bounds$start, "through", bounds$end))
 ```
 
-The demo makes live requests for each configured provider, downloads the
-previous UTC calendar month, and generates instant reports. With both
-providers configured, it also generates the combined monthly analysis
-reports. It writes the downloads and reports under `UPLOAD_ROOT_FOLDER`.
-See the download guide for the automation modes that control incomplete
-archives. [Monthly download
-automation](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/human_doc/Monthly_Download_Automation.md)
+    ## 2026-05-01 through 2026-05-31
 
-Instant reports use saved archives and query live provider status, even
-when you select an earlier month. By default they write to
-`UPLOAD_ROOT_FOLDER/CSV/Instant-Report/YYYY-MM/`, where `YYYY-MM` is the
-month of the report’s reference date.
+After configuring the project folders and provider credentials with
+`setup_helper()`, pass the same June date to `save_clarity_to_csv()` or
+`save_purpleAir_to_csv()` to download the May archive.
 
-### PDF report tools
+## User guides
 
-Install Pandoc 2.8 or later and make it available on `PATH`. RStudio can
-supply Pandoc in its console. [Pandoc
-installation](https://pandoc.org/installing.html) · [Pandoc discovery in
-R
-Markdown](https://rmarkdown.rstudio.com/docs/reference/find_pandoc.html)
+Open these guides from R after installation.
 
-The bundled PDF templates also require LaTeX. Run
-`tinytex::install_tinytex()` once after installing CoAirSensor and then
-restart R, or use an existing LaTeX installation with `pdflatex` on
-`PATH`. [TinyTeX
-setup](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
+| Guide | What it covers |
+|----|----|
+| `vignette("download-monthly-data", package = "CoAirSensor")` | Set up the tracking workbook, download a month, and handle incomplete requests. |
+| `vignette("sensor-reports", package = "CoAirSensor")` | Generate sensor health and monthly analysis reports and interpret their results. |
+| `vignette("qualtrics-workflows", package = "CoAirSensor")` | Update surveys, send invitations, retrieve responses, and produce QA reports. |
 
-## Monthly analysis reports
-
-Select a month with Clarity and PurpleAir archives under
-`UPLOAD_ROOT_FOLDER`. The workflow also reads the Clarity reference
-archive folder and the tracking workbook. It creates
-`CSV/Analysis-Report` and the month subfolder as needed.
-
-``` r
-reports <- CoAirSensor::render_monthly_analysis_reports(as.Date("2026-04-01"))
-```
-
-The example writes `Analysis_TemplatePM2_5.pdf` and
-`Analysis_TemplateNO2.pdf` to
-`UPLOAD_ROOT_FOLDER/CSV/Analysis-Report/2026-04/`. The returned
-`pm25_output` and `no2_output` give their full paths. Instant and
-analysis reports default to fixed UTC-05:00. Pass
-`timezone = "America/New_York"` for Eastern time with daylight saving.
-To customize a report, place an R Markdown file with the bundled
-filename in `REPORT_TEMPLATE_FOLDER`. [Bundled report
-templates](inst/report-templates/)
+Function arguments and defaults are available in R help, for example
+with `?CoAirSensor::setup_helper`. The source repository includes a demo
+that downloads data and renders reports. [Sensor workflow
+demo](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/packageHelperCode/userDemo.R)
 
 ## Offline test suite
 
-From the repository root, run the following in R after installing the
-package dependencies. The suite uses local fixtures and mocked services.
-Install the PDF tools above to include the Qualtrics PDF cases.
-
-``` r
-install.packages(c("testthat", "pkgload", "httptest2", "mockery"))
-testthat::test_local(".")
-```
-
-See the project test catalog for a fresh-session runner and the
-verification record for the latest results. [Test
-catalog](agent_info/testing/README.md#test-gen-903) · [Verification
-record](agent_info/verification/README.md#ver-gen-305)
+From the repository root, run `testthat::test_local(".")` after
+installing the package and test dependencies. The suite uses local
+fixtures and mocked services. The report guide lists the tools required
+by PDF tests. [Test
+catalog](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/agent_info/testing/README.md#test-gen-903)
 
 ## Sandbox for developers and reviewers
 
-Run the sandbox script from the repository root to verify a fresh
-installation in a temporary R library. [Sandbox
-script](packageHelperCode/liveTest.R)
+`Rscript --vanilla packageHelperCode/liveTest.R` installs CoAirSensor in
+a temporary R library. If `.RTestEnviron` is present, the script can
+make live downloads, render PDFs, update hosted surveys, and send
+invitations or email. Create that file with
+`CoAirSensor::setup_helper(testing = TRUE)` and use sandbox credentials
+and recipients for a live run. [Sandbox
+script](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/packageHelperCode/liveTest.R)
 
-``` sh
-Rscript --vanilla packageHelperCode/liveTest.R
-```
-
-On Windows, use the full path to `Rscript.exe` in your R installation’s
-`bin` directory if it is outside `PATH`. The script installs and loads
-CoAirSensor in a temporary library. The presence of `.RTestEnviron`
-enables live downloads, report rendering, Qualtrics updates and
-invitations, and SMTP2GO email in the same run. Create that local
-credentials file with `CoAirSensor::setup_helper(testing = TRUE)` in
-interactive R.
-
-The live download and PDF stages use both sensor API keys, the
-configured folders, the monitor workbook, and the PDF tools above.
-
-For a new monthly survey, run the Qualtrics stages separately in an
-interactive R session. Load the test configuration and set one `Analyst`
-in `CSV/Imports/MainPersonnel.csv`, then update, create, and send the
-survey.
-
-``` r
-readRenviron(".RTestEnviron")
-CoAirSensor::qualtrics_update_monthly_template_survey()
-CoAirSensor::qualtrics_create_monthly_survey()
-CoAirSensor::qualtrics_send_monthly_survey()
-```
-
-After the analyst submits a response, retrieve it and render the QA
-report. Set `send_email = TRUE` on the report call to send the PDF
-through SMTP2GO to the Maintainer and Admin contacts. [Monthly Qualtrics
-template
-guide](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/human_doc/Qualtrics_Monthly_Template_Naming.md)
-
-``` r
-CoAirSensor::qualtrics_retrieve_monthly_response()
-CoAirSensor::qualtrics_generate_monthly_report()
-```
+CoAirSensor is distributed under the [MIT license](LICENSE.md).

@@ -105,34 +105,34 @@ report_template_params <- function(path, params, timezone) {
   params
 }
 
-#' Calculate Previous Month Date Boundaries
+#' Find the previous calendar month's boundaries
 #'
-#' Calculates the start and end timestamps for the previous month relative
-#' to a given date, with flexible formatting options.
+#' The function locates the calendar month before the reference date in
+#' the supplied timezone and returns its boundaries.
 #'
-#' @param time Date, POSIXct timestamp, or date string used to select a month.
-#' @param tz Character string specifying timezone (default: "UTC")
-#' @param iso8601 Logical indicating whether to format as ISO 8601 strings (default: TRUE)
-#' @param date_only Logical indicating whether to return only date strings (default: FALSE)
-#' @param nextMonth Logical. If `TRUE`, use the first instant of the reference
-#'   month as the exclusive end. By default, use the last second of the
-#'   preceding month.
+#' @param time One Date, POSIXct timestamp, or date string used as the reference.
+#' @param tz One timezone name, such as `"UTC"` (the default) or
+#'   `"America/New_York"`. This determines the reference calendar month
+#'   when `time` is a timestamp.
+#' @param iso8601 Logical. Return ISO 8601 timestamp strings when `TRUE`
+#'   (the default). Applies when `date_only = FALSE`.
+#' @param date_only Logical. Return date strings when `TRUE`. Defaults to `FALSE`.
+#' @param nextMonth Logical. If `TRUE`, return the first day or instant of the
+#'   reference month as the exclusive end. The default is the last day or
+#'   second of the preceding month.
 #'
-#' @return List with 'start' and 'end' elements containing formatted timestamps
+#' @return A list with `start` and `end` elements. With `date_only = TRUE`,
+#'   each is a `YYYY-MM-DD` string. Otherwise they are ISO 8601 timestamp
+#'   strings when `iso8601 = TRUE`, or POSIXct values when `FALSE`.
 #'
 #' @details
-#' When date_only=TRUE, returns "YYYY-MM-DD" format strings.
-#' When iso8601=TRUE, returns ISO 8601 formatted timestamp strings.
-#' Otherwise returns POSIXct objects.
+#' The download functions use UTC to select archive months. A report can
+#' use a local timezone for the history window and displayed timestamps.
 #'
 #' @examples
-#' \dontrun{
-#' # Get previous month boundaries for current date
-#' bounds <- previous_month_bounds(Sys.Date())
-#'
-#' # Get date-only boundaries
-#' date_bounds <- previous_month_bounds(Sys.Date(), date_only = TRUE)
-#' }
+#' previous_month_bounds(as.Date("2026-06-01"), date_only = TRUE)
+#' previous_month_bounds(as.Date("2026-06-01"), nextMonth = TRUE)
+#' @seealso [save_clarity_to_csv()], [save_purpleAir_to_csv()]
 #'
 #' @export
 #' @concept role:helper
