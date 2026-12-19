@@ -16,7 +16,8 @@ qualtrics_send_weekly_survey(
 )
 }
 \arguments{
-\item{current_date}{Date used to determine the current week. Defaults to \code{Sys.Date()}.}
+\item{current_date}{Date used to determine the current week. Defaults to \code{Sys.Date()}.
+The calendar month of this date selects the default host workbook.}
 
 \item{qualtrics_api_key}{Qualtrics API key. Defaults to \code{Sys.getenv("QUALTRICS_API_KEY")}.}
 

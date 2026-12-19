@@ -335,6 +335,7 @@ test_that("MQ-B04: the issue log may keep resolved rows and the next survey show
   stopifnot(file.copy(shortlist, shortlist_path))
   writeLines(c("FirstName,LastName,Email,Role", "Taylor,Chen,analyst@example.test,Analyst"), roster)
   writeLines(c("OriginDate,DeviceID,SiteName,Reason,Resolved",
+               "2026-01-01,1234,Shared site,HealthFail,Yes", "2026-02-01,1234,Shared site,HealthFail,No",
                "2026-03-01,1234,Shared site,HealthFail,No", "2026-04-01,1234,Shared site,HealthFail,No"), tracker)
   writeLines("OriginDate,Action", update_log)
   utils::write.csv(data.frame(
@@ -368,6 +369,7 @@ test_that("MQ-B04: the issue log may keep resolved rows and the next survey show
   tags <- paste(questions$QuestionTag, sensor_row, sep = "_")
   answers <- rep("No", nrow(questions))
   answers[grepl("^(PAD|CD)", questions$QuestionTag)] <- "Complete"
+  answers[questions$QuestionTag == "PAHQuestion1"] <- "Needs follow-up (*)"
   answers[questions$QuestionTag == "CHQuestion1"] <- "Healthy"
   answers[endsWith(questions$QuestionColumnName, "Notes")] <- "May site check recorded"
   response <- data.frame(
@@ -442,6 +444,8 @@ test_that("MQ-B04: the issue log may keep resolved rows and the next survey show
   expect_length(calls, 0L)
   after_may <- utils::read.csv(tracker, colClasses = "character")
   tracker_after_may <- tools::md5sum(tracker)
+  qualtrics_generate_monthly_report(upload_root_folder = root, current_date = may_date, send_email = FALSE)
+  expect_identical(tools::md5sum(tracker), tracker_after_may)
   cat("MQ-B04 tracker after the May report:\n")
   utils::write.table(after_may, row.names = FALSE, sep = "|", quote = FALSE)
 
@@ -455,16 +459,16 @@ test_that("MQ-B04: the issue log may keep resolved rows and the next survey show
   for (question_id in c("QID66", "QID67")) {
     rows <- vapply(updates[[question_id]]$Choices, function(choice) choice$Display, character(1))
     cat("MQ-B04", question_id, "June follow-up rows:", paste(rows, collapse = " | "), "\n")
-    expect_identical(unname(rows), "2026-04-01, 1234, Shared site, HealthFail", info = question_id)
+    expect_identical(unname(rows), paste0(c("2026-02-01", "2026-04-01", "2026-05-01"),
+                                          ", 1234, Shared site, HealthFail"), info = question_id)
   }
   expect_identical(utils::read.csv(update_log), data.frame(OriginDate = "2026-06-18", Action = "UpdateMonthlyTemplate"))
   expect_identical(unname(tools::md5sum(june_snapshot)), unname(input_hashes[[source_workbook]]))
   expect_identical(tools::md5sum(inputs), input_hashes)
   expect_identical(tools::md5sum(tracker), tracker_after_may)
   expected_tracker <- tibble::tibble(
-    OriginDate = c("2026-03-01", "2026-04-01"), DeviceID = "1234", SiteName = "Shared site",
-    Reason = "HealthFail", Resolved = c("Yes", "No")
+    OriginDate = sprintf("2026-%02d-01", 1:5), DeviceID = "1234", SiteName = "Shared site",
+    Reason = "HealthFail", Resolved = c("Yes", "No", "Yes", "No", "No")
   )
-  expected_tracker <- dplyr::filter(expected_tracker, Resolved == "No" | OriginDate %in% after_may$OriginDate)
   expect_identical(dplyr::arrange(tibble::as_tibble(after_may), OriginDate), expected_tracker)
 })

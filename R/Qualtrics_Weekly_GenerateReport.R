@@ -214,7 +214,7 @@ qualtrics_generate_weekly_report <- function(
     write_to_weekly_log(
       start_of_current_week,
       "SendReport",
-      paste("Qualtrics Weekly Sensor Health Report - week of ", start_of_current_week, ".pdf", sep = ""),
+      basename(pdfFilePath),
       root_folder = upload_root_folder
     )
   }

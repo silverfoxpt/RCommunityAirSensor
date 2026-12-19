@@ -4,19 +4,26 @@
 \alias{concentrate_unresolved_monitor_qualtrics}
 \title{Consolidate unresolved monitors from survey data}
 \usage{
-concentrate_unresolved_monitor_qualtrics(myData, unresolvedList)
+concentrate_unresolved_monitor_qualtrics(
+  myData,
+  unresolvedList,
+  current_date = Sys.Date()
+)
 }
 \arguments{
 \item{myData}{A list-like object with a \code{Monitors} data.frame/tibble.}
 
 \item{unresolvedList}{A tibble to which new unresolved rows will be appended.}
+
+\item{current_date}{Date used to assign the issue's origin month. Defaults to today.}
 }
 \value{
 The updated \code{unresolvedList} tibble.
 }
 \description{
 Examines \code{myData$Monitors} for indicators (asterisks) that signal unresolved
-issues and appends corresponding rows to \code{unresolvedList} with a reason code.
+issues and appends new occurrences to \code{unresolvedList} with a reason code.
+An occurrence is identified by its month, device ID, and reason.
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

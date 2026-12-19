@@ -30,6 +30,7 @@
 #' }
 #'
 #' @param current_date Date used to determine the start of the week. Defaults to `Sys.Date()`.
+#'   The calendar month of this date selects the host workbook.
 #' @param upload_root_folder Character string specifying the root upload folder. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param qualtrics_api_key Character string containing the Qualtrics API key. Defaults to `Sys.getenv("QUALTRICS_API_KEY")`.
 #' @param directory_id Character string containing the Qualtrics directory ID. Defaults to `Sys.getenv("QUALTRICS_DIRECTORY_ID")`.
@@ -82,6 +83,7 @@ qualtrics_send_reminder_email <- function(
   email_subject_prefix = "Reminder: Weekly monitor health check survey - week of ",
   base_url = "https://usf.az1.qualtrics.com"
 ) {
+  current_date <- checked_workflow_date(current_date)
   if (is.null(upload_root_folder) || !nzchar(upload_root_folder)) {
     stop("upload_root_folder must be provided or set via the UPLOAD_ROOT_FOLDER environment variable.")
   }
@@ -129,7 +131,8 @@ qualtrics_send_reminder_email <- function(
 
   unresponsive_personnel <- get_unresponsed_personnel_list(
     response_file_name,
-    root_folder = upload_root_folder
+    root_folder = upload_root_folder,
+    date = current_date
   )
 
   if (nrow(unresponsive_personnel) <= 0) {

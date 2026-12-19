@@ -17,7 +17,8 @@ qualtrics_send_reminder_email(
 )
 }
 \arguments{
-\item{current_date}{Date used to determine the start of the week. Defaults to \code{Sys.Date()}.}
+\item{current_date}{Date used to determine the start of the week. Defaults to \code{Sys.Date()}.
+The calendar month of this date selects the host workbook.}
 
 \item{upload_root_folder}{Character string specifying the root upload folder. Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
 

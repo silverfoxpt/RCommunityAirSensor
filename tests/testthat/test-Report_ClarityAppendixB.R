@@ -122,4 +122,10 @@ test_that("TEST-INR-808: Clarity Appendix B samples up to five archive rows per 
     sort(sampled$Time[sampled$ID == device_ids[1L]])
   })
   expect_false(identical(draws[[1L]], draws[[2L]]))
+
+  template_env$params$myData$Archived$Hourly <- list(DTEST001 = tibble::tibble(
+    datasourceId = character(), startOfPeriod = character()
+  ))
+  expect_output(eval(code, envir = new.env(parent = template_env)),
+                "No archived hourly readings are available for this month.", fixed = TRUE)
 })

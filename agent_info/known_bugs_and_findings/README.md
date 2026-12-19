@@ -56,7 +56,7 @@ Legacy alias `ISSUE-08`.
 
 ### BUG-GEN-109
 
-**Open. Qualtrics send logs name PDFs that were never written.** Weekly and monthly reports attach the generated file but write a different, hard-coded name to the `SendReport` row. An accepted April replay attached `DataQAReport - 2026-04-01.pdf` and `WeeklyCommunitySensorReport - 2026-04-12.pdf`, while the recorded names began with `Qualtrics Monthly Data Assurance Report` and `Qualtrics Weekly Sensor Health Report`. The send marker still gates duplicate delivery, but the logged filename cannot locate its corresponding PDF. [VER-GEN-306](../verification/README.md#ver-gen-306) · [Monthly report](../../R/Qualtrics_Monthly_GenerateReport.R) · [Weekly report](../../R/Qualtrics_Weekly_GenerateReport.R)
+**Resolved offline. Qualtrics send logs record the attached PDF basename.** The April baseline attached `DataQAReport - 2026-04-01.pdf` and `WeeklyCommunitySensorReport - 2026-04-12.pdf` and logged different hard-coded names. Both generators now record the attachment basename in `SendReport` after confirmed SMTP2GO acceptance. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [TEST-MQL-901](../testing/README.md#test-mql-901)
 
 ## download
 
@@ -222,7 +222,7 @@ Legacy alias `ISSUE-10`.
 
 ### BUG-MQL-215
 
-**Open. Monthly reports can drop unanswered issues and duplicate current issues on rerun.** The collector replaces each open row's `Resolved` value with its exported answer. An open row without a matching answer becomes `NA` and falls outside the next survey's open-issue filter. The next report also drops it from the tracker when it overwrites the CSV. In the same May PDF-only rerun, one starred May issue appeared twice, with `NA` and `No` dispositions. The current-month write happens on PDF-only and email runs. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [Monthly report](../../R/Qualtrics_Monthly_GenerateReport.R)
+**Resolved offline. Monthly reports retain unanswered issues and record each new occurrence once.** In the baseline, a missing follow-up answer set an open issue's `Resolved` value to `NA`, dropping it from the next survey and eventually from the tracker. Rerendering also duplicated a starred issue. Current-month reports apply explicit `Yes` or `No` decisions to the full tracker and key insertions by origin date, device ID, and reason. Two May renders preserve the same tracker contents, including the unanswered row and earlier resolved rows. June offers only the three open occurrences. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [TEST-MQL-244](../testing/README.md#test-mql-244)
 
 ## weekly_qualtrics
 
@@ -244,11 +244,11 @@ Legacy alias `ISSUE-05`.
 
 ### BUG-WQL-108
 
-**Open. Historical weekly invitations and reminders can use the wrong host roster.** With the system date in May, a call for April 16 selected the April survey and response log, while both recipient lists came from the May snapshot. The April and May workbooks contained distinct hosts. This can send an older survey or reminder to people outside its selected period. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [Weekly invitations](../../R/Qualtrics_Weekly_SendSurvey.R) · [Weekly reminders](../../R/Qualtrics_Weekly_SendReminder.R)
+**Resolved offline. Weekly invitations and reminders use the selected month's roster.** The baseline April 16 calls used the April survey and response log alongside the May host roster. The selected date now reaches both workbook lookups. With distinct April and May hosts, the replay invited both April hosts and reminded only the April host who had yet to respond. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [TEST-WQL-670](../testing/README.md#test-wql-670)
 
 ### BUG-WQL-109
 
-**Open. Weekly creation accepts a future date.** With the system date fixed at May 18, passing June 14 invoked the mocked import, activation, and publication calls and wrote a future `CreateSurvey` row. The selected-period requirement calls for rejection before requests or writes. [VER-GEN-306](../verification/README.md#ver-gen-306) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [Weekly creation](../../R/Qualtrics_Weekly_CreateSurvey.R)
+**Resolved offline. Weekly creation rejects a future date before computing the week.** The June 14 baseline with a May 18 clock reached the mocked Qualtrics requests and wrote a future `CreateSurvey` row. The regression rejects both a future day in the same week and a future week before any request or write. The confirmed-publication retry also passed. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [TEST-WQL-667](../testing/README.md#test-wql-667)
 
 ## analysis_report
 
@@ -336,7 +336,7 @@ Both provider helpers split repeated-value runs when a timestamp gap exceeds one
 
 ### BUG-INR-022
 
-**Open. A header-only Clarity archive can halt an instant report.** With a valid daily CSV and an hourly CSV containing only the `datasourceId,startOfPeriod` headers, `load_clarity_data_from_archive()` attempts to name the empty hourly table from its first row. The reader stops with `Result must be length 1, not 0` before the report can show missing hourly measurements. [VER-GEN-306](../verification/README.md#ver-gen-306) · [Clarity archive reader](../../R/Helper_File.R) · [Clarity instant report](../../R/Report_GenerateClarity.R)
+**Resolved offline. Header-only Clarity archives remain visible and supply zero readings.** The baseline attempted to extract the ID from the first row of an empty hourly CSV and halted. The reader uses the sensor ID in recognized filenames for empty tables. Table 3 can assess the headers, completeness reports zero observations, and Appendix B shows a message when it has no hourly samples. Months with archive files and no usable measurements raise a specific error. The daily-plus-empty-hourly scenario rendered a PDF. [VER-GEN-306](../verification/README.md#ver-gen-306) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [TEST-INR-807](../testing/README.md#test-inr-807)
 
 ## miscellaneous
 

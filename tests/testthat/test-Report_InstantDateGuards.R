@@ -86,4 +86,14 @@ test_that("TEST-INR-812: both instant reports reject invalid dates and missing p
       expect_identical(snapshot(), before, info = context)
     }
   }
+
+  empty_archive <- file.path(upload, "CSV", "Clarity", "Clarity.2026-03-01.2026-03-31")
+  dir.create(empty_archive)
+  writeLines("datasourceId,startOfPeriod", file.path(empty_archive, "CL_Hourly_DTEST001-Test.csv"))
+  before <- snapshot()
+  expect_error(do.call(generate_clarity_instant_report,
+                       c(list(current_date = as.Date("2026-04-02")), common, credentials$Clarity)),
+               "No usable Clarity archive measurements for 2026-03-01", fixed = TRUE)
+  expect_length(calls, 0L)
+  expect_identical(snapshot(), before)
 })

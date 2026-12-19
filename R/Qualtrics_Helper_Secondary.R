@@ -369,10 +369,12 @@ get_unresolved_monitor_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOL
 #' Consolidate unresolved monitors from survey data
 #'
 #' Examines `myData$Monitors` for indicators (asterisks) that signal unresolved
-#' issues and appends corresponding rows to `unresolvedList` with a reason code.
+#' issues and appends new occurrences to `unresolvedList` with a reason code.
+#' An occurrence is identified by its month, device ID, and reason.
 #'
 #' @param myData A list-like object with a `Monitors` data.frame/tibble.
 #' @param unresolvedList A tibble to which new unresolved rows will be appended.
+#' @param current_date Date used to assign the issue's origin month. Defaults to today.
 #' @return The updated `unresolvedList` tibble.
 #' @export
 #' @concept role:helper
@@ -383,8 +385,7 @@ get_unresolved_monitor_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOL
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList) {
-  current_date <- Sys.Date()
+concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList, current_date = Sys.Date()) {
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
 
   monitors <- myData$Monitors
@@ -448,8 +449,12 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList) {
       Resolved = as.character("No"),
       stringsAsFactors = FALSE
     )
-    unresolvedList <- dplyr::bind_rows(unresolvedList, tibble::as_tibble(new_rows))
-    unresolvedList
+    issue_key <- c("OriginDate", "DeviceID", "Reason")
+    new_rows <- dplyr::distinct(new_rows, OriginDate, DeviceID, Reason, .keep_all = TRUE)
+    if (nrow(unresolvedList) > 0L) {
+      new_rows <- dplyr::anti_join(new_rows, unresolvedList, by = issue_key)
+    }
+    dplyr::bind_rows(unresolvedList, new_rows)
   }
 
   unresolvedList <- add_unresolved_rows(paMerger, "Tracking Needed", "TrackingFail")
@@ -711,6 +716,7 @@ get_question_descriptions <- function(questionDescFileName, root_folder = Sys.ge
 #'
 #' @param responseFileName Character. Filename in `CSV/Qualtrics/Weekly/` with responses.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
+#' @param date Date used to select the monthly host workbook. Defaults to today.
 #' @return A tibble of personnel (with sensor rows) who did not respond.
 #' @export
 #' @concept role:helper
@@ -721,9 +727,11 @@ get_question_descriptions <- function(questionDescFileName, root_folder = Sys.ge
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-get_unresponsed_personnel_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
+get_unresponsed_personnel_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+                                           date = Sys.Date()) {
   responses <- get_processed_responses_list(responseFileName, root_folder = root_folder)
-  personnel_sensor_list <- get_merge_personnel_sensor_list(root_folder = root_folder) %>% dplyr::filter(!is.na(Email))
+  personnel_sensor_list <- get_merge_personnel_sensor_list(root_folder = root_folder, date = date) %>%
+    dplyr::filter(!is.na(Email))
   dplyr::filter(personnel_sensor_list, !Email %in% responses$RecipientEmail)
 }
 

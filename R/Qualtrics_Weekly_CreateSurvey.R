@@ -11,7 +11,8 @@
  #' 5. Activate the survey and confirm publication
  #' 6. Record creation in the weekly log and clear the pending ID
  #'
- #' @param current_date Date object used to determine the start of the week. Defaults to Sys.Date().
+ #' @param current_date Date used to determine the start of the week. Defaults to `Sys.Date()`.
+ #'   Future dates are rejected before making requests or writing files.
  #' @param qualtrics_api_key Character API key for Qualtrics. Defaults to Sys.getenv("QUALTRICS_API_KEY").
  #' @param template_id Character ID of the QSF template. Defaults to Sys.getenv("QUALTRICS_WEEKLY_TEMPLATE_ID").
  #' @param directory_id Character directory id for Qualtrics library. Defaults to Sys.getenv("QUALTRICS_DIRECTORY_ID").
@@ -54,6 +55,7 @@
    message_id = Sys.getenv("QUALTRICS_MESSAGE_ID"),
    upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
  ) {
+   current_date <- checked_workflow_date(current_date)
    # Validate required inputs
    if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "")) {
      stop("qualtrics_api_key is required. Set QUALTRICS_API_KEY or pass qualtrics_api_key.")

@@ -320,8 +320,7 @@ archive_data_sample <- purrr::map2(
     .y = names(params$myData$Archived$Hourly),
     .f = \(x, y) {
       
-      # Check if 'startOfPeriod' column exists
-      if (!"startOfPeriod" %in% colnames(x)) return()
+      if (nrow(x) == 0L || !"startOfPeriod" %in% colnames(x)) return()
       
       # Select up to five random rows for this sensor.
       sampled_x <- x %>%
@@ -346,10 +345,13 @@ archive_data_sample <- purrr::map2(
   purrr::compact() %>%
   dplyr::bind_rows()
 
-# Print table
-flextable::flextable(archive_data_sample) %>%
-  FitFlextableToPage() %>%
-  flextable::width(j = "ID", width = 1) %>%
-  flextable::set_table_properties(opts_pdf = list(tabcolsep = 2)) %>%
-  flextable::bg(i = which(((seq_len(nrow(archive_data_sample)) - 1) %% 10) >= 5), bg = "#F0F0F0") 
+if (nrow(archive_data_sample) == 0L) {
+  cat("No archived hourly readings are available for this month.\n")
+} else {
+  flextable::flextable(archive_data_sample) %>%
+    FitFlextableToPage() %>%
+    flextable::width(j = "ID", width = 1) %>%
+    flextable::set_table_properties(opts_pdf = list(tabcolsep = 2)) %>%
+    flextable::bg(i = which(((seq_len(nrow(archive_data_sample)) - 1) %% 10) >= 5), bg = "#F0F0F0")
+}
 ```

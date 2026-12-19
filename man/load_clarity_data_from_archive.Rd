@@ -23,8 +23,9 @@ Processes both daily and hourly data for the specified month.
 }
 \details{
 Searches for CSV files in the Clarity archive folder and loads data
-that contains valid datasourceId columns. Returns organized lists for
-both daily and hourly aggregation periods.
+that contains valid \code{datasourceId} columns. Header-only files with a recognized
+Clarity sensor filename retain their headers under the ID in the filename.
+File labels include archives without usable readings.
 }
 \examples{
 \dontrun{

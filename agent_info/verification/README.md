@@ -152,6 +152,22 @@ Use [TEST-GEN-903](../testing/README.md#test-gen-903) without a file filter. The
 
 **Documentation build and package check.** Compared parsed source expressions with `ddbcee6` across all 34 files under `R/` and confirmed they match. Regenerated the Rd topics with roxygen2 and the README with R Markdown. The added topics cover 29 functions and two analysis cutoffs, bringing help coverage to all 175 non-hidden exports. `R CMD build --no-manual` built the source archive and vignette. `R CMD check --no-tests --no-examples --no-manual` passed the documentation, usage, cross-reference, and vignette checks. It reported zero errors, one existing warning for portable filenames under `human_doc/`, and four existing notes on hidden files, the license stub, imports, and visible bindings. The full source suite ran separately. [VER-GEN-305](#ver-gen-305) · [Prior package check](#ver-wql-313)
 
+### VER-GEN-308
+
+**Five approved final review fixes.** Ran the full offline suite on a disposable tracked source copy at `df7bf32` with the fixes and updated tests. Windows R 4.6.2, Pandoc 3.14 and TeX Live 2026 ran 223 cases and 1,680 assertions in 59 files, with zero failures, errors, or skips. The 65 warnings came from ggplot2 deprecations, plot values outside the scale, and the existing Qualtrics description splitting. Both Qualtrics PDF cases rendered. All seven regenerated help topics passed `tools::checkRd()`.
+
+The original source reproduced all five failures under the updated regression cases. Isolated mutations also detected the listed behaviors. Each mutation ran in its own disposable source copy.
+
+| Finding | Behavior checked | Detecting case |
+| --- | --- | --- |
+| [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215) | Appending a May occurrence already in the tracker changes the CSV on the second May render. | [TEST-MQL-244](../testing/README.md#test-mql-244) |
+| [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) | Omitting the selected date from the invitation lookup selects the May addresses. | [TEST-WQL-670](../testing/README.md#test-wql-670) |
+| [BUG-WQL-109](../known_bugs_and_findings/README.md#bug-wql-109) | Omitting the date guard lets a future day reach the mocked creation requests. | [TEST-WQL-667](../testing/README.md#test-wql-667) |
+| [BUG-INR-022](../known_bugs_and_findings/README.md#bug-inr-022) | Reading a sensor ID from an empty first row halts archive assessment. | [TEST-INR-807](../testing/README.md#test-inr-807) |
+| [BUG-GEN-109](../known_bugs_and_findings/README.md#bug-gen-109) | A fixed weekly log name differs from the PDF attachment. | [TEST-MQL-901](../testing/README.md#test-mql-901) |
+
+An additional Clarity PDF replay used the fixture and mocked provider responses from `TEST-INR-810.R` with a valid daily export and a two-column header-only hourly export. The rendered PDF showed `100.00 %` missing hourly timestamps and the Appendix B message about unavailable hourly readings. The user deferred [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) for review.
+
 ## download
 
 ### VER-DNL-003

@@ -6,13 +6,16 @@
 \usage{
 get_unresponsed_personnel_list(
   responseFileName,
-  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
+  root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
+  date = Sys.Date()
 )
 }
 \arguments{
 \item{responseFileName}{Character. Filename in \verb{CSV/Qualtrics/Weekly/} with responses.}
 
 \item{root_folder}{Character. Root folder path. Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
+
+\item{date}{Date used to select the monthly host workbook. Defaults to today.}
 }
 \value{
 A tibble of personnel (with sensor rows) who did not respond.

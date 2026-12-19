@@ -9,7 +9,8 @@
 #' @param current_date Date used to select the reporting month. Defaults to today.
 #' @return A named list with elements: `PersonnelInfo`, `Responsed`,
 #'   `Unresponsed`, `QuestionDesc`, `RawResponses`, `Monitors`,
-#'   `QuestionOtherInfo`, `UnresolvedMonitor`, `UnresolvedNotes`, or `NULL`
+#'   `QuestionOtherInfo`, `UnresolvedMonitor`, `UnresolvedNotes`, and
+#'   `UnresolvedUpdates` (explicit follow-up decisions keyed by issue), or `NULL`
 #'   when the current month has no saved response or the report was already sent.
 #' @details
 #' Uses the latest response and question-description filenames in the monthly
@@ -86,7 +87,7 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
       dplyr::filter(DeviceID == myId & Reason == myReason & ErrorDate == myDate) %>%
       dplyr::pull(qname)
 
-    if (length(filteredSingleQuestionTag) != 1) {
+    if (length(filteredSingleQuestionTag) != 1L || !filteredSingleQuestionTag %in% names(responses)) {
       return(NA_character_)
     }
 
@@ -94,11 +95,19 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
     return(answerBaseOnTag)
   }
 
-  unresolved <- get_unresolved_monitor_log(root_folder = upload_root_folder) %>%
-    dplyr::filter(Resolved == "No") %>%
+  follow_up <- get_unresolved_monitor_log(root_folder = upload_root_folder) %>%
     dplyr::rowwise() %>%
-    dplyr::mutate(Resolved = get_answer_for_unresolved_monitor(DeviceID, Reason, OriginDate, "Unresolve_")) %>%
+    dplyr::mutate(resolution_answer = get_answer_for_unresolved_monitor(DeviceID, Reason, OriginDate, "Unresolve_")) %>%
     dplyr::ungroup()
+
+  unresolved_updates <- follow_up %>%
+    dplyr::filter(resolution_answer %in% c("Yes", "No")) %>%
+    dplyr::distinct(OriginDate, DeviceID, Reason, Resolved = resolution_answer)
+
+  unresolved <- follow_up %>%
+    dplyr::filter(Resolved == "No" | resolution_answer %in% c("Yes", "No")) %>%
+    dplyr::mutate(Resolved = dplyr::if_else(resolution_answer %in% c("Yes", "No"), resolution_answer, Resolved)) %>%
+    dplyr::select(-resolution_answer)
 
   unresolvedNotes <- unresolved %>%
     dplyr::rowwise() %>%
@@ -114,7 +123,8 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
     Monitors = monitors,
     QuestionOtherInfo = questionInfo,
     UnresolvedMonitor = unresolved,
-    UnresolvedNotes = unresolvedNotes
+    UnresolvedNotes = unresolvedNotes,
+    UnresolvedUpdates = unresolved_updates
   ))
 }
 
@@ -208,12 +218,24 @@ qualtrics_generate_monthly_report <- function(
   )
 
   if (start_of_current_month == lubridate::floor_date(Sys.Date(), unit = "month")) {
-    newUnresolved <- concentrate_unresolved_monitor_qualtrics(
-      data, dplyr::mutate(data[["UnresolvedMonitor"]], Resolved = as.character(Resolved))
+    original_tracker <- get_unresolved_monitor_log(root_folder = upload_root_folder)
+    tracker <- dplyr::rows_update(
+      original_tracker, data$UnresolvedUpdates, by = c("OriginDate", "DeviceID", "Reason"), unmatched = "ignore"
     )
-    utils::write.csv(newUnresolved,
-                     file.path(upload_root_folder, "CSV", "Imports", "UnresolvedMonitor.csv"),
-                     row.names = FALSE)
+    updated_tracker <- concentrate_unresolved_monitor_qualtrics(data, tracker, current_date = current_date)
+    if (!identical(updated_tracker, original_tracker)) {
+      tracker_path <- file.path(upload_root_folder, "CSV", "Imports", "UnresolvedMonitor.csv")
+      staged_tracker <- tempfile(".unresolved-monitor-", tmpdir = dirname(tracker_path))
+      on.exit(unlink(staged_tracker), add = TRUE)
+      utils::write.csv(updated_tracker, staged_tracker, row.names = FALSE)
+      if (!identical(get_unresolved_monitor_log(root_folder = upload_root_folder), original_tracker)) {
+        stop("The unresolved monitor tracker changed during this run. Rerun the report to apply updates.",
+             call. = FALSE)
+      }
+      if (!file.rename(staged_tracker, tracker_path)) {
+        stop("Could not replace the unresolved monitor tracker: ", tracker_path, call. = FALSE)
+      }
+    }
   }
 
   # Send email to Maintainer and Admin
@@ -231,7 +253,7 @@ qualtrics_generate_monthly_report <- function(
     write_to_monthly_log(
       start_of_current_month,
       "SendReport",
-      paste0("Qualtrics Monthly Data Assurance Report - month of ", start_of_current_month, ".pdf"),
+      basename(pdfFilePath),
       root_folder = upload_root_folder
     )
   }

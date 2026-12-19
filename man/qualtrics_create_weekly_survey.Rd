@@ -15,7 +15,8 @@ qualtrics_create_weekly_survey(
 )
 }
 \arguments{
-\item{current_date}{Date object used to determine the start of the week. Defaults to Sys.Date().}
+\item{current_date}{Date used to determine the start of the week. Defaults to \code{Sys.Date()}.
+Future dates are rejected before making requests or writing files.}
 
 \item{qualtrics_api_key}{Character API key for Qualtrics. Defaults to Sys.getenv("QUALTRICS_API_KEY").}
 

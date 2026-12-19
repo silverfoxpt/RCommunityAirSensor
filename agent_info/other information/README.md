@@ -29,7 +29,7 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 ### INFO-GEN-002
 
-**Current testing handoff.** The full offline testthat suite passed at `ddbcee6`, covering 222 cases and 1,663 assertions in 59 files. Both monthly and weekly Qualtrics PDF cases ran. The final review reproduced edge cases with scratch workbooks, archives, and workflow logs. The user previously confirmed ordinary live downloads and monthly Qualtrics operation in their setup. [VER-GEN-305](../verification/README.md#ver-gen-305) · [VER-GEN-306](../verification/README.md#ver-gen-306) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
+**Current testing handoff.** The full offline suite passed after the five approved final review fixes, covering 223 cases and 1,680 assertions in 59 files. Both Qualtrics PDF cases ran, and a separate Clarity PDF replay covered a header-only hourly archive. The archive-frequency finding remains open for review. The user previously confirmed ordinary live downloads and monthly Qualtrics operation in their setup. [VER-GEN-308](../verification/README.md#ver-gen-308) · [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
 
 ### INFO-GEN-003
 
@@ -56,13 +56,13 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-MQL-001
 
-**Monthly handoff.** The full offline run passed creation with the template and publication gates, retrieval, the updated issue carry-forward acceptance case, and PDF rendering. The final review found a tracker issue when a follow-up answer is absent or a report is generated again. The user previously confirmed live creation, distribution, and retrieval in their setup. The live no-response export and scheduler's response-availability check remain open. [VER-GEN-305](../verification/README.md#ver-gen-305) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208)
+**Monthly handoff.** The full offline run passed creation with the template and publication gates, retrieval, issue carry-forward and rerun stability, PDF rendering, and matching send-log attachment filenames. The user previously confirmed live creation, distribution, and retrieval in their setup. The live no-response export and scheduler's response-availability check remain open. [VER-GEN-308](../verification/README.md#ver-gen-308) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208)
 
 ## weekly_qualtrics
 
 ### INFO-WQL-001
 
-**Weekly handoff.** Focused offline verification and the later unfiltered run passed. They cover template root selection, publication and invitation retry, reminder routing, retrieval, PDF generation, and mocked delivery. The final review reproduced a roster mismatch for earlier periods and a future-date validation gap. Weekly live provider checks and the policy questions in the requirements remain open. [VER-WQL-314](../verification/README.md#ver-wql-314) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [BUG-WQL-109](../known_bugs_and_findings/README.md#bug-wql-109) · [REQ-WQL-410](../requirements/README.md#req-wql-410)
+**Weekly handoff.** Focused offline verification and the later unfiltered run passed. They cover template root selection, publication and invitation retry, reminder routing, retrieval, PDF generation, and mocked delivery. Later regressions verified selected-month invitation and reminder recipients, the future-date creation guard, and matching send-log attachment filenames. Weekly live provider checks and the policy questions in the requirements remain open. [VER-WQL-314](../verification/README.md#ver-wql-314) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [BUG-WQL-109](../known_bugs_and_findings/README.md#bug-wql-109) · [REQ-WQL-410](../requirements/README.md#req-wql-410)
 
 ## analysis_report
 

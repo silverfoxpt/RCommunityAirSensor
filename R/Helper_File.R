@@ -380,8 +380,9 @@ load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 #'
 #' @details
 #' Searches for CSV files in the Clarity archive folder and loads data
-#' that contains valid datasourceId columns. Returns organized lists for
-#' both daily and hourly aggregation periods.
+#' that contains valid `datasourceId` columns. Header-only files with a recognized
+#' Clarity sensor filename retain their headers under the ID in the filename.
+#' File labels include archives without usable readings.
 #'
 #' @examples
 #' \dontrun{
@@ -417,51 +418,30 @@ load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
   fileNames <- list.files(path = folderName, pattern = "\\.csv$", full.names = TRUE)
   files <- data.frame(Filename = fileNames) %>% dplyr::as_tibble()
 
-  # Process daily data files
-  dailyFiles <- files %>%
-    dplyr::filter(grepl("Daily", Filename))
+  dailyFiles <- dplyr::filter(files, grepl("Daily", Filename))
+  hourlyFiles <- dplyr::filter(files, grepl("Hourly", Filename))
 
-  # Load daily CSV files (Clarity uses datasourceId instead of time_stamp)
-  dailyData <- purrr::map(
-    .x = dailyFiles %>% dplyr::pull(Filename),
-    .f = \(x) {
-      df <- utils::read.csv(x)
-      return(if ("datasourceId" %in% colnames(df)) dplyr::as_tibble(df) else NULL)
-    }
-  ) %>%
-    purrr::compact()
-
-  # Extract sensor IDs from data and use as names for the list
-  sensorIDList <- purrr::map_chr(
-    .x = dailyData,
-    .f = \(x) { (x %>% dplyr::slice(1) %>% dplyr::pull("datasourceId") %>% as.character()) }
-  )
-  names(dailyData) <- sensorIDList
-
-  # Process hourly data files (same process as daily)
-  hourlyFiles <- files %>%
-    dplyr::filter(grepl("Hourly", Filename))
-
-  # Load hourly CSV files
-  hourlyData <- purrr::map(
-    .x = hourlyFiles %>% dplyr::pull(Filename),
-    .f = \(x) {
-      df <- utils::read.csv(x)
-      return(if ("datasourceId" %in% colnames(df)) dplyr::as_tibble(df) else NULL)
-    }
-  ) %>%
-    purrr::compact()
-
-  # Extract sensor IDs from data and use as names for the list
-  names(hourlyData) <- purrr::map_chr(
-    .x = hourlyData,
-    .f = \(x) { (x %>% dplyr::slice(1) %>% dplyr::pull("datasourceId") %>% as.character()) }
-  )
+  read_archives <- function(paths) {
+    tables <- lapply(paths, utils::read.csv)
+    ids <- purrr::map2_chr(tables, paths, function(table, path) {
+      if (nrow(table) == 0L) {
+        # Recover the ID from current and legacy sensor filenames for header checks.
+        prefix <- "^(?:[0-9]{8}-[0-9]{8}_CN_|CL_(?:Daily|Hourly)_)"
+        return(stringr::str_match(basename(path), paste0(prefix, "([^_-]+)-"))[1L, 2L])
+      }
+      if (!"datasourceId" %in% names(table)) return(NA_character_)
+      as.character(table$datasourceId[[1L]])
+    })
+    identified <- !is.na(ids) & nzchar(ids)
+    tables <- stats::setNames(lapply(tables[identified], tibble::as_tibble), ids[identified])
+    empty <- vapply(tables, nrow, integer(1)) == 0L
+    tables[!empty | !names(tables) %in% names(tables)[!empty]]
+  }
 
   return(list(
-    Daily = dailyData,
+    Daily = read_archives(dailyFiles$Filename),
     DailyLabel = dailyFiles,
-    Hourly = hourlyData,
+    Hourly = read_archives(hourlyFiles$Filename),
     HourlyLabel = hourlyFiles
   ))
 }

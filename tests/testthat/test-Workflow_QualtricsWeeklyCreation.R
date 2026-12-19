@@ -9,6 +9,7 @@ test_that("TEST-WQL-667: weekly survey creation completes after confirmed public
 
   token <- "weekly-mock-token"
   date <- as.Date("2026-04-02")
+  local_mocked_bindings(Sys.Date = function() date, .package = "base")
   week <- "2026-03-29"
   template_id <- "SV_week_template"
   survey_id <- "SV-week"
@@ -57,10 +58,17 @@ test_that("TEST-WQL-667: weekly survey creation completes after confirmed public
                     body = charToRaw(as.character(jsonlite::toJSON(reply, auto_unbox = TRUE))))
   })
 
-  create <- function() {
-    qualtrics_create_weekly_survey(current_date = date, qualtrics_api_key = token,
+  create <- function(selected_date = date) {
+    qualtrics_create_weekly_survey(current_date = selected_date, qualtrics_api_key = token,
                                    template_id = template_id, upload_root_folder = root)
   }
+  initial_files <- list.files(exports)
+  expect_error(create(date + 1L), "cannot select a future date")
+  expect_error(create(as.Date("2026-06-14")), "cannot select a future date")
+  expect_length(requests, 0L)
+  expect_identical(list.files(exports), initial_files)
+  expect_equal(nrow(get_weekly_log(root)), 0L)
+
   publication_error <- tryCatch(create(), error = identity)
   expect_s3_class(publication_error, "httr2_http_503")
   expect_identical(requests, unname(routes))

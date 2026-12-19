@@ -18,7 +18,8 @@ to the environment variable \code{UPLOAD_ROOT_FOLDER} if set.}
 \value{
 A named list with elements: \code{PersonnelInfo}, \code{Responsed},
 \code{Unresponsed}, \code{QuestionDesc}, \code{RawResponses}, \code{Monitors},
-\code{QuestionOtherInfo}, \code{UnresolvedMonitor}, \code{UnresolvedNotes}, or \code{NULL}
+\code{QuestionOtherInfo}, \code{UnresolvedMonitor}, \code{UnresolvedNotes}, and
+\code{UnresolvedUpdates} (explicit follow-up decisions keyed by issue), or \code{NULL}
 when the current month has no saved response or the report was already sent.
 }
 \description{

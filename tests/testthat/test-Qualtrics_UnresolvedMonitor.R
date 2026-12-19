@@ -20,10 +20,7 @@ f02_existing_issues <- function() {
 }
 
 f02_consolidate <- function(monitors, existing) {
-  consolidate <- concentrate_unresolved_monitor_qualtrics
-  # Isolate only the upstream clock, not the consolidation logic.
-  mockery::stub(consolidate, "Sys.Date", function() as.Date("2026-04-15"))
-  consolidate(list(Monitors = monitors), existing)
+  concentrate_unresolved_monitor_qualtrics(list(Monitors = monitors), existing, current_date = as.Date("2026-04-15"))
 }
 
 test_that("TC-F02-001: clear categories preserve all incoming records", {

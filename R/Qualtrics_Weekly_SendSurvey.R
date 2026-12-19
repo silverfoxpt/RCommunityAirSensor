@@ -21,6 +21,7 @@
 #'   for constructing the personnel list. It does not itself persist copies of participant data.
 #'
 #' @param current_date Date used to determine the current week. Defaults to `Sys.Date()`.
+#'   The calendar month of this date selects the default host workbook.
 #' @param qualtrics_api_key Qualtrics API key. Defaults to `Sys.getenv("QUALTRICS_API_KEY")`.
 #' @param directory_id Qualtrics directory ID for contact lists. Defaults to `Sys.getenv("QUALTRICS_DIRECTORY_ID")`.
 #' @param library_id Qualtrics library ID that contains the survey. Defaults to `Sys.getenv("QUALTRICS_LIBRARY_ID")`.
@@ -77,6 +78,7 @@ qualtrics_send_weekly_survey <- function(
   base_url = "https://usf.az1.qualtrics.com",
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")
 ) {
+  current_date <- checked_workflow_date(current_date)
   # Basic validation of credentials
   if (is.null(qualtrics_api_key) || identical(qualtrics_api_key, "")) {
     stop("`qualtrics_api_key` must be provided via argument or QUALTRICS_API_KEY environment variable.")
@@ -112,7 +114,7 @@ qualtrics_send_weekly_survey <- function(
 
   # Get participants if not provided
   if (is.null(participants)) {
-    participants <- get_weekly_personnel_list(root_folder = upload_root_folder)
+    participants <- get_weekly_personnel_list(date = current_date, root_folder = upload_root_folder)
   }
 
   # Build mailing list and distribute

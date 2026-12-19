@@ -1055,7 +1055,7 @@ Black-box acceptance. Previous label `MQ-B03`. Requirements [REQ-MQL-207](../req
 **The next survey offers only open issues.**
 
 - **Status.** In the original run, the May PDF rendered and both June follow-up questions offered the April issue. The tracker also retained March with `Resolved = Yes`, which failed the original assertion and is allowed under the clarified rule. The revised full case passed 10 assertions at `ddbcee6`. [VER-MQL-334](../verification/README.md#ver-mql-334) · [VER-GEN-305](../verification/README.md#ver-gen-305) · [BUG-MQL-204](../known_bugs_and_findings/README.md#bug-mql-204)
-- **Requirement and oracle.** Seed two prior occurrences of the same monitor problem. The analyst marks the March row `Yes` and the April row `No`. After the current-month report, April must remain in the tracker as `No`, and both June follow-up questions must offer April alone. The CSV serves as an issue log and may also retain March as `Yes`. [REQ-MQL-208](../requirements/README.md#req-mql-208) · [SOP section D](../../human_doc/F1c_SOP-MonthlyAirSensorDataCheck%20-%20v5%20Full%20Automation.docx)
+- **Requirement and oracle.** Seed a resolved January issue, an unanswered February issue, and two other occurrences of the same monitor problem. The analyst marks March `Yes` and April `No`, and flags a May health issue. Two May runs produce identical tracker contents and each June follow-up question lists February, April and May exactly once. The tracker retains all five occurrences. [REQ-MQL-208](../requirements/README.md#req-mql-208) · [VER-GEN-308](../verification/README.md#ver-gen-308)
 - **API mock.** Supply both dispositions in a saved synthetic export. Run report generation with email disabled and block external calls during rendering. Limit the June replay to GET and PUT for `QID1`, `QID66` and `QID67` and use the success envelopes already recorded for TEST-MQL-242. [VER-MQL-332](../verification/README.md#ver-mql-332)
 - **File access.** Use the May response and question-description CSVs, roster, full shortlist, monthly log, dated tracking snapshot and active `UnresolvedMonitor.csv` in scratch space. Generate the May PDF through the local toolchain verified in TEST-MQL-234. Read the tracker produced by the May run and pass that file to the June updater, which writes the June snapshot and update log. [VER-MQL-324](../verification/README.md#ver-mql-324)
 - **Defect exposed.** A resolved issue reappears in the next survey, an open issue is lost, or a retained row carries the wrong disposition.
@@ -1220,7 +1220,7 @@ Previous label `TC-F08-004`. Requirements [REQ-MQL-008](../requirements/README.m
 
 ### TEST-MQL-901
 
-Both report defaults produce PDFs without attempting email or appending `SendReport`. With email enabled, a confirmed submission appends the action.
+Both report defaults produce PDFs without attempting email or appending `SendReport`. With email enabled, a confirmed submission appends the action with a filename identical to the rendered PDF and email attachment. [VER-GEN-308](../verification/README.md#ver-gen-308)
 
 Previous label `TC-F20-001`. Requirements [REQ-GEN-020](../requirements/README.md#req-gen-020). Related records [VER-GEN-020](../verification/README.md#ver-gen-020). Source [test-Qualtrics_ReportSendLog.R](../../tests/testthat/test-Qualtrics_ReportSendLog.R). Recorded status. Offline regression passed.
 
@@ -1300,6 +1300,8 @@ White-box unit regression. Requirements [REQ-WQL-409](../requirements/README.md#
 
 **Weekly creation waits for confirmed publication.** For April 2, 2026, use a scratch weekly log and template update marker. Replay QSF export, multipart import returning `SV-week`, activation, and publication returning HTTP 503. Check the weekly log at publication time and after the error, and require the send entry point to skip while publication is pending. Follow with a successful publication of the same survey and verify one import and one completion across the run. Offline integration regression. The original run reproduced [BUG-WQL-107](../known_bugs_and_findings/README.md#bug-wql-107). The corrected replay passed 12 assertions, including the valid retry. [REQ-WQL-412](../requirements/README.md#req-wql-412) · [VER-WQL-308](../verification/README.md#ver-wql-308) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyCreation.R)
 
+Fix the clock on April 2 and try April 3 and June 14. Both dates must fail before a Qualtrics request, a pending file, or a `CreateSurvey` row. All 17 assertions passed in the extended case. [BUG-WQL-109](../known_bugs_and_findings/README.md#bug-wql-109) · [VER-GEN-308](../verification/README.md#ver-gen-308)
+
 ### TEST-WQL-668
 
 **Generate and deliver the bundled weekly PDF.** Seed scratch weekly response and question-description CSVs, the April workbook with two monitors, the packaged weekly question shortlist and a roster with Maintainer, Admin and Analyst roles. Render the bundled template for April 2, 2026. Verify the PDF header and week-of-March-29 filename, zero send requests and an unchanged weekly log on the PDF-only call. A later call captures a single SMTP2GO request with the same PDF bytes as an attachment and the Maintainer and Admin as recipients. Return confirmed acceptance and check that exactly one `SendReport` is appended after the request. Offline integration regression. Passed 16 assertions. [REQ-GEN-020](../requirements/README.md#req-gen-020) · [REQ-GEN-120](../requirements/README.md#req-gen-120) · [VER-WQL-309](../verification/README.md#ver-wql-309) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyReport.R)
@@ -1307,6 +1309,10 @@ White-box unit regression. Requirements [REQ-WQL-409](../requirements/README.md#
 ### TEST-WQL-669
 
 **Retry a rejected weekly invitation.** Seed a published survey and an April snapshot with two eligible hosts. Replay accepted mailing-list and contact requests, a first distribution returning HTTP 500, and a second distribution returning HTTP 200. Verify the survey ID and both contact addresses on both attempts, byte-for-byte preservation of the log after the error, one `SendSurvey` entry after acceptance, and zero requests on a third call. Offline integration regression. Passed 10 assertions before and after the expiry change. [REQ-WQL-413](../requirements/README.md#req-wql-413) · [VER-WQL-311](../verification/README.md#ver-wql-311) · [VER-WQL-313](../verification/README.md#ver-wql-313) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyInvitations.R)
+
+### TEST-WQL-670
+
+**Historical weekly recipient selection.** Black-box offline integration regression labeled `BUG-WQL-108` in the test source. Use distinct April and May workbook rosters with the clock in May. Seed the April survey and a response from one host. Capture the mailing lists and survey IDs at the mocked Qualtrics call boundary. The invitation includes both April hosts and the reminder includes only the April nonrespondent. Both calls use the saved April survey ID. Two assertions passed. [REQ-GEN-120](../requirements/README.md#req-gen-120) · [VER-GEN-308](../verification/README.md#ver-gen-308) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyInvitations.R)
 
 ## analysis_report
 
@@ -1742,6 +1748,8 @@ The baseline failed on the daily header result for sensor `123456`. All eight as
 
 The baseline failed the eight assertions for incomplete files. All 17 assertions passed after the fix. [Test code](../../tests/testthat/test-Report_GenerateClarity.R) · [VER-INR-020](../verification/README.md#ver-inr-020)
 
+The extended case adds one legacy hourly CSV with only ID and timestamp headers and one current-format hourly CSV with all headers and no rows. Their valid daily archives allow the report to continue. Table 3 reports `Missing` and `Normal` respectively, with zero hourly coverage for both. All 20 assertions passed. [BUG-INR-022](../known_bugs_and_findings/README.md#bug-inr-022) · [VER-GEN-308](../verification/README.md#ver-gen-308)
+
 ### TEST-INR-808
 
 **Clarity Appendix B samples up to five archive rows per sensor.** Offline integration regression through the public Clarity report generator and the bundled Appendix B table code. Use a local tracking workbook, March hourly files with eight rows for `DTEST001` and three for `DTEST002`, and synthetic status and history. Evaluate the captured report input twice with scoped seeds `101` and `202`. Each table must have five distinct rows from the larger archive and all three rows from the smaller archive. Verify each selected sensor, timestamp, and set of measurements against the source row, including Eastern daylight-time conversion. The larger archive's selections must differ between the two seeds. [REQ-GEN-220](../requirements/README.md#req-gen-220) · [BUG-INR-020](../known_bugs_and_findings/README.md#bug-inr-020)
@@ -1771,6 +1779,8 @@ The approved case passed and produced a two-page PDF. [Acceptance script](../ver
 **Instant Report date and archive validation.** Shared offline integration case for the Clarity and PurpleAir public generators. Supply a valid temporary workbook and one readable April hourly archive for each provider. A malformed date, a future date, and an April 2, 2026 reference date with no March archive each produce their specific error. Count any calls to provider status, history, or the renderer. Compare the temporary file and directory inventory and workbook, CSV, and log hashes after each attempt. All six attempts must stop with zero provider or renderer calls and an identical scratch snapshot. [REQ-GEN-120](../requirements/README.md#req-gen-120) · [TEST-GEN-907](#test-gen-907)
 
 The approved offline case passed all 21 assertions. [Test code](../../tests/testthat/test-Report_InstantDateGuards.R) · [VER-INR-029](../verification/README.md#ver-inr-029)
+
+The extended case supplies a March Clarity archive containing only headers. It expects a no-usable-measurements error, zero provider or renderer calls, and the same scratch snapshot. All 24 assertions passed. [VER-GEN-308](../verification/README.md#ver-gen-308)
 
 ## miscellaneous
 

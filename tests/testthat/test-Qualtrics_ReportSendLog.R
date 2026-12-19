@@ -5,6 +5,8 @@ f20_report_fixture <- function() {
   date <- Sys.Date()
   dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
   dir.create(file.path(root, "CSV", "Imports"))
+  writeLines("OriginDate,DeviceID,SiteName,Reason,Resolved",
+             file.path(root, "CSV", "Imports", "UnresolvedMonitor.csv"))
   periods <- list(Weekly = lubridate::floor_date(date, "week"),
                   Monthly = lubridate::floor_date(date, "month"))
   for (name in names(periods)) {
@@ -16,6 +18,7 @@ f20_report_fixture <- function() {
 
   state <- new.env()
   state$outputs <- character()
+  state$attachments <- character()
   state$recipient_reads <- 0L
   state$email_calls <- 0L
   state$reply <- list(data = list(succeeded = 1L, failed = 0L, failures = list()))
@@ -23,9 +26,11 @@ f20_report_fixture <- function() {
     qualtrics_concentrate_data_from_responses_weekly = function(...) list(),
     qualtrics_concentrate_monthly_data_from_responses = function(...) {
       list(RawResponses = data.frame(EndDate = "2026-04-01"),
-           UnresolvedMonitor = data.frame(Resolved = character()))
+           UnresolvedMonitor = data.frame(Resolved = character()),
+           UnresolvedUpdates = tibble::tibble(OriginDate = character(), DeviceID = character(),
+                                             Reason = character(), Resolved = character()))
     },
-    concentrate_unresolved_monitor_qualtrics = function(data, original) original,
+    concentrate_unresolved_monitor_qualtrics = function(data, original, ...) original,
     render_report_template = function(path, params, output_file) {
       dir.create(dirname(output_file), recursive = TRUE, showWarnings = FALSE)
       writeLines("Synthetic report", output_file)
@@ -35,8 +40,9 @@ f20_report_fixture <- function() {
       state$recipient_reads <- state$recipient_reads + 1L
       data.frame(Email = "maintainer@example.test")
     },
-    send_email_smtp2go_attachment = function(...) {
+    send_email_smtp2go_attachment = function(..., attachment_path) {
       state$email_calls <- state$email_calls + 1L
+      state$attachments <- c(state$attachments, basename(attachment_path))
       if (inherits(state$reply, "error")) stop(state$reply)
       state$reply
     },
@@ -57,6 +63,7 @@ f20_report_fixture <- function() {
         )
       }
     ),
+    logs = function() list(weekly = get_weekly_log(root), monthly = get_monthly_log(root)),
     actions = function() list(weekly = get_weekly_log(root)$Action, monthly = get_monthly_log(root)$Action)
   )
 }
@@ -76,6 +83,9 @@ test_that("TC-F20-001: PDF-only reports stay eligible for a later email", {
   expect_identical(fixture$actions(), list(
     weekly = c("RetrieveResponse", "SendReport"), monthly = c("RetrieveResponse", "SendReport")
   ))
+  logged_filenames <- vapply(fixture$logs(), function(log) log$SaveData[log$Action == "SendReport"], character(1))
+  expect_identical(fixture$state$attachments, basename(fixture$state$outputs[3:4]))
+  expect_identical(unname(logged_filenames), fixture$state$attachments)
 })
 
 test_that("TC-F20-002: failed or unconfirmed emails leave both send logs intact", {

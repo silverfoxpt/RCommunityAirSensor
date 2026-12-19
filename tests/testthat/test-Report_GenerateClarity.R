@@ -5,14 +5,14 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
   setup_folder_and_file_structure(upload, create_analysis_report_folder = FALSE)
   workbook_path <- suppressMessages(setup_excel_file(records))
   workbook <- openxlsx::loadWorkbook(workbook_path)
-  device_ids <- sprintf("DTEST%03d", 1:5)
-  hardware_ids <- sprintf("NODE%04d", 1:5)
-  site_codes <- sprintf("LAB%d", 1:5)
+  device_ids <- sprintf("DTEST%03d", 1:7)
+  hardware_ids <- sprintf("NODE%04d", 1:7)
+  site_codes <- sprintf("LAB%d", 1:7)
   organization <- "TEST-ORG"
   monitors <- data.frame(
-    label = paste0("CN-", 1:5), type = "Clarity", hardware_id = hardware_ids,
+    label = paste0("CN-", seq_along(device_ids)), type = "Clarity", hardware_id = hardware_ids,
     api_id = device_ids, org_id = organization, site_code = site_codes,
-    site_name = paste("Test site", 1:5), sharing = "public", owner = "Test"
+    site_name = paste("Test site", seq_along(device_ids)), sharing = "public", owner = "Test"
   )
   openxlsx::writeData(workbook, "MonitorStatus", monitors, startRow = 3L, colNames = FALSE)
   openxlsx::saveWorkbook(workbook, workbook_path, overwrite = TRUE)
@@ -45,14 +45,20 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
     utils::write.csv(data[index, setdiff(names(data), omitted), drop = FALSE],
                      file.path(archive_folder, filename), row.names = FALSE)
   }
-  for (index in seq_along(device_ids)) {
+  for (index in 1:5) {
     write_archive(index, "Daily", daily, c("", omitted_daily)[index])
     write_archive(index, "Hourly", hourly, c("", omitted_hourly)[index])
   }
+  write_archive(6, "Daily", daily, "")
+  write_archive(7, "Daily", daily, "")
+  writeLines("datasourceId,startOfPeriod", file.path(archive_folder, "CL_Hourly_DTEST006-Test.csv"))
+  utils::write.csv(hourly[0L, ], file.path(archive_folder, "20260301-20260331_CN_DTEST007-Test_LAB7_Hourly.csv"),
+                   row.names = FALSE)
 
   status_requests <- character()
   history_requests <- list()
   archive_checks <- NULL
+  completeness <- NULL
   local_mocked_bindings(
     clarity_get_organization_status = function(organization, clarityKey) {
       stopifnot(identical(organization, "TEST-ORG"), identical(clarityKey, "synthetic"))
@@ -74,6 +80,7 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
     },
     render_report_template = function(template_path, params, output_file) {
       archive_checks <<- params$myData$ArchiveCheck
+      completeness <<- params$myData$CompleteCheck
       output_file
     },
     .package = "CoAirSensor"
@@ -98,4 +105,8 @@ test_that("TEST-INR-807: Clarity Table 3 requires all eight measurement headers 
     expect_identical(matched$`Daily Headers`[index + 1L], "Missing", info = omitted_daily[index])
     expect_identical(matched$`Hourly Headers`[index + 1L], "Missing", info = omitted_hourly[index])
   }
+  expect_identical(matched$`Hourly Headers`[6:7], c("Missing", "Normal"))
+  expect_identical(completeness$Time[match(device_ids[6:7], completeness$sensor_index)], rep("Miss: 100.00 %", 2L))
+  expect_identical(completeness$`PM25 Raw`[match(device_ids[6:7], completeness$sensor_index)],
+                   c("Null", "Miss: 100.00 %"))
 })

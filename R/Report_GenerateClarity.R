@@ -110,8 +110,13 @@ generate_clarity_instant_report <- function(
   sites_info <- read_monitor_info_from_monitor_tracking("Clarity", records_folder = records_root_folder)
 
   archived_clarity <- load_clarity_data_from_archive(start_of_last_month, root_folder = upload_root_folder)
-  if (length(archived_clarity$Daily) + length(archived_clarity$Hourly) == 0L) {
-    stop("No Clarity archive files for ", start_of_last_month, " under ", upload_root_folder, call. = FALSE)
+  archive_tables <- c(archived_clarity$Daily, archived_clarity$Hourly)
+  if (!any(vapply(archive_tables, nrow, integer(1)) > 0L)) {
+    if (length(c(archived_clarity$DailyLabel$Filename, archived_clarity$HourlyLabel$Filename)) == 0L) {
+      stop("No Clarity archive files for ", start_of_last_month, " under ", upload_root_folder, call. = FALSE)
+    }
+    stop("No usable Clarity archive measurements for ", start_of_last_month,
+         " under ", upload_root_folder, call. = FALSE)
   }
 
   device_id <- sites_info[["DeviceID"]]
