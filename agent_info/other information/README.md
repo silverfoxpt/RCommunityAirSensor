@@ -29,7 +29,7 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 ### INFO-GEN-002
 
-**Current testing handoff.** The full offline testthat suite passed at `f9b0e09`. The focused Instant Report and Analysis Report verification is complete. Weekly Qualtrics remains the next planned dedicated workflow suite. The user confirmed ordinary live downloads and monthly Qualtrics operation in their setup. The monthly handoff tracks outstanding workflow evidence. Run existing offline cases within the requested scope and obtain approval before creating new cases. [VER-GEN-303](../verification/README.md#ver-gen-303) · [INFO-INR-001](#info-inr-001) · [INFO-ANL-001](#info-anl-001) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
+**Current testing handoff.** The last recorded full offline testthat run passed at `f9b0e09`. Focused Instant Report, Analysis Report and Weekly Qualtrics verification is complete. The user confirmed ordinary live downloads and monthly Qualtrics operation in their setup. The monthly handoff tracks outstanding workflow evidence. [VER-GEN-303](../verification/README.md#ver-gen-303) · [INFO-INR-001](#info-inr-001) · [INFO-ANL-001](#info-anl-001) · [INFO-WQL-001](#info-wql-001) · [INFO-MQL-001](#info-mql-001) · [VER-DNL-307](../verification/README.md#ver-dnl-307)
 
 ### INFO-GEN-003
 
@@ -62,7 +62,7 @@ Use the current registries for test plans and status. Reuse the runner instructi
 
 ### INFO-WQL-001
 
-**Weekly handoff.** Review template update, creation, sending, reminders, retrieval and report entry points. Retain host, root and report-send regressions. Establish weekly recipients, link type, expiry, timing, prerequisites and report-input rules before assertions. Use multiple recipients in the latest-response case, exercise an empty re-fetch with both prior CSVs and the weekly log seeded, and check caller-owned credentials on success and failure. Apply weekly authority when reusing the monthly Qualtrics and SMTP2GO fixtures. [DOC-WQL-002](../documentation/README.md#doc-wql-002) · [TEST-WQL-110](../testing/README.md#test-wql-110) · [TEST-WQL-111](../testing/README.md#test-wql-111) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [VER-WQL-301](../verification/README.md#ver-wql-301)
+**Weekly handoff.** The focused offline verification is complete through `c596298`. It covers template root selection, publication and invitation retry, reminder routing, retrieval and PDF generation and delivery. The user approved each integration case individually and required a decision before changing production behavior for a finding. Unit tests could run within scope. Remaining weekly policy questions are tracked in the requirements, and the unfiltered offline run and live provider checks remain pending. [VER-WQL-314](../verification/README.md#ver-wql-314) · [REQ-WQL-410](../requirements/README.md#req-wql-410) · [VER-WQL-301](../verification/README.md#ver-wql-301)
 
 ## analysis_report
 

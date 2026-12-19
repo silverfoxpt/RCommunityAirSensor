@@ -1282,7 +1282,7 @@ Previous label `TC-F04-010`. Requirements [REQ-GEN-104](../requirements/README.m
 
 The reminder sender selects the current week's response file and routes all three requests to the default or selected host
 
-Previous label `TC-F08-005`. Requirements [REQ-MQL-008](../requirements/README.md#req-mql-008). Related records [VER-MQL-008](../verification/README.md#ver-mql-008) · [VER-WQL-306](../verification/README.md#ver-wql-306). Source [test-Qualtrics_DistributionHost.R](../../tests/testthat/test-Qualtrics_DistributionHost.R). Isolated offline replay passed four assertions. The earlier verification detected a row indexing mutation.
+Previous label `TC-F08-005`. Requirements [REQ-MQL-008](../requirements/README.md#req-mql-008). Related records [VER-MQL-008](../verification/README.md#ver-mql-008) · [VER-WQL-306](../verification/README.md#ver-wql-306) · [VER-WQL-314](../verification/README.md#ver-wql-314). Source [test-Qualtrics_DistributionHost.R](../../tests/testthat/test-Qualtrics_DistributionHost.R). Isolated offline replay passed four assertions before and after the expiry change. The earlier verification detected a row indexing mutation.
 
 ### TEST-WQL-666
 
@@ -1300,7 +1300,7 @@ White-box unit regression. Requirements [REQ-WQL-409](../requirements/README.md#
 
 ### TEST-WQL-669
 
-**Retry a rejected weekly invitation.** Seed a published survey and an April snapshot with two eligible hosts. Replay accepted mailing-list and contact requests, a first distribution returning HTTP 500, and a second distribution returning HTTP 200. Verify the survey ID and both contact addresses on both attempts, byte-for-byte preservation of the log after the error, one `SendSurvey` entry after acceptance, and zero requests on a third call. Offline integration regression. Passed 10 assertions. [REQ-WQL-413](../requirements/README.md#req-wql-413) · [VER-WQL-311](../verification/README.md#ver-wql-311) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyInvitations.R)
+**Retry a rejected weekly invitation.** Seed a published survey and an April snapshot with two eligible hosts. Replay accepted mailing-list and contact requests, a first distribution returning HTTP 500, and a second distribution returning HTTP 200. Verify the survey ID and both contact addresses on both attempts, byte-for-byte preservation of the log after the error, one `SendSurvey` entry after acceptance, and zero requests on a third call. Offline integration regression. Passed 10 assertions before and after the expiry change. [REQ-WQL-413](../requirements/README.md#req-wql-413) · [VER-WQL-311](../verification/README.md#ver-wql-311) · [VER-WQL-313](../verification/README.md#ver-wql-313) · [Test code](../../tests/testthat/test-Workflow_QualtricsWeeklyInvitations.R)
 
 ## analysis_report
 

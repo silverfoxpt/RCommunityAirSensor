@@ -743,6 +743,20 @@ The same case passed all 12 assertions with the correction. The 503 left creatio
 
 **Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) in a disposable source copy with `^(Qualtrics_(Monthly|Weekly)_RetrieveSurvey|Qualtrics_Helper_(Main|Secondary|LogicAndFlow)|Helper_Email)$`. The run used Windows R 4.6.2 and testthat 3.3.2. HTTP execution was mocked.
 
+### VER-WQL-313
+
+**Invitation replay and package check after the expiry fix.** [TEST-WQL-669](../testing/README.md#test-wql-669) passed all 10 assertions at `c596298` on Windows R 4.6.2 with testthat 3.3.2 and zero failures, errors, warnings or skips. The expiry unit regression also detected two isolated mutations in that source revision. Calculating in local time failed the UTC month-boundary assertion, and rolling to the first day failed both January 31 assertions. Neither mutation caused a runtime error. SHA-256 checks confirmed restoration of the source in both copies.
+
+`R CMD build --no-build-vignettes --no-manual` succeeded on `d649d16` and `c596298`. On Windows with `LC_ALL=C`, `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes` reported zero errors, two warnings and four notes on both builds. The check logs differed only in the scratch directory path. The warnings cover portable file names and missing documentation. The notes cover hidden files, package metadata, imports and visible bindings.
+
+**Reproduce.** Run [TEST-GEN-903](../testing/README.md#test-gen-903) with `^Workflow_QualtricsWeeklyInvitations$` for the invitation case or `^Qualtrics_Helper_Main$` for the expiry unit regression. Use the build and check options above with disposable source copies for the package comparison.
+
+### VER-WQL-314
+
+**Focused weekly verification closeout.** The reminder case [TEST-WQL-665](../testing/README.md#test-wql-665) passed all four assertions again at `c596298` on Windows R 4.6.2 and testthat 3.3.2 with zero failures, errors, warnings or skips. It used the isolated fixture and filter from [VER-WQL-306](#ver-wql-306). Both instances selected the saved response file for the target week. The mailing-list, contact and distribution requests all used the expected origin on each call.
+
+The nine individually approved offline integration cases passed 100 assertions across their recorded runs. The cases cover template root selection, survey creation and publication retry, invitation rejection and retry, reminder routing, response retention, empty re-fetch, bundled PDF generation, and accepted and rejected report sends. The focused unit run passed 28 cases and 124 assertions. The package comparison used `R CMD check --no-tests --no-examples --no-manual --ignore-vignettes`. The next unfiltered package suite and live weekly provider checks remain pending. [VER-WQL-303](#ver-wql-303) · [VER-WQL-304](#ver-wql-304) · [VER-WQL-305](#ver-wql-305) · [VER-WQL-307](#ver-wql-307) · [VER-WQL-308](#ver-wql-308) · [VER-WQL-309](#ver-wql-309) · [VER-WQL-310](#ver-wql-310) · [VER-WQL-312](#ver-wql-312) · [VER-WQL-313](#ver-wql-313)
+
 ## analysis_report
 
 ### VER-ANL-012
