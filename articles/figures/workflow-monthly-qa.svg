@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="541" viewBox="0 0 484 541" role="img" aria-labelledby="title description">
+  <title id="title">Monthly quality assurance survey</title>
+  <desc id="description">Update the hosted template and workbook snapshot, publish a copy, invite the analyst, retrieve the response files, render the QA PDF, and optionally send it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36545b"/>
+    </marker>
+    <style>
+      .step { fill: #f6f8f9; stroke: #94a9b0; }
+      .decision { fill: #fcf6e8; stroke: #a58231; }
+      .output { fill: #e4f3ee; stroke: #4e8075; }
+      .connector { fill: none; stroke: #36545b; stroke-width: 1.8; }
+      text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; }
+      .label { fill: #142c34; font-size: 18px; font-weight: 700; }
+      .detail { fill: #28444d; font-size: 15px; }
+      .edge-label { fill: #28444d; font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="484" height="541" fill="#fff"/>
+  <g>
+    <rect class="step" x="25" y="12" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="37">Update the monthly template</text>
+    <text class="detail" x="242" y="57">Save the workbook snapshot and refresh issue questions</text>
+  </g>
+  <path class="connector" d="M 242 77 V 99" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="99" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="124">Create and publish the survey</text>
+    <text class="detail" x="242" y="144">Import a QSF copy of the hosted template</text>
+  </g>
+  <path class="connector" d="M 242 164 V 186" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="186" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="211">Invite the analyst</text>
+    <text class="detail" x="242" y="231">Use the logged survey ID and the Analyst roster</text>
+  </g>
+  <path class="connector" d="M 242 251 V 273" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="273" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="298">Retrieve responses</text>
+    <text class="detail" x="242" y="318">Save latest submissions and question descriptions</text>
+  </g>
+  <path class="connector" d="M 242 338 V 360" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="360" width="434" height="82" rx="8"/>
+    <text class="label" x="242" y="385">Render the monthly QA PDF</text>
+    <text class="detail" x="242" y="405">Join responses to the workbook snapshot</text>
+    <text class="detail" x="242" y="422">Update the issue tracker for the current month</text>
+  </g>
+  <path class="connector" d="M 242 442 V 464" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="output" x="25" y="464" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="489">Email the PDF when requested</text>
+    <text class="detail" x="242" y="509">Add a log entry after SMTP2GO accepts the submission</text>
+  </g>
+</svg>

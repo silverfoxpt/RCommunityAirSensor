@@ -1,0 +1,18 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  data-anomalies-screening: data-anomalies-screening.html
+  data-model-and-conventions: data-model-and-conventions.html
+  data-quality-and-traceability: data-quality-and-traceability.html
+  articles/development-sandbox: development-sandbox.html
+  download-monthly-data: download-monthly-data.html
+  introduction: introduction.html
+  monthly-qa-surveys: monthly-qa-surveys.html
+  sensor-reports: sensor-reports.html
+  setting-up: setting-up.html
+  weekly-community-surveys: weekly-community-surveys.html
+last_built: 2026-12-20T22:52Z
+urls:
+  reference: https://silverfoxpt.github.io/RCommunityAirSensor/reference
+  article: https://silverfoxpt.github.io/RCommunityAirSensor/articles
