@@ -40,18 +40,4 @@ Handles null data by creating error files and uses standardized naming conventio
 File naming convention: YYYYMMDD-YYYYMMDD_CN_sensorId-owner_shortcode_average.csv
 Where CN stands for Clarity and dates represent the data period.
 }
-\examples{
-\dontrun{
-save_clarity_aq_to_csv(
-  sensorId = "CLARITY123",
-  tb = sensor_data,
-  owner = "Smith",
-  shortcode = "SITE01",
-  average = "Daily",
-  foldername = "/path/to/output",
-  current_date = Sys.Date()
-)
-}
-
-}
 \keyword{internal}

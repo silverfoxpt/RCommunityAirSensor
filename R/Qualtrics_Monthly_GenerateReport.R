@@ -17,7 +17,6 @@
 #' log and the workbook snapshot for the selected month. The analyst roster
 #' and unresolved-monitor list come from the current import CSVs.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -26,6 +25,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 qualtrics_concentrate_monthly_data_from_responses <- function(
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   current_date = Sys.Date()

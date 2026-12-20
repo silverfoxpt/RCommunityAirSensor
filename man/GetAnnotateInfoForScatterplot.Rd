@@ -18,6 +18,7 @@ reference, and \code{referenceNote} provides its plot caption.
 Return plotting annotation values (labels and numeric thresholds) for
 common pollutants used in plots.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

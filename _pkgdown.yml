@@ -70,11 +70,4 @@ reference:
       - qualtrics_send_reminder_email
       - qualtrics_retrieve_weekly_response
       - qualtrics_generate_weekly_report
-  - title: Workflow helpers
-    contents:
-      - '-matches("^(setup_(helper|excel_file|folder_and_file_structure)|check_(excel_file|folder_and_file_structure))$")'
-      - '-matches("^read_(monitor|reference)_info_from_monitor_tracking$")'
-      - '-matches("^(previous_month_bounds|save_(clarity|purpleAir)_to_csv|load_data_from_month_(clarity|purpleAir))$")'
-      - '-matches("^(generate_(clarity|purple_air)_instant_report|render_monthly_analysis_reports)$")'
-      - '-matches("^qualtrics_(update_(weekly|monthly)_template_survey|create_(weekly|monthly)_survey|send_(weekly|monthly)_survey|send_reminder_email|retrieve_(weekly|monthly)_response|generate_(weekly|monthly)_report)$")'
 

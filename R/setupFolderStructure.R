@@ -391,6 +391,10 @@ check_excel_file <- function(directory, testing = FALSE, debug = FALSE) {
 }
 
 # ----------------------------------------- Helper Functions -----------------------------------------
+# Example for package development
+# create_csv_with_columns("Name,Age,City", "C:/MyProject", "people_template.csv")
+# create_csv_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
+
 #' Create CSV File with Column Names
 #'
 #' Creates a CSV file with specified column names from a comma-separated string.
@@ -400,12 +404,7 @@ check_excel_file <- function(directory, testing = FALSE, debug = FALSE) {
 #' @param directory Character string. Directory where the CSV file should be created.
 #' @param filename Character string. Name of the CSV file to create (default: "template.csv").
 #' @return Character string. Path to the created CSV file (invisible).
-#' @export
-#' @examples
-#' \dontrun{
-#' create_csv_with_columns("Name,Age,City", "C:/MyProject", "people_template.csv")
-#' create_csv_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
-#' }
+#' @keywords internal
 create_csv_with_columns <- function(column_names_string, directory, filename = "template.csv") {
   # Validate inputs
   if (!is.character(column_names_string) || length(column_names_string) != 1) {
@@ -463,6 +462,10 @@ create_csv_with_columns <- function(column_names_string, directory, filename = "
   )
 }
 
+# Example for package development
+# create_excel_with_columns("Name,Age,City", "C:/MyProject", "people_template.xlsx")
+# create_excel_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
+
 #' Create Excel File with Column Names
 #'
 #' Creates an Excel file with specified column names from a comma-separated string.
@@ -474,12 +477,7 @@ create_csv_with_columns <- function(column_names_string, directory, filename = "
 #' @param filename Character string. Name of the Excel file to create (default: "template.xlsx").
 #' @param sheet_name Character string. Name of the worksheet (default: "Sheet1").
 #' @return Character string. Path to the created Excel file (invisible).
-#' @export
-#' @examples
-#' \dontrun{
-#' create_excel_with_columns("Name,Age,City", "C:/MyProject", "people_template.xlsx")
-#' create_excel_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
-#' }
+#' @keywords internal
 create_excel_with_columns <- function(column_names_string, directory, filename = "template.xlsx", sheet_name = "Sheet1") {
   # Check if openxlsx package is available
   if (!requireNamespace("openxlsx", quietly = TRUE)) {
@@ -559,6 +557,9 @@ create_excel_with_columns <- function(column_names_string, directory, filename =
   )
 }
 
+# Example for package development
+# add_excel_new_sheet("C:/Data/myfile.xlsx", "NewSheet", "Col1,Col2,Col3")
+
 #' Add New Sheet to Existing Excel File
 #'
 #' Adds a new worksheet to an existing Excel file with specified column names.
@@ -568,11 +569,7 @@ create_excel_with_columns <- function(column_names_string, directory, filename =
 #' @param sheet_name Character string. Name of the new worksheet to add.
 #' @param column_names_string Character string. Comma-separated column names (e.g., "Name,Age,City").
 #' @return Character string. Path to the modified Excel file (invisible).
-#' @export
-#' @examples
-#' \dontrun{
-#' add_excel_new_sheet("C:/Data/myfile.xlsx", "NewSheet", "Col1,Col2,Col3")
-#' }
+#' @keywords internal
 add_excel_new_sheet <- function(excel_file_path, sheet_name, column_names_string) {
   # Check if openxlsx package is available
   if (!requireNamespace("openxlsx", quietly = TRUE)) {

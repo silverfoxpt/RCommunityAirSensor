@@ -22,6 +22,7 @@ Loads the "SitesAndHosts" sheet from the monthly CAMN monitor tracking workbook
 and returns a tibble of contact names, emails, and site short codes. The
 reporting month can be overridden with the \code{date} argument.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

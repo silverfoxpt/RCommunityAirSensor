@@ -29,9 +29,4 @@ Only includes reference stations that start with "R" and are in the tracking fil
 \item Cross-references with monitor tracking file for valid reference stations
 }
 }
-\examples{
-\dontrun{
-ref_stations <- split_clarity_reference_data_by_datasource(combined_data)
-}
-
-}
+\keyword{internal}

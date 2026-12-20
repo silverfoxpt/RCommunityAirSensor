@@ -1,3 +1,6 @@
+# Example for package development
+# create_survey("<REDACTED_API_KEY>", "My Survey")
+
 #' Create a new Qualtrics survey
 #'
 #' Create a new survey resource in Qualtrics using the survey-definitions endpoint.
@@ -8,12 +11,6 @@
 #'
 #' @return Parsed JSON response from Qualtrics as a list.
 #'
-#' @examples
-#' \dontrun{
-#' create_survey("<REDACTED_API_KEY>", "My Survey")
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -22,6 +19,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_survey <- function(qualtrics_api_key, surveyName, base_url = "https://usf.az1.qualtrics.com") {
   body <- list(
     SurveyName = surveyName,
@@ -49,7 +47,6 @@ create_survey <- function(qualtrics_api_key, surveyName, base_url = "https://usf
 #'
 #' @return Parsed JSON response as a list.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -58,6 +55,7 @@ create_survey <- function(qualtrics_api_key, surveyName, base_url = "https://usf
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_qualtrics_survey <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}") %>%
     httr2::request() %>%
@@ -78,7 +76,6 @@ get_qualtrics_survey <- function(qualtrics_api_key, surveyID, base_url = "https:
 #'
 #' @return Parsed JSON response as a list.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -87,6 +84,7 @@ get_qualtrics_survey <- function(qualtrics_api_key, surveyID, base_url = "https:
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_all_survey_questions <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions") %>%
     httr2::request() %>%
@@ -96,6 +94,9 @@ get_all_survey_questions <- function(qualtrics_api_key, surveyID, base_url = "ht
   response <- httr2::req_perform(req)
   httr2::resp_body_json(response)
 }
+
+# Example for package development
+# get_question_info_qualtrics("<REDACTED_API_KEY>", "SV_XXXX")
 
 #' Extract question text and export tag for a survey
 #'
@@ -108,12 +109,6 @@ get_all_survey_questions <- function(qualtrics_api_key, surveyID, base_url = "ht
 #'
 #' @return A tibble with columns `QuestionText` and `DataExportTag`.
 #'
-#' @examples
-#' \dontrun{
-#' get_question_info_qualtrics("<REDACTED_API_KEY>", "SV_XXXX")
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -122,6 +117,7 @@ get_all_survey_questions <- function(qualtrics_api_key, surveyID, base_url = "ht
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_question_info_qualtrics <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   questions <- get_all_survey_questions(qualtrics_api_key, surveyID, base_url = base_url)
 
@@ -143,7 +139,6 @@ get_question_info_qualtrics <- function(qualtrics_api_key, surveyID, base_url = 
 #'
 #' @return A character vector of question IDs.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -152,6 +147,7 @@ get_question_info_qualtrics <- function(qualtrics_api_key, surveyID, base_url = 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 extract_question_ids <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   questions <- get_all_survey_questions(qualtrics_api_key, surveyID, base_url = base_url)
   question_elements <- questions$result$elements
@@ -168,7 +164,6 @@ extract_question_ids <- function(qualtrics_api_key, surveyID, base_url = "https:
 #'
 #' @return Parsed response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -177,6 +172,7 @@ extract_question_ids <- function(qualtrics_api_key, surveyID, base_url = "https:
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 delete_survey_question <- function(qualtrics_api_key, surveyID, questionID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions/{questionID}") %>%
     httr2::request() %>%
@@ -196,7 +192,6 @@ delete_survey_question <- function(qualtrics_api_key, surveyID, questionID, base
 #'
 #' @return Parsed JSON response as a list.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -205,6 +200,7 @@ delete_survey_question <- function(qualtrics_api_key, surveyID, questionID, base
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_single_qualtrics_question <- function(qualtrics_api_key, surveyID, questionID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions/{questionID}") %>%
     httr2::request() %>%
@@ -225,7 +221,6 @@ get_single_qualtrics_question <- function(qualtrics_api_key, surveyID, questionI
 #'
 #' @return Parsed JSON response as a list.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -234,6 +229,7 @@ get_single_qualtrics_question <- function(qualtrics_api_key, surveyID, questionI
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 publish_survey <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   jsonBody <- list(Description = "Version", Published = TRUE)
 
@@ -269,7 +265,6 @@ publish_survey <- function(qualtrics_api_key, surveyID, base_url = "https://usf.
 #'
 #' @return Parsed JSON response from the distribution request.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -278,6 +273,7 @@ publish_survey <- function(qualtrics_api_key, surveyID, base_url = "https://usf.
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 distribute_qualtrics_survey <- function(
   qualtrics_api_key,
   libraryID,
@@ -326,7 +322,6 @@ distribute_qualtrics_survey <- function(
 #'
 #' @return Parsed JSON response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -335,6 +330,7 @@ distribute_qualtrics_survey <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions") %>%
     httr2::request() %>%
@@ -356,7 +352,6 @@ create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID,
 #'
 #' @return Parsed JSON response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -365,6 +360,7 @@ create_new_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 modify_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, questionID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/questions/{questionID}") %>%
     httr2::request() %>%
@@ -387,7 +383,6 @@ modify_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, que
 #'
 #' @return A list suitable for `httr2::req_body_json()` when creating a question.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -396,6 +391,7 @@ modify_qualtrics_question <- function(qualtrics_api_key, jsonBody, surveyID, que
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_multiple_choice_body <- function(questionOptions, questionText, allowMultipleChoice = FALSE) {
   Order <- as.character(seq_along(questionOptions))
 
@@ -433,7 +429,6 @@ create_multiple_choice_body <- function(questionOptions, questionText, allowMult
 #'
 #' @return A list suitable for Qualtrics question creation.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -442,6 +437,7 @@ create_multiple_choice_body <- function(questionOptions, questionText, allowMult
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_text_box_body <- function(questionText, allowMultipleLineTextbox = FALSE) {
   body <- list(
     Configuration = list(
@@ -473,7 +469,6 @@ create_text_box_body <- function(questionText, allowMultipleLineTextbox = FALSE)
 #'
 #' @return A list suitable for Qualtrics question creation.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -482,6 +477,7 @@ create_text_box_body <- function(questionText, allowMultipleLineTextbox = FALSE)
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_text_form_body <- function(questionOptions, questionText) {
   Order <- as.character(seq_along(questionOptions))
 
@@ -521,7 +517,6 @@ create_text_form_body <- function(questionOptions, questionText) {
 #'
 #' @return A list suitable for Qualtrics question creation.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -530,6 +525,7 @@ create_text_form_body <- function(questionOptions, questionText) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_matrix_body <- function(questionStatements, questionText, questionColumns, allowMultipleAnswer = FALSE) {
   Order <- as.character(seq_along(questionColumns))
 
@@ -580,7 +576,6 @@ create_matrix_body <- function(questionStatements, questionText, questionColumns
 #'
 #' @return A list representing the QSF (survey definition) with modified name.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -589,6 +584,7 @@ create_matrix_body <- function(questionStatements, questionText, questionColumns
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_survey_qsf <- function(qualtrics_api_key, surveyID, newSurveyName, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}") %>%
     httr2::request() %>%
@@ -619,7 +615,6 @@ get_survey_qsf <- function(qualtrics_api_key, surveyID, newSurveyName, base_url 
 #'
 #' @return The new survey ID as a character string.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -628,6 +623,7 @@ get_survey_qsf <- function(qualtrics_api_key, surveyID, newSurveyName, base_url 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_survey_qsf <- function(qualtrics_api_key, qsfData, base_url = "https://usf.az1.qualtrics.com") {
   survey_name <- qsfData[["SurveyEntry"]][["SurveyName"]]
   if (!rlang::is_string(survey_name) || !nzchar(trimws(survey_name))) {
@@ -667,7 +663,6 @@ create_survey_qsf <- function(qualtrics_api_key, qsfData, base_url = "https://us
 #'
 #' @return Parsed response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -676,6 +671,7 @@ create_survey_qsf <- function(qualtrics_api_key, qsfData, base_url = "https://us
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 add_mailing_contact <- function(qualtrics_api_key, directoryID, mailingListID, firstname, lastname, mail, base_url = "https://usf.az1.qualtrics.com") {
   jsonBody <- list(firstName = firstname, lastName = lastname, email = mail)
 
@@ -698,7 +694,6 @@ add_mailing_contact <- function(qualtrics_api_key, directoryID, mailingListID, f
 #'
 #' @return The newly created mailing list id as a character string.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -707,6 +702,7 @@ add_mailing_contact <- function(qualtrics_api_key, directoryID, mailingListID, f
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_mailing_list <- function(qualtrics_api_key, directoryID, listName, base_url = "https://usf.az1.qualtrics.com") {
   jsonBody <- list(name = listName)
 
@@ -731,7 +727,6 @@ create_mailing_list <- function(qualtrics_api_key, directoryID, listName, base_u
 #'
 #' @return Parsed response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -740,6 +735,7 @@ create_mailing_list <- function(qualtrics_api_key, directoryID, listName, base_u
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 delete_mailing_list <- function(qualtrics_api_key, directoryID, mailingID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/directories/{directoryID}/mailinglists/{mailingID}") %>%
     httr2::request() %>%
@@ -760,7 +756,6 @@ delete_mailing_list <- function(qualtrics_api_key, directoryID, mailingID, base_
 #'
 #' @return Parsed response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -769,6 +764,7 @@ delete_mailing_list <- function(qualtrics_api_key, directoryID, mailingID, base_
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 update_survey_flow_element <- function(qualtrics_api_key, surveyID, flowID, jsonBody, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/flow/{flowID}") %>%
     httr2::request() %>%
@@ -790,7 +786,6 @@ update_survey_flow_element <- function(qualtrics_api_key, surveyID, flowID, json
 #'
 #' @return Parsed JSON response as a list.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -799,6 +794,7 @@ update_survey_flow_element <- function(qualtrics_api_key, surveyID, flowID, json
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_survey_flow <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   req <- glue::glue("{base_url}/API/v3/survey-definitions/{surveyID}/flow") %>%
     httr2::request() %>%
@@ -819,7 +815,6 @@ get_survey_flow <- function(qualtrics_api_key, surveyID, base_url = "https://usf
 #'
 #' @return Parsed response invisibly.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -828,6 +823,7 @@ get_survey_flow <- function(qualtrics_api_key, surveyID, base_url = "https://usf
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 set_qualtrics_survey_active <- function(qualtrics_api_key, surveyID, base_url = "https://usf.az1.qualtrics.com") {
   data <- list(isActive = TRUE)
 

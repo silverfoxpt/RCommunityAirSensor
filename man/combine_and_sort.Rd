@@ -21,6 +21,7 @@ Combine daily data, hourly data, and site metadata. Sort the metadata using
 the site priorities in \code{\link[=sort_combined_info]{sort_combined_info()}}. Match the daily and hourly
 data by \code{DeviceID} and return them in the same order as the metadata.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

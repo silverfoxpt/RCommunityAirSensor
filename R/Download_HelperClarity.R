@@ -27,6 +27,17 @@ validate_clarity_data <- function(data, description) {
   }
 }
 
+# Example for package development
+# save_clarity_aq_to_csv(
+#   sensorId = "CLARITY123",
+#   tb = sensor_data,
+#   owner = "Smith",
+#   shortcode = "SITE01",
+#   average = "Daily",
+#   foldername = "/path/to/output",
+#   current_date = Sys.Date()
+# )
+
 #' Save Clarity sensor data to CSV file
 #'
 #' Exports Clarity air quality sensor data to a standardized CSV file format.
@@ -45,19 +56,6 @@ validate_clarity_data <- function(data, description) {
 #' @details
 #' File naming convention: YYYYMMDD-YYYYMMDD_CN_sensorId-owner_shortcode_average.csv
 #' Where CN stands for Clarity and dates represent the data period.
-#'
-#' @examples
-#' \dontrun{
-#' save_clarity_aq_to_csv(
-#'   sensorId = "CLARITY123",
-#'   tb = sensor_data,
-#'   owner = "Smith",
-#'   shortcode = "SITE01",
-#'   average = "Daily",
-#'   foldername = "/path/to/output",
-#'   current_date = Sys.Date()
-#' )
-#' }
 #'
 #' @keywords internal
 save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, foldername, current_date) {
@@ -82,6 +80,14 @@ save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, fold
   utils::write.csv(tb, file = file.path(foldername, filename), row.names = FALSE)
 }
 
+# Example for package development
+# save_clarity_aq_reference_to_csv(
+#   tb = reference_data,
+#   average = "Hourly",
+#   foldername = "/path/to/reference",
+#   current_date = Sys.Date()
+# )
+
 #' Save Clarity reference station data to CSV file
 #'
 #' Exports Clarity reference station data to a standardized CSV file format.
@@ -101,16 +107,6 @@ save_clarity_aq_to_csv <- function(sensorId, tb, owner, shortcode, average, fold
 #' @section Error handling:
 #' Empty reference data or a row without a `datasourceId` raises an error
 #' before any CSV is written.
-#'
-#' @examples
-#' \dontrun{
-#' save_clarity_aq_reference_to_csv(
-#'   tb = reference_data,
-#'   average = "Hourly",
-#'   foldername = "/path/to/reference",
-#'   current_date = Sys.Date()
-#' )
-#' }
 #'
 #' @keywords internal
 save_clarity_aq_reference_to_csv <- function(tb, average, foldername, current_date) {
@@ -169,6 +165,16 @@ clarity_post_single_device_report <- function(deviceID, organization, clarityKey
   return(resp_body)
 }
 
+# Example for package development
+# data <- clarity_get_single_device_data(
+#   deviceID = "CLARITY123",
+#   orgID = "ORG456",
+#   clarityKey = "api_key",
+#   averageTime = "hour",
+#   startT = "2025-01-01T00:00:00Z",
+#   endT = "2025-01-31T23:59:59Z"
+# )
+
 #' Get Clarity data for single device
 #'
 #' Retrieves air quality data for a specific Clarity device by creating a report
@@ -187,19 +193,7 @@ clarity_post_single_device_report <- function(deviceID, organization, clarityKey
 #'   [Clarity polling guide](https://api-docs.clarity.io/v2/measurements/report-request-poll.html)
 #'   and warns if the report contains additional URLs.
 #'
-#' @examples
-#' \dontrun{
-#' data <- clarity_get_single_device_data(
-#'   deviceID = "CLARITY123",
-#'   orgID = "ORG456",
-#'   clarityKey = "api_key",
-#'   averageTime = "hour",
-#'   startT = "2025-01-01T00:00:00Z",
-#'   endT = "2025-01-31T23:59:59Z"
-#' )
-#' }
-#'
-#' @export
+#' @keywords internal
 clarity_get_single_device_data <- function(deviceID, orgID, clarityKey, averageTime, startT, endT) {
   fetchReport <- clarity_post_single_device_report(
     deviceID, orgID,
@@ -354,6 +348,12 @@ clarity_download_report_csv <- function(reportId, clarityKey, fetch_csv_func) {
   data
 }
 
+# Example for package development
+# sensor_list <- split_clarity_data_by_datasource(
+#   data = combined_data,
+#   datasourceIds = c("SENSOR001", "SENSOR002")
+# )
+
 #' Split Clarity data by datasource IDs
 #'
 #' Separates a combined Clarity dataset into individual data frames
@@ -368,15 +368,7 @@ clarity_download_report_csv <- function(reportId, clarityKey, fetch_csv_func) {
 #' If no data is found for a datasource ID, returns a data frame with error message.
 #' This helps identify missing sensors during processing.
 #'
-#' @examples
-#' \dontrun{
-#' sensor_list <- split_clarity_data_by_datasource(
-#'   data = combined_data,
-#'   datasourceIds = c("SENSOR001", "SENSOR002")
-#' )
-#' }
-#'
-#' @export
+#' @keywords internal
 split_clarity_data_by_datasource <- function(data, datasourceIds) {
   result <- purrr::map(
     .x = datasourceIds,
@@ -394,6 +386,9 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
   return(result)
 }
 
+# Example for package development
+# ref_stations <- split_clarity_reference_data_by_datasource(combined_data)
+
 #' Split Clarity reference station data by datasource
 #'
 #' Filters and separates reference station data from combined Clarity dataset.
@@ -410,12 +405,7 @@ split_clarity_data_by_datasource <- function(data, datasourceIds) {
 #' - Filters for sourceId starting with "R" (reference stations)
 #' - Cross-references with monitor tracking file for valid reference stations
 #'
-#' @examples
-#' \dontrun{
-#' ref_stations <- split_clarity_reference_data_by_datasource(combined_data)
-#' }
-#'
-#' @export
+#' @keywords internal
 split_clarity_reference_data_by_datasource <- function(data,
                                                        records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   referenceSiteInfo <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
@@ -464,6 +454,15 @@ clarity_post_organization_report <- function(organization, clarityKey, averageTi
   return(resp_body)
 }
 
+# Example for package development
+# org_data <- clarity_get_organization_data(
+#   orgID = "ORG123",
+#   clarityKey = "api_key",
+#   averageTime = "day",
+#   startT = "2025-01-01T00:00:00Z",
+#   endT = "2025-01-31T23:59:59Z"
+# )
+
 #' Get Clarity data for all devices in organization
 #'
 #' Retrieves air quality data for all devices within a Clarity organization.
@@ -487,18 +486,7 @@ clarity_post_organization_report <- function(organization, clarityKey, averageTi
 #'
 #' @param fetch_csv_func Function used to fetch and parse the CSV payload.
 #'
-#' @examples
-#' \dontrun{
-#' org_data <- clarity_get_organization_data(
-#'   orgID = "ORG123",
-#'   clarityKey = "api_key",
-#'   averageTime = "day",
-#'   startT = "2025-01-01T00:00:00Z",
-#'   endT = "2025-01-31T23:59:59Z"
-#' )
-#' }
-#'
-#' @export
+#' @keywords internal
 clarity_get_organization_data <- function(orgID, clarityKey, averageTime, startT, endT,
                                           fetch_csv_func = clarity_fetch_csv_from_url_through_httr2) {
   fetchReport <- clarity_post_organization_report(
@@ -512,6 +500,12 @@ clarity_get_organization_data <- function(orgID, clarityKey, averageTime, startT
 }
 
 # Status monitoring ----
+
+# Example for package development
+# status <- clarity_get_organization_status(
+#   organization = "ORG123",
+#   clarityKey = "api_key"
+# )
 
 #' Get Clarity device status summary for organization
 #'
@@ -527,15 +521,7 @@ clarity_get_organization_data <- function(orgID, clarityKey, averageTime, startT
 #' Returns status information including device connectivity, last data timestamp,
 #' and operational health metrics for all sensors in the organization.
 #'
-#' @examples
-#' \dontrun{
-#' status <- clarity_get_organization_status(
-#'   organization = "ORG123",
-#'   clarityKey = "api_key"
-#' )
-#' }
-#'
-#' @export
+#' @keywords internal
 clarity_get_organization_status <- function(organization, clarityKey) {
   req <- httr2::request("https://clarity-data-api.clarity.io/v2/devices/nodes/status-summary")
   req <- req %>%

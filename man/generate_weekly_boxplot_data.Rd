@@ -39,6 +39,7 @@ specified month. If \code{start_date} is not provided the function will
 attempt to read the month start from \code{params$myData$Date} in the Rmd
 rendering environment.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

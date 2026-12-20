@@ -1,5 +1,8 @@
 ## Combine input data functions ----
 ## Helper function to sort data based on the given criteria
+# Example for package development
+# sort_combined_info(my_sites_tbl)
+
 #' Sort combined monitor information
 #'
 #' Sorts a combined sites information table according to project-specific
@@ -9,11 +12,6 @@
 #' @param data A data.frame or tibble containing at least the columns
 #'   `ShortCode`, `Subtype`, and `Type`.
 #' @return The input `data` arranged according to the sorting logic.
-#' @examples
-#' \dontrun{
-#' sort_combined_info(my_sites_tbl)
-#' }
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -22,6 +20,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 sort_combined_info <- function(data) {
   data %>%
     dplyr::arrange(
@@ -61,7 +60,6 @@ sort_combined_info <- function(data) {
 #' @param hour_list A list of hourly data lists.
 #' @param info_list A list of site information tibbles to row-bind and sort.
 #' @return A list with entries `Day`, `Hour`, and `Info`.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -70,6 +68,7 @@ sort_combined_info <- function(data) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 combine_and_sort <- function(day_list, hour_list, info_list) {
   combined_day <- do.call(c, day_list)
   combined_hour <- do.call(c, hour_list)
@@ -94,7 +93,6 @@ combine_and_sort <- function(day_list, hour_list, info_list) {
 #'   `PurpleAirDay`, `PurpleAirHour`, `DayReference`, `HourReference`,
 #'   `Info`, `PurpleAirInfo`, `ReferenceInfo` elements.
 #' @return The modified `dataCompFile` list with additional combined entries.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -103,6 +101,7 @@ combine_and_sort <- function(day_list, hour_list, info_list) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 duplicate_data <- function(dataCompFile) {
   dataCompFile[c("CombinedDay", "CombinedHour", "CombinedInfo")] <-
     combine_and_sort(
@@ -211,7 +210,6 @@ duplicate_data <- function(dataCompFile) {
 #' @param ft A flextable object.
 #' @param pgwidth Numeric page width in inches. Default `6.5`.
 #' @return A flextable object modified for page width.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -220,6 +218,7 @@ duplicate_data <- function(dataCompFile) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 FitFlextableToPage <- function(ft, pgwidth = 6.5) {
   ft_out <- flextable::autofit(ft)
   # Calculate proportional widths using flextable helper
@@ -235,7 +234,6 @@ FitFlextableToPage <- function(ft, pgwidth = 6.5) {
 #'
 #' @param x Character scalar.
 #' @return Logical scalar.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -244,6 +242,7 @@ FitFlextableToPage <- function(ft, pgwidth = 6.5) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 CheckNotEmptyString <- function(x) {
   !is.null(x) && !is.na(x) && x != "" && length(x) > 0
 }
@@ -257,7 +256,6 @@ CheckNotEmptyString <- function(x) {
 #' @return A named list with `hourlyLabel`, `annualLabel`, `hourlyValue`, and `annualValue`.
 #'   For PM2.5, the `hourlyLabel` and `hourlyValue` slots give the 24-hour
 #'   reference, and `referenceNote` provides its plot caption.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -266,6 +264,7 @@ CheckNotEmptyString <- function(x) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 GetAnnotateInfoForScatterplot <- function(type) {
   if (type == "PM25") {
     return(list(
@@ -411,7 +410,6 @@ add_analysis_cutoff_warning <- function(plot, readings, type) {
 #' @param myGraph A list of ggplot/patchwork objects, or one ggplot to print at full width.
 #' @param show_cutoff_details Print readings above the analytical plot maximum beneath the graphs as Markdown.
 #' @return NULL (called for side effects - prints plots).
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -420,6 +418,7 @@ add_analysis_cutoff_warning <- function(plot, readings, type) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 PrintGraphsTwoColumns <- function(myGraph, show_cutoff_details = FALSE) {
   if (inherits(myGraph, "ggplot")) {
     print(myGraph)
@@ -486,7 +485,6 @@ PrintGraphsTwoColumns <- function(myGraph, show_cutoff_details = FALSE) {
 #' @param newLabel Plot title.
 #' @param dataInfo Monitor information table used for labels.
 #' @return A `ggplot` object.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -495,6 +493,7 @@ PrintGraphsTwoColumns <- function(myGraph, show_cutoff_details = FALSE) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, dataInfo) {
   dataTb <- purrr::map_dfr(
     .x = datafiles,
@@ -537,7 +536,6 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 #' @param type Optional pollutant (`"PM25"` or `"NO2"`) for the warnings below the figure.
 #' @param timezone Timezone for timestamps in the warnings. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -546,6 +544,7 @@ generate_box_plot_data <- function(datafiles, columnName, renameName, newLabel, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_double_box_plot <- function(datafiles, columnName1, columnName2, renameName, newLabel, dataInfo, renameLegend1, renameLegend2, type = NULL,
                                      timezone = "Etc/GMT+5") {
   timestamp_column <- if (is.null(type)) character() else "startOfPeriod"
@@ -609,7 +608,6 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
 #' @param monitorInfo Monitor metadata table with `DeviceID`, `ShortCode`, and `Type`.
 #' @param title Optional title used in table header (not currently shown).
 #' @return A `flextable` object.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -618,6 +616,7 @@ generate_double_box_plot <- function(datafiles, columnName1, columnName2, rename
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_descriptive_stats_table <- function(datafiles, columnName, renameName, monitorInfo, title = "Sample Title - Please fill") {
   datafiles <- purrr::map(
     .x = datafiles,
@@ -707,7 +706,6 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
 #'   start (defaults to `params$myData$Date` when available).
 #' @param timezone Timezone for plot dates and timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object showing daily points for the month.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -716,6 +714,7 @@ generate_descriptive_stats_table <- function(datafiles, columnName, renameName, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_scatter_plot_data <- function(data, columnName1, columnName2, renameName, newLabel, type = "PM25", start_date = NULL,
                                        timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
@@ -805,7 +804,6 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
 #' @param type Character; one of `"PM25"` or `"NO2"` used to choose annotations.
 #' @param timezone Timezone for grouping by hour and displaying timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object showing hourly boxplots for the available data.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -814,6 +812,7 @@ generate_scatter_plot_data <- function(data, columnName1, columnName2, renameNam
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25", timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
   lev <- as.character(0:23)
@@ -871,7 +870,6 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
 #' @param start_date Optional Date or coercible value indicating the month start.
 #' @param timezone Timezone for grouping by weekday and displaying timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object showing day-of-week boxplots for the month.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -880,6 +878,7 @@ generate_diurnal_boxplot_data <- function(data, columnName, renameName, newLabel
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel, type = "PM25", start_date = NULL,
                                          timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)
@@ -957,7 +956,6 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
 #' @param start_date Optional Date or coercible value indicating the month start.
 #' @param timezone Timezone for plot dates and timestamps. Defaults to fixed UTC-05:00.
 #' @return A `ggplot` object or `NULL` if there are not enough distinct datasources.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -966,6 +964,7 @@ generate_weekly_boxplot_data <- function(data, columnName, renameName, newLabel,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_sitebase_scatter_plot_data <- function(data, infoData, shortToFilter, columnName, renameName, newLabel, type = "PM25", start_date = NULL,
                                                 timezone = "Etc/GMT+5") {
   timezone <- normalize_report_timezone(timezone)

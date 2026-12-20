@@ -42,19 +42,7 @@ including in an HTTP 200 response. The error includes accepted and failed
 counts and any failure details provided by the API. See the
 \href{https://developers.smtp2go.com/reference/send-standard-email}{SMTP2GO send reference}.
 }
-\examples{
-\dontrun{
-response <- send_email_smtp2go_attachment(
-  api_key = "your_api_key",
-  sender = "sender@example.com",
-  recipient = "recipient@example.com",
-  subject = "Report",
-  text_body = "Please find the report attached",
-  attachment_path = "/path/to/report.pdf"
-)
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -40,11 +40,7 @@ Stops with informative messages when the source file does not exist or the
 copy operation fails.
 }
 
-\examples{
-\dontrun{
-copy_original_QAMonitorFile()
-}
-}
+\keyword{internal}
 \concept{addCheckSetupFolder:true}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

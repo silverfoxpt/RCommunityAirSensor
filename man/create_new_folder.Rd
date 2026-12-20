@@ -23,13 +23,7 @@ Uses recursive creation to build nested directory structures.
 If root_path is NULL, uses current working directory as base.
 Creates nested directories recursively if they don't exist.
 }
-\examples{
-\dontrun{
-create_new_folder("data/csv")
-create_new_folder("output", "/path/to/project")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -29,6 +29,7 @@ Parsed response invisibly.
 \description{
 Update a survey flow element
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

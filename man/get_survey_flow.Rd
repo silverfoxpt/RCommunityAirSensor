@@ -23,6 +23,7 @@ Parsed JSON response as a list.
 \description{
 Retrieve the flow object (survey structure) for a given survey.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

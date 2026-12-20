@@ -17,10 +17,7 @@ Convert a vector of email addresses into a multi-clause BooleanExpression
 where each clause checks \code{RecipientEmail} equality. NA addresses are
 converted to the placeholder "0".
 }
-\examples{
-create_multiple_flow_email_logic_qualtrics(c("a@example.com", NA))
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

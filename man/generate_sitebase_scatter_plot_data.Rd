@@ -46,6 +46,7 @@ particular \code{ShortCode} (e.g. project region). The function filters
 missing dates over the month, and returns a plot or \code{NULL} when only a
 single datasource is present.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

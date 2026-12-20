@@ -187,6 +187,10 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
   }
 }
 
+# Example for package development
+# formatted <- format_timestamp("2025-01-15T12:00:00Z")
+# formatted_est <- format_timestamp("2025-01-15T12:00:00Z", tz = "America/New_York")
+
 #' Format Timestamp to ISO 8601 Standard
 #'
 #' Converts timestamps to standardized ISO 8601 format with proper timezone handling.
@@ -206,13 +210,6 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
 #' UTC timestamps use 'Z' suffix, other timezones use numeric offset (e.g., "-05:00").
 #' Automatically inserts colon in timezone offset for proper ISO 8601 compliance.
 #'
-#' @examples
-#' \dontrun{
-#' formatted <- format_timestamp("2025-01-15T12:00:00Z")
-#' formatted_est <- format_timestamp("2025-01-15T12:00:00Z", tz = "America/New_York")
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -221,6 +218,7 @@ previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%H:%M:%SZ") {
   timestamp <- convert_to_time(timestamp, original_format = original_format)
 
@@ -237,6 +235,10 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
   return(formatted)
 }
 
+# Example for package development
+# time_obj <- convert_to_time("2025-01-15T12:00:00Z")
+# time_est <- convert_to_time("2025-01-15T12:00:00Z", tz = "America/New_York")
+
 #' Convert Timestamp String to POSIXct Object
 #'
 #' Parses timestamp strings as UTC instants and returns them in the requested
@@ -251,13 +253,6 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
 #'
 #' @return POSIXct object in specified timezone
 #'
-#' @examples
-#' \dontrun{
-#' time_obj <- convert_to_time("2025-01-15T12:00:00Z")
-#' time_est <- convert_to_time("2025-01-15T12:00:00Z", tz = "America/New_York")
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -266,10 +261,15 @@ format_timestamp <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 convert_to_time <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%H:%M:%SZ") {
   instant <- as.POSIXct(timestamp, format = original_format, tz = "UTC")
   as.POSIXct(instant, tz = tz)
 }
+
+# Example for package development
+# hours <- get_last_month_hours("2025-02-15")  # Returns hours in January 2025
+# hours <- get_last_month_hours(Sys.Date())    # Hours in previous month
 
 #' Calculate Total Hours in Previous Month
 #'
@@ -281,13 +281,6 @@ convert_to_time <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%
 #'
 #' @return Numeric value representing total hours in previous month
 #'
-#' @examples
-#' \dontrun{
-#' hours <- get_last_month_hours("2025-02-15")  # Returns hours in January 2025
-#' hours <- get_last_month_hours(Sys.Date())    # Hours in previous month
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -296,6 +289,7 @@ convert_to_time <- function(timestamp, tz = "UTC", original_format = "%Y-%m-%dT%
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_last_month_hours <- function(date_str, tz = "UTC") {
   bounds <- previous_month_bounds(date_str, tz = tz, iso8601 = FALSE, nextMonth = TRUE)
   first_hour <- lubridate::ceiling_date(report_time(bounds$start, "UTC"), "hour")

@@ -20,6 +20,7 @@ A tibble with processed responses.
 \description{
 Read processed weekly responses
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

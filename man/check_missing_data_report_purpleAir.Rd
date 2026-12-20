@@ -34,6 +34,7 @@ Character string indicating completeness status:
 \description{
 Counts distinct UTC hours with a nonmissing value for the specified field.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

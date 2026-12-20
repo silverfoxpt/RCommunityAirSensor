@@ -14,3 +14,5 @@ The current handoff links to the full offline suite results and open findings. [
 | [other information](<other information/README.md>) | ID rules, SOP revision policy, handoff and archive access |
 
 Formatting runs have lint totals and source-level diagnostics. [formatting](formatting/README.md)
+
+Use the [R documentation style supplement](documentation/R_DOCUMENTATION_STYLE_SUPPLEMENT.md) when writing or revising public package documentation.

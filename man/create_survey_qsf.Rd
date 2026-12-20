@@ -24,6 +24,7 @@ The new survey ID as a character string.
 Uploads the definition as a QSF file using the Qualtrics Import Survey API.
 The multipart survey name comes from \code{SurveyEntry$SurveyName}.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

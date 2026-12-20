@@ -23,6 +23,7 @@ Parsed response invisibly.
 \description{
 Toggle a survey's \code{isActive} flag to TRUE.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

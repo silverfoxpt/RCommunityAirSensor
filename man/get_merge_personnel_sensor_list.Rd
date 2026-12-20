@@ -25,6 +25,7 @@ Joins weekly personnel (hosts) with monitor site information so personnel are
 associated with sensors at their site. Optional \code{sensorType} filters the
 returned rows.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

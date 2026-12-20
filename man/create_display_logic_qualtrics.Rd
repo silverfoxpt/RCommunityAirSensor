@@ -35,12 +35,7 @@ when constructing question display logic or flow branch conditions.
 The returned list follows the Qualtrics API structure for a BooleanExpression
 with a single If clause.
 }
-\examples{
-create_display_logic_qualtrics(
-  "EmbeddedField", "RecipientEmail", "EqualTo", "me@example.com", "Expression"
-)
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

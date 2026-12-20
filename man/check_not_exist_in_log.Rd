@@ -19,6 +19,7 @@ Logical; \code{TRUE} if no matching row exists.
 \description{
 Check if entry does not exist in log
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

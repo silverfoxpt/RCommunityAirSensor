@@ -234,6 +234,14 @@ The same tarball ran on Windows R 4.6.2 and R 4.4.0 UCRT with `R CMD check --as-
 
 The R 4.4.0 run used the archived CRAN Windows installer extracted into a temporary runtime, with 106 packages from CRAN's R 4.4 binary repository in a separate library. Relevant versions were httr2 1.2.2, lubridate 1.9.5, testthat 3.3.2, and rmarkdown 2.31. Both PDF runs used Pandoc 3.14 and TeX Live 2026. The network-enabled R 4.6.2 incoming check used the same tarball and reported only the expected first-submission note. The updated GitHub workflow was validated locally and Posit lists the exact R 4.4.0 build for the Ubuntu runner. [CRAN R 4.4.0 archive](https://cran.r-project.org/bin/windows/base/old/4.4.0/) · [CRAN submission checklist](https://cran.r-project.org/web/packages/submission_checklist.html)
 
+### VER-GEN-314
+
+**Public exports and 0.1.0 documentation.** On December 20, 2026, the installed namespace from a disposable copy of `3f18010` plus the release edits exported exactly the 26 workflow functions listed in the reference. Each other help topic was marked internal. The screening and completeness tables in the revised guides matched the installed calculations on their synthetic data. The parsed expressions in all 35 R code files matched the baseline. [REQ-GEN-324](../requirements/README.md#req-gen-324) · [Release notes](../../NEWS.md)
+
+Windows R 4.6.2 ran `R CMD check --as-cran --no-manual` with both Qualtrics PDF cases and finished with `Status: OK`. The suite passed 1,793 assertions with zero failures or skips and 65 test warnings. Windows R 4.4.0 passed 1,760 assertions with zero failures, the two expected PDF skips, and 64 test warnings. Its package check reported the existing note about the number of imports. Both checks installed the tarball, ran examples, and rebuilt the vignettes. After the editorial update to `NEWS.md`, the final tarball included the revised changelog and all nine vignettes. A packaging recheck of that tarball finished with `Status: OK`. [TEST-GEN-913](../testing/README.md#test-gen-913) · [VER-GEN-313](#ver-gen-313)
+
+The rendered pkgdown reference index contained the 26 workflow links and their targets. The rendered NEWS page showed the revised text, and the changed vignettes contained their verified tables. The standalone pkgdown configuration check reported the unset canonical URL. Configure it when a deployment destination is selected. The supplied style supplement is stored verbatim under `agent_info/documentation/`. [Reference configuration](../../_pkgdown.yml) · [Style supplement](../documentation/R_DOCUMENTATION_STYLE_SUPPLEMENT.md)
+
 ## download
 
 ### VER-DNL-003

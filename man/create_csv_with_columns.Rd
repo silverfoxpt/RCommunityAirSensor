@@ -24,9 +24,4 @@ Character string. Path to the created CSV file (invisible).
 Creates a CSV file with specified column names from a comma-separated string.
 The CSV file will have headers but no data rows.
 }
-\examples{
-\dontrun{
-create_csv_with_columns("Name,Age,City", "C:/MyProject", "people_template.csv")
-create_csv_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
-}
-}
+\keyword{internal}

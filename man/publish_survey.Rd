@@ -23,6 +23,7 @@ Parsed JSON response as a list.
 \description{
 Marks a new survey version as published.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

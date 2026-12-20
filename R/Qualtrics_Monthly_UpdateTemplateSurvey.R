@@ -1,3 +1,6 @@
+# Example for package development
+# copy_original_QAMonitorFile()
+
 #' Copy the original QA Monitor tracking workbook for monthly QA
 #'
 #' Copies the `CAMNMonitorTracking.xlsx` workbook from a records location
@@ -20,11 +23,6 @@
 #' @section Error handling:
 #' Stops with informative messages when the source file does not exist or the
 #' copy operation fails.
-#' @examples
-#' \dontrun{
-#' copy_original_QAMonitorFile()
-#' }
-#' @export
 #' @concept role:qualtrics_monthly
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -34,6 +32,7 @@
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 #' @concept addCheckSetupFolder:true
+#' @keywords internal
 copy_original_QAMonitorFile <- function(
   base_file = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
   new_folder = file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "QATimeshift"),
@@ -64,6 +63,9 @@ copy_original_QAMonitorFile <- function(
   invisible(res)
 }
 
+# Example for package development
+# update_list_unresolved_monitor_qualtrics("<KEY>", "<SURVEY>", "QID66")
+
 #' Update an unresolved-monitor matrix question in a Qualtrics survey
 #'
 #' Fetches the existing question payload, constructs rows from the unresolved
@@ -85,11 +87,6 @@ copy_original_QAMonitorFile <- function(
 #' The function expects helper utilities to exist in the package namespace:
 #' `get_single_qualtrics_question()`, `get_unresolved_monitor_log()`,
 #' `custom_configure_matrix_question_qualtrics()` and `modify_qualtrics_question()`.
-#' @examples
-#' \dontrun{
-#' update_list_unresolved_monitor_qualtrics("<KEY>", "<SURVEY>", "QID66")
-#' }
-#' @export
 #' @concept role:qualtrics_monthly
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -98,6 +95,7 @@ copy_original_QAMonitorFile <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 update_list_unresolved_monitor_qualtrics <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),

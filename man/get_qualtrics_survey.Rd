@@ -23,6 +23,7 @@ Parsed JSON response as a list.
 \description{
 Retrieve the survey definition for a given survey ID.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

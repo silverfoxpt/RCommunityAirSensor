@@ -15,6 +15,7 @@ A tibble with the weekly log contents.
 \description{
 Read the weekly Qualtrics log CSV from the configured upload folder.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

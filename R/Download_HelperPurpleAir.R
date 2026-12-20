@@ -1,3 +1,13 @@
+# Example for package development
+# get_single_sensor_data_custom(
+#   sensor_id = 12345,
+#   neededFields = "temperature,humidity,pm2.5_atm",
+#   starting = 1717200000,
+#   ending = 1717286400,
+#   gap = "60",
+#   api_key = Sys.getenv("PURPLEAPI")
+# )
+
 #' Download PurpleAir history for one sensor
 #'
 #' Downloads history data for a single PurpleAir sensor and returns a tidy tibble.
@@ -19,19 +29,6 @@
 #' @section Error handling:
 #' Stops with a clear message when the API returns no history rows for the requested sensor.
 #'
-#' @examples
-#' \dontrun{
-#' get_single_sensor_data_custom(
-#'   sensor_id = 12345,
-#'   neededFields = "temperature,humidity,pm2.5_atm",
-#'   starting = 1717200000,
-#'   ending = 1717286400,
-#'   gap = "60",
-#'   api_key = Sys.getenv("PURPLEAPI")
-#' )
-#' }
-#'
-#' @export
 #' @concept role:download
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -40,6 +37,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_single_sensor_data_custom <- function(sensor_id,
                                           neededFields,
                                           starting,
@@ -96,6 +94,13 @@ get_single_sensor_data_custom <- function(sensor_id,
   sensor_data
 }
 
+# Example for package development
+# get_multi_sensors_status(
+#   sensor_ids = c(12345, 67890),
+#   neededFields = "temperature,humidity",
+#   api_key = Sys.getenv("PURPLEAPI")
+# )
+
 #' Download PurpleAir status for multiple sensors
 #'
 #' Downloads sensor status data for a set of PurpleAir sensors and returns a tidy tibble.
@@ -114,16 +119,6 @@ get_single_sensor_data_custom <- function(sensor_id,
 #' @section Error handling:
 #' Stops with a clear message when the API returns no status rows for the requested sensors.
 #'
-#' @examples
-#' \dontrun{
-#' get_multi_sensors_status(
-#'   sensor_ids = c(12345, 67890),
-#'   neededFields = "temperature,humidity",
-#'   api_key = Sys.getenv("PURPLEAPI")
-#' )
-#' }
-#'
-#' @export
 #' @concept role:download
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -132,6 +127,7 @@ get_single_sensor_data_custom <- function(sensor_id,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_multi_sensors_status <- function(sensor_ids,
                                      neededFields,
                                      api_key,
@@ -176,6 +172,17 @@ get_multi_sensors_status <- function(sensor_ids,
   stats::setNames(sensor_data, sensor_fields)
 }
 
+# Example for package development
+# save_aq_to_csv(
+#   sensorId = 12345,
+#   tb = data.frame(time_stamp = 1),
+#   owner = "Owner",
+#   shortcode = "ABC",
+#   average = "Daily",
+#   foldername = "CSV/PurpleAir",
+#   current_date = Sys.Date()
+# )
+
 #' Save PurpleAir sensor data to CSV
 #'
 #' Saves a PurpleAir sensor data frame to a CSV file using the package naming convention.
@@ -199,20 +206,6 @@ get_multi_sensors_status <- function(sensor_ids,
 #' @section Error handling:
 #' Writes a small CSV containing an error message when `tb` is `NULL`.
 #'
-#' @examples
-#' \dontrun{
-#' save_aq_to_csv(
-#'   sensorId = 12345,
-#'   tb = data.frame(time_stamp = 1),
-#'   owner = "Owner",
-#'   shortcode = "ABC",
-#'   average = "Daily",
-#'   foldername = "CSV/PurpleAir",
-#'   current_date = Sys.Date()
-#' )
-#' }
-#'
-#' @export
 #' @concept role:export
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -221,6 +214,7 @@ get_multi_sensors_status <- function(sensor_ids,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 save_aq_to_csv <- function(sensorId,
                            tb,
                            owner,

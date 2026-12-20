@@ -130,6 +130,10 @@ Mapped checks [TEST-GEN-913](../testing/README.md#test-gen-913) · [TEST-MQL-244
 
 **Sanitized personnel examples. User-approved.** Bundle synthetic personnel details in the workbook and roster. Preserve the public sensor data and the schemas, site identifiers, and roles that support the package workflows. [BUG-GEN-123](../known_bugs_and_findings/README.md#bug-gen-123)
 
+### REQ-GEN-324
+
+**Public workflow interface. User-approved.** Export the entry points in the setup, archive, sensor report, and monthly and weekly Qualtrics reference groups. The help index and website reference use the same public names. [Namespace](../../NAMESPACE) · [Reference configuration](../../_pkgdown.yml) · [VER-GEN-314](../verification/README.md#ver-gen-314)
+
 ## download
 
 ### REQ-DNL-003

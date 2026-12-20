@@ -35,6 +35,7 @@ thin wrapper and assumes those helper functions handle API authentication.
 \details{
 The function performs a simple deduplication by \code{Email} before adding contacts.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

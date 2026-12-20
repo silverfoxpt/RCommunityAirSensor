@@ -18,6 +18,7 @@ A flextable object modified for page width.
 Applies \code{flextable} autofit and adjusts column widths to a target page
 width. This is a small convenience wrapper used by report generation.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -44,19 +44,7 @@ replaces missing values with \code{NA}, formats timestamps, and adds a sensor in
 Stops with a clear message when the API returns no history rows for the requested sensor.
 }
 
-\examples{
-\dontrun{
-get_single_sensor_data_custom(
-  sensor_id = 12345,
-  neededFields = "temperature,humidity,pm2.5_atm",
-  starting = 1717200000,
-  ending = 1717286400,
-  gap = "60",
-  api_key = Sys.getenv("PURPLEAPI")
-)
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

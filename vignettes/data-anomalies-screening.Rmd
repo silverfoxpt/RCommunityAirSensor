@@ -48,29 +48,15 @@ three counts. There are two rows at 01:00 UTC, one of which crosses the
 PM2.5 cutoff. The 02:00 timestamp is absent, and the row at 03:00 has an
 unavailable measurement.
 
-```{r timestamp-and-spike-flags}
-readings <- data.frame(
-  time_stamp = c(
-    "2026-11-01T00:00:00Z", "2026-11-01T01:00:00Z",
-    "2026-11-01T01:00:00Z", "2026-11-01T03:00:00Z"
-  ),
-  pm2.5_atm = c(88, 100, 101, NA)
-)
+| Time (UTC) | PM2.5 (µg/m³) |
+| --- | ---: |
+| 00:00 | 88 |
+| 01:00 | 100 |
+| 01:00 | 101 |
+| 03:00 | NA |
 
-flags <- CoAirSensor::test_sensor_malfunction_result_report_purpleAir(
-  readings,
-  timestampName = "time_stamp",
-  valueName = "pm2.5_atm",
-  start_time = "2026-11-01T00:00:00Z",
-  current_time = "2026-11-01T03:00:00Z"
-)
-
-c(
-  spikes = nrow(flags$spikes),
-  missing_timestamps = nrow(flags$missing_timestamps),
-  duplicate_timestamps = nrow(flags$duplicate_timestamps)
-)
-```
+The screening counts one spike, one missing timestamp, and one duplicate.
+Use `generate_purple_air_instant_report()` to screen a project's readings.
 
 ## Repeated values and dominant trends
 

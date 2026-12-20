@@ -20,6 +20,7 @@ A tibble of participants; filtered by \code{role} when provided.
 \description{
 Loads the main personnel CSV and optionally filters by role.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

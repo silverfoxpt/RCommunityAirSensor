@@ -41,15 +41,4 @@ The first URL is downloaded. The console points to the
 \href{https://api-docs.clarity.io/v2/measurements/report-request-poll.html}{Clarity polling guide}
 and warns if the report contains additional URLs.
 }
-\examples{
-\dontrun{
-org_data <- clarity_get_organization_data(
-  orgID = "ORG123",
-  clarityKey = "api_key",
-  averageTime = "day",
-  startT = "2025-01-01T00:00:00Z",
-  endT = "2025-01-31T23:59:59Z"
-)
-}
-
-}
+\keyword{internal}

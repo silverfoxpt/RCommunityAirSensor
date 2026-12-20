@@ -39,6 +39,8 @@ The release follow-up verifies preservation of existing tracking workbooks, excl
 
 The next release check cleared the CRAN patch-level warning and both packaging notes. Verification on R 4.4.0 and R 4.6.2 supports the revised minimum. [VER-GEN-313](../verification/README.md#ver-gen-313)
 
+The 0.1.0 handoff records the public interface and outstanding publication, live verification, and policy work. [INFO-GEN-005](#info-gen-005)
+
 ### INFO-GEN-003
 
 **Legacy sources and exact run evidence.** The predecessor files are available at commit `37204127bbc663f1afafcf95dc44ad990ad8127f`. The working registries retain expectations, results, decisions and provenance. Exact historical logs, mutation scripts, one-off R probes and CSV traceability snapshots remain retrievable by the original path. The old testing policy was at `AGENT.md` and `TESTING_PROTOCOL.md`; plans and their CSVs were under `test-plan/`; requirements, findings, the decision log, source investigations and execution evidence were under `verification/`. Paths named as provenance in a registry refer to this commit.
@@ -53,6 +55,32 @@ Use the current registries for test plans and status. Reuse the runner instructi
 ### INFO-GEN-004
 
 **SOP revision policy.** For each SOP revision, create a new numbered document in `human_doc/`. Update its revision number and date and summarize changes in the new revision. Preserve earlier versions. [DOC-GEN-001](../documentation/README.md#doc-gen-001)
+
+### INFO-GEN-005
+
+**CoAirSensor 0.1.0 release handoff.** The package reference lists 26 workflow functions for setup, archives, reports, and Qualtrics. `NEWS.md` describes the initial release and the public interface. This handoff records the work that remains before distribution or wider operational use. [Release notes](../../NEWS.md) · [VER-GEN-314](../verification/README.md#ver-gen-314)
+
+#### Release and distribution
+
+- Run hosted checks on the release commit on Windows, macOS, and Linux, including the Linux job at R 4.4.0. The earlier hosted results covered `main` before these release changes. The `pre-release` baseline had no hosted run at the time of this review. [Workflow](../../.github/workflows/R-CMD-check.yaml)
+- For CRAN, run `R CMD check --as-cran` with current R-devel on the final source tarball and record the results and first-submission note in `cran-comments.md`. Confirm the legal copyright holder named in the MIT stub and the redistribution provenance of bundled fixtures and figures. The maintainer can then submit the tarball and confirm CRAN's email. [CRAN submission checklist](https://cran.r-project.org/web/packages/submission_checklist.html) · [CRAN Repository Policy](https://cran.r-project.org/web/packages/policies.html)
+- Publish the GitHub tag and release when the target commit is ready. GitHub Pages can be enabled if a public reference site is useful. For a JORS submission, archive the exact release with a persistent identifier and align the manuscript with the R minimum, current workflows, and citation. [GitHub releases](https://github.com/silverfoxpt/RCommunityAirSensor/releases) · [JORS submission guidelines](https://openresearchsoftware.metajnl.com/en/about/submissions)
+
+#### Live verification
+
+- **Weekly Qualtrics.** Run a controlled survey through template update, creation, publication, invitation, reminder, retrieval, and PDF generation. Confirm the selected snapshot and provider host, the recipients on each distribution, and retry behavior after an unsuccessful request. Include a week that crosses into a new month and an export before any host has replied. [VER-WQL-314](../verification/README.md#ver-wql-314) · [REQ-WQL-410](../requirements/README.md#req-wql-410)
+- **Monthly Qualtrics.** The maintainer confirmed ordinary creation, distribution, and retrieval. The remaining live case is a sent survey before its analyst replies and the scheduler's availability check. Verify that this case leaves saved CSVs and retrieval log entries intact, that polling stops at the agreed deadline, and that a later response can be handled manually. [VER-MQL-336](../verification/README.md#ver-mql-336) · [REQ-MQL-404](../requirements/README.md#req-mql-404)
+- **Email delivery.** Verify an SMTP2GO send from the intended configured account to a controlled inbox. Compare the delivered attachment with the generated PDF and check that the log uses its filename. The offline replays establish request formatting and provider acceptance handling. [REQ-GEN-020](../requirements/README.md#req-gen-020) · [VER-GEN-308](../verification/README.md#ver-gen-308)
+- **Downloads and sensor reports.** Ordinary live Clarity and PurpleAir downloads were confirmed. The incomplete-download modes and report renders have offline evidence. A staging run with the deployment scheduler and representative project archives can verify those settings and the three report workflows together. Historical instant reports use live device status alongside saved measurements. [VER-DNL-307](../verification/README.md#ver-dnl-307) · [REQ-DNL-103](../requirements/README.md#req-dnl-103) · [REQ-GEN-120](../requirements/README.md#req-gen-120)
+
+#### Decisions and remaining limitations
+
+- **Weekly operating policy.** Confirm the week boundary, roster, template-update prerequisite, link and expiry policy, and deadline. Decide what happens when nobody has replied. The reminder currently requires a saved response export, and a zero-row retrieval leaves earlier files untouched. [REQ-WQL-410](../requirements/README.md#req-wql-410) · [REQ-WQL-411](../requirements/README.md#req-wql-411) · [Reminder code](../../R/Qualtrics_Weekly_SendReminder.R)
+- **Qualtrics recovery.** Decide how retrieval handles tied response times and malformed exports beyond zero rows. Agree on the recovery rule for partial provider writes, a failure between the two CSV or log writes, and concurrent jobs for one period. [REQ-MQL-404](../requirements/README.md#req-mql-404) · [Monthly retrieval](../../R/Qualtrics_Monthly_RetrieveSurvey.R) · [Weekly retrieval](../../R/Qualtrics_Weekly_RetrieveSurvey.R)
+- **Download and archive recovery.** Define handling for malformed timestamps and misaligned provider fields, automatic retries, interrupted writes and concurrent runs, and multiple files from a provider. The approved Clarity behavior reads the first returned CSV and warns about extras. The approved `AUTO_ACCEPT` behavior can record `COMPLETED` even if every request failed. Schedulers that select it should also review failure messages and the saved files. Legacy archives need a rule for header-only files, mixed datasource IDs, and duplicate files for the same sensor, period, and frequency. [REQ-DNL-003](../requirements/README.md#req-dnl-003) · [REQ-DNL-316](../requirements/README.md#req-dnl-316) · [REQ-DNL-406](../requirements/README.md#req-dnl-406) · [REQ-DNL-418](../requirements/README.md#req-dnl-418) · [BUG-DNL-007](../known_bugs_and_findings/README.md#bug-dnl-007)
+- **Scientific and operational authority.** Decide how to compare provider calibration variants, treat negative and non-finite values and provisional flags, and define quantile interpolation and further QA classifications. The current completeness denominator is the full calendar month. A change for part-month deployments requires a scientific decision. Identify the controlling signed QAPP or effective SOP revision and document how downstream consumers should interpret outputs. [REQ-ANL-407](../requirements/README.md#req-anl-407) · [REQ-INR-317](../requirements/README.md#req-inr-317) · [REQ-MSC-001](../requirements/README.md#req-msc-001)
+
+The tracked defects for empty weekly exports, selected-month invitation and reminder routing, and unanswered monthly issues have offline fixes. The remaining provider checks and policy decisions above are distinct from those historical defects. [BUG-WQL-106](../known_bugs_and_findings/README.md#bug-wql-106) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215)
 
 ## download
 

@@ -1,3 +1,13 @@
+# Example for package development
+# # Analyze PM2.5 data from PurpleAir API
+# result <- test_sensor_malfunction_result_report_purpleAir(
+#   data = purpleair_data,
+#   timestampName = "timestamp",
+#   valueName = "pm2.5_value",
+#   start_time = 1704067200,
+#   current_time = 1706745600
+# )
+
 #' Detect Sensor Malfunction Indicators in PurpleAir API Data
 #'
 #' Analyzes sensor data from PurpleAir API for multiple malfunction indicators including
@@ -47,19 +57,6 @@
 #' Returns \code{list(error = "Timestamp column missing")} or \code{list(error = "Value column missing")}
 #' if required columns are not found. Otherwise returns \code{error = NA}.
 #'
-#' @examples
-#' \dontrun{
-#' # Analyze PM2.5 data from PurpleAir API
-#' result <- test_sensor_malfunction_result_report_purpleAir(
-#'   data = purpleair_data,
-#'   timestampName = "timestamp",
-#'   valueName = "pm2.5_value",
-#'   start_time = 1704067200,
-#'   current_time = 1706745600
-#' )
-#' }
-#'
-#' @export
 #' @concept role:validation
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -68,6 +65,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 test_sensor_malfunction_result_report_purpleAir <- function(
   data,
   timestampName,
@@ -216,7 +214,6 @@ test_sensor_malfunction_result_report_purpleAir <- function(
 #'   expected timestamps are present. If \code{returnDiff = TRUE}, returns numeric
 #'   count of missing timestamps.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -225,6 +222,7 @@ test_sensor_malfunction_result_report_purpleAir <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 test_full_timestamp_range_report_purpleAir <- function(data, timestampName, startDay, endDay, gap, returnDiff = FALSE) {
   # Convert input timestamps to POSIXct
   data <- data %>%
@@ -273,7 +271,6 @@ test_full_timestamp_range_report_purpleAir <- function(data, timestampName, star
 #'
 #' @return Logical. TRUE if all headers are present, FALSE otherwise.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -282,6 +279,7 @@ test_full_timestamp_range_report_purpleAir <- function(data, timestampName, star
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 test_full_headers_report_purpleAir <- function(data, headers) {
   return(all(headers %in% colnames(data)))
 }
@@ -303,7 +301,6 @@ test_full_headers_report_purpleAir <- function(data, headers) {
 #'   \item{"Null"}{Sensor data, measurement field or timestamp column missing.}
 #'   \item{"Miss: X.XX %"}{Percentage of missing data.}
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -312,6 +309,7 @@ test_full_headers_report_purpleAir <- function(data, headers) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 check_missing_data_report_purpleAir <- function(sensor_index, field_name, hourly_data, countThisMonth, start_time = NULL) {
   check_archive_field_completeness(hourly_data[[sensor_index]], field_name, "time_stamp", countThisMonth, start_time)
 }

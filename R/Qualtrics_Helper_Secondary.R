@@ -4,7 +4,6 @@
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with the weekly log contents.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -13,6 +12,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_weekly_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Exports", "QualtricsWeeklyLog.csv")
   data <- utils::read.csv(path)
@@ -25,7 +25,6 @@ get_weekly_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with the update log contents.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -34,6 +33,7 @@ get_weekly_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_update_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Exports", "QualtricsUpdateLog.csv")
   tibble::as_tibble(utils::read.csv(path))
@@ -48,7 +48,6 @@ get_update_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #' @param date Date. Date used to determine the monthly timeshift filename. Defaults to `Sys.Date()`.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with columns `Name`, `Email`, `SiteShortCode`, `FirstName`, `LastName`.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -57,6 +56,7 @@ get_update_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_weekly_personnel_list <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   timeshift_file <- monitor_snapshot_path(date, root_folder)
 
@@ -84,7 +84,6 @@ get_weekly_personnel_list <- function(date = Sys.Date(), root_folder = Sys.geten
 #' @param role Character or NULL. Role(s) to filter on. If NULL, returns all participants.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble of participants; filtered by `role` when provided.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -93,6 +92,7 @@ get_weekly_personnel_list <- function(date = Sys.Date(), root_folder = Sys.geten
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_main_personnel_list <- function(role = NULL, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Imports", "MainPersonnel.csv")
   participants <- tibble::as_tibble(utils::read.csv(path))
@@ -130,7 +130,6 @@ get_monthly_analysts <- function(root_folder) {
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with the monthly log contents.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -139,6 +138,7 @@ get_monthly_analysts <- function(root_folder) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_monthly_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Exports", "QualtricsMonthlyLog.csv")
   tibble::as_tibble(utils::read.csv(path))
@@ -148,7 +148,6 @@ get_monthly_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with the monthly question shortlist.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -157,6 +156,7 @@ get_monthly_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_monthly_question_shortlist <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Imports", "MonthlyUpdateQuestion.csv")
   tibble::as_tibble(utils::read.csv(path))
@@ -166,7 +166,6 @@ get_monthly_question_shortlist <- function(root_folder = Sys.getenv("UPLOAD_ROOT
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with the weekly question shortlist.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -175,6 +174,7 @@ get_monthly_question_shortlist <- function(root_folder = Sys.getenv("UPLOAD_ROOT
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_weekly_question_shortlist <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Imports", "WeeklyUpdateQuestion.csv")
   tibble::as_tibble(utils::read.csv(path))
@@ -186,7 +186,6 @@ get_weekly_question_shortlist <- function(root_folder = Sys.getenv("UPLOAD_ROOT_
 #' @param originDate Value to match in `OriginDate` column.
 #' @param neededAction Value to match in `Action` column.
 #' @return The first `SaveData` value matching the filters, or `NULL` if none.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -195,6 +194,7 @@ get_weekly_question_shortlist <- function(root_folder = Sys.getenv("UPLOAD_ROOT_
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_first_save_data_from_weekly_log <- function(logFile, originDate, neededAction) {
   info <- dplyr::filter(logFile, OriginDate == originDate & Action == neededAction)
   saveData <- if (nrow(info) >= 1) dplyr::pull(dplyr::slice(info, 1), "SaveData") else NULL
@@ -209,7 +209,6 @@ get_first_save_data_from_weekly_log <- function(logFile, originDate, neededActio
 #' @param originDate Value to match in `OriginDate` column.
 #' @param neededAction Value to match in `Action` column.
 #' @return The matched `SaveData` value or `NULL`.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -218,6 +217,7 @@ get_first_save_data_from_weekly_log <- function(logFile, originDate, neededActio
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_first_save_data_from_monthly_log <- function(logFile, originDate, neededAction) {
   get_first_save_data_from_weekly_log(logFile, originDate, neededAction)
 }
@@ -228,7 +228,6 @@ get_first_save_data_from_monthly_log <- function(logFile, originDate, neededActi
 #' @param originDate Value to match in `OriginDate` column.
 #' @param neededAction Value to match in `Action` column.
 #' @return Logical; `TRUE` if at least one matching row exists.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -237,6 +236,7 @@ get_first_save_data_from_monthly_log <- function(logFile, originDate, neededActi
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 check_exist_in_log <- function(logFile, originDate, neededAction) {
   nrow(dplyr::filter(logFile, OriginDate == originDate & Action == neededAction)) > 0
 }
@@ -245,7 +245,6 @@ check_exist_in_log <- function(logFile, originDate, neededAction) {
 #'
 #' @inheritParams check_exist_in_log
 #' @return Logical; `TRUE` if no matching row exists.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -254,6 +253,7 @@ check_exist_in_log <- function(logFile, originDate, neededAction) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 check_not_exist_in_log <- function(logFile, originDate, neededAction) {
   nrow(dplyr::filter(logFile, OriginDate == originDate & Action == neededAction)) <= 0
 }
@@ -265,7 +265,6 @@ check_not_exist_in_log <- function(logFile, originDate, neededAction) {
 #' @param saveData Value to write to `SaveData` column.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return NULL, called for side effect.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -274,6 +273,7 @@ check_not_exist_in_log <- function(logFile, originDate, neededAction) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 write_to_weekly_log <- function(originDate, neededAction, saveData, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   df <- data.frame(OriginDate = originDate, Action = neededAction, SaveData = saveData, stringsAsFactors = FALSE)
   utils::write.table(df,
@@ -290,7 +290,6 @@ write_to_weekly_log <- function(originDate, neededAction, saveData, root_folder 
 #'
 #' @inheritParams write_to_weekly_log
 #' @return NULL, called for side effect.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -299,6 +298,7 @@ write_to_weekly_log <- function(originDate, neededAction, saveData, root_folder 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 write_to_monthly_log <- function(originDate, neededAction, saveData, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   df <- data.frame(OriginDate = originDate, Action = neededAction, SaveData = saveData, stringsAsFactors = FALSE)
   utils::write.table(df,
@@ -315,7 +315,6 @@ write_to_monthly_log <- function(originDate, neededAction, saveData, root_folder
 #'
 #' @inheritParams write_to_weekly_log
 #' @return NULL, called for side effect.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -324,6 +323,7 @@ write_to_monthly_log <- function(originDate, neededAction, saveData, root_folder
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 write_to_weekly_template_update_log <- function(originDate, neededAction, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   df <- data.frame(OriginDate = originDate, Action = neededAction, stringsAsFactors = FALSE)
   utils::write.table(df,
@@ -340,7 +340,6 @@ write_to_weekly_template_update_log <- function(originDate, neededAction, root_f
 #'
 #' @inheritParams write_to_weekly_log
 #' @return NULL, called for side effect.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -349,6 +348,7 @@ write_to_weekly_template_update_log <- function(originDate, neededAction, root_f
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 write_to_monthly_template_update_log <- function(originDate, neededAction, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   write_to_weekly_template_update_log(originDate, neededAction, root_folder = root_folder)
 }
@@ -357,7 +357,6 @@ write_to_monthly_template_update_log <- function(originDate, neededAction, root_
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with unresolved monitors (all columns read as character).
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -366,6 +365,7 @@ write_to_monthly_template_update_log <- function(originDate, neededAction, root_
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_unresolved_monitor_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Imports", "UnresolvedMonitor.csv")
   tibble::as_tibble(utils::read.csv(path, colClasses = "character"))
@@ -381,7 +381,6 @@ get_unresolved_monitor_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOL
 #' @param unresolvedList A tibble to which new unresolved rows will be appended.
 #' @param current_date Date used to assign the issue's origin month. Defaults to today.
 #' @return The updated `unresolvedList` tibble.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -390,6 +389,7 @@ get_unresolved_monitor_log <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOL
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList, current_date = Sys.Date()) {
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
 
@@ -495,7 +495,6 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList, cur
 #'   `https://usf.az1.qualtrics.com`.
 #' @return The mailing list id returned by `create_mailing_list()`.
 #' @details The function performs a simple deduplication by `Email` before adding contacts.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -504,6 +503,7 @@ concentrate_unresolved_monitor_qualtrics <- function(myData, unresolvedList, cur
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_and_add_contact_from_personnel_list <- function(
   qualtrics_api_key,
   directoryID,
@@ -539,7 +539,6 @@ create_and_add_contact_from_personnel_list <- function(
 #' @param date Date. Date used to determine the monthly timeshift filename. Defaults to `Sys.Date()`.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with monitor site information.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -548,6 +547,7 @@ create_and_add_contact_from_personnel_list <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_monitor_sites <- function(date = Sys.Date(), root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   timeshift_file <- monitor_snapshot_path(date, root_folder)
 
@@ -639,7 +639,6 @@ get_qualtrics_report_files <- function(logfile, period_start, historical, freque
 #'
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A data.frame with the question info.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -648,6 +647,7 @@ get_qualtrics_report_files <- function(logfile, period_start, historical, freque
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_monthly_question_info <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Imports", "MonthlyUpdateQuestion.csv")
   utils::read.csv(path)
@@ -663,7 +663,6 @@ get_monthly_question_info <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLD
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param date Date. Date used to determine the monthly timeshift filename. Defaults to `Sys.Date()`.
 #' @return A tibble with merged personnel and site/sensor information.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -672,6 +671,7 @@ get_monthly_question_info <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLD
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_merge_personnel_sensor_list <- function(sensorType = NULL,
                                             root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                             date = .workflow_today()) {
@@ -697,7 +697,6 @@ get_merge_personnel_sensor_list <- function(sensorType = NULL,
 #' @param responseFileName Character. CSV filename within `CSV/Qualtrics/Weekly/`.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with processed responses.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -706,6 +705,7 @@ get_merge_personnel_sensor_list <- function(sensorType = NULL,
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_processed_responses_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Qualtrics", "Weekly", responseFileName)
   tibble::as_tibble(utils::read.csv(path))
@@ -716,7 +716,6 @@ get_processed_responses_list <- function(responseFileName, root_folder = Sys.get
 #' @param questionDescFileName Character. Filename in `CSV/Qualtrics/Weekly/`.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with separated `DeviceID`, `DeviceType`, and `Site` columns.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -725,6 +724,7 @@ get_processed_responses_list <- function(responseFileName, root_folder = Sys.get
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_question_descriptions <- function(questionDescFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Qualtrics", "Weekly", questionDescFileName)
   questionDescData <- tibble::as_tibble(utils::read.csv(path))
@@ -737,7 +737,6 @@ get_question_descriptions <- function(questionDescFileName, root_folder = Sys.ge
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @param date Date used to select the monthly host workbook. Defaults to today.
 #' @return A tibble of personnel (with sensor rows) who did not respond.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -746,6 +745,7 @@ get_question_descriptions <- function(questionDescFileName, root_folder = Sys.ge
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_unresponsed_personnel_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                            date = Sys.Date()) {
   responses <- get_processed_responses_list(responseFileName, root_folder = root_folder)
@@ -758,7 +758,6 @@ get_unresponsed_personnel_list <- function(responseFileName, root_folder = Sys.g
 #'
 #' @inheritParams get_unresponsed_personnel_list
 #' @return A tibble of personnel (with sensor rows) who responded.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -767,6 +766,7 @@ get_unresponsed_personnel_list <- function(responseFileName, root_folder = Sys.g
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_responsed_personnel_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   responses <- get_processed_responses_list(responseFileName, root_folder = root_folder)
   personnel_sensor_list <- get_merge_personnel_sensor_list(root_folder = root_folder) %>% dplyr::filter(!is.na(Email))
@@ -779,7 +779,6 @@ get_responsed_personnel_list <- function(responseFileName, root_folder = Sys.get
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with processed monthly responses.
 #' @details Raises an error if `RecipientEmail` identifies more than one analyst.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -788,6 +787,7 @@ get_responsed_personnel_list <- function(responseFileName, root_folder = Sys.get
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_monthly_responses_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Qualtrics", "Monthly", responseFileName)
   responses <- tibble::as_tibble(utils::read.csv(path))
@@ -807,7 +807,6 @@ get_monthly_responses_list <- function(responseFileName, root_folder = Sys.geten
 #' @param responseFileName Character. Filename in `CSV/Qualtrics/Monthly/` with responses.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble of analysts who did not respond.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -816,6 +815,7 @@ get_monthly_responses_list <- function(responseFileName, root_folder = Sys.geten
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_unresponsed_analyst_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   responses <- get_monthly_responses_list(responseFileName, root_folder = root_folder)
   personnel_sensor_list <- get_monthly_analysts(root_folder) %>% dplyr::filter(!is.na(Email))
@@ -826,7 +826,6 @@ get_unresponsed_analyst_list <- function(responseFileName, root_folder = Sys.get
 #'
 #' @inheritParams get_unresponsed_analyst_list
 #' @return A tibble of analysts who responded.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -835,6 +834,7 @@ get_unresponsed_analyst_list <- function(responseFileName, root_folder = Sys.get
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_responsed_analyst_list <- function(responseFileName, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   responses <- get_monthly_responses_list(responseFileName, root_folder = root_folder)
   personnel_sensor_list <- get_monthly_analysts(root_folder) %>% dplyr::filter(!is.na(Email))
@@ -847,7 +847,6 @@ get_responsed_analyst_list <- function(responseFileName, root_folder = Sys.geten
 #' @param splitLikeUnresponsed Logical. If TRUE, parse `sub` column with a different pattern.
 #' @param root_folder Character. Root folder path. Defaults to `Sys.getenv("UPLOAD_ROOT_FOLDER")`.
 #' @return A tibble with separated columns depending on `splitLikeUnresponsed`.
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -856,6 +855,7 @@ get_responsed_analyst_list <- function(responseFileName, root_folder = Sys.geten
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_monthly_question_descriptions <- function(questionDescFileName, splitLikeUnresponsed = FALSE, root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   path <- file.path(root_folder, "CSV", "Qualtrics", "Monthly", questionDescFileName)
   questionDescData <- tibble::as_tibble(utils::read.csv(path))

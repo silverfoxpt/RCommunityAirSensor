@@ -39,16 +39,4 @@ The first URL is downloaded. The console points to the
 \href{https://api-docs.clarity.io/v2/measurements/report-request-poll.html}{Clarity polling guide}
 and warns if the report contains additional URLs.
 }
-\examples{
-\dontrun{
-data <- clarity_get_single_device_data(
-  deviceID = "CLARITY123",
-  orgID = "ORG456",
-  clarityKey = "api_key",
-  averageTime = "hour",
-  startT = "2025-01-01T00:00:00Z",
-  endT = "2025-01-31T23:59:59Z"
-)
-}
-
-}
+\keyword{internal}

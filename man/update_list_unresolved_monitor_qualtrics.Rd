@@ -41,11 +41,7 @@ The function expects helper utilities to exist in the package namespace:
 \code{get_single_qualtrics_question()}, \code{get_unresolved_monitor_log()},
 \code{custom_configure_matrix_question_qualtrics()} and \code{modify_qualtrics_question()}.
 }
-\examples{
-\dontrun{
-update_list_unresolved_monitor_qualtrics("<KEY>", "<SURVEY>", "QID66")
-}
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

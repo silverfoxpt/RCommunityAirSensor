@@ -35,16 +35,7 @@ returns the requested fields for the supplied sensor IDs.
 Stops with a clear message when the API returns no status rows for the requested sensors.
 }
 
-\examples{
-\dontrun{
-get_multi_sensors_status(
-  sensor_ids = c(12345, 67890),
-  neededFields = "temperature,humidity",
-  api_key = Sys.getenv("PURPLEAPI")
-)
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

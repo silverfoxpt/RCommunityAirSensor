@@ -28,9 +28,4 @@ Creates an Excel file with specified column names from a comma-separated string.
 The Excel file will have headers in row 1 starting from column A, but no data rows.
 Requires the 'openxlsx' package to be installed.
 }
-\examples{
-\dontrun{
-create_excel_with_columns("Name,Age,City", "C:/MyProject", "people_template.xlsx")
-create_excel_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
-}
-}
+\keyword{internal}

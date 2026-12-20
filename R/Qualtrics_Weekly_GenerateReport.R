@@ -1,3 +1,6 @@
+# Example for package development
+# qualtrics_concentrate_data_from_responses_weekly(Sys.Date())
+
 #' Concentrate weekly Qualtrics responses into structured lists
 #'
 #' This function collects weekly Qualtrics response artifacts recorded in the
@@ -25,15 +28,9 @@
 #' week's report has already been sent. Earlier weeks require saved response
 #' and question files and a monitor snapshot for the month of `current_date`.
 #'
-#' @examples
-#' \dontrun{
-#' qualtrics_concentrate_data_from_responses_weekly(Sys.Date())
-#' }
-#'
 #' @seealso
 #' \code{\link{qualtrics_generate_weekly_report}}
 #'
-#' @export
 #' @concept role:process
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -42,6 +39,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 qualtrics_concentrate_data_from_responses_weekly <- function(
   current_date = Sys.Date(),
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")

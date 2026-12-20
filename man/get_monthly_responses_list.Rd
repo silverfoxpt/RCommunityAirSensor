@@ -23,6 +23,7 @@ Read processed monthly responses
 \details{
 Raises an error if \code{RecipientEmail} identifies more than one analyst.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}
