@@ -74,7 +74,7 @@
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 #' @concept addCheckSetupFolder:true
-save_purpleAir_to_csv <- function(current_date = as.Date(Sys.time(), tz = "UTC"),
+save_purpleAir_to_csv <- function(current_date = as.Date(.workflow_now(), tz = "UTC"),
                                   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
                                   purpleair_api_key = Sys.getenv("PURPLEAPI"),

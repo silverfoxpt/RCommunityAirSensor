@@ -7,7 +7,7 @@
 copy_original_QAMonitorFile(
   base_file = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
   new_folder = file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "QATimeshift"),
-  date = Sys.Date()
+  date = .workflow_today()
 )
 }
 \arguments{

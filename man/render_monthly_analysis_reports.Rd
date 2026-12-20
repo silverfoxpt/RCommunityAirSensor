@@ -5,7 +5,7 @@
 \title{Render monthly analysis reports}
 \usage{
 render_monthly_analysis_reports(
-  start_date_of_month = Sys.time(),
+  start_date_of_month = .workflow_now(),
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
   no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),

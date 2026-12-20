@@ -38,6 +38,37 @@ test_that("previous_month_bounds formats non-UTC timestamps with offsets", {
   expect_equal(result$end, "2024-12-31T23:59:59-0800")
 })
 
+test_that("TEST-GEN-911: month bounds use the first valid instant when midnight is skipped", {
+  withr::local_envvar(TZ = "Pacific/Auckland")
+  timezone <- "Asia/Kathmandu"
+
+  # On January 1, 1986, the clock advanced from UTC+05:30 to UTC+05:45.
+  december <- previous_month_bounds(as.Date("1986-01-01"), tz = timezone, nextMonth = TRUE)
+  expect_identical(december$end, "1986-01-01T00:15:00+0545")
+  expect_identical(
+    previous_month_bounds("1986-01-01", tz = timezone)$end,
+    "1985-12-31T23:59:59+0530"
+  )
+
+  january <- previous_month_bounds("1986-02-01", tz = timezone, iso8601 = FALSE, nextMonth = TRUE)
+  expect_identical(format(january$start, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), "1985-12-31T18:30:00Z")
+  expect_identical(format(january$end, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), "1986-01-31T18:15:00Z")
+  expect_equal(get_last_month_hours("1986-02-01", tz = timezone), 744)
+})
+
+test_that("TEST-GEN-912: month bounds use the earlier instant when midnight repeats", {
+  withr::local_envvar(TZ = "Pacific/Auckland")
+  timezone <- "America/Havana"
+
+  # November 1, 2020 began in daylight time before midnight repeated in standard time.
+  october <- previous_month_bounds("2020-11-02", tz = timezone, nextMonth = TRUE)
+  november <- previous_month_bounds("2020-12-02", tz = timezone, nextMonth = TRUE)
+  expect_identical(october$end, "2020-11-01T00:00:00-0400")
+  expect_identical(november$start, "2020-11-01T00:00:00-0400")
+  expect_identical(november$end, "2020-12-01T00:00:00-0500")
+  expect_equal(get_last_month_hours("2020-12-02", tz = timezone), 721)
+})
+
 test_that("format_timestamp returns UTC timestamps with a Z suffix", {
   result <- format_timestamp("2025-01-15T12:00:00Z")
 

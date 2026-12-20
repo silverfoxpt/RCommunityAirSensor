@@ -154,11 +154,7 @@ test_that("TC-F19-001: both SMTP2GO helpers send a flat array of recipient strin
     function(payload, api_key) {
       build_request(
         payload, api_key,
-        req_perform_fun = function(req) {
-          wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-          json <- grep("^\\{", wire, value = TRUE)
-          jsonlite::fromJSON(json, simplifyVector = FALSE)$to
-        },
+        req_perform_fun = function(req) request_json_body(req)$to,
         resp_body_json_fun = identity
       )
     },

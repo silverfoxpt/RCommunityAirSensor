@@ -7,7 +7,7 @@
 get_merge_personnel_sensor_list(
   sensorType = NULL,
   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-  date = Sys.Date()
+  date = .workflow_today()
 )
 }
 \arguments{

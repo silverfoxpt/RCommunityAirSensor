@@ -1,12 +1,11 @@
 test_that("TEST-WQL-668: the bundled weekly PDF can be generated and sent", {
-  skip_if_not(rmarkdown::pandoc_available("2.8"), "Pandoc is required for the weekly PDF")
-  skip_if(!nzchar(Sys.which("pdflatex")), "pdfLaTeX is required for the weekly PDF")
+  local_pdf_report_tools()
 
-  root <- normalizePath(withr::local_tempdir(), winslash = "/", mustWork = TRUE)
+  root <- normalizePath(withr::local_tempdir("weekly report root "), winslash = "/", mustWork = TRUE)
   withr::local_dir(root)
   withr::local_envvar(REPORT_TEMPLATE_FOLDER = "", TZ = "UTC")
-  withr::local_options(lubridate.week.start = 7L, tinytex.install_packages = FALSE)
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-04-10"), .package = "base")
+  withr::local_options(lubridate.week.start = 7L)
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-04-10"), .package = "CoAirSensor")
 
   date <- as.Date("2026-04-02")
   week <- "2026-03-29"

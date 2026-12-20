@@ -291,7 +291,7 @@ distribute_qualtrics_survey <- function(
   reply_to_email = "noreply@qualtrics.com",
   base_url = "https://usf.az1.qualtrics.com"
 ) {
-  now <- lubridate::with_tz(Sys.time(), tzone = "UTC")
+  now <- lubridate::with_tz(.workflow_now(), tzone = "UTC")
   expiry <- lubridate::add_with_rollback(now, lubridate::period(months = 1))
   header_subject <- paste0(qualtricsEmailSubject, " - month of ", strftime(now, "%m-%Y", tz = "UTC"))
 

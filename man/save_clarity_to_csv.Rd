@@ -5,7 +5,7 @@
 \title{Download from Clarity API, process, and save to CSV files}
 \usage{
 save_clarity_to_csv(
-  current_date = as.Date(Sys.time(), tz = "UTC"),
+  current_date = as.Date(.workflow_now(), tz = "UTC"),
   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   clarity_api_key = Sys.getenv("CLARITYAPI"),

@@ -48,7 +48,7 @@ qualtrics_concentrate_data_from_responses_weekly <- function(
 ) {
   current_date <- checked_workflow_date(current_date)
   start_of_current_week <- lubridate::floor_date(current_date, unit = "week")
-  historical <- start_of_current_week < lubridate::floor_date(Sys.Date(), unit = "week")
+  historical <- start_of_current_week < lubridate::floor_date(.workflow_today(), unit = "week")
   files <- get_qualtrics_report_files(
     get_weekly_log(upload_root_folder), start_of_current_week,
     historical, "Weekly", upload_root_folder

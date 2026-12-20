@@ -40,6 +40,8 @@ the supplied timezone and returns its boundaries.
 \details{
 The download functions use UTC to select archive months. A report can
 use a local timezone for the history window and displayed timestamps.
+If the first midnight is skipped, the month begins at the first valid
+instant. If it occurs twice, the month begins at the earlier instant.
 }
 \examples{
 previous_month_bounds(as.Date("2026-06-01"), date_only = TRUE)

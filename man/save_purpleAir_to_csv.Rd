@@ -5,7 +5,7 @@
 \title{Download PurpleAir data and save to CSV files}
 \usage{
 save_purpleAir_to_csv(
-  current_date = as.Date(Sys.time(), tz = "UTC"),
+  current_date = as.Date(.workflow_now(), tz = "UTC"),
   root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   records_folder = Sys.getenv("RECORDS_ROOT_FOLDER"),
   purpleair_api_key = Sys.getenv("PURPLEAPI"),

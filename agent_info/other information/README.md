@@ -33,6 +33,8 @@ Use an ID-only level-three heading such as `### BUG-MQL-201`, followed by a desc
 
 The package-check follow-up records the fixes and verification for the seven findings from the formatting run. [VER-GEN-310](../verification/README.md#ver-gen-310)
 
+The portability follow-up records installed tests under CRAN settings, real PDF checks, and the Windows, macOS, and Linux CI matrix. [TEST-GEN-913](../testing/README.md#test-gen-913) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
 ### INFO-GEN-003
 
 **Legacy sources and exact run evidence.** The predecessor files are available at commit `37204127bbc663f1afafcf95dc44ad990ad8127f`. The working registries retain expectations, results, decisions and provenance. Exact historical logs, mutation scripts, one-off R probes and CSV traceability snapshots remain retrievable by the original path. The old testing policy was at `AGENT.md` and `TESTING_PROTOCOL.md`; plans and their CSVs were under `test-plan/`; requirements, findings, the decision log, source investigations and execution evidence were under `verification/`. Paths named as provenance in a registry refer to this commit.

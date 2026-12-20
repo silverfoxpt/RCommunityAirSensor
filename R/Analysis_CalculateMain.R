@@ -433,7 +433,7 @@ load_data_from_month_purpleAir <- function(start_date_of_month = Sys.time(),
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
-render_monthly_analysis_reports <- function(start_date_of_month = Sys.time(),
+render_monthly_analysis_reports <- function(start_date_of_month = .workflow_now(),
                                             upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
                                             pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
                                             no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),

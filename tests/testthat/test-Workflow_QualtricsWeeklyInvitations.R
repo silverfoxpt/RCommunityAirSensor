@@ -24,7 +24,7 @@ test_that("TEST-WQL-669: a failed weekly invitation remains eligible for retry",
   withr::local_envvar(TZ = "UTC")
   withr::local_options(lubridate.week.start = 7L)
   now <- as.POSIXct("2026-04-02 12:00:00", tz = "UTC")
-  local_mocked_bindings(Sys.Date = function() date, Sys.time = function() now, .package = "base")
+  local_mocked_bindings(.workflow_today = function() date, .workflow_now = function() now, .package = "CoAirSensor")
   create_list_and_contacts <- create_and_add_contact_from_personnel_list
   mockery::stub(create_list_and_contacts, "Sys.sleep", function(seconds) invisible(NULL))
   local_mocked_bindings(
@@ -113,7 +113,7 @@ test_that("BUG-WQL-108: invitations and reminders use the selected month's hosts
   setup_folder_and_file_structure(root, create_analysis_report_folder = FALSE)
   selected_date <- as.Date("2026-04-16")
   withr::local_options(lubridate.week.start = 7L)
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
 
   devices <- data.frame(
     Label = c("PA-EAST", "PA-WEST"), Type = "PurpleAir", `API ID` = c("1234", "5555"),

@@ -42,7 +42,7 @@ test_that("MQ-U04: monthly lookups use the first create ID and latest saved repo
 test_that("MQ-U05: the April snapshot keeps a public monitor after blank workbook rows", {
   root <- withr::local_tempdir()
   today <- as.Date("2026-05-18")
-  local_mocked_bindings(Sys.Date = function() today, .package = "base")
+  local_mocked_bindings(.workflow_today = function() today, .package = "CoAirSensor")
   archive <- file.path(root, "CSV", "QATimeshift")
   dir.create(archive, recursive = TRUE)
   workbook <- openxlsx::createWorkbook()

@@ -11,7 +11,7 @@ test_that("TEST-WQL-667: weekly survey creation completes after confirmed public
 
   token <- "weekly-mock-token"
   date <- as.Date("2026-04-02")
-  local_mocked_bindings(Sys.Date = function() date, .package = "base")
+  local_mocked_bindings(.workflow_today = function() date, .package = "CoAirSensor")
   week <- "2026-03-29"
   template_id <- "SV_week_template"
   survey_id <- "SV-week"

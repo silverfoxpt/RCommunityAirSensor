@@ -4,7 +4,7 @@ test_that("TEST-WQL-110: weekly retrieval supplies the selected report inputs", 
   caller_settings <- c(QUALTRICS_API_KEY = "weekly-mock-token", QUALTRICS_BASE_URL = "weekly.example.test")
   withr::local_envvar(c(caller_settings, UPLOAD_ROOT_FOLDER = default_root, TZ = "UTC"))
   withr::local_options(lubridate.week.start = 7L)
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-04-10"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-04-10"), .package = "CoAirSensor")
 
   selected_csv <- file.path(selected_root, "CSV")
   default_csv <- file.path(default_root, "CSV")
@@ -145,7 +145,7 @@ test_that("TEST-WQL-111: an empty weekly re-fetch preserves saved data and permi
   caller_settings <- c(QUALTRICS_API_KEY = "weekly-mock-token", QUALTRICS_BASE_URL = "weekly.example.test")
   withr::local_envvar(c(caller_settings, TZ = "UTC"))
   withr::local_options(lubridate.week.start = 7L)
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-04-10"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-04-10"), .package = "CoAirSensor")
 
   log_dir <- file.path(root, "CSV", "Exports")
   export_dir <- file.path(root, "CSV", "Qualtrics", "Weekly")

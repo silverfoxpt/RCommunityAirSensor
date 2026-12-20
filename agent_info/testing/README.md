@@ -4,7 +4,7 @@ Jump to [general](#general_instruction_and_info), [download](#download), [monthl
 
 Each entry keeps the current tracking ID, test or plan, and available requirement or execution references. Old labels are kept as search values for source tests and Git history. A planned scenario has an independent oracle even when execution is pending. Run evidence and limitations live in the [verification register](../verification/README.md).
 
-The final unfiltered offline run passed all 222 cases, including the monthly and weekly Qualtrics PDF cases. [VER-GEN-305](../verification/README.md#ver-gen-305)
+The portability verification passed all 227 offline cases, including the monthly and weekly Qualtrics PDFs, and verified the built package in both check profiles. [VER-GEN-311](../verification/README.md#ver-gen-311)
 
 ## general_instruction_and_info
 
@@ -89,6 +89,8 @@ $agentRunner | & $agentRscript @agentRunArgs
 ```
 
 The run clears ambient service and path settings in the R process. Tests supply their own synthetic settings where needed. [VER-GEN-302](../verification/README.md#ver-gen-302)
+
+For installed-package verification, build the source tarball with `R CMD build --no-manual` and run `R CMD check --as-cran --no-manual` on the tarball. The two real PDF cases run in development or with `NOT_CRAN=true` and a working Pandoc and pdfLaTeX installation with the required LaTeX packages. The cases disable automatic LaTeX package installation. The CI workflow provisions those tools, checks current R on Windows, macOS, and Linux, and runs the core suite on Linux with R 4.4.2. [Testthat skip guidance](https://testthat.r-lib.org/articles/skipping.html) · [r-lib Actions check example](https://github.com/r-lib/actions/blob/v2/examples/check-standard.yaml) · [TEST-GEN-913](#test-gen-913)
 
 ### TEST-GEN-003
 
@@ -303,6 +305,18 @@ Previous label `TC-F20-009`. Requirements [REQ-GEN-220](../requirements/README.m
 The sole data row on Excel row 1101 retains its text IDs in all four readers. The default 1,000-row type-inference scan otherwise reads its cells as missing.
 
 Previous label `TC-F20-010`. Requirements [REQ-GEN-220](../requirements/README.md#req-gen-220). Related records [VER-GEN-020](../verification/README.md#ver-gen-020). Source [test-Qualtrics_WorkflowFiles.R](../../tests/testthat/test-Qualtrics_WorkflowFiles.R). Recorded status. Offline regression passed.
+
+### TEST-GEN-911
+
+**Skipped midnight at a month boundary. White-box unit regression.** Nepal moved from UTC+05:30 to UTC+05:45 on January 1, 1986. December ends at 23:59:59 local time and January begins at 00:15 local time, or December 31 at 18:30 UTC. February begins at January 31 at 18:15 UTC. The January window contains 744 UTC hourly timestamps from December 31 at 19:00 through January 31 at 18:00. Use both calendar dates and date strings with the session in Pacific/Auckland. An error, invalid bound, wrong offset, or lost UTC hour fails the test. [IANA Asia rules](https://github.com/eggert/tz/blob/2025b/asia#L2828-L2832) · [test-Helper_Time.R](../../tests/testthat/test-Helper_Time.R) · [REQ-GEN-301](../requirements/README.md#req-gen-301) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [BUG-GEN-118](../known_bugs_and_findings/README.md#bug-gen-118) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
+### TEST-GEN-912
+
+**Repeated midnight at a month boundary. White-box unit regression.** In Havana, the first midnight on November 1, 2020 used UTC−04:00. The clock then repeated midnight at UTC−05:00. October's exclusive end and November's start must equal the first midnight. November ends at December 1 00:00 UTC−05:00 and contains 721 UTC hourly timestamps. Choosing the second midnight drops an hour. [IANA Cuba rules](https://github.com/eggert/tz/blob/2025b/northamerica#L3103-L3110) · [test-Helper_Time.R](../../tests/testthat/test-Helper_Time.R) · [REQ-GEN-301](../requirements/README.md#req-gen-301) · [REQ-GEN-213](../requirements/README.md#req-gen-213) · [BUG-GEN-118](../known_bugs_and_findings/README.md#bug-gen-118) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
+### TEST-GEN-913
+
+**Installed package across operating systems. Black-box integration check.** Build and check a source tarball using current R on Windows, macOS, and Linux, with an additional Linux check at R 4.4.2. The installed core suite must pass with the declared R dependencies and synthetic service boundaries. PDF-enabled runs must also pass the monthly issue carry-forward and the weekly report-and-send checks. The weekly PDF uses an upload folder with spaces. The CRAN profile skips the two real PDF cases. [Workflow](../../.github/workflows/R-CMD-check.yaml) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [TEST-MQL-244](#test-mql-244) · [TEST-WQL-668](#test-wql-668) · [VER-GEN-311](../verification/README.md#ver-gen-311)
 
 ## download
 
@@ -1515,6 +1529,8 @@ An omitted monthly analysis date selects the present month in the reporting time
 Previous label `TC-F20-008`. Requirements [REQ-GEN-120](../requirements/README.md#req-gen-120). Related records [VER-GEN-020](../verification/README.md#ver-gen-020). Source [test-Workflow_Dates.R](../../tests/testthat/test-Workflow_Dates.R). Recorded status. Offline regression passed.
 
 The isolated replay at `f9b0e09` confirmed that both monthly loaders received December 1, 2026 and `Pacific/Auckland` when the date was omitted. [VER-ANL-028](../verification/README.md#ver-anl-028)
+
+The portable case fixes the package clock at April 30, 2026 12:30 UTC. Both loaders must receive May 1, when the report clock is `Pacific/Auckland` and the session clock is UTC. [VER-GEN-311](../verification/README.md#ver-gen-311)
 
 ### TEST-ANL-971
 
