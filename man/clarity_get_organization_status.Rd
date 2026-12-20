@@ -22,12 +22,4 @@ Used for monitoring sensor health and connectivity.
 Returns status information including device connectivity, last data timestamp,
 and operational health metrics for all sensors in the organization.
 }
-\examples{
-\dontrun{
-status <- clarity_get_organization_status(
-  organization = "ORG123",
-  clarityKey = "api_key"
-)
-}
-
-}
+\keyword{internal}

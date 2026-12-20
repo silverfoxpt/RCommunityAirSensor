@@ -20,10 +20,4 @@ PurpleAir archive formats. For other names, a single distinct \code{Daily} or
 \code{Hourly} token is enough. Directory names are ignored, and matching is
 case-sensitive.
 }
-\examples{
-archive_file_frequency(c(
-  "CSV/Clarity/20260401-20260430_CN_NY036_Daily.csv",
-  "PA_Hourly_12345.csv",
-  "unknown.csv"
-))
-}
+\keyword{internal}

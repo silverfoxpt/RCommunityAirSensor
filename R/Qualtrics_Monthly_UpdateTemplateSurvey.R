@@ -1,3 +1,6 @@
+# Example for package development
+# copy_original_QAMonitorFile()
+
 #' Copy the original QA Monitor tracking workbook for monthly QA
 #'
 #' Copies the `CAMNMonitorTracking.xlsx` workbook from a records location
@@ -15,16 +18,13 @@
 #'   be placed. Defaults to file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"),
 #'   "CSV", "QATimeshift").
 #' @param date Date. Date used to compute the month suffix. Defaults to
-#'   Sys.Date().
-#' @return `invisible(TRUE)` after a successful file copy.
+#'   the current date.
+#' @param overwrite Logical. Replace an existing snapshot for the month.
+#'   Defaults to `TRUE`. Use `FALSE` to reuse an existing snapshot.
+#' @return `invisible(TRUE)` after copying or reusing the snapshot.
 #' @section Error handling:
 #' Stops with informative messages when the source file does not exist or the
 #' copy operation fails.
-#' @examples
-#' \dontrun{
-#' copy_original_QAMonitorFile()
-#' }
-#' @export
 #' @concept role:qualtrics_monthly
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -34,11 +34,24 @@
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 #' @concept addCheckSetupFolder:true
+#' @keywords internal
 copy_original_QAMonitorFile <- function(
   base_file = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
   new_folder = file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "QATimeshift"),
-  date = .workflow_today()
+  date = .workflow_today(),
+  overwrite = TRUE
 ) {
+  date_suffix <- lubridate::floor_date(date, unit = "month")
+  new_file_name <- sprintf("CAMNMonitorTracking_%s.xlsx", format(date_suffix, "%Y-%m-%d"))
+  new_file_path <- file.path(new_folder, new_file_name)
+
+  if (dir.exists(new_file_path)) {
+    stop("Snapshot path is a directory: ", new_file_path, call. = FALSE)
+  }
+  if (!overwrite && file.exists(new_file_path)) {
+    return(invisible(TRUE))
+  }
+
   if (!file.exists(base_file)) {
     stop("Source file not found: ", base_file)
   }
@@ -47,22 +60,18 @@ copy_original_QAMonitorFile <- function(
     dir.create(new_folder, recursive = TRUE, showWarnings = FALSE)
   }
 
-  date_suffix <- lubridate::floor_date(date, unit = "month")
-  new_file_name <- sprintf("CAMNMonitorTracking_%s.xlsx", format(date_suffix, "%Y-%m-%d"))
-  new_file_path <- file.path(new_folder, new_file_name)
-
-  res <- tryCatch(
-    {
-      fs::file_copy(base_file, new_file_path, overwrite = TRUE)
-      TRUE
-    },
+  tryCatch(
+    fs::file_copy(base_file, new_file_path, overwrite = overwrite),
     error = function(e) {
       stop("Failed copying file: ", conditionMessage(e))
     }
   )
 
-  invisible(res)
+  invisible(TRUE)
 }
+
+# Example for package development
+# update_list_unresolved_monitor_qualtrics("<KEY>", "<SURVEY>", "QID66")
 
 #' Update an unresolved-monitor matrix question in a Qualtrics survey
 #'
@@ -85,11 +94,6 @@ copy_original_QAMonitorFile <- function(
 #' The function expects helper utilities to exist in the package namespace:
 #' `get_single_qualtrics_question()`, `get_unresolved_monitor_log()`,
 #' `custom_configure_matrix_question_qualtrics()` and `modify_qualtrics_question()`.
-#' @examples
-#' \dontrun{
-#' update_list_unresolved_monitor_qualtrics("<KEY>", "<SURVEY>", "QID66")
-#' }
-#' @export
 #' @concept role:qualtrics_monthly
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -98,6 +102,7 @@ copy_original_QAMonitorFile <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 update_list_unresolved_monitor_qualtrics <- function(
   qualtrics_api_key = Sys.getenv("QUALTRICS_API_KEY"),
   surveyId = Sys.getenv("QUALTRICS_MONTHLY_TEMPLATE_ID"),

@@ -26,6 +26,7 @@ Parsed response invisibly.
 \description{
 Delete a Qualtrics survey question
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

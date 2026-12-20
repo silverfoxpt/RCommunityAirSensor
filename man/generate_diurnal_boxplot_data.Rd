@@ -36,6 +36,7 @@ observations. Time values in \code{startOfPeriod} are converted to the
 project's timezone and grouped by hour. Useful for visualizing diurnal
 patterns across devices or data sources.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

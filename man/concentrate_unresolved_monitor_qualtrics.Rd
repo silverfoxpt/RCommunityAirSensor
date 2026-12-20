@@ -25,6 +25,7 @@ Examines \code{myData$Monitors} for indicators (asterisks) that signal unresolve
 issues and appends new occurrences to \code{unresolvedList} with a reason code.
 An occurrence is identified by its month, device ID, and reason.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

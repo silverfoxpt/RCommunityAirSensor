@@ -213,11 +213,11 @@ check_folder_and_file_structure <- function(directory, debug = FALSE) {
 
 #' Setup CAMN Monitor Tracking Excel File
 #'
-#' Creates a comprehensive Excel file for CAMN monitor tracking with multiple sheets
-#' containing predefined column structures for monitoring air quality devices.
+#' Creates an Excel workbook with predefined sheets for CAMN monitor tracking
+#' when the target file is missing. An existing workbook is kept as-is.
 #'
 #' @param directory Character string. Directory where the Excel file should be created.
-#' @return Character string. Path to the created Excel file (invisible).
+#' @return Character string. Path to the tracking workbook (invisible).
 #' @export
 #' @examples
 #' \dontrun{
@@ -229,25 +229,47 @@ setup_excel_file <- function(directory) {
     stop("directory must be a single character string")
   }
 
-  # Create the main Excel file with MonitorStatus sheet
-  monitor_status_columns <- "Label,Type,Hardware ID,API ID,Dashboard/API Organization ID,Location Short Code,Deployed Site Location,Data Sharing Setting,Owner"
+  excel_file_path <- file.path(directory, "CAMNMonitorTracking.xlsx")
+  if (dir.exists(excel_file_path)) {
+    stop("A directory occupies the tracking workbook path: ", excel_file_path, call. = FALSE)
+  }
+  if (file.exists(excel_file_path)) {
+    message("Using existing tracking workbook: ", excel_file_path)
+    return(invisible(excel_file_path))
+  }
 
-  excel_file_path <- create_excel_with_columns(
-    column_names_string = monitor_status_columns,
-    directory = directory,
-    filename = "CAMNMonitorTracking.xlsx",
-    sheet_name = "MonitorStatus"
+  sheets <- list(
+    MonitorStatus = c(
+      "Label", "Type", "Hardware ID", "API ID", "Dashboard/API Organization ID",
+      "Location Short Code", "Deployed Site Location", "Data Sharing Setting", "Owner"
+    ),
+    ReferenceSiteData = c("Datasource ID", "Site Name", "Short Code", "Collect PM2.5", "Collect NO2"),
+    SitesAndHosts = c(
+      "Long Name of Location", "Dashboard/Map Location Name", "Short Code",
+      "Host Contact Person", "Host Title", "Email", "Cellphone"
+    )
   )
 
-  # Add ReferenceSiteData sheet
-  reference_site_columns <- "Datasource ID,Site Name,Short Code,Collect PM2.5,Collect NO2"
-  add_excel_new_sheet(excel_file_path, "ReferenceSiteData", reference_site_columns)
+  wb <- openxlsx::createWorkbook()
+  for (sheet in names(sheets)) {
+    openxlsx::addWorksheet(wb, sheet)
+    openxlsx::writeData(wb, sheet, t(sheets[[sheet]]), startRow = 2, colNames = FALSE)
+  }
 
-  # Add SitesAndHosts sheet
-  sites_hosts_columns <- "Long Name of Location,Dashboard/Map Location Name,Short Code,Host Contact Person,Host Title,Email,Cellphone"
-  add_excel_new_sheet(excel_file_path, "SitesAndHosts", sites_hosts_columns)
-
-  message("CAMN Monitor Tracking Excel file setup complete: ", excel_file_path)
+  fs::dir_create(directory)
+  staged <- file.path(withr::local_tempdir(), basename(excel_file_path))
+  openxlsx::saveWorkbook(wb, staged)
+  # A concurrent setup can create the destination while this workbook is staged.
+  tryCatch(
+    {
+      fs::file_copy(staged, directory, overwrite = FALSE)
+      message("Created tracking workbook: ", excel_file_path)
+    },
+    EEXIST = function(e) {
+      if (!file.exists(excel_file_path) || dir.exists(excel_file_path)) stop(e)
+      message("Using existing tracking workbook: ", excel_file_path)
+    }
+  )
   invisible(excel_file_path)
 }
 
@@ -369,6 +391,10 @@ check_excel_file <- function(directory, testing = FALSE, debug = FALSE) {
 }
 
 # ----------------------------------------- Helper Functions -----------------------------------------
+# Example for package development
+# create_csv_with_columns("Name,Age,City", "C:/MyProject", "people_template.csv")
+# create_csv_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
+
 #' Create CSV File with Column Names
 #'
 #' Creates a CSV file with specified column names from a comma-separated string.
@@ -378,12 +404,7 @@ check_excel_file <- function(directory, testing = FALSE, debug = FALSE) {
 #' @param directory Character string. Directory where the CSV file should be created.
 #' @param filename Character string. Name of the CSV file to create (default: "template.csv").
 #' @return Character string. Path to the created CSV file (invisible).
-#' @export
-#' @examples
-#' \dontrun{
-#' create_csv_with_columns("Name,Age,City", "C:/MyProject", "people_template.csv")
-#' create_csv_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
-#' }
+#' @keywords internal
 create_csv_with_columns <- function(column_names_string, directory, filename = "template.csv") {
   # Validate inputs
   if (!is.character(column_names_string) || length(column_names_string) != 1) {
@@ -441,6 +462,10 @@ create_csv_with_columns <- function(column_names_string, directory, filename = "
   )
 }
 
+# Example for package development
+# create_excel_with_columns("Name,Age,City", "C:/MyProject", "people_template.xlsx")
+# create_excel_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
+
 #' Create Excel File with Column Names
 #'
 #' Creates an Excel file with specified column names from a comma-separated string.
@@ -452,12 +477,7 @@ create_csv_with_columns <- function(column_names_string, directory, filename = "
 #' @param filename Character string. Name of the Excel file to create (default: "template.xlsx").
 #' @param sheet_name Character string. Name of the worksheet (default: "Sheet1").
 #' @return Character string. Path to the created Excel file (invisible).
-#' @export
-#' @examples
-#' \dontrun{
-#' create_excel_with_columns("Name,Age,City", "C:/MyProject", "people_template.xlsx")
-#' create_excel_with_columns("Timestamp,PM2.5,Temperature", "C:/Data")
-#' }
+#' @keywords internal
 create_excel_with_columns <- function(column_names_string, directory, filename = "template.xlsx", sheet_name = "Sheet1") {
   # Check if openxlsx package is available
   if (!requireNamespace("openxlsx", quietly = TRUE)) {
@@ -537,6 +557,9 @@ create_excel_with_columns <- function(column_names_string, directory, filename =
   )
 }
 
+# Example for package development
+# add_excel_new_sheet("C:/Data/myfile.xlsx", "NewSheet", "Col1,Col2,Col3")
+
 #' Add New Sheet to Existing Excel File
 #'
 #' Adds a new worksheet to an existing Excel file with specified column names.
@@ -546,11 +569,7 @@ create_excel_with_columns <- function(column_names_string, directory, filename =
 #' @param sheet_name Character string. Name of the new worksheet to add.
 #' @param column_names_string Character string. Comma-separated column names (e.g., "Name,Age,City").
 #' @return Character string. Path to the modified Excel file (invisible).
-#' @export
-#' @examples
-#' \dontrun{
-#' add_excel_new_sheet("C:/Data/myfile.xlsx", "NewSheet", "Col1,Col2,Col3")
-#' }
+#' @keywords internal
 add_excel_new_sheet <- function(excel_file_path, sheet_name, column_names_string) {
   # Check if openxlsx package is available
   if (!requireNamespace("openxlsx", quietly = TRUE)) {

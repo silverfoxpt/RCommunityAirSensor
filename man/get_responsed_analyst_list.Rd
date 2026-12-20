@@ -20,6 +20,7 @@ A tibble of analysts who responded.
 \description{
 Get analysts who responded (monthly)
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

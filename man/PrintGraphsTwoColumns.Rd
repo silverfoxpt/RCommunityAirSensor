@@ -18,6 +18,7 @@ NULL (called for side effects - prints plots).
 Helper that prints a list of ggplot/patched plots two per row using
 \code{patchwork::plot_layout}. Accepts NULL placeholders in the list.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

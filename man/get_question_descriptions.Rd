@@ -20,6 +20,7 @@ A tibble with separated \code{DeviceID}, \code{DeviceType}, and \code{Site} colu
 \description{
 Read and parse question descriptions for weekly surveys
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -23,12 +23,7 @@ Used to dynamically determine which sensors are co-located with reference statio
 Reads reference site data and extracts short codes to identify co-located sensors.
 This eliminates hardcoded values and ensures accuracy when reference sites change.
 }
-\examples{
-\dontrun{
-ref_codes <- get_reference_site_shortcodes()
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

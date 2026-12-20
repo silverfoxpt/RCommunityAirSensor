@@ -17,6 +17,7 @@ A list representing a Flow \code{Block} element.
 \description{
 Construct a list representing a Qualtrics Flow Block element.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

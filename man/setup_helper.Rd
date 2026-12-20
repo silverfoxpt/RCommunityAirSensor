@@ -23,6 +23,7 @@ project folders and tracking workbook.
 On a rerun, setup adds missing settings and asks before replacing
 an existing value. It preserves skipped settings and existing defaults.
 The folder and workbook prompts use the paths accepted during that run.
+Setup creates the tracking workbook only when it is missing.
 
 \code{RECORDS_ROOT_FOLDER} holds \code{CAMNMonitorTracking.xlsx}.
 \code{UPLOAD_ROOT_FOLDER} holds downloads, logs, survey files, and reports.

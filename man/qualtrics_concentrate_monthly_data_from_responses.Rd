@@ -32,6 +32,7 @@ Uses the latest response and question-description filenames in the monthly
 log and the workbook snapshot for the selected month. The analyst roster
 and unresolved-monitor list come from the current import CSVs.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

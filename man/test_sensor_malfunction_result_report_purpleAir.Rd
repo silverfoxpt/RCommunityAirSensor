@@ -84,19 +84,7 @@ Returns \code{list(error = "Timestamp column missing")} or \code{list(error = "V
 if required columns are not found. Otherwise returns \code{error = NA}.
 }
 
-\examples{
-\dontrun{
-# Analyze PM2.5 data from PurpleAir API
-result <- test_sensor_malfunction_result_report_purpleAir(
-  data = purpleair_data,
-  timestampName = "timestamp",
-  valueName = "pm2.5_value",
-  start_time = 1704067200,
-  current_time = 1706745600
-)
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

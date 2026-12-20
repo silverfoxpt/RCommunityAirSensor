@@ -34,6 +34,7 @@ Build a multi-clause BooleanExpression for use in Flow objects. Conjunctions
 are inserted between subsequent expressions; the first clause has no
 conjunction (NA).
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -44,6 +44,7 @@ normalize the \code{startOfPeriod} column, expand the x-axis to include the
 entire month (based on \code{start_date}), and annotate with pollutant
 standards based on \code{type}.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

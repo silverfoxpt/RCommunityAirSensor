@@ -70,13 +70,12 @@ month if it has a nonmissing measurement, including zero. Green marks full
 coverage. Yellow marks a field with missing hours and at least 75% coverage,
 and red marks lower coverage or an absent field.
 
-The December 16 Clarity report for the November archive shows how to read the
-coverage table. In the highlighted row, the archive contains every expected
-timestamp, and the NO2 value field is missing for 1.39% of hours. Coverage
-can therefore differ among measurement fields even when the timestamp
-column is complete. The excerpt excludes the device and site columns.
+In the Clarity report excerpt below, every expected timestamp is present,
+and the NO2 value field is missing for 1.39% of hours in one row. The report
+shows coverage by measurement field even when the timestamp column is
+complete. The excerpt omits the device and site columns.
 
-![November Clarity archive coverage table with complete timestamps and 1.39% missing NO2 value hours in one row.](figures/report-instant-coverage.png)
+![Clarity archive coverage table with complete timestamps and 1.39% missing NO2 value hours in one row.](figures/report-instant-coverage.png)
 
 The checks associate files with devices and frequencies, inspect required
 headers, and measure hourly coverage. During review, compare the full archive
@@ -112,15 +111,15 @@ alongside Clarity's raw and value fields. Interpret the series in light of
 their provider fields and averaging periods.
 [PurpleAir PM2.5 variants](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442)
 
-The sample PM2.5 analysis compares daily concentrations from monitors
-and reference instruments at two sites in November 2026. The panels
-retain the concentrations and date labels and use generic site and device
-labels. The plotted EPA levels give a visual reference for the concentrations.
-The 24-hour standard uses the 98th percentile of daily concentrations
-averaged over three years, and the annual standard has its own multi-year form.
+The two panels compare daily PM2.5 concentrations from monitors and reference
+instruments at two sites. The excerpt retains the November concentrations and
+uses generic site and monitor labels. The plotted EPA levels give a visual
+reference for the measurements. The 24-hour standard uses the 98th percentile
+of daily concentrations averaged over three years, and the annual standard
+has its own multi-year form.
 [EPA standards table](https://www.epa.gov/criteria-air-pollutants/naaqs-table)
 
-![Two panels from the November PM2.5 analysis showing daily monitor and reference measurements, with generic site and device labels.](figures/report-analysis-pm25.png)
+![Two panels of daily monitor and reference PM2.5 measurements in November, with generic site and monitor labels.](figures/report-analysis-pm25.png)
 
 ## Use a project-specific template
 

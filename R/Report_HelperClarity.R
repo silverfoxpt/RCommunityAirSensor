@@ -1,3 +1,13 @@
+# Example for package development
+# # Analyze PM2.5 data from Clarity API
+# result <- test_sensor_malfunction_result_report_clarity(
+#   data = clarity_data,
+#   timestampName = "timestamp",
+#   valueName = "pm2_5_value",
+#   start_time = "2024-01-01T00:00:00Z",
+#   current_time = "2024-01-31T23:00:00Z"
+# )
+
 #' Detect Sensor Malfunction Indicators in Clarity API Data
 #'
 #' Analyzes sensor data for multiple malfunction indicators including spikes, prolonged
@@ -48,19 +58,6 @@
 #' Returns \code{list(error = "Timestamp column missing")} or \code{list(error = "Value column missing")}
 #' if required columns are not found. Otherwise returns \code{error = NA}.
 #'
-#' @examples
-#' \dontrun{
-#' # Analyze PM2.5 data from Clarity API
-#' result <- test_sensor_malfunction_result_report_clarity(
-#'   data = clarity_data,
-#'   timestampName = "timestamp",
-#'   valueName = "pm2_5_value",
-#'   start_time = "2024-01-01T00:00:00Z",
-#'   current_time = "2024-01-31T23:00:00Z"
-#' )
-#' }
-#'
-#' @export
 #' @concept role:validation
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -69,6 +66,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 test_sensor_malfunction_result_report_clarity <- function(
   data,
   timestampName,
@@ -209,7 +207,6 @@ test_sensor_malfunction_result_report_clarity <- function(
 #'
 #' @return Logical. TRUE if all headers are present, FALSE otherwise.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -218,6 +215,7 @@ test_sensor_malfunction_result_report_clarity <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 test_full_headers_report_clarity <- function(data, headers, debug = F) {
   if (debug) {
     missing_headers <- headers[!headers %in% colnames(data)]
@@ -244,12 +242,10 @@ test_full_headers_report_clarity <- function(data, headers, debug = F) {
 #'   timestamp. Supply this to exclude hours outside the window. If omitted,
 #'   distinct UTC hours are counted across the input.
 #'
-#' @return Character string indicating completeness status:
-#'   \item{"Full"}{All expected measurements present.}
-#'   \item{"Null"}{Sensor data, measurement field or timestamp column missing.}
-#'   \item{"Miss: X.XX %"}{Percentage of missing data.}
+#' @return `"Full"` if all expected measurements are present, `"Null"` if
+#'   the data or a required field is absent, or `"Miss: X.XX %"` with the
+#'   percentage of missing measurements.
 #'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -258,6 +254,7 @@ test_full_headers_report_clarity <- function(data, headers, debug = F) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 check_missing_data_report_clarity <- function(sensor_index, field_name, hourly_data, countThisMonth, start_time = NULL) {
   check_archive_field_completeness(hourly_data[[sensor_index]], field_name, "startOfPeriod", countThisMonth, start_time)
 }

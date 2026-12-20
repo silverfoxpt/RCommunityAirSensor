@@ -30,12 +30,7 @@ personnel-sensor merge used by the package. This function expects
 \code{get_merge_personnel_sensor_list()} to return a data.frame or tibble with
 columns \code{DeviceID}, \code{Type}, \code{SiteName}, and \code{Email}.
 }
-\examples{
-\dontrun{
-generate_ID_and_email_logics_lists_qualtrics("PM2.5")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

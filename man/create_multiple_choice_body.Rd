@@ -24,6 +24,7 @@ A list suitable for \code{httr2::req_body_json()} when creating a question.
 Helper that assembles the JSON-like list structure for a multiple-choice
 question payload.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

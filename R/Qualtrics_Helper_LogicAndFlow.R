@@ -1,3 +1,8 @@
+# Example for package development
+# create_display_logic_qualtrics(
+#   "EmbeddedField", "RecipientEmail", "EqualTo", "me@example.com", "Expression"
+# )
+
 #' Create display logic structure for Qualtrics
 #'
 #' Creates a nested list structure representing a single display logic
@@ -16,9 +21,6 @@
 #' The returned list follows the Qualtrics API structure for a BooleanExpression
 #' with a single If clause.
 #'
-#' @examples
-#' create_display_logic_qualtrics("EmbeddedField", "RecipientEmail", "EqualTo", "me@example.com", "Expression")
-#'
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -27,6 +29,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_display_logic_qualtrics <- function(logicType, leftOperand, operator, rightOperand, eqType) {
   res <- list(
     "0" = list(
@@ -45,6 +48,9 @@ create_display_logic_qualtrics <- function(logicType, leftOperand, operator, rig
   res
 }
 
+# Example for package development
+# create_email_logic_qualtrics(NA)
+
 #' Create display logic for a recipient email
 #'
 #' Helper that wraps `create_display_logic_qualtrics()` to produce an
@@ -55,9 +61,6 @@ create_display_logic_qualtrics <- function(logicType, leftOperand, operator, rig
 #'
 #' @return A nested list representing the email display logic.
 #'
-#' @examples
-#' create_email_logic_qualtrics(NA)
-#'
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -66,6 +69,7 @@ create_display_logic_qualtrics <- function(logicType, leftOperand, operator, rig
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_email_logic_qualtrics <- function(emailAddress) {
   if (is.na(emailAddress)) {
     emailAddress <- "0"
@@ -74,6 +78,9 @@ create_email_logic_qualtrics <- function(emailAddress) {
   create_display_logic_qualtrics("EmbeddedField", "RecipientEmail", "EqualTo", emailAddress, "Expression")
 }
 
+
+# Example for package development
+# generate_ID_and_email_logics_lists_qualtrics("PM2.5")
 
 #' Generate question rows and email logic lists for Qualtrics
 #'
@@ -92,11 +99,6 @@ create_email_logic_qualtrics <- function(emailAddress) {
 #' @return A list with elements `QuestionRows` (character vector) and
 #'   `QuestionLogics` (list) when requested.
 #'
-#' @examples
-#' \dontrun{
-#' generate_ID_and_email_logics_lists_qualtrics("PM2.5")
-#' }
-#'
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -105,6 +107,7 @@ create_email_logic_qualtrics <- function(emailAddress) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 generate_ID_and_email_logics_lists_qualtrics <- function(
   sensorType = NULL,
   getEmailLogics = TRUE,
@@ -141,6 +144,7 @@ generate_ID_and_email_logics_lists_qualtrics <- function(
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_flow_logic_qualtrics <- function(logicType, leftOperand, operator, rightOperand, eqType) {
   res <- list(
     "0" = list(
@@ -175,6 +179,7 @@ create_flow_logic_qualtrics <- function(logicType, leftOperand, operator, rightO
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_flow_email_logic_qualtrics <- function(emailAddress) {
   if (is.na(emailAddress)) {
     emailAddress <- "0"
@@ -206,6 +211,7 @@ create_flow_email_logic_qualtrics <- function(emailAddress) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_multiple_flow_logic_qualtrics <- function(logicTypes, leftOperands, operators, rightOperands, eqTypes, conjunctions) {
   # add NA at start to first logic's conjunction
   conjunctions <- c(NA, conjunctions)
@@ -244,6 +250,9 @@ create_multiple_flow_logic_qualtrics <- function(logicTypes, leftOperands, opera
   res
 }
 
+# Example for package development
+# create_multiple_flow_email_logic_qualtrics(c("a@example.com", NA))
+
 #' Create multiple flow email logic expressions
 #'
 #' Convert a vector of email addresses into a multi-clause BooleanExpression
@@ -254,9 +263,6 @@ create_multiple_flow_logic_qualtrics <- function(logicTypes, leftOperands, opera
 #'
 #' @return A list suitable for use as Flow `BranchLogic` in Qualtrics.
 #'
-#' @examples
-#' create_multiple_flow_email_logic_qualtrics(c("a@example.com", NA))
-#'
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -265,6 +271,7 @@ create_multiple_flow_logic_qualtrics <- function(logicTypes, leftOperands, opera
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_multiple_flow_email_logic_qualtrics <- function(emailAddresses) {
   # if an email is NA, set it to "0"
   emailAddresses <-
@@ -305,6 +312,7 @@ create_multiple_flow_email_logic_qualtrics <- function(emailAddresses) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_branch_flow_body_qualtrics <- function(description, flowID, logic, subflow = list()) {
   list(
     Type = "Branch",
@@ -332,6 +340,7 @@ create_branch_flow_body_qualtrics <- function(description, flowID, logic, subflo
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_block_flow_body_qualtrics <- function(blockID, flowID) {
   list(
     Type = "Block",
@@ -339,6 +348,9 @@ create_block_flow_body_qualtrics <- function(blockID, flowID) {
     FlowID = flowID
   )
 }
+
+# Example for package development
+# custom_configure_matrix_question_qualtrics(cfg, c("A","B"), list(), c("Yes","No"))
 
 #' Configure a matrix question for Qualtrics
 #'
@@ -357,11 +369,6 @@ create_block_flow_body_qualtrics <- function(blockID, flowID) {
 #'
 #' @return The modified `questionConfig` list.
 #'
-#' @examples
-#' \dontrun{
-#' custom_configure_matrix_question_qualtrics(cfg, c("A","B"), list(), c("Yes","No"))
-#' }
-#'
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -370,6 +377,7 @@ create_block_flow_body_qualtrics <- function(blockID, flowID) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, choicesDisplayLogics, answers, questionText = NA, changeAnswer = TRUE) {
   # configure question choices
   QuestionChoices <- list()
@@ -412,6 +420,9 @@ custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, 
   questionConfig
 }
 
+# Example for package development
+# custom_update_matrix_question_qualtrics(key, "SV_123", "QID1")
+
 #' Update a matrix question on Qualtrics
 #'
 #' Retrieve an existing matrix question, update its choices/answers and optional
@@ -434,11 +445,6 @@ custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, 
 #'
 #' @return NULL (called for side effects). Invisibly returns NULL on success.
 #'
-#' @examples
-#' \dontrun{
-#' custom_update_matrix_question_qualtrics(key, "SV_123", "QID1")
-#' }
-#'
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -447,6 +453,7 @@ custom_configure_matrix_question_qualtrics <- function(questionConfig, choices, 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 custom_update_matrix_question_qualtrics <- function(
   qualtrics_api_key,
   surveyID,

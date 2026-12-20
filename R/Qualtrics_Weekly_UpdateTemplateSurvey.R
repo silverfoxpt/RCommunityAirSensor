@@ -7,8 +7,9 @@
 #' @details
 #' **Run:**
 #' 1. **Validation**: Checks that the API key, survey ID, and question inputs are available.
-#' 2. **Question updates**: Iterates through each question ID and sensor type pair.
-#' 3. **API mutation**: Calls `custom_update_matrix_question_qualtrics()` for each pair.
+#' 2. Reuses the current month's tracking workbook snapshot in `CSV/QATimeshift/`
+#'    or copies `CAMNMonitorTracking.xlsx` from `RECORDS_ROOT_FOLDER` if the snapshot is missing.
+#' 3. **Question updates**: Calls `custom_update_matrix_question_qualtrics()` for each question ID and sensor type pair.
 #' 4. **Logging**: Records completion through `write_to_weekly_template_update_log()`.
 #'
 #' **Data processing details:**
@@ -25,9 +26,10 @@
 #' @param upload_root_folder Root folder for the personnel and monitor snapshot and the update log.
 #' @param base_url HTTPS origin used for all template question requests.
 #'   Defaults to `https://usf.az1.qualtrics.com`.
-#' @return NULL. Called for side effects (Qualtrics API updates and logging).
+#' @return NULL. Called for side effects (snapshot creation, Qualtrics API updates, and logging).
 #' @section Error handling:
 #' Stops with clear messages if the API key or survey ID is missing, if the question and sensor vectors are empty or different lengths, or if any question ID is missing.
+#' If a snapshot is needed and the workbook cannot be copied, the function stops before updating Qualtrics.
 #' @examples
 #' \dontrun{
 #' qualtrics_update_weekly_template_survey()
@@ -88,6 +90,11 @@ qualtrics_update_weekly_template_survey <- function(
   if (any(is.na(sensor_types) | !nzchar(sensor_types))) {
     stop("sensor_types must not contain empty values")
   }
+
+  copy_original_QAMonitorFile(
+    new_folder = file.path(upload_root_folder, "CSV", "QATimeshift"),
+    overwrite = FALSE
+  )
 
   purrr::walk2(
     .x = question_ids,

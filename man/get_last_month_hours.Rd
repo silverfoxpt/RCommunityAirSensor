@@ -18,13 +18,7 @@ Numeric value representing total hours in previous month
 Counts hourly UTC timestamps within the previous calendar month in the
 selected timezone. Useful for validating hourly sensor data.
 }
-\examples{
-\dontrun{
-hours <- get_last_month_hours("2025-02-15")  # Returns hours in January 2025
-hours <- get_last_month_hours(Sys.Date())    # Hours in previous month
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -18,11 +18,7 @@ Sorts a combined sites information table according to project-specific
 priorities (ShortCode MNR/SYD first, Reference and Co-located grouping,
 Park vs Non-park, then device type).
 }
-\examples{
-\dontrun{
-sort_combined_info(my_sites_tbl)
-}
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

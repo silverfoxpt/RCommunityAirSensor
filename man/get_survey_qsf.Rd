@@ -27,6 +27,7 @@ A list representing the QSF (survey definition) with modified name.
 Downloads the full QSF representation of a survey and replaces the SurveyName
 entry with \code{newSurveyName} in the returned object (useful for cloning).
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

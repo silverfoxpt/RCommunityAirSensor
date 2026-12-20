@@ -15,3 +15,7 @@
 ^human_doc$
 ^\.lintr\.R$
 ^LICENSE\.md$
+^\.RTestEnviron$
+^inst/extdata/\.RExtEnvTest$
+^packageHelperCode$
+^cran-comments\.md$

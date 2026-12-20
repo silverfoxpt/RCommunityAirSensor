@@ -90,7 +90,7 @@ $agentRunner | & $agentRscript @agentRunArgs
 
 The run clears ambient service and path settings in the R process. Tests supply their own synthetic settings where needed. [VER-GEN-302](../verification/README.md#ver-gen-302)
 
-For installed-package verification, build the source tarball with `R CMD build --no-manual` and run `R CMD check --as-cran --no-manual` on the tarball. The two real PDF cases run in development or with `NOT_CRAN=true` and a working Pandoc and pdfLaTeX installation with the required LaTeX packages. The cases disable automatic LaTeX package installation. The CI workflow provisions those tools, checks current R on Windows, macOS, and Linux, and runs the core suite on Linux with R 4.4.2. [Testthat skip guidance](https://testthat.r-lib.org/articles/skipping.html) · [r-lib Actions check example](https://github.com/r-lib/actions/blob/v2/examples/check-standard.yaml) · [TEST-GEN-913](#test-gen-913)
+For installed-package verification, build the source tarball with `R CMD build --no-manual` and run `R CMD check --as-cran --no-manual` on the tarball. The two real PDF cases run in development or with `NOT_CRAN=true` and a working Pandoc and pdfLaTeX installation with the required LaTeX packages. The cases disable automatic LaTeX package installation. The CI workflow provisions those tools, checks current R on Windows, macOS, and Linux, and runs the core suite on Linux with R 4.4.0. [Testthat skip guidance](https://testthat.r-lib.org/articles/skipping.html) · [r-lib Actions check example](https://github.com/r-lib/actions/blob/v2/examples/check-standard.yaml) · [TEST-GEN-913](#test-gen-913)
 
 ### TEST-GEN-003
 
@@ -168,9 +168,9 @@ Previous label `TC-F09-001`. Requirements [REQ-GEN-009](../requirements/README.m
 
 ### TEST-GEN-682
 
-Identical settings keep their formatting and do not prompt for replacement
+**Black-box integration regression.** Re-enter identical paths during setup with an existing environment file and a valid workbook containing a synthetic monitor row. The environment lines and workbook hash stay identical, no replacement prompt appears, and the workbook still validates.
 
-Previous label `TC-F09-002`. Requirements [REQ-GEN-009](../requirements/README.md#req-gen-009). Related records [VER-GEN-009](../verification/README.md#ver-gen-009). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Regression passed.
+Previous label `TC-F09-002`. Requirements [REQ-GEN-009](../requirements/README.md#req-gen-009) · [REQ-GEN-321](../requirements/README.md#req-gen-321). The workbook hash assertion failed on the baseline and passed after the fix. [Test source](../../tests/testthat/test-Setup_Environment.R) · [VER-GEN-009](../verification/README.md#ver-gen-009) · [VER-GEN-312](../verification/README.md#ver-gen-312)
 
 ### TEST-GEN-683
 
@@ -240,7 +240,7 @@ Previous label `TC-F17-005`. Requirements [REQ-GEN-017](../requirements/README.m
 
 ### TEST-GEN-846
 
-R 4.4.2 satisfies the package's declared floor and all declared R and package version constraints in the installed runtime and test dependency graph
+The original R 4.4.2 baseline satisfied all declared R and package version constraints in the installed runtime and test dependency graph. See [VER-GEN-313](../verification/README.md#ver-gen-313) for verification of the R 4.4.0 floor.
 
 Previous label `TC-F17-006`. Requirements [REQ-GEN-117](../requirements/README.md#req-gen-117). Related records [VER-GEN-017](../verification/README.md#ver-gen-017). Recorded status. Version constraint scan passed.
 
@@ -316,7 +316,7 @@ Previous label `TC-F20-010`. Requirements [REQ-GEN-220](../requirements/README.m
 
 ### TEST-GEN-913
 
-**Installed package across operating systems. Black-box integration check.** Build and check a source tarball using current R on Windows, macOS, and Linux, with an additional Linux check at R 4.4.2. The installed core suite must pass with the declared R dependencies and synthetic service boundaries. PDF-enabled runs must also pass the monthly issue carry-forward and the weekly report-and-send checks. The weekly PDF uses an upload folder with spaces. The CRAN profile skips the two real PDF cases. [Workflow](../../.github/workflows/R-CMD-check.yaml) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [TEST-MQL-244](#test-mql-244) · [TEST-WQL-668](#test-wql-668) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+**Installed package across operating systems. Black-box integration check.** Build and check a source tarball using current R on Windows, macOS, and Linux, with an additional Linux check at R 4.4.0. The installed core suite must pass with the declared R dependencies and synthetic service boundaries. PDF-enabled runs must also pass the monthly issue carry-forward and the weekly report-and-send checks. The weekly PDF uses an upload folder with spaces. The CRAN profile skips the two real PDF cases. [Workflow](../../.github/workflows/R-CMD-check.yaml) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [TEST-MQL-244](#test-mql-244) · [TEST-WQL-668](#test-wql-668) · [VER-GEN-311](../verification/README.md#ver-gen-311) · [VER-GEN-313](../verification/README.md#ver-gen-313)
 
 ## download
 
@@ -382,7 +382,7 @@ Unit plan. Previous label `UT-008`. Requirements [REQ-DNL-305](../requirements/R
 
 **Offline test configuration.**
 
-Run the Clarity and PurpleAir replay files individually, together, and in the ordinary suite in fresh sessions. Cover the declared minimum R 4.4.2 and record dependency versions. Use tracked, sanitized fixtures, explicit dummy configuration, and scratch roots. In `TEST-DNL-906`, scope the missing key to an explicit empty value and pin the clock so the completed and failed periods stay distinct. Require each expected request to reach its local match, and exercise an unmatched request that fails locally. Confirm compatible assertions regardless of file order and restored configuration after each case. This exposes private-file or attached-package dependencies, a live fallback and fixture-path leakage. Reuse the existing runner and its filter argument when implementing. [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016) · [BUG-GEN-017](../known_bugs_and_findings/README.md#bug-gen-017) · [TEST-GEN-903](#test-gen-903) · [BUG-DNL-107](../known_bugs_and_findings/README.md#bug-dnl-107)
+Run the Clarity and PurpleAir replay files individually, together, and in the ordinary suite in fresh sessions. Cover the declared minimum R version and record dependency versions. Use tracked, sanitized fixtures, explicit dummy configuration, and scratch roots. In `TEST-DNL-906`, scope the missing key to an explicit empty value and pin the clock so the completed and failed periods stay distinct. Require each expected request to reach its local match, and exercise an unmatched request that fails locally. Confirm compatible assertions regardless of file order and restored configuration after each case. This exposes private-file or attached-package dependencies, a live fallback and fixture-path leakage. Reuse the existing runner and its filter argument when implementing. [BUG-DNL-016](../known_bugs_and_findings/README.md#bug-dnl-016) · [BUG-GEN-017](../known_bugs_and_findings/README.md#bug-gen-017) · [TEST-GEN-903](#test-gen-903) · [BUG-DNL-107](../known_bugs_and_findings/README.md#bug-dnl-107)
 
 Integration plan. Previous label `IT-001`. Requirements [REQ-DNL-016](../requirements/README.md#req-dnl-016) · [REQ-GEN-017](../requirements/README.md#req-gen-017) · [REQ-GEN-117](../requirements/README.md#req-gen-117) · [REQ-DNL-410](../requirements/README.md#req-dnl-410). Relevant test code [test-Download_Clarity.R](../../tests/testthat/test-Download_Clarity.R) · [test-Download_PurpleAir.R](../../tests/testthat/test-Download_PurpleAir.R) · [test-Workflow_Dates.R](../../tests/testthat/test-Workflow_Dates.R).
 
@@ -740,7 +740,7 @@ Use the template naming guide to check synthetic question tags, exported headers
 
 Source review informed the unit and integration designs. The acceptance cases use the standalone SOP and public interfaces to define what the analyst can observe. Use the documented inputs and provider interfaces when preparing those cases. If source review informs a new choice of inputs, setup or assertions, apply the White-box criterion to that test. Confirm expected behavior with the user when the requirements leave a material question open. [TEST-GEN-901](#test-gen-901)
 
-**Current scope.** The one-analyst scope is confirmed. The next-survey tracker rules allow prior resolved entries in the log and require only open entries in follow-up questions. Unanswered statuses, repeated flags, tied response timestamps, partial remote writes, concurrency, and live handling before an analyst has responded still need evidence or decisions. Manual intervention can load late responses after automatic retrieval ends. The user's ordinary live run supports monthly workflow compatibility in their setup. Keep the request assertions and no-response regressions in the offline suite. [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [VER-MQL-304](../verification/README.md#ver-mql-304) · [VER-MQL-336](../verification/README.md#ver-mql-336)
+**Current scope.** The one-analyst scope is confirmed. The next-survey tracker rules allow prior resolved entries in the log and require only open entries in follow-up questions. Offline tests cover unanswered issues and repeated flags. Tied response timestamps, partial remote writes, concurrency, and live handling before an analyst responds still need evidence or decisions. Manual intervention can load late responses after automatic retrieval ends. The user's ordinary live run supports monthly workflow compatibility in their setup. [REQ-MQL-204](../requirements/README.md#req-mql-204) · [REQ-MQL-208](../requirements/README.md#req-mql-208) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [BUG-MQL-208](../known_bugs_and_findings/README.md#bug-mql-208) · [BUG-MQL-215](../known_bugs_and_findings/README.md#bug-mql-215) · [VER-MQL-336](../verification/README.md#ver-mql-336)
 
 **Mutation targets.** Check that an isolated source change dropping a prior issue is detected by [TEST-MQL-230](#test-mql-230), disregarding the selected host by [TEST-MQL-224](#test-mql-224), retaining the oldest response by [TEST-MQL-226](#test-mql-226), and logging before SMTP acceptance by [TEST-MQL-232](#test-mql-232). Restore the original files after each exercise.
 

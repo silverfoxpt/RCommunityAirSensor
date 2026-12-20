@@ -179,9 +179,17 @@ test_that("TC-F04-010: weekly template choices and update log share one root", {
   expect_identical(get_update_log(roots$b)$Action, "UpdateWeeklyTemplate")
   expect_equal(nrow(get_update_log(roots$a)), 0L)
 
+  month <- format(Sys.Date(), "%Y-%m-01")
+  snapshot <- file.path(roots$b, "CSV", "QATimeshift", paste0("CAMNMonitorTracking_", month, ".xlsx"))
+  unlink(snapshot)
   do.call(qualtrics_update_weekly_template_survey, c(args, list(log_root_folder = roots$a, upload_root_folder = roots$b)))
+  expect_true(file.exists(snapshot))
   do.call(qualtrics_update_weekly_template_survey, args)
-  expect_identical(choices, c(rep("555902, PurpleAir, Test site SITE-B", 2L), "555901, PurpleAir, Test site SITE-A"))
+  expect_identical(choices, c(
+    "555902, PurpleAir, Test site SITE-B",
+    "555903, PurpleAir, Test site SITE-R",
+    "555901, PurpleAir, Test site SITE-A"
+  ))
   expect_identical(get_update_log(roots$a)$Action, "UpdateWeeklyTemplate")
   expect_identical(get_update_log(roots$b)$Action, rep("UpdateWeeklyTemplate", 2L))
 })

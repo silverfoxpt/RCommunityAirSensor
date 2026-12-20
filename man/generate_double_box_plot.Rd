@@ -45,6 +45,7 @@ A \code{ggplot} object.
 Create a double-boxplot for two variables across multiple data sources.
 Reference monitors contribute only the second series.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

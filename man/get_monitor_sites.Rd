@@ -21,6 +21,7 @@ A tibble with monitor site information.
 Loads the "MonitorStatus" sheet from the monthly CAMN monitor tracking workbook
 and performs basic filtering to return only active public sites with valid short codes.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

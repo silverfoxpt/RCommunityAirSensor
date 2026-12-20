@@ -28,14 +28,7 @@ Header-only files with a recognized
 Clarity sensor filename retain their headers under the ID in the filename.
 File labels include archives without usable readings.
 }
-\examples{
-\dontrun{
-data <- load_clarity_data_from_archive(as.Date("2025-01-01"))
-daily_data <- data$Daily
-hourly_data <- data$Hourly
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

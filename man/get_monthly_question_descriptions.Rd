@@ -23,6 +23,7 @@ A tibble with separated columns depending on \code{splitLikeUnresponsed}.
 \description{
 Read and parse monthly question descriptions
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -17,10 +17,7 @@ Helper that wraps \code{create_display_logic_qualtrics()} to produce an
 EmbeddedField equality test against \code{RecipientEmail}. NA addresses are
 converted to the placeholder "0" to match Qualtrics' expectations.
 }
-\examples{
-create_email_logic_qualtrics(NA)
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

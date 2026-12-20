@@ -26,6 +26,7 @@ Parsed response invisibly.
 \description{
 Delete a mailing list
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

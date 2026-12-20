@@ -19,6 +19,7 @@ The matched \code{SaveData} value or \code{NULL}.
 \description{
 Wrapper around \code{get_first_save_data_from_weekly_log} for monthly logs.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

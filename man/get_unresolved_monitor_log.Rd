@@ -15,6 +15,7 @@ A tibble with unresolved monitors (all columns read as character).
 \description{
 Read unresolved monitor list
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

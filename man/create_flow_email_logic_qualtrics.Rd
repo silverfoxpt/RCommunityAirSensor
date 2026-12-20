@@ -16,6 +16,7 @@ A nested list for Flow branch logic.
 Similar to \code{create_email_logic_qualtrics()} but returns the Flow-style
 BooleanExpression used in Flow objects.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

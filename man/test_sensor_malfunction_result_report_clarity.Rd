@@ -87,19 +87,7 @@ Returns \code{list(error = "Timestamp column missing")} or \code{list(error = "V
 if required columns are not found. Otherwise returns \code{error = NA}.
 }
 
-\examples{
-\dontrun{
-# Analyze PM2.5 data from Clarity API
-result <- test_sensor_malfunction_result_report_clarity(
-  data = clarity_data,
-  timestampName = "timestamp",
-  valueName = "pm2_5_value",
-  start_time = "2024-01-01T00:00:00Z",
-  current_time = "2024-01-31T23:00:00Z"
-)
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -20,8 +20,4 @@ Character string. Path to the modified Excel file (invisible).
 Adds a new worksheet to an existing Excel file with specified column names.
 The columns will be placed starting from row 2, column A.
 }
-\examples{
-\dontrun{
-add_excel_new_sheet("C:/Data/myfile.xlsx", "NewSheet", "Col1,Col2,Col3")
-}
-}
+\keyword{internal}
