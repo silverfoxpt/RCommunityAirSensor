@@ -9,9 +9,13 @@ library(devtools)
 # Reinstalls
 devtools::load_all(src)
 readRenviron("D:/R/RCommunityAirSensor/.RTestEnviron")
-devtools::install(src, upgrade = "never")
+devtools::install(src)
 
-pkgdown::build_site() # only for building the site
+pandoc::with_pandoc_version(
+  "3.10",
+  pkgdown::build_site(new_process = FALSE),
+  rmarkdown = TRUE
+)
 rmarkdown::render(
   "vignettes/download-monthly-data.Rmd"
 )

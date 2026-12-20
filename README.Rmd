@@ -48,33 +48,27 @@ After configuring the project folders and provider credentials with
 
 ## User guides
 
-Open these guides from R after installation.
+The introduction includes an offline installation check. Open the guides
+in R individually or run `vignette(package = "CoAirSensor")` for the list.
 
-| Guide | What it covers |
+| Getting started | What it covers |
 | --- | --- |
-| `vignette("download-monthly-data", package = "CoAirSensor")` | Set up the tracking workbook, download a month, and handle incomplete requests. |
-| `vignette("sensor-reports", package = "CoAirSensor")` | Generate sensor health and monthly analysis reports and interpret their results. |
-| `vignette("qualtrics-workflows", package = "CoAirSensor")` | Update surveys, send invitations, retrieve responses, and produce QA reports. |
+| `vignette("introduction", package = "CoAirSensor")` | Verify the installation and locate the main functions and project files. |
+| `vignette("setting-up", package = "CoAirSensor")` | Configure the package, tracking workbook, and personnel list. |
+
+The introduction links to the data workflow guides for downloads, surveys,
+and reports. The methods guides explain the data model, anomaly checks,
+and how to trace a finding back to its archive and workbook.
 
 Function arguments and defaults are available in R help, for example with
 `?CoAirSensor::setup_helper`. The source repository includes a demo that
 downloads data and renders reports.
 [Sensor workflow demo](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/packageHelperCode/userDemo.R)
 
-## Offline test suite
+## Development Sandbox
 
-From the repository root, run `testthat::test_local(".")` after installing the
-package and test dependencies. The suite uses local fixtures and mocked
-services. The report guide lists the tools required by PDF tests.
-[Test catalog](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/agent_info/testing/README.md#test-gen-903)
-
-## Sandbox for developers and reviewers
-
-`Rscript --vanilla packageHelperCode/liveTest.R` installs CoAirSensor in a
-temporary R library. If `.RTestEnviron` is present, the script can make live
-downloads, render PDFs, update hosted surveys, and send invitations or email.
-Create that file with `CoAirSensor::setup_helper(testing = TRUE)` and use
-sandbox credentials and recipients for a live run.
-[Sandbox script](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/packageHelperCode/liveTest.R)
+The sandbox guide covers a disposable installation, the offline test suite,
+and the configuration for live checks.
+[Development Sandbox source](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/vignettes/articles/development-sandbox.Rmd)
 
 CoAirSensor is distributed under the [MIT license](LICENSE.md).

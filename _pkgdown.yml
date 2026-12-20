@@ -2,16 +2,36 @@ url: ~
 template:
   bootstrap: 5
 
+navbar:
+  structure:
+    left: [reference, articles, development_sandbox]
+  components:
+    development_sandbox:
+      text: Development Sandbox
+      href: articles/development-sandbox.html
+
 articles:
-  - title: Sensor data and reports
-    navbar: Sensor data and reports
+  - title: Getting started
+    navbar: Getting started
+    contents:
+      - introduction
+      - setting-up
+  - title: Data workflows
+    navbar: Data workflows
     contents:
       - download-monthly-data
+      - monthly-qa-surveys
+      - weekly-community-surveys
       - sensor-reports
-  - title: Quality assurance surveys
-    navbar: Quality assurance surveys
+  - title: Concepts and methods
+    navbar: Concepts and methods
     contents:
-      - qualtrics-workflows
+      - data-model-and-conventions
+      - data-anomalies-screening
+      - data-quality-and-traceability
+  - title: Development
+    contents:
+      - articles/development-sandbox
 
 reference:
   - title: Set up a monitoring project

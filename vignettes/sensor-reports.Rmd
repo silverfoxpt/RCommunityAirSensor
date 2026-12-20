@@ -1,9 +1,9 @@
 ---
-title: "Generate and interpret sensor reports"
+title: "Generating and interpreting analysis and instant reports"
 description: "Use the monthly archives to review sensor health and summarize pollutant measurements."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Generate and interpret sensor reports}
+  %\VignetteIndexEntry{Generating and interpreting analysis and instant reports}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -25,7 +25,7 @@ the demo's minimum Pandoc version with
 [Pandoc installation](https://pandoc.org/installing.html) ·
 [LaTeX setup for R Markdown](https://pkg.yihui.org/rmarkdown-cookbook/install-latex)
 
-## Review one provider's sensors
+## Instant reports
 
 An instant report checks the archive and hourly history for the calendar
 month before `current_date`. The status section makes a fresh request to
@@ -34,14 +34,15 @@ For PurpleAir, the online check compares the live last-seen time with the
 supplied reference date or timestamp, so a last-seen time after that date
 can still yield an online status.
 
-The following calls review May 2026 and use the June reference date to name
-the PDF and its folder, `CSV/Instant-Report/2026-06/`. Run the call for your
-provider after saving the May archives and setting up credentials.
+The following calls review November 2026 and use the December reference
+date to name the PDF and its folder, `CSV/Instant-Report/2026-12/`. Run the
+call for your provider after saving the November archives and setting up
+credentials.
 
 ```{r instant-reports, eval = FALSE}
 library(CoAirSensor)
 
-reference_date <- as.Date("2026-06-01")
+reference_date <- as.Date("2026-12-16")
 generate_clarity_instant_report(current_date = reference_date, timezone = "America/New_York")
 generate_purple_air_instant_report(current_date = reference_date, timezone = "America/New_York")
 ```
@@ -51,7 +52,7 @@ the archive checks use the UTC calendar month of the saved downloads. The
 default report offset is fixed at UTC−05:00. The example uses
 `"America/New_York"` so the report follows Eastern daylight saving rules.
 
-### Read the quality checks
+### Interpret the checks
 
 The hourly checks flag spikes, prolonged sequences, dominant trends, and
 timestamp gaps or duplicates. The PM2.5 spike rule flags hourly values
@@ -69,7 +70,21 @@ month if it has a nonmissing measurement, including zero. Green marks full
 coverage. Yellow marks a field with missing hours and at least 75% coverage,
 and red marks lower coverage or an absent field.
 
-## Analyze a month of archived measurements
+The December 16 Clarity report for the November archive shows how to read the
+coverage table. In the highlighted row, the archive contains every expected
+timestamp, and the NO2 value field is missing for 1.39% of hours. Coverage
+can therefore differ among measurement fields even when the timestamp
+column is complete. The excerpt excludes the device and site columns.
+
+![November Clarity archive coverage table with complete timestamps and 1.39% missing NO2 value hours in one row.](figures/report-instant-coverage.png)
+
+The checks associate files with devices and frequencies, inspect required
+headers, and measure hourly coverage. During review, compare the full archive
+filenames with the workbook and the expected period and frequency. See
+`vignette("data-quality-and-traceability", package = "CoAirSensor")` for
+how these checks fit together.
+
+## Analysis reports
 
 The analysis renderer reads the daily and hourly files in the Clarity
 monitor, Clarity reference, and PurpleAir archive folders. It joins the
@@ -80,12 +95,12 @@ can be compared across sites. Pass a date in the measurement month to
 ```{r analysis-reports, eval = FALSE}
 library(CoAirSensor)
 
-reports <- render_monthly_analysis_reports(as.Date("2026-05-01"))
+reports <- render_monthly_analysis_reports(as.Date("2026-11-01"))
 c(PM2.5 = reports$pm25_output, NO2 = reports$no2_output)
 ```
 
 The bundled templates write `Analysis_TemplatePM2_5.pdf` and
-`Analysis_TemplateNO2.pdf` under `CSV/Analysis-Report/2026-05/` in the upload
+`Analysis_TemplateNO2.pdf` under `CSV/Analysis-Report/2026-11/` in the upload
 folder. Along with the output paths, the renderer returns the assembled
 data. If you need to inspect the input for a particular device first,
 `load_data_from_month_clarity()` and `load_data_from_month_purpleAir()`
@@ -93,13 +108,19 @@ return the archive tables by device ID.
 
 The reports summarize measurements over time and across site groups. The
 PM2.5 report shows PurpleAir's `pm2.5_atm` and `pm2.5_alt` estimates
-alongside Clarity's raw and value fields. Each series retains its source
-and averaging interval. Some PM2.5 plots mark 35 µg/m³ as a visual reference
-for the U.S. Environmental Protection Agency's 24-hour standard. The
-regulatory calculation uses the 98th percentile of 24-hour concentrations
-averaged over three years.
-[PurpleAir PM2.5 variants](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442) ·
+alongside Clarity's raw and value fields. Interpret the series in light of
+their provider fields and averaging periods.
+[PurpleAir PM2.5 variants](https://community.purpleair.com/t/what-is-the-difference-between-cf-1-atm-and-alt/6442)
+
+The sample PM2.5 analysis compares daily concentrations from monitors
+and reference instruments at two sites in November 2026. The panels
+retain the concentrations and date labels and use generic site and device
+labels. The plotted EPA levels give a visual reference for the concentrations.
+The 24-hour standard uses the 98th percentile of daily concentrations
+averaged over three years, and the annual standard has its own multi-year form.
 [EPA standards table](https://www.epa.gov/criteria-air-pollutants/naaqs-table)
+
+![Two panels from the November PM2.5 analysis showing daily monitor and reference measurements, with generic site and device labels.](figures/report-analysis-pm25.png)
 
 ## Use a project-specific template
 
@@ -107,3 +128,22 @@ The renderer looks in `REPORT_TEMPLATE_FOLDER` for a file with the bundled
 template's name and uses the bundled version if it finds no match. Name a
 Clarity instant report override `Report_ClarityTemplate.Rmd`, or pass the
 template path directly for an individual report.
+
+## Inner workings
+
+### Instant report
+
+The report combines three kinds of evidence. Current status describes
+what the provider reports at run time, the preceding month's hourly
+history supplies the anomaly checks, and the saved UTC archive supplies
+the file and coverage checks.
+
+![An instant report reads the tracking workbook and archive, requests live status and hourly history, and renders the provider-specific checks to PDF.](figures/workflow-instant-report.svg)
+
+### Monthly analysis reports
+
+The analysis uses the local archives for the measurement month. The
+workbook links device and reference identifiers to sites, which the
+templates use when organizing the pollutant summaries and plots.
+
+![The monthly analysis matches daily and hourly archive series to the workbook before rendering the PM2.5 and NO2 PDFs.](figures/workflow-analysis-report.svg)

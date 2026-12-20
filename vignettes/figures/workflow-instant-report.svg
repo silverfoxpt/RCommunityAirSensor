@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="454" viewBox="0 0 484 454" role="img" aria-labelledby="title description">
+  <title id="title">Instant report</title>
+  <desc id="description">Select a reference date and time zone, read the workbook and UTC archive, get live status and hourly history, screen measurements and check coverage, then render the provider-specific PDF.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36545b"/>
+    </marker>
+    <style>
+      .step { fill: #f6f8f9; stroke: #94a9b0; }
+      .decision { fill: #fcf6e8; stroke: #a58231; }
+      .output { fill: #e4f3ee; stroke: #4e8075; }
+      .connector { fill: none; stroke: #36545b; stroke-width: 1.8; }
+      text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; }
+      .label { fill: #142c34; font-size: 18px; font-weight: 700; }
+      .detail { fill: #28444d; font-size: 15px; }
+      .edge-label { fill: #28444d; font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="484" height="454" fill="#fff"/>
+  <g>
+    <rect class="step" x="25" y="12" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="37">Select a provider and reference date</text>
+    <text class="detail" x="242" y="57">The report time zone sets the preceding history month</text>
+  </g>
+  <path class="connector" d="M 242 77 V 99" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="99" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="124">Read the tracking workbook and archive</text>
+    <text class="detail" x="242" y="144">Use the corresponding UTC month for file checks</text>
+  </g>
+  <path class="connector" d="M 242 164 V 186" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="186" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="211">Request provider status and history</text>
+    <text class="detail" x="242" y="231">Get current status and the selected month’s hourly data</text>
+  </g>
+  <path class="connector" d="M 242 251 V 273" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="273" width="434" height="82" rx="8"/>
+    <text class="label" x="242" y="298">Check the history and archive</text>
+    <text class="detail" x="242" y="318">Screen hourly readings and timestamps</text>
+    <text class="detail" x="242" y="335">Check archive headers and coverage by field</text>
+  </g>
+  <path class="connector" d="M 242 355 V 377" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="output" x="25" y="377" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="402">Render the instant report PDF</text>
+    <text class="detail" x="242" y="422">Write it under CSV/Instant-Report</text>
+  </g>
+</svg>

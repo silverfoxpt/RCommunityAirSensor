@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="498" viewBox="0 0 484 498" role="img" aria-labelledby="title description">
+  <title id="title">Monthly sensor download</title>
+  <desc id="description">Check the completion log, request daily and hourly data by Clarity organization or PurpleAir sensor index, evaluate failures, and save the archive and completion entry for runs accepted for saving.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36545b"/>
+    </marker>
+    <style>
+      .step { fill: #f6f8f9; stroke: #94a9b0; }
+      .decision { fill: #fcf6e8; stroke: #a58231; }
+      .output { fill: #e4f3ee; stroke: #4e8075; }
+      .connector { fill: none; stroke: #36545b; stroke-width: 1.8; }
+      text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; }
+      .label { fill: #142c34; font-size: 18px; font-weight: 700; }
+      .detail { fill: #28444d; font-size: 15px; }
+      .edge-label { fill: #28444d; font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="484" height="498" fill="#fff"/>
+  <path class="connector" d="M 206 74 V 94" marker-end="url(#arrow)"/>
+  <path class="connector" d="M 333 119 H 375" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="354" y="112">Yes</text>
+  <path class="connector" d="M 206 144 V 180 H 365"/>
+  <path class="connector" d="M 206 180 H 119 V 198" marker-end="url(#arrow)"/>
+  <path class="connector" d="M 365 180 V 198" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="224" y="165">No</text>
+  <path class="connector" d="M 119 278 V 297 H 365 V 278"/>
+  <path class="connector" d="M 242 297 V 315" marker-end="url(#arrow)"/>
+  <path class="connector" d="M 242 397 V 419" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="269" y="413">Save</text>
+  <g>
+    <rect class="step" x="45" y="12" width="322" height="62" rx="8"/>
+    <text class="label" x="206" y="37">Select the preceding UTC month</text>
+    <text class="detail" x="206" y="57">Read the provider’s completion log</text>
+  </g>
+  <g>
+    <rect class="decision" x="78" y="94" width="255" height="50" rx="8"/>
+    <text class="label" x="205.5" y="125">Already marked complete?</text>
+  </g>
+  <g>
+    <rect class="step" x="375" y="97" width="96" height="44" rx="8"/>
+    <text class="label" x="423" y="125">Skip</text>
+  </g>
+  <g>
+    <rect class="step" x="10" y="198" width="218" height="80" rx="8"/>
+    <text class="label" x="119" y="223">Clarity</text>
+    <text class="detail" x="119" y="243">Request by organization</text>
+    <text class="detail" x="119" y="260">Split by datasource</text>
+  </g>
+  <g>
+    <rect class="step" x="256" y="198" width="218" height="80" rx="8"/>
+    <text class="label" x="365" y="223">PurpleAir</text>
+    <text class="detail" x="365" y="243">Request by sensor index</text>
+    <text class="detail" x="365" y="260">Keep each sensor’s files</text>
+  </g>
+  <g>
+    <rect class="decision" x="39" y="315" width="406" height="82" rx="8"/>
+    <text class="label" x="242" y="340">Evaluate daily and hourly requests</text>
+    <text class="detail" x="242" y="360">Apply the configured mode if a request fails</text>
+    <text class="detail" x="242" y="377">Rejected runs remain eligible for retry</text>
+  </g>
+  <g>
+    <rect class="output" x="39" y="419" width="406" height="67" rx="8"/>
+    <text class="label" x="242" y="444">Write CSVs and the completion entry</text>
+    <text class="detail" x="242" y="464">Completed downloads and accepted partial runs</text>
+  </g>
+</svg>
