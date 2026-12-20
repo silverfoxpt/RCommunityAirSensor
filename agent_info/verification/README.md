@@ -168,6 +168,12 @@ The original source reproduced all five failures under the updated regression ca
 
 An additional Clarity PDF replay used the fixture and mocked provider responses from `TEST-INR-810.R` with a valid daily export and a two-column header-only hourly export. The rendered PDF showed `100.00 %` missing hourly timestamps and the Appendix B message about unavailable hourly readings. The user deferred [BUG-DNL-114](../known_bugs_and_findings/README.md#bug-dnl-114) for review.
 
+### VER-GEN-312
+
+**Main branch R line coverage.** On December 20, 2026, the installed offline suite on Windows R 4.6.2 passed under instrumentation at `4ba8d41`. The suite reached 3,017 of 3,522 instrumented R source lines across 32 files, giving **85.7%** line coverage. The run used covr 4.1.0, testthat 3.3.2, a `C` locale, and UTC. The two real PDF checks were skipped under `NOT_CRAN=false`. The measurement covers R package source.
+
+Use the credential and path isolation from [TEST-GEN-903](../testing/README.md#test-gen-903) on a disposable tracked copy. Run `covr::package_coverage(path, type = "tests")` and `covr::tally_coverage(coverage, by = "line")`, counting unique file and line pairs. The console log and tally are in local cache `cache/readme-badges-a15d32fa/`. [Coverage counting reference](https://covr.r-lib.org/reference/tally_coverage.html) · [README](../../README.md)
+
 ## download
 
 ### VER-DNL-003

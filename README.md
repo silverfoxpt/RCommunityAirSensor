@@ -3,6 +3,21 @@
 
 # CoAirSensor
 
+<!-- badges: start -->
+
+[![R package checks on
+main](https://github.com/silverfoxpt/RCommunityAirSensor/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/silverfoxpt/RCommunityAirSensor/actions/workflows/R-CMD-check.yaml)
+[![Main R line coverage snapshot,
+85.7%](https://img.shields.io/badge/Main_R_coverage_snapshot-85.7%25-2C7A65)](agent_info/verification/README.md#ver-gen-312)
+[![Download source
+ZIP](https://img.shields.io/badge/Download-source_ZIP-2C7A65?logo=github)](https://github.com/silverfoxpt/RCommunityAirSensor/archive/refs/heads/main.zip)
+[![Requires R 4.4.2 or
+newer](https://img.shields.io/badge/R-4.4.2%2B-276DC3?logo=r)](https://cran.r-project.org/)
+[![MIT
+license](https://img.shields.io/badge/License-MIT-2C7A65)](LICENSE)
+
+<!-- badges: end -->
+
 CoAirSensor downloads and archives Clarity and PurpleAir sensor data and
 generates air quality reports. It also supports Qualtrics workflows for
 monitoring and quality assurance.
