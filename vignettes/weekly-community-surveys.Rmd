@@ -21,10 +21,10 @@ submission to the person invited.
 The workflow uses the hosted weekly template, its question mapping in
 `CSV/Imports/WeeklyUpdateQuestion.csv`, and a dated workbook snapshot in
 `CSV/QATimeshift/`. The snapshot contains the monitor list and the
-`SitesAndHosts` sheet used to prepare the recipient list. A monthly template
-update saves this workbook. Projects that run only weekly surveys can create
-it with `copy_original_QAMonitorFile()`. Repeating that call replaces the
-same month's copy with the current workbook. The account settings and
+`SitesAndHosts` sheet used to prepare the recipient list. The weekly template
+update reuses the current month's snapshot if it exists. If the snapshot is
+missing, the update copies `CAMNMonitorTracking.xlsx` from
+`RECORDS_ROOT_FOLDER`. The account settings and
 current USF host requirement for survey creation are described in
 `vignette("setting-up", package = "CoAirSensor")`.
 
@@ -37,9 +37,6 @@ report so the week and workbook month remain consistent.
 library(CoAirSensor)
 
 survey_date <- Sys.Date()
-# If the workbook snapshot for this month is missing:
-# copy_original_QAMonitorFile(date = survey_date)
-
 qualtrics_update_weekly_template_survey()
 qualtrics_create_weekly_survey(current_date = survey_date)
 qualtrics_send_weekly_survey(current_date = survey_date)

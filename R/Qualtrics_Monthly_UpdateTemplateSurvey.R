@@ -18,8 +18,10 @@
 #'   be placed. Defaults to file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"),
 #'   "CSV", "QATimeshift").
 #' @param date Date. Date used to compute the month suffix. Defaults to
-#'   Sys.Date().
-#' @return `invisible(TRUE)` after a successful file copy.
+#'   the current date.
+#' @param overwrite Logical. Replace an existing snapshot for the month.
+#'   Defaults to `TRUE`. Use `FALSE` to reuse an existing snapshot.
+#' @return `invisible(TRUE)` after copying or reusing the snapshot.
 #' @section Error handling:
 #' Stops with informative messages when the source file does not exist or the
 #' copy operation fails.
@@ -36,8 +38,20 @@
 copy_original_QAMonitorFile <- function(
   base_file = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
   new_folder = file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "QATimeshift"),
-  date = .workflow_today()
+  date = .workflow_today(),
+  overwrite = TRUE
 ) {
+  date_suffix <- lubridate::floor_date(date, unit = "month")
+  new_file_name <- sprintf("CAMNMonitorTracking_%s.xlsx", format(date_suffix, "%Y-%m-%d"))
+  new_file_path <- file.path(new_folder, new_file_name)
+
+  if (dir.exists(new_file_path)) {
+    stop("Snapshot path is a directory: ", new_file_path, call. = FALSE)
+  }
+  if (!overwrite && file.exists(new_file_path)) {
+    return(invisible(TRUE))
+  }
+
   if (!file.exists(base_file)) {
     stop("Source file not found: ", base_file)
   }
@@ -46,21 +60,14 @@ copy_original_QAMonitorFile <- function(
     dir.create(new_folder, recursive = TRUE, showWarnings = FALSE)
   }
 
-  date_suffix <- lubridate::floor_date(date, unit = "month")
-  new_file_name <- sprintf("CAMNMonitorTracking_%s.xlsx", format(date_suffix, "%Y-%m-%d"))
-  new_file_path <- file.path(new_folder, new_file_name)
-
-  res <- tryCatch(
-    {
-      fs::file_copy(base_file, new_file_path, overwrite = TRUE)
-      TRUE
-    },
+  tryCatch(
+    fs::file_copy(base_file, new_file_path, overwrite = overwrite),
     error = function(e) {
       stop("Failed copying file: ", conditionMessage(e))
     }
   )
 
-  invisible(res)
+  invisible(TRUE)
 }
 
 # Example for package development
