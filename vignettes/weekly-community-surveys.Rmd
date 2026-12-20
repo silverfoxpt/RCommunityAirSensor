@@ -79,12 +79,12 @@ successful submission adds a `SendReport` entry to
 `CSV/Exports/QualtricsWeeklyLog.csv`. Subsequent report calls for the week
 skip the report once that entry exists.
 
-```{r weekly-qa-snapshot, echo = FALSE, out.width = "100%", fig.cap = "Submission status excerpt from the weekly report for May 17, 2026. Contact and monitor details are covered."}
+The Submitted column shows which host responses the report matched to the
+roster. Sensor conditions appear in a separate section of the report.
+
+```{r weekly-qa-snapshot, echo = FALSE, out.width = "100%", fig.cap = "Weekly report submission status with contact, site, and monitor details covered."}
 knitr::include_graphics("figures/weekly-qa-submission-status.png")
 ```
-
-The submitted column shows which host responses the report matched to the
-roster. Sensor conditions appear in a separate section of the report.
 
 ## Inner workings
 

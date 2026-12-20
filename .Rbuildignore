@@ -17,3 +17,4 @@
 ^\.RTestEnviron$
 ^inst/extdata/\.RExtEnvTest$
 ^packageHelperCode$
+^cran-comments\.md$

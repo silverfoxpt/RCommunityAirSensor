@@ -242,10 +242,9 @@ test_full_headers_report_clarity <- function(data, headers, debug = F) {
 #'   timestamp. Supply this to exclude hours outside the window. If omitted,
 #'   distinct UTC hours are counted across the input.
 #'
-#' @return Character string indicating completeness status:
-#'   \item{"Full"}{All expected measurements present.}
-#'   \item{"Null"}{Sensor data, measurement field or timestamp column missing.}
-#'   \item{"Miss: X.XX %"}{Percentage of missing data.}
+#' @return `"Full"` if all expected measurements are present, `"Null"` if
+#'   the data or a required field is absent, or `"Miss: X.XX %"` with the
+#'   percentage of missing measurements.
 #'
 #' @concept role:helper
 #' @concept removedDependencies:true

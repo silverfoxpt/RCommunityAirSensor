@@ -1,22 +1,4 @@
 {
-    "reportId": "JBA76DTATM",
-    "reportStatus": "in-progress",
-    "message": "Processing",
-    "report": "datasource-measurements",
-    "urls": [
-
-    ],
-    "query": {
-        "datasourceIds": [
-            "DQVRH5452",
-            "DJMZR0558",
-            "DSBZR5076",
-            "DAYCD0657"
-        ],
-        "endTime": "2026-05-01T00:00:00.000Z",
-        "outputFrequency": "day",
-        "startTime": "2026-04-01T00:00:00.000Z",
-        "format": "csv-wide",
-        "metricLabelStyle": "canonical"
-    }
+  "reportId": "ref-day",
+  "reportStatus": "in-progress"
 }

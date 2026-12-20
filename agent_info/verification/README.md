@@ -242,6 +242,24 @@ Windows R 4.6.2 ran `R CMD check --as-cran --no-manual` with both Qualtrics PDF 
 
 The rendered pkgdown reference index contained the 26 workflow links and their targets. The rendered NEWS page showed the revised text, and the changed vignettes contained their verified tables. The standalone pkgdown configuration check reported the unset canonical URL. Configure it when a deployment destination is selected. The supplied style supplement is stored verbatim under `agent_info/documentation/`. [Reference configuration](../../_pkgdown.yml) · [Style supplement](../documentation/R_DOCUMENTATION_STYLE_SUPPLEMENT.md)
 
+### VER-GEN-315
+
+**Final submission checklist for CoAirSensor 0.1.0.** On December 20, 2026, the maintainer reported completing the live checklist and deferred the remaining operating and release decisions. The release handoff records that decision and the separate offline evidence. [INFO-GEN-005](<../other information/README.md#info-gen-005>)
+
+The preflight verified `@return` and `@examples` in the source, and nonempty return and example sections in the installed help source, for all 26 exports. Two internal completeness topics had roxygen parsing diagnostics. Their return descriptions now document each of the three strings with valid markup. The title is 55 characters, the description quotes service names and cites the PurpleAir method already referenced in the particulate matter report, and `Authors@R` and both MIT license files match the confirmed copyright holder. [DESCRIPTION](../../DESCRIPTION) · [CRAN checklist](https://cran.r-project.org/web/packages/submission_checklist.html) · [extrachecks](https://github.com/DavisVaughan/extrachecks)
+
+The disposable source copy used `b18ca4a` plus the release checklist edits. `R CMD build --no-manual` produced an archive with nine built vignettes, the revised README and NEWS, the MIT license stub, the installed synthetic examples, and the synthetic download fixtures. The submission comments, local configuration files, and former captured fixtures and report images were excluded. The archive SHA-256 is `AD9DA3FCF1C51DE327BEA518F3ECE697FE039CEC1AAC26EBC60BDA38C933C2B3`. [Submission comments](../../cran-comments.md) · [Release notes](../../NEWS.md)
+
+All checks ran on Windows. R 4.6.2 ran `R CMD check --as-cran --no-manual` and returned `Status: OK`. R 4.4.0 ran the same command and reported the existing note on 27 non-default imports. Remote incoming checks were disabled for those sandbox runs. R-devel r91121 ran `R CMD check --as-cran` with remote incoming checks and reported the expected new-submission note. The import count was informational on both newer builds. R-devel passed both manual checks. Its separate `R CMD Rd2pdf` run on the public help produced a PDF and reported missing link destinations for references to internal topics. The standalone PDF links are an open documentation follow-up.
+
+R 4.6.2 and R-devel each passed 1,794 assertions with zero failures or skips and 65 test warnings. The minimum-version check passed 1,761 assertions with zero failures, 64 test warnings, and the two expected Qualtrics PDF skips under the CRAN test profile. All three checks rebuilt the vignettes. The optional profile without `Suggests` was outside these runs. macOS and Linux checks remain open for the selected release commit. [Submission comments](../../cran-comments.md)
+
+### VER-GEN-316
+
+**Restored report figures.** The maintainer confirmed that the report excerpts can retain actual measurements and results with identifying details removed. The four original PNGs were reviewed and restored. They omit or cover personnel and email details and omit, cover, or replace site and device identifiers. None contains embedded text or EXIF fields. The installed CSV examples and API replay data continue to use synthetic measurements.
+
+Windows R 4.6.2 ran `R CMD build --no-manual` on the revised source. The archive contains all nine rendered vignettes and the four original PNGs. The built sensor reports, weekly survey, and monthly QA guides each contain their intended images. The archive SHA-256 is `990840A951458845D0C05D8F836F9C4D9ADBA775CF0EA5F3ED04291C207EBF26`. The full package checks in [VER-GEN-315](#ver-gen-315) cover the source archive before this documentation revision. [Vignette figures](../../vignettes/figures/) · [Submission comments](../../cran-comments.md)
+
 ## download
 
 ### VER-DNL-003

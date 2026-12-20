@@ -1,18 +1,23 @@
 Package: CoAirSensor
 Type: Package
-Title: Air Quality Data Processing, Quality Assurance, and Reporting Tools
+Title: Data Processing and Reporting for Community Air Sensors
 Version: 0.1.0
 Authors@R: c(
     person(
       "Hung", "Nguyen",
       email = "hmn16@usf.edu",
-      role = c("aut", "cre")
-    )
+      role = c("aut", "cre", "cph")
+    ),
+    person("Amy", "Stuart", role = "aut")
   )
-Description: Provides tools for downloading, processing, validating, and reporting
-    air quality sensor data from Clarity, PurpleAir, and related monitoring
-    workflows. The package supports automated data extraction, file management,
-    quality control, and monthly reporting for air quality monitoring projects.
+Description: Downloads and archives hourly and daily air quality measurements
+    from 'Clarity' and 'PurpleAir' sensors. Generates reports on sensor status,
+    archive completeness, and monthly concentrations of fine particulate matter
+    (PM2.5) and nitrogen dioxide (NO2). Supports weekly sensor health checks and
+    monthly quality assurance surveys in 'Qualtrics', including response
+    retrieval and reporting. The particulate matter report identifies the
+    alternative calibration for 'PurpleAir' measurements described by Wallace
+    et al. (2021) <doi:10.1016/j.atmosenv.2021.118432>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true

@@ -1,0 +1,7 @@
+{
+  "reportId": "network-hour",
+  "reportStatus": "succeeded",
+  "urls": [
+    "https://clarity-report.example.test/network-hour.csv"
+  ]
+}

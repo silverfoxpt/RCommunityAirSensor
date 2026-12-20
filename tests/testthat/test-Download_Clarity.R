@@ -41,7 +41,7 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
       expect_type(url, "character")
       expect_length(url, 1L)
       report <- readr::read_csv(
-        testthat::test_path("fixtures", "amazons3", "historical", reportId, paste0(reportId, ".csv")),
+        testthat::test_path("fixtures", "clarity-reports", paste0(reportId, ".csv")),
         show_col_types = FALSE, name_repair = "unique_quiet"
       )
       reports[[reportId]] <<- report
@@ -52,7 +52,7 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
   warnings <- character()
   withCallingHandlers(
     httptest2::with_mock_api(
-      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "REDACTED_CLARITY_SAMPLE_KEY")
+      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic-test-key")
     ),
     warning = function(condition) {
       warnings <<- c(warnings, conditionMessage(condition))
@@ -64,7 +64,7 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
     "Skipping unlisted Clarity datasource IDs for Hourly data: DJMZR0558, DSBZR5076"
   ))
 
-  expect_setequal(names(reports), c("JB3PMDEN8U", "JBA76DTATM", "JBUT7VYDXJ", "JBWVGQEQZA"))
+  expect_setequal(names(reports), c("network-day", "network-hour", "ref-day", "ref-hour"))
   # The tracked workbook defines the devices selected for this replay.
   sensor_ids <- c(
     "DBBZF7614", "DCPBW0873", "DDVSM6797", "DFHCH1094", "DHFAN0350", "DIIFF8249",

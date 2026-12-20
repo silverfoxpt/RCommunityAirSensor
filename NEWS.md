@@ -13,9 +13,13 @@ CoAirSensor requires R 4.4.0 or later.
   monthly archives. The guides describe how to trace report results back to
   the source files.
 - The Qualtrics workflows update templates and distribute weekly site health
-  checks and monthly QA surveys. `qualtrics_generate_weekly_report()` and
+  checks and monthly QA surveys. Weekly template updates save or reuse a tracking
+  workbook snapshot for the survey month. `qualtrics_generate_weekly_report()` and
   `qualtrics_generate_monthly_report()` produce PDFs from saved responses and
   can send them through SMTP2GO.
+- The download guide uses synthetic examples to show archive formats. The
+  reporting and survey guides include report excerpts with identifying
+  details covered, omitted, or replaced with generic labels.
 
 The reference lists the public setup, archive, reporting, and survey functions.
 Scripts written against the development version can use the corresponding

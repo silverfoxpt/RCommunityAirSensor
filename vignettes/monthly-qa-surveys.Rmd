@@ -87,13 +87,12 @@ with the `Maintainer` and `Admin` roles. The function records `SendReport`
 after SMTP2GO accepts the message. Once that entry exists, subsequent report
 calls for the month skip the report.
 
-```{r monthly-qa-snapshot, echo = FALSE, out.width = "90%", fig.cap = "Excerpt from the December 2026 monthly QA report. The crop shows the review categories with device and site columns omitted."}
+The report lists tracking, maintenance, and data follow-up separately.
+Several monitors in the excerpt are online and still need maintenance.
+
+```{r monthly-qa-snapshot, echo = FALSE, out.width = "90%", fig.cap = "Monthly QA report excerpt with the device and site columns omitted."}
 knitr::include_graphics("figures/monthly-qa-summary.png")
 ```
-
-Tracking, maintenance, and data follow-up are separate columns. A monitor
-can be online and still need maintenance, as the starred responses in the
-sample show.
 
 ## Inner workings
 

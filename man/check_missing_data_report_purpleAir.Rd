@@ -26,10 +26,9 @@ timestamp. Supply this to exclude hours outside the window. If omitted,
 distinct UTC hours are counted across the input.}
 }
 \value{
-Character string indicating completeness status:
-\item{"Full"}{All expected measurements present.}
-\item{"Null"}{Sensor data, measurement field or timestamp column missing.}
-\item{"Miss: X.XX \%"}{Percentage of missing data.}
+\code{"Full"} if all expected measurements are present, \code{"Null"} if
+the data or a required field is absent, or \code{"Miss: X.XX \%"} with the
+percentage of missing measurements.
 }
 \description{
 Counts distinct UTC hours with a nonmissing value for the specified field.
