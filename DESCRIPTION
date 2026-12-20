@@ -64,3 +64,4 @@ Suggests:
     mockery,
     testthat (>= 3.2.0)
 Config/testthat/edition: 3
+URL: https://silverfoxpt.github.io/RCommunityAirSensor/
