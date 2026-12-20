@@ -10,11 +10,11 @@ setup_excel_file(directory)
 \item{directory}{Character string. Directory where the Excel file should be created.}
 }
 \value{
-Character string. Path to the created Excel file (invisible).
+Character string. Path to the tracking workbook (invisible).
 }
 \description{
-Creates a comprehensive Excel file for CAMN monitor tracking with multiple sheets
-containing predefined column structures for monitoring air quality devices.
+Creates an Excel workbook with predefined sheets for CAMN monitor tracking
+when the target file is missing. An existing workbook is kept as-is.
 }
 \examples{
 \dontrun{

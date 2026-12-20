@@ -218,6 +218,14 @@ The full suite contains 227 cases in 59 files. The CRAN and missing-pdfLaTeX pro
 
 Local run evidence is under `cache/coair-portability-c2bd517a/`. The workflow YAML, runner matrix and source archive exclusions were validated locally. Hosted Linux, macOS, and R 4.4.2 jobs remain pending. [CI workflow](../../.github/workflows/R-CMD-check.yaml)
 
+### VER-GEN-312
+
+**Release setup and package contents.** On December 20, 2026, the extended setup regression ran against a disposable copy of `4ba8d41` and failed because the workbook hash changed. With the correction, the regression preserved the workbook byte for byte and its schema still validated. The focused setup, Qualtrics workflow files, Clarity and PurpleAir download, and file-helper tests passed. A probe created a file at the destination just before the exclusive copy and preserved its bytes. Changing the copy to allow overwrites in an isolated function copy made the probe detect replacement. [TEST-GEN-682](../testing/README.md#test-gen-682) · [BUG-GEN-121](../known_bugs_and_findings/README.md#bug-gen-121)
+
+The source build used `R CMD build --no-manual` on Windows R 4.6.2 with testthat 3.3.2, openxlsx 4.2.9, fs 2.1.0 and Pandoc 3.14. Both configuration marker files were present in the build input and absent from the tarball. All nine vignettes were included. The two bundled personnel files matched the sanitized working files by hash. Workbook comparison preserved both sensor and reference sheets and the host-sheet location identifiers. The roster roles matched, example addresses used `example.test`, and the workbook contained no email links. Sensor examples and provider replay fixtures matched the baseline. [BUG-GEN-122](../known_bugs_and_findings/README.md#bug-gen-122) · [BUG-GEN-123](../known_bugs_and_findings/README.md#bug-gen-123)
+
+The installed weekly contact reader and main roster reader loaded the sanitized fixtures. The built tarball passed installation, examples, installed tests, and vignette rebuilds under `R CMD check --as-cran --no-manual` with `NOT_CRAN=true`, UTC, UTF-8, and TeX Live 2026. The tests passed 1,793 assertions with 65 existing test warnings and zero failures or skips, including both Qualtrics PDF cases. The package check reported the existing R 4.4.2 patch-level warning and notes for the `packageHelperCode` directory and long Rd example line. Remote incoming and system-clock checks were disabled for this local run. [TEST-GEN-903](../testing/README.md#test-gen-903) · [VER-GEN-311](#ver-gen-311)
+
 ## download
 
 ### VER-DNL-003

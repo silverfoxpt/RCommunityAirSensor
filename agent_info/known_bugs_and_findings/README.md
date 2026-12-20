@@ -108,6 +108,18 @@ Legacy alias `ISSUE-08`.
 
 **Fixed. Standard R namespaces were modified during tests.** Clock tests now mock package-local functions. Prompt and file-failure tests stub copies of the functions under test, and the isolated weekly retrieval test writes to a scratch folder. [CRAN Repository Policy](https://cran.r-project.org/web/packages/policies.html) · [Testthat mocking guidance](https://testthat.r-lib.org/reference/local_mocked_bindings.html) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [VER-GEN-311](../verification/README.md#ver-gen-311)
 
+### BUG-GEN-121
+
+**Fixed. Rerunning setup could erase the tracking workbook.** With the same accepted records path, setup replaced a populated `CAMNMonitorTracking.xlsx` with a blank template. The setup entry points now preserve the existing file and initialize all three sheets together when the file is missing. An exclusive copy protects a workbook created by another setup while the new template is staged. [REQ-GEN-321](../requirements/README.md#req-gen-321) · [TEST-GEN-682](../testing/README.md#test-gen-682) · [VER-GEN-312](../verification/README.md#ver-gen-312)
+
+### BUG-GEN-122
+
+**Fixed. Local test configuration entered source tarballs.** Harmless files at `.RTestEnviron` and `inst/extdata/.RExtEnvTest` passed the old build rules despite being ignored by Git. The build now explicitly excludes both paths. [REQ-GEN-322](../requirements/README.md#req-gen-322) · [VER-GEN-312](../verification/README.md#ver-gen-312) · [Build exclusions](../../.Rbuildignore)
+
+### BUG-GEN-123
+
+**Fixed in the release files. Bundled examples contained personnel information.** The tracking workbook and personnel roster now use synthetic names and addresses. The workbook email links and personal author metadata were removed. Public sensor and reference data, site identifiers, and roster roles were preserved. [REQ-GEN-323](../requirements/README.md#req-gen-323) · [VER-GEN-312](../verification/README.md#ver-gen-312)
+
 ## download
 
 ### BUG-DNL-003

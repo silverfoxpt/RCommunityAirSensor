@@ -127,6 +127,7 @@ save_setup_environment <- function(env_file, values, defaults) {
 #' @details On a rerun, setup adds missing settings and asks before replacing
 #'   an existing value. It preserves skipped settings and existing defaults.
 #'   The folder and workbook prompts use the paths accepted during that run.
+#'   Setup creates the tracking workbook only when it is missing.
 #'
 #'   `RECORDS_ROOT_FOLDER` holds `CAMNMonitorTracking.xlsx`.
 #'   `UPLOAD_ROOT_FOLDER` holds downloads, logs, survey files, and reports.
@@ -349,14 +350,11 @@ setup_helper <- function(testing = FALSE) {
     cat("Kept the existing UPLOAD_ROOT_FOLDER setting.\n")
   }
 
-  # Create Excel file in RECORDS_ROOT_FOLDER
+  # Prepare the tracking workbook in RECORDS_ROOT_FOLDER
   if ("RECORDS_ROOT_FOLDER" %in% accepted) {
-    cat("\nCreating Excel tracking file in RECORDS_ROOT_FOLDER...\n")
+    cat("\nPreparing Excel tracking file in RECORDS_ROOT_FOLDER...\n")
     tryCatch(
-      {
-        setup_excel_file(records_root)
-        cat("[OK] Excel tracking file created successfully in:", records_root, "\n")
-      },
+      setup_excel_file(records_root),
       error = function(e) {
         cat("[ERROR] Error creating Excel file:", e$message, "\n")
       }

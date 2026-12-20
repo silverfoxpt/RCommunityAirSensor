@@ -213,11 +213,11 @@ check_folder_and_file_structure <- function(directory, debug = FALSE) {
 
 #' Setup CAMN Monitor Tracking Excel File
 #'
-#' Creates a comprehensive Excel file for CAMN monitor tracking with multiple sheets
-#' containing predefined column structures for monitoring air quality devices.
+#' Creates an Excel workbook with predefined sheets for CAMN monitor tracking
+#' when the target file is missing. An existing workbook is kept as-is.
 #'
 #' @param directory Character string. Directory where the Excel file should be created.
-#' @return Character string. Path to the created Excel file (invisible).
+#' @return Character string. Path to the tracking workbook (invisible).
 #' @export
 #' @examples
 #' \dontrun{
@@ -229,25 +229,47 @@ setup_excel_file <- function(directory) {
     stop("directory must be a single character string")
   }
 
-  # Create the main Excel file with MonitorStatus sheet
-  monitor_status_columns <- "Label,Type,Hardware ID,API ID,Dashboard/API Organization ID,Location Short Code,Deployed Site Location,Data Sharing Setting,Owner"
+  excel_file_path <- file.path(directory, "CAMNMonitorTracking.xlsx")
+  if (dir.exists(excel_file_path)) {
+    stop("A directory occupies the tracking workbook path: ", excel_file_path, call. = FALSE)
+  }
+  if (file.exists(excel_file_path)) {
+    message("Using existing tracking workbook: ", excel_file_path)
+    return(invisible(excel_file_path))
+  }
 
-  excel_file_path <- create_excel_with_columns(
-    column_names_string = monitor_status_columns,
-    directory = directory,
-    filename = "CAMNMonitorTracking.xlsx",
-    sheet_name = "MonitorStatus"
+  sheets <- list(
+    MonitorStatus = c(
+      "Label", "Type", "Hardware ID", "API ID", "Dashboard/API Organization ID",
+      "Location Short Code", "Deployed Site Location", "Data Sharing Setting", "Owner"
+    ),
+    ReferenceSiteData = c("Datasource ID", "Site Name", "Short Code", "Collect PM2.5", "Collect NO2"),
+    SitesAndHosts = c(
+      "Long Name of Location", "Dashboard/Map Location Name", "Short Code",
+      "Host Contact Person", "Host Title", "Email", "Cellphone"
+    )
   )
 
-  # Add ReferenceSiteData sheet
-  reference_site_columns <- "Datasource ID,Site Name,Short Code,Collect PM2.5,Collect NO2"
-  add_excel_new_sheet(excel_file_path, "ReferenceSiteData", reference_site_columns)
+  wb <- openxlsx::createWorkbook()
+  for (sheet in names(sheets)) {
+    openxlsx::addWorksheet(wb, sheet)
+    openxlsx::writeData(wb, sheet, t(sheets[[sheet]]), startRow = 2, colNames = FALSE)
+  }
 
-  # Add SitesAndHosts sheet
-  sites_hosts_columns <- "Long Name of Location,Dashboard/Map Location Name,Short Code,Host Contact Person,Host Title,Email,Cellphone"
-  add_excel_new_sheet(excel_file_path, "SitesAndHosts", sites_hosts_columns)
-
-  message("CAMN Monitor Tracking Excel file setup complete: ", excel_file_path)
+  fs::dir_create(directory)
+  staged <- file.path(withr::local_tempdir(), basename(excel_file_path))
+  openxlsx::saveWorkbook(wb, staged)
+  # A concurrent setup can create the destination while this workbook is staged.
+  tryCatch(
+    {
+      fs::file_copy(staged, directory, overwrite = FALSE)
+      message("Created tracking workbook: ", excel_file_path)
+    },
+    EEXIST = function(e) {
+      if (!file.exists(excel_file_path) || dir.exists(excel_file_path)) stop(e)
+      message("Using existing tracking workbook: ", excel_file_path)
+    }
+  )
   invisible(excel_file_path)
 }
 

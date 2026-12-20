@@ -39,11 +39,10 @@ accept the upload path. It also asks whether to create
 `CSV/Analysis-Report/` at setup time. The first analysis run can create that
 folder.
 
-The records prompt initializes `CAMNMonitorTracking.xlsx` whenever the
-records path is accepted. Use an empty records folder for initial setup.
-For an existing project, make a backup before accepting its records path
-again because setup can replace the workbook. The validation commands
-below check the existing project without changing its files.
+When you accept the records path, setup creates `CAMNMonitorTracking.xlsx`
+if the file is missing. Rerunning setup on an existing project preserves
+its tracking workbook. Use the validation commands below to check the
+workbook's structure before running a download or report.
 
 Here is an example `.Renviron` for a project that uses both sensor providers,
 both surveys, and email delivery. The paths and credentials are illustrative.

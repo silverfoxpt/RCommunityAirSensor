@@ -1,14 +1,14 @@
 # REQ-F09-001 and REQ-F09-002: preserve existing settings and collect SMTP sender information.
 f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
                           replace = character(), fail_rename = FALSE, external_edit = NULL,
-                          analysis = FALSE) {
-  scratch <- withr::local_tempdir()
+                          analysis = FALSE, scratch = withr::local_tempdir()) {
   path <- file.path(scratch, ".RTestEnviron")
   if (!is.null(original)) writeLines(original, path)
   prompts <- character()
   uploads <- character()
   records <- character()
   setup_folders <- setup_folder_and_file_structure
+  setup_tracking <- setup_excel_file
   input <- c(
     "Enter your SMTP API key:" = "new-example-key",
     "Enter your SMTP sender email address:" = "new@example.test",
@@ -51,7 +51,10 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
       uploads <<- c(uploads, path)
       suppressMessages(setup_folders(path, ...))
     },
-    setup_excel_file = function(path) records <<- c(records, path),
+    setup_excel_file = function(path) {
+      records <<- c(records, path)
+      suppressMessages(setup_tracking(path))
+    },
     .package = "CoAirSensor"
   )
   output <- withr::with_dir(scratch, capture.output(setup_helper(testing = TRUE)))
@@ -86,16 +89,25 @@ test_that("TC-F09-001: setup saves only approved replacements", {
   expect_false(any(grepl("old-example-key|new-example-key", c(result$prompts, result$output))))
 })
 
-test_that("TC-F09-002: identical settings leave the existing file intact", {
+test_that("TC-F09-002: identical settings preserve configuration and the existing workbook", {
+  scratch <- withr::local_tempdir()
+  records <- file.path(scratch, "new-records")
+  workbook <- suppressMessages(setup_excel_file(records))
+  wb <- openxlsx::loadWorkbook(workbook)
+  openxlsx::writeData(wb, "MonitorStatus", "TEST-MONITOR", startRow = 3, colNames = FALSE)
+  openxlsx::saveWorkbook(wb, workbook, overwrite = TRUE)
+  original_hash <- tools::md5sum(workbook)
   original <- c(
     "# Existing config", "  UPLOAD_ROOT_FOLDER  = new-output", "RECORDS_ROOT_FOLDER=new-records",
     "SMTP_SENDER=existing@example.test"
   )
-  result <- f09_run_setup(original)
+  result <- f09_run_setup(original, scratch = scratch)
   expect_identical(result$lines, original)
   expect_false(any(startsWith(result$prompts, "Replace the existing ")))
   expect_identical(result$uploads, "new-output")
   expect_identical(result$records, "new-records")
+  expect_identical(tools::md5sum(workbook), original_hash)
+  expect_true(check_excel_file(records))
 })
 
 test_that("TC-F09-003: generated defaults fill missing Qualtrics settings", {

@@ -118,6 +118,18 @@ Legacy alias `REQ-UT-019`. Mapped cases [TEST-GEN-003](../testing/README.md#test
 
 Mapped checks [TEST-GEN-913](../testing/README.md#test-gen-913) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [TEST-WQL-668](../testing/README.md#test-wql-668). [VER-GEN-311](../verification/README.md#ver-gen-311)
 
+### REQ-GEN-321
+
+**Tracking workbook preservation. User-approved.** Setup initializes a missing `CAMNMonitorTracking.xlsx` with the standard worksheets and headers. If the selected records path already contains that workbook, preserve its bytes, including when the user re-enters the same path. [BUG-GEN-121](../known_bugs_and_findings/README.md#bug-gen-121) · [TEST-GEN-682](../testing/README.md#test-gen-682)
+
+### REQ-GEN-322
+
+**Test configuration exclusions. User-approved.** Source tarballs exclude local `.RTestEnviron` and `inst/extdata/.RExtEnvTest` files even when present in the build directory. [BUG-GEN-122](../known_bugs_and_findings/README.md#bug-gen-122)
+
+### REQ-GEN-323
+
+**Sanitized personnel examples. User-approved.** Bundle synthetic personnel details in the workbook and roster. Preserve the public sensor data and the schemas, site identifiers, and roles that support the package workflows. [BUG-GEN-123](../known_bugs_and_findings/README.md#bug-gen-123)
+
 ## download
 
 ### REQ-DNL-003

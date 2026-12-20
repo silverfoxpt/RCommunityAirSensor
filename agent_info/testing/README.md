@@ -168,9 +168,9 @@ Previous label `TC-F09-001`. Requirements [REQ-GEN-009](../requirements/README.m
 
 ### TEST-GEN-682
 
-Identical settings keep their formatting and do not prompt for replacement
+**Black-box integration regression.** Re-enter identical paths during setup with an existing environment file and a valid workbook containing a synthetic monitor row. The environment lines and workbook hash stay identical, no replacement prompt appears, and the workbook still validates.
 
-Previous label `TC-F09-002`. Requirements [REQ-GEN-009](../requirements/README.md#req-gen-009). Related records [VER-GEN-009](../verification/README.md#ver-gen-009). Source [test-Setup_Environment.R](../../tests/testthat/test-Setup_Environment.R). Recorded status. Regression passed.
+Previous label `TC-F09-002`. Requirements [REQ-GEN-009](../requirements/README.md#req-gen-009) · [REQ-GEN-321](../requirements/README.md#req-gen-321). The workbook hash assertion failed on the baseline and passed after the fix. [Test source](../../tests/testthat/test-Setup_Environment.R) · [VER-GEN-009](../verification/README.md#ver-gen-009) · [VER-GEN-312](../verification/README.md#ver-gen-312)
 
 ### TEST-GEN-683
 
