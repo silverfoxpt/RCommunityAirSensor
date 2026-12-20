@@ -24,6 +24,7 @@ A \code{ggplot} object.
 Deprecated convenience wrapper that assembles a boxplot from multiple
 data sources. Left for backward compatibility.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

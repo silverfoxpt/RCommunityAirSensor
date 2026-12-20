@@ -60,7 +60,7 @@ Legacy alias `REQ-F09-002`. Mapped cases [TEST-GEN-019](../testing/README.md#tes
 
 ### REQ-GEN-117
 
-**Minimum R version. User-approved.** Declare R 4.4.2 or later in `DESCRIPTION`, verify package and dependency constraints on 4.4.2 and retain the standalone version note for manuscript revisions. [DOC-GEN-001](../documentation/README.md#doc-gen-001) · [VER-GEN-017](../verification/README.md#ver-gen-017)
+**Minimum R version. User-approved.** Declare R 4.4.0 or later in `DESCRIPTION`, verify package and dependency constraints on 4.4.0, and retain the standalone version note for manuscript revisions. The verified R 4.4.0 baseline supersedes the earlier 4.4.2 decision. [DOC-GEN-001](../documentation/README.md#doc-gen-001) · [VER-GEN-313](../verification/README.md#ver-gen-313)
 
 Legacy alias `REQ-F17-002`. Mapped cases [TEST-DNL-101](../testing/README.md#test-dnl-101) · [TEST-GEN-846](../testing/README.md#test-gen-846) · [TEST-GEN-913](../testing/README.md#test-gen-913).
 
@@ -117,6 +117,22 @@ Legacy alias `REQ-UT-019`. Mapped cases [TEST-GEN-003](../testing/README.md#test
 **Portable offline package tests. User-requested.** Run installed-package checks on Windows, macOS, and Linux, including the [REQ-GEN-117](#req-gen-117) minimum on Linux. Provider checks use local fixtures or in-memory requests, synthetic credentials, and temporary files. Tests that render a PDF use a provisioned Pandoc and pdfLaTeX toolchain. Routine CRAN checks run the portable suite with rendering-specific cases skipped. [CRAN Repository Policy](https://cran.r-project.org/web/packages/policies.html) · [Writing R Extensions](https://cran.r-project.org/doc/manuals/R-exts.html#Writing-portable-packages)
 
 Mapped checks [TEST-GEN-913](../testing/README.md#test-gen-913) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [TEST-WQL-668](../testing/README.md#test-wql-668). [VER-GEN-311](../verification/README.md#ver-gen-311)
+
+### REQ-GEN-321
+
+**Tracking workbook preservation. User-approved.** Setup initializes a missing `CAMNMonitorTracking.xlsx` with the standard worksheets and headers. If the selected records path already contains that workbook, preserve its bytes, including when the user re-enters the same path. [BUG-GEN-121](../known_bugs_and_findings/README.md#bug-gen-121) · [TEST-GEN-682](../testing/README.md#test-gen-682)
+
+### REQ-GEN-322
+
+**Test configuration exclusions. User-approved.** Source tarballs exclude local `.RTestEnviron` and `inst/extdata/.RExtEnvTest` files even when present in the build directory. [BUG-GEN-122](../known_bugs_and_findings/README.md#bug-gen-122)
+
+### REQ-GEN-323
+
+**Sanitized personnel examples. User-approved.** Bundle synthetic personnel details in the workbook and roster. Preserve the public sensor data and the schemas, site identifiers, and roles that support the package workflows. [BUG-GEN-123](../known_bugs_and_findings/README.md#bug-gen-123)
+
+### REQ-GEN-324
+
+**Public workflow interface. User-approved.** Export the entry points in the setup, archive, sensor report, and monthly and weekly Qualtrics reference groups. The help index and website reference use the same public names. [Namespace](../../NAMESPACE) · [Reference configuration](../../_pkgdown.yml) · [VER-GEN-314](../verification/README.md#ver-gen-314)
 
 ## download
 

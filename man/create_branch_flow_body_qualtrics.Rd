@@ -21,6 +21,7 @@ A list representing a Flow \code{Branch} element.
 \description{
 Construct a list representing a Qualtrics Flow Branch element.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

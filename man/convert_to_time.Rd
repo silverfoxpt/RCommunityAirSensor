@@ -27,13 +27,7 @@ POSIXct object in specified timezone
 Parses timestamp strings as UTC instants and returns them in the requested
 output timezone. Input strings without a numeric offset are interpreted in UTC.
 }
-\examples{
-\dontrun{
-time_obj <- convert_to_time("2025-01-15T12:00:00Z")
-time_est <- convert_to_time("2025-01-15T12:00:00Z", tz = "America/New_York")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

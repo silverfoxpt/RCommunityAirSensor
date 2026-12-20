@@ -30,6 +30,7 @@ A list representing a BooleanExpression for use in Flow objects.
 Same structure as \code{create_display_logic_qualtrics()} but without the
 \code{inPage} flag; used when constructing Flow branch logic objects.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

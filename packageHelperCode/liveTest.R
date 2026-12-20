@@ -3,22 +3,41 @@ if (!file.exists("DESCRIPTION") || read.dcf("DESCRIPTION", fields = "Package")[[
   stop("Run liveTest.R from the CoAirSensor package root.", call. = FALSE)
 }
 
+package_root <- getwd()
 sandbox_lib <- tempfile("CoAirSensor-lib-")
 installer_lib <- tempfile("CoAirSensor-installer-")
 dir.create(sandbox_lib)
 dir.create(installer_lib)
 
 Sys.setenv(R_LIBS = "", R_LIBS_USER = sandbox_lib, R_LIBS_SITE = "NULL")
-.libPaths(c(installer_lib, sandbox_lib), include.site = FALSE)
+.libPaths(sandbox_lib, include.site = FALSE)
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 install.packages("pak", lib = installer_lib)
-pak::local_install_deps(lib = sandbox_lib, upgrade = FALSE)
+if (!requireNamespace("pak", lib.loc = installer_lib, quietly = TRUE)) {
+  stop("Could not install or load pak. See the installation messages above.", call. = FALSE)
+}
 
-.libPaths(sandbox_lib, include.site = FALSE)
-r <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "R.exe" else "R")
-status <- system2(r, c("CMD", "INSTALL", "-l", shQuote(sandbox_lib), "."))
-if (status != 0L) stop("Could not install CoAirSensor from the package root.")
-loadNamespace("CoAirSensor")
+# Call this again after editing CoAirSensor to rebuild and reload it.
+install_live_test_package <- function() {
+  if (isNamespaceLoaded("CoAirSensor")) {
+    unloadNamespace("CoAirSensor")
+  }
+
+  .libPaths(c(installer_lib, sandbox_lib), include.site = FALSE)
+  tryCatch(
+    pak::local_install_deps(root = package_root, lib = sandbox_lib, upgrade = FALSE, ask = FALSE),
+    finally = .libPaths(sandbox_lib, include.site = FALSE)
+  )
+
+  # Install directly from the checkout so pak only handles dependencies.
+  r <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "R.exe" else "R")
+  status <- system2(r, c("CMD", "INSTALL", "-l", shQuote(sandbox_lib), shQuote(package_root)))
+  if (status != 0L) stop("Could not install CoAirSensor from the package root.", call. = FALSE)
+
+  invisible(loadNamespace("CoAirSensor", lib.loc = sandbox_lib))
+}
+
+install_live_test_package()
 
 if (!file.exists(".RTestEnviron")) {
   message("CoAirSensor is ready. See the README for PDF tools and live-test configuration.")
@@ -58,14 +77,15 @@ if (!file.exists(".RTestEnviron")) {
   CoAirSensor::qualtrics_generate_monthly_report()
 
   CoAirSensor::qualtrics_generate_monthly_report(send_email = TRUE)
+
+  # Test weekly runs
+  CoAirSensor::qualtrics_update_weekly_template_survey()
+  CoAirSensor::qualtrics_create_weekly_survey()
+  CoAirSensor::qualtrics_send_weekly_survey()
+
+  # Run after filling out survey
+  CoAirSensor::qualtrics_retrieve_weekly_response()
+  CoAirSensor::qualtrics_generate_weekly_report()
+
+  CoAirSensor::qualtrics_generate_weekly_report(send_email = TRUE)
 }
-
-# RERUN
-if (isNamespaceLoaded("CoAirSensor")) {
-  unloadNamespace("CoAirSensor")
-}
-
-status <- system2(r, c("CMD", "INSTALL", "-l", shQuote(sandbox_lib), "."))
-stopifnot(status == 0L)
-
-loadNamespace("CoAirSensor", lib.loc = sandbox_lib)

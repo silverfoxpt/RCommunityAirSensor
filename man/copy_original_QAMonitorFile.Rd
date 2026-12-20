@@ -7,7 +7,8 @@
 copy_original_QAMonitorFile(
   base_file = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
   new_folder = file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "QATimeshift"),
-  date = .workflow_today()
+  date = .workflow_today(),
+  overwrite = TRUE
 )
 }
 \arguments{
@@ -19,10 +20,13 @@ be placed. Defaults to file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"),
 "CSV", "QATimeshift").}
 
 \item{date}{Date. Date used to compute the month suffix. Defaults to
-Sys.Date().}
+the current date.}
+
+\item{overwrite}{Logical. Replace an existing snapshot for the month.
+Defaults to \code{TRUE}. Use \code{FALSE} to reuse an existing snapshot.}
 }
 \value{
-\code{invisible(TRUE)} after a successful file copy.
+\code{invisible(TRUE)} after copying or reusing the snapshot.
 }
 \description{
 Copies the \code{CAMNMonitorTracking.xlsx} workbook from a records location
@@ -40,11 +44,6 @@ Stops with informative messages when the source file does not exist or the
 copy operation fails.
 }
 
-\examples{
-\dontrun{
-copy_original_QAMonitorFile()
-}
-}
 \concept{addCheckSetupFolder:true}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
@@ -54,3 +53,4 @@ copy_original_QAMonitorFile()
 \concept{removedRawFunctionCalls:true}
 \concept{removedSensitiveInfo:true}
 \concept{role:qualtrics_monthly}
+\keyword{internal}

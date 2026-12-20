@@ -1,0 +1,7 @@
+{
+  "reportId": "ref-day",
+  "reportStatus": "succeeded",
+  "urls": [
+    "https://clarity-report.example.test/ref-day.csv"
+  ]
+}

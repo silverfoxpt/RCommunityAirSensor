@@ -39,10 +39,10 @@ test_that("TC-F03-006: PurpleAir replay saves only available history and logs an
   })
   local_mocked_bindings(ask_yes_no = confirm, .package = "CoAirSensor")
   httptest2::with_mock_api(
-    download(as.Date("2026-05-02"), root, root, "REDACTED_PURPLEAIR_SAMPLE_KEY", is_testing = TRUE)
+    download(as.Date("2026-05-02"), root, root, "synthetic-test-key", is_testing = TRUE)
   )
 
-  # ISSUE-09: compare each sensor and frequency against the recorded response.
+  # ISSUE-09: compare each sensor and frequency against the synthetic response.
   ids <- c("101281", "220159", "225211", "225235", "225243", "225839", "225843")
   expect_length(list.files(folder, pattern = "\\.csv$"), 2L * length(ids))
   for (id in ids) {

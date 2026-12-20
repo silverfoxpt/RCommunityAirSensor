@@ -26,14 +26,7 @@ Loads daily and hourly CSVs with a four- to six-digit sensor index in the
 filename and a \code{time_stamp} column. The filename also determines the frequency.
 The returned lists are named by sensor index.
 }
-\examples{
-\dontrun{
-data <- load_purple_air_data_from_archive(as.Date("2025-01-01"))
-daily_data <- data$Daily
-hourly_data <- data$Hourly
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

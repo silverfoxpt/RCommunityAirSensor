@@ -1,3 +1,7 @@
+# Example for package development
+# create_new_folder("data/csv")
+# create_new_folder("output", "/path/to/project")
+
 #' Create New Folder Directory
 #'
 #' Creates a new folder directory with optional root path specification.
@@ -13,13 +17,6 @@
 #' If root_path is NULL, uses current working directory as base.
 #' Creates nested directories recursively if they don't exist.
 #'
-#' @examples
-#' \dontrun{
-#' create_new_folder("data/csv")
-#' create_new_folder("output", "/path/to/project")
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -28,6 +25,7 @@
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 create_new_folder <- function(folderPath, root_path = NULL) {
   if (is.null(root_path)) {
     root_path <- getwd()
@@ -171,6 +169,9 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
   return(sitesInfo)
 }
 
+# Example for package development
+# ref_codes <- get_reference_site_shortcodes()
+
 #' Get Reference Site Short Codes
 #'
 #' Extracts short codes from reference sites for identifying co-located sensors.
@@ -185,12 +186,6 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
 #' Reads reference site data and extracts short codes to identify co-located sensors.
 #' This eliminates hardcoded values and ensures accuracy when reference sites change.
 #'
-#' @examples
-#' \dontrun{
-#' ref_codes <- get_reference_site_shortcodes()
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -199,6 +194,7 @@ read_monitor_info_from_monitor_tracking <- function(type, listAvailableSensor = 
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 get_reference_site_shortcodes <- function(records_folder = Sys.getenv("RECORDS_ROOT_FOLDER")) {
   # Read reference site data to get current short codes
   reference_data <- read_reference_info_from_monitor_tracking(records_folder = records_folder)
@@ -265,6 +261,13 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
   return(readReferenceTracking)
 }
 
+# Example for package development
+# archive_file_frequency(c(
+#   "CSV/Clarity/20260401-20260430_CN_NY036_Daily.csv",
+#   "PA_Hourly_12345.csv",
+#   "unknown.csv"
+# ))
+
 #' Identify the sampling frequency of archive files
 #'
 #' Reads the frequency from the filename in current and legacy Clarity and
@@ -276,13 +279,7 @@ read_reference_info_from_monitor_tracking <- function(records_folder = Sys.geten
 #' @return A character vector in the same order as `path`. Values are
 #'   `"Daily"`, `"Hourly"`, or `NA_character_` when the filename is missing
 #'   or has no recognizable frequency.
-#' @export
-#' @examples
-#' archive_file_frequency(c(
-#'   "CSV/Clarity/20260401-20260430_CN_NY036_Daily.csv",
-#'   "PA_Hourly_12345.csv",
-#'   "unknown.csv"
-#' ))
+#' @keywords internal
 archive_file_frequency <- function(path) {
   filenames <- basename(path)
   # Older exports place the frequency before the ID. Current PurpleAir exports
@@ -365,6 +362,11 @@ read_purpleair_archive_data <- function(files) {
   purrr::imap(data, ~ dplyr::mutate(.x, startOfPeriod = time_stamp, datasourceId = .y))
 }
 
+# Example for package development
+# data <- load_purple_air_data_from_archive(as.Date("2025-01-01"))
+# daily_data <- data$Daily
+# hourly_data <- data$Hourly
+
 #' Load PurpleAir Data from Archive
 #'
 #' Loads previously saved PurpleAir sensor data from CSV archive files.
@@ -380,14 +382,6 @@ read_purpleair_archive_data <- function(files) {
 #' filename and a `time_stamp` column. The filename also determines the frequency.
 #' The returned lists are named by sensor index.
 #'
-#' @examples
-#' \dontrun{
-#' data <- load_purple_air_data_from_archive(as.Date("2025-01-01"))
-#' daily_data <- data$Daily
-#' hourly_data <- data$Hourly
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -396,6 +390,7 @@ read_purpleair_archive_data <- function(files) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
                                               root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   # Calculate date range for the specified month
@@ -423,6 +418,11 @@ load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
   )
 }
 
+# Example for package development
+# data <- load_clarity_data_from_archive(as.Date("2025-01-01"))
+# daily_data <- data$Daily
+# hourly_data <- data$Hourly
+
 #' Load Clarity Data from Archive
 #'
 #' Loads previously saved Clarity sensor data from CSV archive files.
@@ -440,14 +440,6 @@ load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 #' Clarity sensor filename retain their headers under the ID in the filename.
 #' File labels include archives without usable readings.
 #'
-#' @examples
-#' \dontrun{
-#' data <- load_clarity_data_from_archive(as.Date("2025-01-01"))
-#' daily_data <- data$Daily
-#' hourly_data <- data$Hourly
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -456,6 +448,7 @@ load_purple_air_data_from_archive <- function(startDateOfMonth = Sys.Date(),
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 load_clarity_data_from_archive <- function(startDateOfMonth = Sys.Date(),
                                            root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER")) {
   # Calculate date range for the specified month

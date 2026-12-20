@@ -9,11 +9,18 @@ as CSV files that feed sensor health checks and monthly air quality
 reports. Its Qualtrics workflows collect weekly health checks from site
 contacts and monthly data reviews from an analyst.
 
-## Install from source
+## Installation
 
-Install R 4.4.2 or later and make Pandoc available to R so the
-installation can build the user guides. Clone or download the source
-repository, then run the following from its root directory. [Source
+CoAirSensor requires R 4.4.0 or later. Once CoAirSensor is available on
+CRAN, install it with the following command.
+
+``` r
+install.packages("CoAirSensor")
+```
+
+To install from source, make Pandoc available to R so the installation
+can build the user guides. Clone or download the source repository, then
+run the following from its root directory. [Source
 repository](https://github.com/silverfoxpt/RCommunityAirSensor) ·
 [Download R](https://cran.r-project.org/) · [Install
 Pandoc](https://pandoc.org/installing.html)

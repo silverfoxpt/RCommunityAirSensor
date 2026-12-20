@@ -15,6 +15,7 @@
 #' @return Parsed response body returned by SMTP2GO on success.
 #'
 #' @noRd
+#' @keywords internal
 .send_email_smtp2go_request <- function(payload, api_key,
                                         request_fun = httr2::request,
                                         req_method_fun = httr2::req_method,
@@ -79,6 +80,15 @@ require_smtp2go_acceptance <- function(response) {
   }
 }
 
+# Example for package development
+# response <- send_email_smtp2go(
+#   api_key = "your_api_key",
+#   sender = "sender@example.com",
+#   recipient = "recipient@example.com",
+#   subject = "Test Email",
+#   text_body = "This is a test message"
+# )
+
 #' Send Email via SMTP2GO API
 #'
 #' Sends a plain text email using the SMTP2GO API service.
@@ -97,18 +107,6 @@ require_smtp2go_acceptance <- function(response) {
 #'   [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
 #'
 #'
-#' @examples
-#' \dontrun{
-#' response <- send_email_smtp2go(
-#'   api_key = "your_api_key",
-#'   sender = "sender@example.com",
-#'   recipient = "recipient@example.com",
-#'   subject = "Test Email",
-#'   text_body = "This is a test message"
-#' )
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -117,6 +115,7 @@ require_smtp2go_acceptance <- function(response) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 send_email_smtp2go <- function(api_key, sender, recipient, subject, text_body) {
   .send_email_smtp2go_request(list(
     sender = sender,
@@ -125,6 +124,16 @@ send_email_smtp2go <- function(api_key, sender, recipient, subject, text_body) {
     text_body = text_body
   ), api_key = api_key)
 }
+
+# Example for package development
+# response <- send_email_smtp2go_attachment(
+#   api_key = "your_api_key",
+#   sender = "sender@example.com",
+#   recipient = "recipient@example.com",
+#   subject = "Report",
+#   text_body = "Please find the report attached",
+#   attachment_path = "/path/to/report.pdf"
+# )
 
 #' Send Email with Attachment via SMTP2GO API
 #'
@@ -149,19 +158,6 @@ send_email_smtp2go <- function(api_key, sender, recipient, subject, text_body) {
 #' counts and any failure details provided by the API. See the
 #' [SMTP2GO send reference](https://developers.smtp2go.com/reference/send-standard-email).
 #'
-#' @examples
-#' \dontrun{
-#' response <- send_email_smtp2go_attachment(
-#'   api_key = "your_api_key",
-#'   sender = "sender@example.com",
-#'   recipient = "recipient@example.com",
-#'   subject = "Report",
-#'   text_body = "Please find the report attached",
-#'   attachment_path = "/path/to/report.pdf"
-#' )
-#' }
-#'
-#' @export
 #' @concept role:helper
 #' @concept removedDependencies:true
 #' @concept removedRawFunctionCalls:true
@@ -170,6 +166,7 @@ send_email_smtp2go <- function(api_key, sender, recipient, subject, text_body) {
 #' @concept cleanupComments:true
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
+#' @keywords internal
 send_email_smtp2go_attachment <- function(api_key, sender, recipient, subject, text_body, attachment_path) {
   # Read the attachment locally so the request payload stays deterministic.
   attachment_name <- basename(attachment_path)

@@ -50,20 +50,7 @@ When \code{tb} is \code{NULL}, the function writes a small error file instead of
 Writes a small CSV containing an error message when \code{tb} is \code{NULL}.
 }
 
-\examples{
-\dontrun{
-save_aq_to_csv(
-  sensorId = 12345,
-  tb = data.frame(time_stamp = 1),
-  owner = "Owner",
-  shortcode = "ABC",
-  average = "Daily",
-  foldername = "CSV/PurpleAir",
-  current_date = Sys.Date()
-)
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

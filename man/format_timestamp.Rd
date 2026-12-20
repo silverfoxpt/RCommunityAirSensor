@@ -32,13 +32,7 @@ The target timezone is applied to the output while preserving the instant.
 UTC timestamps use 'Z' suffix, other timezones use numeric offset (e.g., "-05:00").
 Automatically inserts colon in timezone offset for proper ISO 8601 compliance.
 }
-\examples{
-\dontrun{
-formatted <- format_timestamp("2025-01-15T12:00:00Z")
-formatted_est <- format_timestamp("2025-01-15T12:00:00Z", tz = "America/New_York")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

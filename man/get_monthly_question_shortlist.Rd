@@ -15,6 +15,7 @@ A tibble with the monthly question shortlist.
 \description{
 Read monthly question shortlist
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

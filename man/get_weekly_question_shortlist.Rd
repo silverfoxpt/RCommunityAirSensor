@@ -15,6 +15,7 @@ A tibble with the weekly question shortlist.
 \description{
 Read weekly question shortlist
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

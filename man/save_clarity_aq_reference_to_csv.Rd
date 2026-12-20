@@ -32,15 +32,4 @@ Empty reference data or a row without a \code{datasourceId} raises an error
 before any CSV is written.
 }
 
-\examples{
-\dontrun{
-save_clarity_aq_reference_to_csv(
-  tb = reference_data,
-  average = "Hourly",
-  foldername = "/path/to/reference",
-  current_date = Sys.Date()
-)
-}
-
-}
 \keyword{internal}

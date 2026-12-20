@@ -60,7 +60,7 @@ Each provider writes a completion log to `CSV/Exports/`. The
 `OriginDate` is the first day of the archived month, so November
 appears as `2026-11-01` even when the downloader runs in December.
 `COMPLETED` prevents later calls from downloading that month again.
-The following example reads copies of the logs from the project sample.
+The following example reads synthetic completion logs for both providers.
 
 ```{r sample-logs}
 examples <- system.file("extdata", "sensor-examples", package = "CoAirSensor", mustWork = TRUE)
@@ -77,12 +77,10 @@ The sample logs mark April and November complete for both providers.
 For your own download, the same log files sit under
 `file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "Exports")`.
 
-The following excerpts take four hourly rows from each provider's
-November archive. They retain the original timestamps and PM2.5 values
-in µg/m³. The Clarity rows show both ends of each hourly period and
-the raw and value fields. The PurpleAir rows pair the timestamp with
-its ATM and ALT estimates. Device identifiers and other columns are
-omitted from these excerpts.
+The synthetic examples show four hourly rows in each provider's archive
+format, with PM2.5 in µg/m³. The Clarity rows show both ends of each
+hourly period and the raw and value fields. The PurpleAir rows pair the
+timestamp with its ATM and ALT estimates.
 
 ```{r sample-clarity-data}
 clarity_hourly <- read.csv(file.path(examples, "clarity-hourly.csv"))

@@ -17,6 +17,7 @@ Logical. TRUE if all headers are present, FALSE otherwise.
 \description{
 Verifies that all required columns are present in a data frame.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

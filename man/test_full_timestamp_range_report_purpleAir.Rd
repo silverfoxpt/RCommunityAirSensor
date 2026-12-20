@@ -36,6 +36,7 @@ count of missing timestamps.
 Validates that all expected timestamps within a date range are present in the data.
 Useful for checking data collection coverage across specific date intervals.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

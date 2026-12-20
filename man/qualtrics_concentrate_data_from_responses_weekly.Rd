@@ -42,15 +42,10 @@ week's report has already been sent. Earlier weeks require saved response
 and question files and a monitor snapshot for the month of \code{current_date}.
 }
 
-\examples{
-\dontrun{
-qualtrics_concentrate_data_from_responses_weekly(Sys.Date())
-}
-
-}
 \seealso{
 \code{\link{qualtrics_generate_weekly_report}}
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

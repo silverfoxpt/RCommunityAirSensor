@@ -19,6 +19,7 @@ The first \code{SaveData} value matching the filters, or \code{NULL} if none.
 \description{
 Get first SaveData value from weekly log
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

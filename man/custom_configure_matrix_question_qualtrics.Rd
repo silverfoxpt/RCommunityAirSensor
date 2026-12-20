@@ -36,12 +36,7 @@ Populate the \code{questionConfig} object with \code{Choices}, \code{ChoiceOrder
 and optionally \code{Answers}/\code{AnswerOrder}. Display logic for individual
 choices can be attached when provided.
 }
-\examples{
-\dontrun{
-custom_configure_matrix_question_qualtrics(cfg, c("A","B"), list(), c("Yes","No"))
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

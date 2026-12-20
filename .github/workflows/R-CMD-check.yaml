@@ -20,13 +20,11 @@ jobs:
           - {os: windows-latest, r: release, pdf: true}
           - {os: macos-latest, r: release, pdf: true}
           - {os: ubuntu-latest, r: release, pdf: true}
-          - {os: ubuntu-latest, r: '4.4.2', pdf: false}
+          - {os: ubuntu-latest, r: '4.4.0', pdf: false}
     env:
       NOT_CRAN: ${{ matrix.pdf && 'true' || 'false' }}
       R_KEEP_PKG_SOURCE: 'yes'
       _R_CHECK_FORCE_SUGGESTS_: 'true'
-      # Retain the project's R 4.4.2 minimum and report the patch level as a note.
-      _R_CHECK_R_DEPENDS_: note
       TZ: UTC
     steps:
       - uses: actions/checkout@v6

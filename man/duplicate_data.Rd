@@ -19,6 +19,7 @@ Create combined data groupings (with and without PurpleAir/reference
 stations) used by analysis reports. This function preserves the original
 behaviour but centralises the combination logic.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

@@ -42,7 +42,7 @@ qualtrics_update_weekly_template_survey(
 Defaults to \verb{https://usf.az1.qualtrics.com}.}
 }
 \value{
-NULL. Called for side effects (Qualtrics API updates and logging).
+NULL. Called for side effects (snapshot creation, Qualtrics API updates, and logging).
 }
 \description{
 Updates the weekly Qualtrics template survey by refreshing the configured
@@ -53,8 +53,9 @@ completion entry to the weekly update log.
 \strong{Run:}
 \enumerate{
 \item \strong{Validation}: Checks that the API key, survey ID, and question inputs are available.
-\item \strong{Question updates}: Iterates through each question ID and sensor type pair.
-\item \strong{API mutation}: Calls \code{custom_update_matrix_question_qualtrics()} for each pair.
+\item Reuses the current month's tracking workbook snapshot in \verb{CSV/QATimeshift/}
+or copies \code{CAMNMonitorTracking.xlsx} from \code{RECORDS_ROOT_FOLDER} if the snapshot is missing.
+\item \strong{Question updates}: Calls \code{custom_update_matrix_question_qualtrics()} for each question ID and sensor type pair.
 \item \strong{Logging}: Records completion through \code{write_to_weekly_template_update_log()}.
 }
 
@@ -67,6 +68,7 @@ completion entry to the weekly update log.
 \section{Error handling}{
 
 Stops with clear messages if the API key or survey ID is missing, if the question and sensor vectors are empty or different lengths, or if any question ID is missing.
+If a snapshot is needed and the workbook cannot be copied, the function stops before updating Qualtrics.
 }
 
 \examples{

@@ -23,6 +23,7 @@ NULL, called for side effect.
 \description{
 Alias for weekly template update log writer
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

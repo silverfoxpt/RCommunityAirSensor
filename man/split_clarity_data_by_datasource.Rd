@@ -22,12 +22,4 @@ for each specified datasource ID (sensor).
 If no data is found for a datasource ID, returns a data frame with error message.
 This helps identify missing sensors during processing.
 }
-\examples{
-\dontrun{
-sensor_list <- split_clarity_data_by_datasource(
-  data = combined_data,
-  datasourceIds = c("SENSOR001", "SENSOR002")
-)
-}
-
-}
+\keyword{internal}

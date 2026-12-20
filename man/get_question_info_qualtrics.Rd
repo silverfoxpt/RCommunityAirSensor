@@ -24,12 +24,7 @@ A tibble with columns \code{QuestionText} and \code{DataExportTag}.
 Returns a two-column tibble with \code{QuestionText} and \code{DataExportTag} for
 all questions in the survey. HTML tags are removed from question text.
 }
-\examples{
-\dontrun{
-get_question_info_qualtrics("<REDACTED_API_KEY>", "SV_XXXX")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

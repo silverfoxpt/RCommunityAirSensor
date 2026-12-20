@@ -15,6 +15,7 @@ Logical scalar.
 \description{
 Small utility to validate that a character value is not NULL/NA/empty.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

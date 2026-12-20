@@ -29,6 +29,7 @@ A \code{flextable} object.
 \description{
 Produce a \code{flextable} summary table for a list of data sources using readings at or below 500.
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

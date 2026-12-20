@@ -108,6 +108,30 @@ Legacy alias `ISSUE-08`.
 
 **Fixed. Standard R namespaces were modified during tests.** Clock tests now mock package-local functions. Prompt and file-failure tests stub copies of the functions under test, and the isolated weekly retrieval test writes to a scratch folder. [CRAN Repository Policy](https://cran.r-project.org/web/packages/policies.html) · [Testthat mocking guidance](https://testthat.r-lib.org/reference/local_mocked_bindings.html) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [VER-GEN-311](../verification/README.md#ver-gen-311)
 
+### BUG-GEN-121
+
+**Fixed. Rerunning setup could erase the tracking workbook.** With the same accepted records path, setup replaced a populated `CAMNMonitorTracking.xlsx` with a blank template. The setup entry points now preserve the existing file and initialize all three sheets together when the file is missing. An exclusive copy protects a workbook created by another setup while the new template is staged. [REQ-GEN-321](../requirements/README.md#req-gen-321) · [TEST-GEN-682](../testing/README.md#test-gen-682) · [VER-GEN-312](../verification/README.md#ver-gen-312)
+
+### BUG-GEN-122
+
+**Fixed. Local test configuration entered source tarballs.** Harmless files at `.RTestEnviron` and `inst/extdata/.RExtEnvTest` passed the old build rules despite being ignored by Git. The build now explicitly excludes both paths. [REQ-GEN-322](../requirements/README.md#req-gen-322) · [VER-GEN-312](../verification/README.md#ver-gen-312) · [Build exclusions](../../.Rbuildignore)
+
+### BUG-GEN-123
+
+**Fixed in the release files. Bundled examples contained personnel information.** The tracking workbook and personnel roster now use synthetic names and addresses. The workbook email links and personal author metadata were removed. Public sensor and reference data, site identifiers, and roster roles were preserved. [REQ-GEN-323](../requirements/README.md#req-gen-323) · [VER-GEN-312](../verification/README.md#ver-gen-312)
+
+### BUG-GEN-124
+
+**Fixed. Developer scripts triggered a package structure note.** The source tarball included the top-level `packageHelperCode/` directory. The build excludes it now. Run the demo and development sandbox from a repository checkout. [Build exclusions](../../.Rbuildignore) · [VER-GEN-313](../verification/README.md#ver-gen-313)
+
+### BUG-GEN-125
+
+**Fixed. The PDF reference manual could truncate a Qualtrics example.** The `create_display_logic_qualtrics()` example exceeded the Rd line-width limit. The roxygen example and generated help now use a wrapped call. [Example source](../../R/Qualtrics_Helper_LogicAndFlow.R) · [Help topic](../../man/create_display_logic_qualtrics.Rd) · [VER-GEN-313](../verification/README.md#ver-gen-313)
+
+### BUG-GEN-126
+
+**Fixed. The patch-level R minimum triggered a CRAN warning.** The user approved R 4.4.0 after compatibility verification. Package metadata, installation guidance, and the minimum-version CI job now use R 4.4.0. The workflow uses the default severity for R dependency checks. [REQ-GEN-117](../requirements/README.md#req-gen-117) · [VER-GEN-313](../verification/README.md#ver-gen-313)
+
 ## download
 
 ### BUG-DNL-003
@@ -238,7 +262,7 @@ Legacy alias `ISSUE-13`.
 
 ### BUG-MQL-208
 
-**Monthly guard resolved offline and normal live retrieval confirmed by the user.** A zero-row export could replace saved inputs with an unusable export. The monthly retriever now errors immediately after a zero-row fetch, identifying the month and survey and preserving both saved CSVs and their retrieval markers. A later one-row result saved normally in the unit check. A separate workflow replay checked preservation when the client throws. The live client's behavior before any response is available and the scheduler's response-availability check remain open. The equivalent weekly case is queued. [VER-MQL-208](../verification/README.md#ver-mql-208) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [REQ-MQL-209](../requirements/README.md#req-mql-209) · [TEST-MQL-227](../testing/README.md#test-mql-227) · [TEST-MQL-291](../testing/README.md#test-mql-291) · [TEST-WQL-110](../testing/README.md#test-wql-110)
+**Monthly guard resolved offline and normal live retrieval confirmed by the user.** A zero-row export could replace saved inputs with an unusable export. The monthly retriever now errors immediately after a zero-row fetch, identifying the month and survey and preserving both saved CSVs and their retrieval markers. A later one-row result saved normally in the unit check. A separate workflow replay checked preservation when the client throws. The live client's behavior before any response is available and the scheduler's response-availability check remain open. The weekly preservation case passed offline under [BUG-WQL-106](#bug-wql-106). [VER-MQL-208](../verification/README.md#ver-mql-208) · [VER-MQL-336](../verification/README.md#ver-mql-336) · [REQ-MQL-404](../requirements/README.md#req-mql-404) · [REQ-MQL-209](../requirements/README.md#req-mql-209) · [TEST-MQL-227](../testing/README.md#test-mql-227) · [TEST-MQL-291](../testing/README.md#test-mql-291)
 
 ### BUG-MQL-209
 

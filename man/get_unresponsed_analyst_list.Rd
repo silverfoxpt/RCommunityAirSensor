@@ -20,6 +20,7 @@ A tibble of analysts who did not respond.
 \description{
 Get analysts who did not respond (monthly)
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

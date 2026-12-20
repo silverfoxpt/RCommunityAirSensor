@@ -51,12 +51,7 @@ NULL (called for side effects). Invisibly returns NULL on success.
 Retrieve an existing matrix question, update its choices/answers and optional
 display logic, then push the update back to Qualtrics.
 }
-\examples{
-\dontrun{
-custom_update_matrix_question_qualtrics(key, "SV_123", "QID1")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

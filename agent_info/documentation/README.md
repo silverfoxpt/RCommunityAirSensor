@@ -66,7 +66,7 @@ The template updater and sender accept a `base_url` override. Monthly creation u
 
 ### DOC-WQL-001
 
-**Weekly flow.** The template updater changes its designated questions. Creation, sending, reminders, retrieval, and reporting select log entries by week. Retrieval saves the latest response per recipient and the matching question descriptions. The report joins those files to the workbook snapshot for the selected date's calendar month. Invitations and reminders currently default to the system date's snapshot. Weekly authority governs timing, recipients, expiry, and prerequisites. [REQ-WQL-410](../requirements/README.md#req-wql-410) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [Weekly updater](../../R/Qualtrics_Weekly_UpdateTemplateSurvey.R) · [Retrieval help](../../man/qualtrics_retrieve_weekly_response.Rd) · [Weekly report](../../R/Qualtrics_Weekly_GenerateReport.R)
+**Weekly flow.** The template updater changes its designated questions. Creation, sending, reminders, retrieval, and reporting select log entries by week. Retrieval saves the latest response per recipient and the matching question descriptions. The report, invitations, and reminders use the workbook snapshot for the selected date's calendar month. Weekly authority governs timing, recipients, expiry, and prerequisites. [REQ-WQL-410](../requirements/README.md#req-wql-410) · [REQ-WQL-409](../requirements/README.md#req-wql-409) · [BUG-WQL-108](../known_bugs_and_findings/README.md#bug-wql-108) · [Weekly updater](../../R/Qualtrics_Weekly_UpdateTemplateSurvey.R) · [Retrieval help](../../man/qualtrics_retrieve_weekly_response.Rd) · [Weekly report](../../R/Qualtrics_Weekly_GenerateReport.R)
 
 ### DOC-WQL-002
 

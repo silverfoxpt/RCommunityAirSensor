@@ -26,6 +26,7 @@ The newly created mailing list id as a character string.
 \description{
 Create a mailing list in a Qualtrics directory
 }
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}

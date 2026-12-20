@@ -23,12 +23,7 @@ Parsed JSON response from Qualtrics as a list.
 \description{
 Create a new survey resource in Qualtrics using the survey-definitions endpoint.
 }
-\examples{
-\dontrun{
-create_survey("<REDACTED_API_KEY>", "My Survey")
-}
-
-}
+\keyword{internal}
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}
 \concept{cleanupDependenciesNamespace:true}
