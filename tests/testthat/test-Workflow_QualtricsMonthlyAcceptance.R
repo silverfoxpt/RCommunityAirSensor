@@ -6,7 +6,7 @@ test_that("MQ-B01: the May invitation identifies the May review and survey", {
   withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), TZ = "UTC")
   review_date <- as.Date("2026-05-04")
   review_time <- as.POSIXct("2026-05-04 12:00:00", tz = "UTC")
-  local_mocked_bindings(Sys.Date = function() review_date, Sys.time = function() review_time, .package = "base")
+  local_mocked_bindings(.workflow_today = function() review_date, .workflow_now = function() review_time, .package = "CoAirSensor")
 
   imports <- file.path(root, "CSV", "Imports")
   exports <- file.path(root, "CSV", "Exports")
@@ -51,8 +51,7 @@ test_that("MQ-B01: the May invitation identifies the May review and survey", {
     ) {
       stop("Unexpected monthly invitation request: ", req$method, " ", url, call. = FALSE)
     }
-    wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-    requests[[route]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+    requests[[route]] <<- request_json_body(req)
     if (identical(route, "distribution")) log_at_distribution <<- tools::md5sum(monthly_log)
     reply <- list(result = list(id = ids[[route]]), meta = list(
       httpStatus = "200 - OK", requestId = sprintf("00000000-0000-4000-8000-%012d", length(requests))
@@ -95,7 +94,7 @@ test_that("MQ-B02: the PurpleAir checklist includes each eligible device at a sh
   # REQ-MQ-006. SOP F1c v5, section B, requires the checklist to cover
   # each public PurpleAir II by its 4-to-6-digit sensor index.
   review_date <- as.Date("2026-05-18")
-  local_mocked_bindings(Sys.Date = function() review_date, .package = "base")
+  local_mocked_bindings(.workflow_today = function() review_date, .package = "CoAirSensor")
   public_ids <- c("1234", "654321")
   variants <- list(public = public_ids, mixed = c(public_ids, "34567"))
 
@@ -171,8 +170,7 @@ test_that("MQ-B02: the PurpleAir checklist includes each eligible device at a sh
           AnswerOrder = list("7", "4"), NextAnswerId = 8L
         )
       } else {
-        wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-        updates[[question_id]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+        updates[[question_id]] <<- request_json_body(req)
         log_hashes_at_update <<- c(log_hashes_at_update, unname(tools::md5sum(update_log)))
       }
       if (startsWith(url, proxy_host)) reply$meta$notice <- paste("Request proxied to", home_host)
@@ -220,7 +218,7 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
     QUALTRICS_API_KEY = "monthly-issue-mock-token", QUALTRICS_BASE_URL = "monthly.example.test"
   )
   review_date <- as.Date("2026-05-18")
-  local_mocked_bindings(Sys.Date = function() review_date, .package = "base")
+  local_mocked_bindings(.workflow_today = function() review_date, .package = "CoAirSensor")
   csv <- file.path(root, "CSV")
   imports <- file.path(csv, "Imports")
   logs <- file.path(csv, "Exports")
@@ -332,14 +330,10 @@ test_that("MQ-B03: each prior issue keeps its own resolution and follow-up note"
 test_that("MQ-B04: the issue log may keep resolved rows and the next survey shows open issues", {
   # REQ-MQ-008. Resolved rows may remain in the tracker as a log.
   # Only open occurrences carry forward to the next survey.
-  skip_if_not(rmarkdown::pandoc_available(), "Pandoc is required for the monthly PDF")
-  pdf_engine <- Sys.which("pdflatex")
-  skip_if(!nzchar(pdf_engine), "pdfTeX is required for the monthly PDF")
-  pdf_engine_version <- suppressWarnings(system2(pdf_engine, "--version", stdout = TRUE, stderr = TRUE))
-  skip_if(!is.null(attr(pdf_engine_version, "status")), "pdfTeX must be runnable for the monthly PDF")
+  pdf_engine_version <- local_pdf_report_tools()
   cat(
     "MQ-B04 toolchain: rmarkdown", as.character(utils::packageVersion("rmarkdown")),
-    "| Pandoc", as.character(rmarkdown::pandoc_version()), "|", pdf_engine_version[[1L]], "\n"
+    "| Pandoc", as.character(rmarkdown::pandoc_version()), "|", pdf_engine_version, "\n"
   )
 
   root <- normalizePath(withr::local_tempdir(), winslash = "/", mustWork = TRUE)
@@ -349,11 +343,10 @@ test_that("MQ-B04: the issue log may keep resolved rows and the next survey show
     UPLOAD_ROOT_FOLDER = withr::local_tempdir(), RECORDS_ROOT_FOLDER = records,
     REPORT_TEMPLATE_FOLDER = "", TZ = "UTC"
   )
-  withr::local_options(list(tinytex.install_packages = FALSE))
   may_date <- as.Date("2026-05-18")
   june_date <- as.Date("2026-06-18")
   workflow_date <- may_date
-  local_mocked_bindings(Sys.Date = function() workflow_date, .package = "base")
+  local_mocked_bindings(.workflow_today = function() workflow_date, .package = "CoAirSensor")
 
   csv <- file.path(root, "CSV")
   imports <- file.path(csv, "Imports")
@@ -488,8 +481,7 @@ test_that("MQ-B04: the issue log may keep resolved rows and the next survey show
         AnswerOrder = list("7", "4"), NextAnswerId = 8L
       )
     } else {
-      wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-      updates[[question_id]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+      updates[[question_id]] <<- request_json_body(req)
     }
     if (startsWith(url, "https://iad1.qualtrics.com")) reply$meta$notice <- "Request proxied to https://usf.az1.qualtrics.com"
     httr2::response(

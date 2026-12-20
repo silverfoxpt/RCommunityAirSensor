@@ -5,7 +5,7 @@
 \title{Render monthly analysis reports}
 \usage{
 render_monthly_analysis_reports(
-  start_date_of_month = Sys.time(),
+  start_date_of_month = .workflow_now(),
   upload_root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
   pm25_template_path = default_report_template("Analysis_TemplatePM2_5.Rmd"),
   no2_template_path = default_report_template("Analysis_TemplateNO2.Rmd"),
@@ -15,8 +15,8 @@ render_monthly_analysis_reports(
 )
 }
 \arguments{
-\item{start_date_of_month}{Date or date-like value used to select the target month.
-Defaults to today in \code{timezone}.}
+\item{start_date_of_month}{One Date, date string, or timestamp in the data
+month. Defaults to today in \code{timezone}. Dates in the future raise an error.}
 
 \item{upload_root_folder}{Character string specifying the root upload folder.
 Defaults to \code{Sys.getenv("UPLOAD_ROOT_FOLDER")}.}
@@ -41,29 +41,20 @@ An invisible list with the combined analysis \code{data} and the output paths
 \code{pm25_output} and \code{no2_output}.
 }
 \description{
-Loads the monthly Clarity and PurpleAir data, combines them into the report
-structure, and renders the PM2.5 and NO2 analysis templates.
+The monthly analysis reports summarize archived PM2.5 and NO2
+measurements across site groups.
 }
 \details{
-\strong{Run:}
-\enumerate{
-\item Validates the upload root folder and template paths.
-\item Loads the monthly Clarity, Clarity reference, and PurpleAir CSV exports.
-\item Combines the loaded data with \code{duplicate_data()}.
-\item Renders both reports into \code{CSV/Analysis-Report/YYYY-MM} under the upload root.
-}
+The renderer reads daily and hourly CSVs from the Clarity monitor,
+Clarity reference, and PurpleAir archive folders for the selected month.
+It joins measurements to the tracking workbook by device or station ID
+before rendering descriptive statistics and plots from the local data.
 
-\strong{Data processing details:}
-\itemize{
-\item Monthly data are read from the Clarity and PurpleAir export folders.
-\item The combined list is passed to the report templates as \code{myData}.
-\item The \code{debug_turn_on} flag is forwarded to both report templates.
-}
-
-The output month is selected in \code{timezone}. The renderer creates the output
-folder when needed. It uses the filenames \code{Analysis_TemplatePM2_5} and
-\code{Analysis_TemplateNO2} with the extension selected by each template's output
-format. Both bundled templates produce PDFs.
+The selected month in \code{timezone} names the output folder,
+\code{CSV/Analysis-Report/YYYY-MM}, under the upload root. The renderer creates
+the folder if needed and writes \code{Analysis_TemplatePM2_5} and
+\code{Analysis_TemplateNO2} with the extension specified by each template.
+The bundled templates produce PDFs.
 
 \strong{File structure:}
 \preformatted{
@@ -88,7 +79,9 @@ folder cannot be created.
 
 \examples{
 \dontrun{
-render_monthly_analysis_reports(as.Date("2025-01-01"))
+# Requires May archives, the tracking workbook, Pandoc, and LaTeX.
+reports <- render_monthly_analysis_reports(as.Date("2026-05-01"))
+reports$pm25_output
 }
 
 }

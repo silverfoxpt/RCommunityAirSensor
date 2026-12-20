@@ -30,15 +30,14 @@ test_that("TC-F03-006: PurpleAir replay saves only available history and logs an
   answers <- 0L
   download <- save_purpleAir_to_csv
   mockery::stub(download, "interactive", function() TRUE)
-  local_mocked_bindings(
-    readline = function(...) {
-      answers <<- answers + 1L
-      expect_length(list.files(folder), 0L)
-      expect_equal(nrow(utils::read.csv(log_path)), 0L)
-      "Y"
-    },
-    .package = "base"
-  )
+  confirm <- ask_yes_no
+  mockery::stub(confirm, "readline", function(...) {
+    answers <<- answers + 1L
+    expect_length(list.files(folder), 0L)
+    expect_equal(nrow(utils::read.csv(log_path)), 0L)
+    "Y"
+  })
+  local_mocked_bindings(ask_yes_no = confirm, .package = "CoAirSensor")
   httptest2::with_mock_api(
     download(as.Date("2026-05-02"), root, root, "REDACTED_PURPLEAIR_SAMPLE_KEY", is_testing = TRUE)
   )

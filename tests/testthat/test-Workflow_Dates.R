@@ -117,7 +117,7 @@ test_that("TC-F20-005: Qualtrics reports check earlier periods before rendering"
 test_that("TC-F20-006: offline download logs select the preceding month and prevent duplicate calls", {
   # ISSUE-07: all cases select a distinct period under a fixed UTC clock.
   now <- as.POSIXct("2026-05-02 12:00:00", tz = "UTC")
-  local_mocked_bindings(Sys.time = function() now, .package = "base")
+  local_mocked_bindings(.workflow_now = function() now, .package = "CoAirSensor")
   withr::local_envvar(c(CLARITYAPI = "", PURPLEAPI = ""))
   root <- withr::local_tempdir()
   dir.create(file.path(root, "CSV", "Exports"), recursive = TRUE)
@@ -170,7 +170,11 @@ test_that("TC-F20-007: report workflows reject future dates and require earlier 
 test_that("TC-F20-008: monthly analysis defaults to the current month in the reporting timezone", {
   root <- withr::local_tempdir()
   timezone <- "Pacific/Auckland"
-  month <- as.Date(format(Sys.time(), "%Y-%m-01", tz = timezone))
+  withr::local_envvar(TZ = "UTC")
+  # April 30 at 12:30 UTC is already May 1 at 00:30 in Auckland.
+  now <- as.POSIXct("2026-04-30 12:30:00", tz = "UTC")
+  local_mocked_bindings(.workflow_now = function() now, .package = "CoAirSensor")
+  month <- as.Date("2026-05-01")
   report <- render_monthly_analysis_reports
   selected <- list()
   reader <- function(start_date_of_month, ..., timezone) {

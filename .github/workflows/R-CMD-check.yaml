@@ -1,0 +1,55 @@
+name: R package checks
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} (R ${{ matrix.r }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, r: release, pdf: true}
+          - {os: macos-latest, r: release, pdf: true}
+          - {os: ubuntu-latest, r: release, pdf: true}
+          - {os: ubuntu-latest, r: '4.4.2', pdf: false}
+    env:
+      NOT_CRAN: ${{ matrix.pdf && 'true' || 'false' }}
+      R_KEEP_PKG_SOURCE: 'yes'
+      _R_CHECK_FORCE_SUGGESTS_: 'true'
+      # Retain the project's R 4.4.2 minimum and report the patch level as a note.
+      _R_CHECK_R_DEPENDS_: note
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v6
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r }}
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+      - uses: r-lib/actions/setup-tinytex@v2
+        if: matrix.pdf
+        env:
+          TINYTEX_INSTALLER: TinyTeX
+      - name: Install report LaTeX packages
+        if: matrix.pdf
+        run: tlmgr install colortbl multirow threeparttable ulem wrapfig
+      - name: Check PDF tools
+        if: matrix.pdf
+        shell: Rscript {0}
+        run: |
+          stopifnot(rmarkdown::pandoc_available("2.8"), nzchar(Sys.which("pdflatex")))
+          stopifnot(system2("pdflatex", "--version") == 0L)
+      - uses: r-lib/actions/check-r-package@v2

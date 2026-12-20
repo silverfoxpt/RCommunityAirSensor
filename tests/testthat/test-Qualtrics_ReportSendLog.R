@@ -187,7 +187,7 @@ test_that("MQ-I11: accepted monthly report email is recorded and a repeat exits 
   # timing of the send entry, and the earlier-period duplicate guard.
   root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
   fixture <- mq_april_report_fixture(root)
   log_before <- tools::md5sum(fixture$log)
   input_hashes <- tools::md5sum(c(fixture$inputs, fixture$snapshot))
@@ -221,8 +221,7 @@ test_that("MQ-I11: accepted monthly report email is recorded and a repeat exits 
       stop("Unexpected HTTP request while sending the April report: ", req$method, " ", req$url)
     }
     log_at_submission <<- tools::md5sum(fixture$log)
-    wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-    requests[[1L]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+    requests[[1L]] <<- request_json_body(req)
     httr2::response(
       status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
       body = charToRaw('{"request_id":"mq-i11","data":{"succeeded":2,"failed":0,"failures":[]}}')
@@ -269,7 +268,7 @@ test_that("MQ-I12: processing failures and zero successes leave the April report
   # for failed or unconfirmed submissions, even when HTTP status is 200.
   root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
   fixture <- mq_april_report_fixture(root)
   preserved_paths <- c(fixture$log, fixture$inputs, fixture$snapshot)
   original_hashes <- tools::md5sum(preserved_paths)
@@ -307,8 +306,7 @@ test_that("MQ-I12: processing failures and zero successes leave the April report
     ) {
       stop("Unexpected HTTP request while retrying the April report: ", req$method, " ", req$url)
     }
-    wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-    requests[[attempt]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+    requests[[attempt]] <<- request_json_body(req)
     httr2::response(
       status_code = 200L, url = smtp_url, headers = list("Content-Type" = "application/json"),
       body = charToRaw(as.character(jsonlite::toJSON(replies[[attempt]], auto_unbox = TRUE)))
@@ -341,7 +339,7 @@ test_that("MQ-I13: a monthly render error stops submission and preserves the Apr
   # submission and confirmed acceptance before the send entry.
   root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
   fixture <- mq_april_report_fixture(root)
   original_paths <- list.files(root, recursive = TRUE, full.names = TRUE, all.files = TRUE)
   original_hashes <- tools::md5sum(original_paths)

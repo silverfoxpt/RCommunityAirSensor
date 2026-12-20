@@ -1,0 +1,99 @@
+---
+title: "Weekly community surveys"
+description: "Collect site hosts' sensor health checks and summarize their submissions."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Weekly community surveys}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Introduction
+
+The weekly survey asks site hosts to check the monitors at their sites. The
+report shows who submitted a response and summarizes observations such as
+whether a monitor is online, collecting data, or connected to Wi-Fi. Site
+short codes connect hosts to monitors, and recipient email connects each
+submission to the person invited.
+
+## Update the template, create, and send the survey
+
+The workflow uses the hosted weekly template, its question mapping in
+`CSV/Imports/WeeklyUpdateQuestion.csv`, and a dated workbook snapshot in
+`CSV/QATimeshift/`. The snapshot contains the monitor list and the
+`SitesAndHosts` sheet used to prepare the recipient list. A monthly template
+update saves this workbook. Projects that run only weekly surveys can create
+it with `copy_original_QAMonitorFile()`. Repeating that call replaces the
+same month's copy with the current workbook. The account settings and
+current USF host requirement for survey creation are described in
+`vignette("setting-up", package = "CoAirSensor")`.
+
+The template update populates the configured Clarity and PurpleAir
+questions. The next two calls publish a survey for the week and send the
+invitations. Keep the same date when retrieving responses and rendering the
+report so the week and workbook month remain consistent.
+
+```{r weekly-invitation, eval = FALSE}
+library(CoAirSensor)
+
+survey_date <- Sys.Date()
+# If the workbook snapshot for this month is missing:
+# copy_original_QAMonitorFile(date = survey_date)
+
+qualtrics_update_weekly_template_survey()
+qualtrics_create_weekly_survey(current_date = survey_date)
+qualtrics_send_weekly_survey(current_date = survey_date)
+```
+
+## Retrieve the survey responses
+
+Retrieve after at least one host has responded. The retrieval function uses
+the survey ID from the creation log once a `SendSurvey` entry exists for the
+week. It saves the latest submission per recipient email and the question
+descriptions under `CSV/Qualtrics/Weekly/`. An empty export leaves the saved
+CSV files available for a later retry.
+
+```{r weekly-retrieval, eval = FALSE}
+qualtrics_retrieve_weekly_response(current_date = survey_date)
+```
+
+During the active cycle, `qualtrics_send_reminder_email()` uses the saved
+responses to identify site hosts who have yet to respond. The reminder is
+separate from the report email.
+
+## Generate the report and send email
+
+The report reads both saved CSVs and the workbook snapshot. It writes
+`WeeklyCommunitySensorReport - YYYY-MM-DD.pdf` under
+`CSV/Qualtrics/Weekly/Reports/`, where the date is the start of the survey
+week. In the sample, this date is May 17, 2026. The bundled PDF template
+uses Pandoc and LaTeX.
+
+```{r weekly-report, eval = FALSE}
+qualtrics_generate_weekly_report(
+  current_date = survey_date,
+  send_email = FALSE
+)
+```
+
+Set `send_email = TRUE` to submit the PDF through SMTP2GO to the
+`Maintainer` and `Admin` contacts in `CSV/Imports/MainPersonnel.csv`. A
+successful submission adds a `SendReport` entry to
+`CSV/Exports/QualtricsWeeklyLog.csv`. Subsequent report calls for the week
+skip the report once that entry exists.
+
+```{r weekly-qa-snapshot, echo = FALSE, out.width = "100%", fig.cap = "Submission status excerpt from the weekly report for May 17, 2026. Contact and monitor details are covered."}
+knitr::include_graphics("figures/weekly-qa-submission-status.png")
+```
+
+The submitted column shows which host responses the report matched to the
+roster. Sensor conditions appear in a separate section of the report.
+
+## Inner workings
+
+The workbook snapshot supplies the contacts and monitor site codes for the
+weekly workflow. The weekly log connects the published survey to the
+response and question-description files used by the report. Saved responses
+also let the reminder function identify contacts who have yet to respond.
+
+![The weekly workflow updates the template, publishes a survey, invites site contacts from the workbook snapshot, and uses saved responses for reminders and the report.](figures/workflow-weekly-survey.svg)

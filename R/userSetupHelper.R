@@ -118,15 +118,20 @@ save_setup_environment <- function(env_file, values, defaults) {
   accepted
 }
 
-#' Setup Helper Function
+#' Configure a CoAirSensor project
 #'
-#' Interactive setup function that walks users through the complete setup process
-#' for CoAirSensor. Sets up environment variables, creates
-#' necessary folder structures, and initializes tracking files.
+#' The setup helper collects project paths and service credentials in
+#' interactive R. It saves the selected settings and offers to prepare the
+#' project folders and tracking workbook.
 #'
-#' @details On a rerun, setup adds missing settings and asks before replacing an
-#'   existing value. Skipped settings and existing defaults are preserved.
-#'   Folder and workbook setup use the paths accepted during the run.
+#' @details On a rerun, setup adds missing settings and asks before replacing
+#'   an existing value. It preserves skipped settings and existing defaults.
+#'   The folder and workbook prompts use the paths accepted during that run.
+#'
+#'   `RECORDS_ROOT_FOLDER` holds `CAMNMonitorTracking.xlsx`.
+#'   `UPLOAD_ROOT_FOLDER` holds downloads, logs, survey files, and reports.
+#'   Restart R to load the new settings, then populate the workbook before
+#'   running a download or report.
 #'
 #'   After accepting `UPLOAD_ROOT_FOLDER`, setup asks whether to create
 #'   `CSV/Analysis-Report` under it. Monthly analysis reports use a `YYYY-MM`
@@ -149,6 +154,7 @@ save_setup_environment <- function(env_file, values, defaults) {
 #'   the working directory for development. The default saves settings to
 #'   `.Renviron` in the home directory.
 #' @return NULL (invisible). Function is called for its side effects.
+#' @seealso [setup_folder_and_file_structure()], [setup_excel_file()]
 #' @export
 #' @examples
 #' \dontrun{

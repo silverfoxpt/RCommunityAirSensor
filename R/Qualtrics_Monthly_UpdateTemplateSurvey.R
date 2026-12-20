@@ -37,7 +37,7 @@
 copy_original_QAMonitorFile <- function(
   base_file = file.path(Sys.getenv("RECORDS_ROOT_FOLDER"), "CAMNMonitorTracking.xlsx"),
   new_folder = file.path(Sys.getenv("UPLOAD_ROOT_FOLDER"), "CSV", "QATimeshift"),
-  date = Sys.Date()
+  date = .workflow_today()
 ) {
   if (!file.exists(base_file)) {
     stop("Source file not found: ", base_file)
@@ -234,7 +234,7 @@ qualtrics_update_monthly_template_survey <- function(
     root_folder = upload_root_folder, base_url = base_url
   )
 
-  write_to_monthly_template_update_log(Sys.Date(), "UpdateMonthlyTemplate", root_folder = upload_root_folder)
+  write_to_monthly_template_update_log(.workflow_today(), "UpdateMonthlyTemplate", root_folder = upload_root_folder)
 
   invisible(TRUE)
 }

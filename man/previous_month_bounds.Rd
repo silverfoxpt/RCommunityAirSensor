@@ -2,7 +2,7 @@
 % Please edit documentation in R/Helper_Time.R
 \name{previous_month_bounds}
 \alias{previous_month_bounds}
-\title{Calculate Previous Month Date Boundaries}
+\title{Find the previous calendar month's boundaries}
 \usage{
 previous_month_bounds(
   time,
@@ -13,39 +13,42 @@ previous_month_bounds(
 )
 }
 \arguments{
-\item{time}{Date, POSIXct timestamp, or date string used to select a month.}
+\item{time}{One Date, POSIXct timestamp, or date string used as the reference.}
 
-\item{tz}{Character string specifying timezone (default: "UTC")}
+\item{tz}{One timezone name, such as \code{"UTC"} (the default) or
+\code{"America/New_York"}. This determines the reference calendar month
+when \code{time} is a timestamp.}
 
-\item{iso8601}{Logical indicating whether to format as ISO 8601 strings (default: TRUE)}
+\item{iso8601}{Logical. Return ISO 8601 timestamp strings when \code{TRUE}
+(the default). Applies when \code{date_only = FALSE}.}
 
-\item{date_only}{Logical indicating whether to return only date strings (default: FALSE)}
+\item{date_only}{Logical. Return date strings when \code{TRUE}. Defaults to \code{FALSE}.}
 
-\item{nextMonth}{Logical. If \code{TRUE}, use the first instant of the reference
-month as the exclusive end. By default, use the last second of the
-preceding month.}
+\item{nextMonth}{Logical. If \code{TRUE}, return the first day or instant of the
+reference month as the exclusive end. The default is the last day or
+second of the preceding month.}
 }
 \value{
-List with 'start' and 'end' elements containing formatted timestamps
+A list with \code{start} and \code{end} elements. With \code{date_only = TRUE},
+each is a \code{YYYY-MM-DD} string. Otherwise they are ISO 8601 timestamp
+strings when \code{iso8601 = TRUE}, or POSIXct values when \code{FALSE}.
 }
 \description{
-Calculates the start and end timestamps for the previous month relative
-to a given date, with flexible formatting options.
+The function locates the calendar month before the reference date in
+the supplied timezone and returns its boundaries.
 }
 \details{
-When date_only=TRUE, returns "YYYY-MM-DD" format strings.
-When iso8601=TRUE, returns ISO 8601 formatted timestamp strings.
-Otherwise returns POSIXct objects.
+The download functions use UTC to select archive months. A report can
+use a local timezone for the history window and displayed timestamps.
+If the first midnight is skipped, the month begins at the first valid
+instant. If it occurs twice, the month begins at the earlier instant.
 }
 \examples{
-\dontrun{
-# Get previous month boundaries for current date
-bounds <- previous_month_bounds(Sys.Date())
-
-# Get date-only boundaries
-date_bounds <- previous_month_bounds(Sys.Date(), date_only = TRUE)
+previous_month_bounds(as.Date("2026-06-01"), date_only = TRUE)
+previous_month_bounds(as.Date("2026-06-01"), nextMonth = TRUE)
 }
-
+\seealso{
+\code{\link[=save_clarity_to_csv]{save_clarity_to_csv()}}, \code{\link[=save_purpleAir_to_csv]{save_purpleAir_to_csv()}}
 }
 \concept{addRoxygenComments:true}
 \concept{cleanupComments:true}

@@ -85,7 +85,8 @@ test_that("ISSUE-09: Clarity replay preserves sensor and reference rows and comp
 test_that("IT-004a: Clarity requests the exclusive next-month UTC boundary", {
   root <- download_replay_root(withr::local_tempdir())
   request_body <- NULL
-  local_mocked_bindings(interactive = function() FALSE, .package = "base")
+  download <- save_clarity_to_csv
+  mockery::stub(download, "interactive", function() FALSE)
   local_mocked_bindings(
     req_perform = function(req, ...) {
       request_body <<- req$body$data
@@ -96,7 +97,7 @@ test_that("IT-004a: Clarity requests the exclusive next-month UTC boundary", {
 
   for (period in c("day", "hour")) {
     expect_message(
-      save_clarity_to_csv(as.Date("2024-03-02"), root, root, "synthetic", period),
+      download(as.Date("2024-03-02"), root, root, "synthetic", period),
       "Stopped at the synthetic HTTP boundary"
     )
     expect_identical(request_body$outputFrequency, period)
@@ -131,7 +132,8 @@ test_that("IT-005a: empty and unidentified Clarity CSV rows leave the month inco
   header <- "datasourceId,sourceId,startOfPeriod,endOfPeriod\n"
   payload <- NULL
   local_clarity_report_csv(function() payload)
-  local_mocked_bindings(interactive = function() FALSE, .package = "base")
+  download <- save_clarity_to_csv
+  mockery::stub(download, "interactive", function() FALSE)
 
   invalid <- paste0(
     header,
@@ -150,7 +152,7 @@ test_that("IT-005a: empty and unidentified Clarity CSV rows leave the month inco
     payload <- case$csv
 
     expect_message(
-      save_clarity_to_csv(as.Date("2026-05-02"), root, root, "synthetic", "hour"),
+      download(as.Date("2026-05-02"), root, root, "synthetic", "hour"),
       case$error
     )
     expect_identical(readBin(log, "raw", n = file.size(log)), original)

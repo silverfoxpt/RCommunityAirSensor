@@ -152,7 +152,7 @@ test_that("MQ-I08: the historical report uses the newly retrieved April data", {
   selected_root <- withr::local_tempdir()
   default_root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root, REPORT_TEMPLATE_FOLDER = "")
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
 
   csv <- file.path(selected_root, "CSV")
   export_dir <- file.path(csv, "Qualtrics", "Monthly")
@@ -277,7 +277,7 @@ test_that("MQ-I09: a missing historical question file stops the monthly report",
   selected_root <- withr::local_tempdir()
   default_root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = default_root, REPORT_TEMPLATE_FOLDER = "")
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
 
   selected_csv <- file.path(selected_root, "CSV")
   monthly_exports <- file.path("CSV", "Qualtrics", "Monthly")
@@ -361,7 +361,7 @@ test_that("MQ-I10: the current report retains open issues and adds one starred h
   # literal asterisk, and PDF-only logging behavior.
   root <- withr::local_tempdir()
   withr::local_envvar(UPLOAD_ROOT_FOLDER = withr::local_tempdir(), REPORT_TEMPLATE_FOLDER = "")
-  local_mocked_bindings(Sys.Date = function() as.Date("2026-05-18"), .package = "base")
+  local_mocked_bindings(.workflow_today = function() as.Date("2026-05-18"), .package = "CoAirSensor")
 
   csv <- file.path(root, "CSV")
   imports <- file.path(csv, "Imports")

@@ -92,6 +92,22 @@ Legacy alias `ISSUE-08`.
 
 **Resolved. Static analysis reported names supplied by data masks and pipes.** The namespace imports `.data`, `.env`, and `:=` from `rlang`. A package-level declaration identifies the pipe placeholder and the audited column names, including `OriginDate`, `Action`, `timestamp`, and `Tracking Summary`. [VER-GEN-309](../verification/README.md#ver-gen-309) · [VER-GEN-310](../verification/README.md#ver-gen-310) · [Column declarations](../../R/globals.R)
 
+### BUG-GEN-117
+
+**Fixed. Request assertions depended on a loopback web server.** A check with only declared dependencies failed 13 cases because `httr2::req_dry_run()` requires `httpuv` and opens a local socket. Tests now inspect the mocked request, serialize JSON with its configured options and read a QSF upload while the file is still available. This preserves shape, media type, content, and cleanup checks. [httr2 dry run documentation](https://httr2.r-lib.org/reference/req_dry_run.html) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
+### BUG-GEN-118
+
+**Fixed. Parsing local midnight could fail or select the wrong instant.** The report window failed on Windows when Kathmandu skipped the first midnight of January 1986. R documents system-dependent resolution of repeated wall times. Month boundaries now use the first valid instant when midnight is absent and the earlier instant when it repeats. [R date-time conversions](https://stat.ethz.ch/R-manual/R-devel/library/base/html/as.POSIXlt.html) · [REQ-GEN-301](../requirements/README.md#req-gen-301) · [TEST-GEN-911](../testing/README.md#test-gen-911) · [TEST-GEN-912](../testing/README.md#test-gen-912) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
+### BUG-GEN-119
+
+**Fixed. Optional PDF checks could pick an unprobed TeX installation.** Both installed render tests reached the user's TinyTeX installation on Windows after probing a different engine on `PATH`. The shared test helper scopes the TeX Live path to the probed toolchain where applicable and disables downloading LaTeX packages. The two render cases use the same prerequisite checks and skip on CRAN. [TinyTeX reference](https://cran.r-project.org/web/packages/tinytex/refman/tinytex.html) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
+### BUG-GEN-120
+
+**Fixed. Standard R namespaces were modified during tests.** Clock tests now mock package-local functions. Prompt and file-failure tests stub copies of the functions under test, and the isolated weekly retrieval test writes to a scratch folder. [CRAN Repository Policy](https://cran.r-project.org/web/packages/policies.html) · [Testthat mocking guidance](https://testthat.r-lib.org/reference/local_mocked_bindings.html) · [REQ-GEN-320](../requirements/README.md#req-gen-320) · [VER-GEN-311](../verification/README.md#ver-gen-311)
+
 ## download
 
 ### BUG-DNL-003

@@ -1,23 +1,14 @@
 #' Generate Clarity instant report
 #'
-#' Creates the monthly Clarity sensor health report, including current status,
-#' recent hourly data checks, archive validation, and completeness checks, then
-#' renders the result to a PDF report.
+#' The Clarity instant report combines live device status with hourly
+#' quality checks and coverage of the saved monthly archive.
 #'
 #' @details
-#' **Run:**
-#' 1. Validates the output root folder, records root folder, API key, and report template.
-#' 2. Determines the previous month reporting window and output location.
-#' 3. Reads Clarity monitor metadata from the tracking workbook.
-#' 4. Retrieves current status and recent hourly measurements from the Clarity API.
-#' 5. Evaluates sensor malfunction indicators, archive coverage, and completeness.
-#' 6. Renders the report template to a PDF file.
-#'
-#' **Data processing details:**
-#' - Uses unique organization IDs from monitor tracking data to query the Clarity API.
-#' - Normalizes timestamps before report rendering.
-#' - Splits recent hourly data by datasource ID for per-sensor quality checks.
-#' - Joins monitor short codes into each summary table for display in the report.
+#' The function requests hourly history for the previous calendar month in
+#' `timezone` and checks coverage against the corresponding UTC archive
+#' month. It queries device status when the report runs, including for a
+#' historical `current_date`. Maintenance and deployment records can help
+#' interpret the hourly findings.
 #'
 #' **File structure:**
 #' \preformatted{
@@ -26,8 +17,8 @@
 #' }
 #'
 #' @param current_date Date or timestamp used to select the preceding month.
-#'   Defaults to today in the report timezone. The selected month requires saved
-#'   archive data.
+#'   Defaults to today in the report timezone. It also dates the output path.
+#'   The selected month requires saved archive data.
 #' @param upload_root_folder Character string specifying the root folder for report output. Defaults to the `UPLOAD_ROOT_FOLDER` environment variable.
 #' @param records_root_folder Character string specifying the root folder containing `CAMNMonitorTracking.xlsx`. Defaults to the `RECORDS_ROOT_FOLDER` environment variable.
 #' @param clarity_api_key Character string containing the Clarity API key. Defaults to the `CLARITYAPI` environment variable.
@@ -41,17 +32,20 @@
 #' @param timezone IANA timezone for the reporting month, plots and displayed timestamps.
 #'   Defaults to fixed UTC-05:00 (`"Etc/GMT+5"`). Use `"America/New_York"` for Eastern time with daylight saving.
 #'
-#' @return NULL. The function is called for its side effects.
+#' @return Invisibly returns `NULL`. The function writes the report PDF.
 #'
 #' @section Error handling:
-#' Stops with a clear message if folders, credentials, the Excel tracking file, or the report template are missing or invalid.
+#' Stops if required folders, credentials, the tracking workbook, or the
+#' template are missing or invalid, or if the selected archive has no usable data.
 #'
 #' @examples
 #' \dontrun{
-#' generate_clarity_instant_report()
+#' # Requires Clarity credentials, May archives, Pandoc, and LaTeX.
+#' generate_clarity_instant_report(current_date = as.Date("2026-06-01"))
 #' }
 #'
 #' @seealso
+#' \code{\link{save_clarity_to_csv}},
 #' \code{\link{read_monitor_info_from_monitor_tracking}},
 #' \code{\link{test_sensor_malfunction_result_report_clarity}},
 #' \code{\link{test_full_headers_report_clarity}},

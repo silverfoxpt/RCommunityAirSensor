@@ -197,6 +197,27 @@ With the same TeX Live 2026 configuration and `makeindex`, `R CMD Rd2pdf` reprod
 
 `pkgcheck::pkgcheck(goodpractice = TRUE, use_cache = FALSE)` 0.3.4 also ran against the corrected source. It used the previously downloaded public CRAN benchmark data. Its underlying `R CMD check` finished with `Status: OK`. The broader goodpractice report still lists lint, documentation, and metadata findings.
 
+### VER-GEN-311
+
+**Portable source and installed tests.** On December 20, 2026, the tracked baseline at `6c1efbf` passed 225 cases and 1,712 assertions in both the native UTF‑8 and `C` locales. Its installed CRAN check failed 13 request cases because `httpuv` was unavailable and failed the two PDF renders after switching TeX installations. The new Kathmandu test failed against the original month-boundary code. [BUG-GEN-117](../known_bugs_and_findings/README.md#bug-gen-117) · [BUG-GEN-118](../known_bugs_and_findings/README.md#bug-gen-118) · [BUG-GEN-119](../known_bugs_and_findings/README.md#bug-gen-119) · [BUG-GEN-120](../known_bugs_and_findings/README.md#bug-gen-120)
+
+The patched source ran from a disposable checkout on Windows R 4.6.2 UCRT. It used testthat 3.3.2, httr2 1.3.0, lubridate 1.9.5, rmarkdown 2.32, Pandoc 3.14, and TeX Live 2026 pdfTeX 1.40.29. The two installed runs used the same tarball from `R CMD build --no-manual`.
+
+| Run | Assertions passed | Test failures or errors | Skips | Test warnings |
+| --- | ---: | ---: | ---: | ---: |
+| Full source suite, native UTF‑8 and Pacific/Auckland | 1,791 | 0 | 0 | 65 |
+| Installed `R CMD check --as-cran --no-manual`, `C` locale, Pacific/Auckland, `NOT_CRAN=false` | 1,758 | 0 | 2 | 59 |
+| Installed `R CMD check --as-cran --no-manual`, native UTF‑8, UTC, `NOT_CRAN=true` | 1,791 | 0 | 0 | 65 |
+| Four focused files with pdfLaTeX absent from `PATH` | 195 | 0 | 2 | 4 |
+
+The full suite contains 227 cases in 59 files. The CRAN and missing-pdfLaTeX profiles each skipped the real monthly and weekly PDF cases. The PDF-enabled check rendered both reports and exercised mocked delivery from a weekly upload root with spaces. Both installed checks completed installation, examples, tests, and vignette rebuilds. Existing test warnings came from ggplot2 deprecations, plot scale limits, and Qualtrics field splitting. The CRAN profile reported one package-check warning for the approved R 4.4.2 patch-level minimum and two notes for the developer-only `packageHelperCode` directory and a long Rd example line. The CI profile reports the patch-level item as a note, yielding three notes and no package-check errors or warnings. Incoming and system-clock checks were disabled locally because repository and time services were inaccessible. [REQ-GEN-117](../requirements/README.md#req-gen-117) · [TEST-GEN-913](../testing/README.md#test-gen-913) · [R Internals check settings](https://cran.r-project.org/doc/manuals/R-ints.html#Tools)
+
+**Regression evidence.** Choosing the later repeated midnight failed three assertions in [TEST-GEN-912](../testing/README.md#test-gen-912). Turning the SMTP2GO recipient list back into a character vector failed both plain and attached message assertions in [TEST-GEN-881](../testing/README.md#test-gen-881) and failed the request-builder payload assertion. Both mutations ran in disposable copies, which were restored and checked by hash. An installed POSIXct probe at 1985-12-31 18:30 UTC selected January 1 in Kathmandu and ended the December window at 00:15 local time. Covr 4.1.0 recorded 50 of 61 lines, 65 of 77 expressions, and 27 of 36 branches in `R/Helper_Time.R` across the focused helper and workflow-date files.
+
+**Reproduce.** Use [TEST-GEN-903](../testing/README.md#test-gen-903) for the source run, then run the built checks under both modes in the table. The dependency floors cover httr2's request inspectors, lubridate's explicit `roll_dst` rules, and testthat's stable namespace mocking. [httr2 release notes](https://httr2.r-lib.org/news/index.html#httr2-120) · [lubridate release notes](https://lubridate.tidyverse.org/news/index.html#version-190) · [testthat release notes](https://testthat.r-lib.org/news/index.html#testthat-320)
+
+Local run evidence is under `cache/coair-portability-c2bd517a/`. The workflow YAML, runner matrix and source archive exclusions were validated locally. Hosted Linux, macOS, and R 4.4.2 jobs remain pending. [CI workflow](../../.github/workflows/R-CMD-check.yaml)
+
 ## download
 
 ### VER-DNL-003

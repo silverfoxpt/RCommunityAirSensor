@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="437" viewBox="0 0 484 437" role="img" aria-labelledby="title description">
+  <title id="title">Monthly analysis reports</title>
+  <desc id="description">Select the measurement month, load the daily and hourly provider and reference archives, join workbook metadata, summarize site groups, and render the PM2.5 and NO2 PDFs.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36545b"/>
+    </marker>
+    <style>
+      .step { fill: #f6f8f9; stroke: #94a9b0; }
+      .decision { fill: #fcf6e8; stroke: #a58231; }
+      .output { fill: #e4f3ee; stroke: #4e8075; }
+      .connector { fill: none; stroke: #36545b; stroke-width: 1.8; }
+      text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; }
+      .label { fill: #142c34; font-size: 18px; font-weight: 700; }
+      .detail { fill: #28444d; font-size: 15px; }
+      .edge-label { fill: #28444d; font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="484" height="437" fill="#fff"/>
+  <g>
+    <rect class="step" x="25" y="12" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="37">Select the measurement month</text>
+    <text class="detail" x="242" y="57">Use a date in the month to be analyzed</text>
+  </g>
+  <path class="connector" d="M 242 77 V 99" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="99" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="124">Read daily and hourly archives</text>
+    <text class="detail" x="242" y="144">Clarity, Clarity reference, and PurpleAir</text>
+  </g>
+  <path class="connector" d="M 242 164 V 186" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="186" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="211">Match archive series to the workbook</text>
+    <text class="detail" x="242" y="231">Associate device and reference IDs with site metadata</text>
+  </g>
+  <path class="connector" d="M 242 251 V 273" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="step" x="25" y="273" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="298">Prepare summaries by site group</text>
+    <text class="detail" x="242" y="318">Descriptive statistics, trends, and cycles</text>
+  </g>
+  <path class="connector" d="M 242 338 V 360" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="output" x="25" y="360" width="434" height="65" rx="8"/>
+    <text class="label" x="242" y="385">Render the PM2.5 and NO2 PDFs</text>
+    <text class="detail" x="242" y="405">Write them under CSV/Analysis-Report</text>
+  </g>
+</svg>

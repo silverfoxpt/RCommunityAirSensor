@@ -32,7 +32,7 @@ qualtrics_concentrate_monthly_data_from_responses <- function(
 ) {
   current_date <- checked_workflow_date(current_date)
   start_of_current_month <- lubridate::floor_date(current_date, unit = "month")
-  historical <- start_of_current_month < lubridate::floor_date(Sys.Date(), unit = "month")
+  historical <- start_of_current_month < lubridate::floor_date(.workflow_today(), unit = "month")
   files <- get_qualtrics_report_files(
     get_monthly_log(upload_root_folder), start_of_current_month,
     historical, "Monthly", upload_root_folder
@@ -227,7 +227,7 @@ qualtrics_generate_monthly_report <- function(
     output_file = pdfFilePath
   )
 
-  if (start_of_current_month == lubridate::floor_date(Sys.Date(), unit = "month")) {
+  if (start_of_current_month == lubridate::floor_date(.workflow_today(), unit = "month")) {
     original_tracker <- get_unresolved_monitor_log(root_folder = upload_root_folder)
     tracker <- dplyr::rows_update(
       original_tracker, data$UnresolvedUpdates,

@@ -4,8 +4,10 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^vignettes/articles$
 ^\.positai$
 ^\.claude$
+^\.github$
 ^AGENT\.md$
 ^agent_info$
 ^cache$

@@ -19,8 +19,8 @@ generate_clarity_instant_report(
 }
 \arguments{
 \item{current_date}{Date or timestamp used to select the preceding month.
-Defaults to today in the report timezone. The selected month requires saved
-archive data.}
+Defaults to today in the report timezone. It also dates the output path.
+The selected month requires saved archive data.}
 
 \item{upload_root_folder}{Character string specifying the root folder for report output. Defaults to the \code{UPLOAD_ROOT_FOLDER} environment variable.}
 
@@ -44,31 +44,18 @@ Clarity instant-report template otherwise.}
 Defaults to fixed UTC-05:00 (\code{"Etc/GMT+5"}). Use \code{"America/New_York"} for Eastern time with daylight saving.}
 }
 \value{
-NULL. The function is called for its side effects.
+Invisibly returns \code{NULL}. The function writes the report PDF.
 }
 \description{
-Creates the monthly Clarity sensor health report, including current status,
-recent hourly data checks, archive validation, and completeness checks, then
-renders the result to a PDF report.
+The Clarity instant report combines live device status with hourly
+quality checks and coverage of the saved monthly archive.
 }
 \details{
-\strong{Run:}
-\enumerate{
-\item Validates the output root folder, records root folder, API key, and report template.
-\item Determines the previous month reporting window and output location.
-\item Reads Clarity monitor metadata from the tracking workbook.
-\item Retrieves current status and recent hourly measurements from the Clarity API.
-\item Evaluates sensor malfunction indicators, archive coverage, and completeness.
-\item Renders the report template to a PDF file.
-}
-
-\strong{Data processing details:}
-\itemize{
-\item Uses unique organization IDs from monitor tracking data to query the Clarity API.
-\item Normalizes timestamps before report rendering.
-\item Splits recent hourly data by datasource ID for per-sensor quality checks.
-\item Joins monitor short codes into each summary table for display in the report.
-}
+The function requests hourly history for the previous calendar month in
+\code{timezone} and checks coverage against the corresponding UTC archive
+month. It queries device status when the report runs, including for a
+historical \code{current_date}. Maintenance and deployment records can help
+interpret the hourly findings.
 
 \strong{File structure:}
 \preformatted{
@@ -78,16 +65,19 @@ renders the result to a PDF report.
 }
 \section{Error handling}{
 
-Stops with a clear message if folders, credentials, the Excel tracking file, or the report template are missing or invalid.
+Stops if required folders, credentials, the tracking workbook, or the
+template are missing or invalid, or if the selected archive has no usable data.
 }
 
 \examples{
 \dontrun{
-generate_clarity_instant_report()
+# Requires Clarity credentials, May archives, Pandoc, and LaTeX.
+generate_clarity_instant_report(current_date = as.Date("2026-06-01"))
 }
 
 }
 \seealso{
+\code{\link{save_clarity_to_csv}},
 \code{\link{read_monitor_info_from_monitor_tracking}},
 \code{\link{test_sensor_malfunction_result_report_clarity}},
 \code{\link{test_full_headers_report_clarity}},

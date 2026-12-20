@@ -674,7 +674,7 @@ get_monthly_question_info <- function(root_folder = Sys.getenv("UPLOAD_ROOT_FOLD
 #' @concept addRoxygenComments:true
 get_merge_personnel_sensor_list <- function(sensorType = NULL,
                                             root_folder = Sys.getenv("UPLOAD_ROOT_FOLDER"),
-                                            date = Sys.Date()) {
+                                            date = .workflow_today()) {
   # Explanation:
   # Each personnel have a site short code assigned to them
   # Each site can have multiple sensors.

@@ -6,6 +6,7 @@ test_that("weekly retrieval uses and preserves caller-owned Qualtrics settings",
   )
   withr::local_envvar(caller_settings)
   root <- withr::local_tempdir()
+  dir.create(file.path(root, "CSV", "Qualtrics", "Weekly"), recursive = TRUE)
   survey_id <- "SV_weekly"
   fetch_fails <- FALSE
 
@@ -17,7 +18,6 @@ test_that("weekly retrieval uses and preserves caller-owned Qualtrics settings",
     write_to_weekly_log = function(...) invisible(NULL),
     .package = "CoAirSensor"
   )
-  local_mocked_bindings(write.csv = function(...) invisible(NULL), .package = "utils")
   local_mocked_bindings(
     qualtrics_api_credentials = function(...) stop("Unexpected credential setup", call. = FALSE),
     fetch_survey = function(surveyID, verbose) {

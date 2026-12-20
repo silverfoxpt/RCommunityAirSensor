@@ -2,7 +2,7 @@
 % Please edit documentation in R/userSetupHelper.R
 \name{setup_helper}
 \alias{setup_helper}
-\title{Setup Helper Function}
+\title{Configure a CoAirSensor project}
 \usage{
 setup_helper(testing = FALSE)
 }
@@ -15,14 +15,19 @@ the working directory for development. The default saves settings to
 NULL (invisible). Function is called for its side effects.
 }
 \description{
-Interactive setup function that walks users through the complete setup process
-for CoAirSensor. Sets up environment variables, creates
-necessary folder structures, and initializes tracking files.
+The setup helper collects project paths and service credentials in
+interactive R. It saves the selected settings and offers to prepare the
+project folders and tracking workbook.
 }
 \details{
-On a rerun, setup adds missing settings and asks before replacing an
-existing value. Skipped settings and existing defaults are preserved.
-Folder and workbook setup use the paths accepted during the run.
+On a rerun, setup adds missing settings and asks before replacing
+an existing value. It preserves skipped settings and existing defaults.
+The folder and workbook prompts use the paths accepted during that run.
+
+\code{RECORDS_ROOT_FOLDER} holds \code{CAMNMonitorTracking.xlsx}.
+\code{UPLOAD_ROOT_FOLDER} holds downloads, logs, survey files, and reports.
+Restart R to load the new settings, then populate the workbook before
+running a download or report.
 
 After accepting \code{UPLOAD_ROOT_FOLDER}, setup asks whether to create
 \code{CSV/Analysis-Report} under it. Monthly analysis reports use a \code{YYYY-MM}
@@ -46,4 +51,7 @@ and \href{https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-S
 setup_helper()
 setup_helper(testing = TRUE)  # For development only
 }
+}
+\seealso{
+\code{\link[=setup_folder_and_file_structure]{setup_folder_and_file_structure()}}, \code{\link[=setup_excel_file]{setup_excel_file()}}
 }

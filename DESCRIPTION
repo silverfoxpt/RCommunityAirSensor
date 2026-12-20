@@ -31,10 +31,10 @@ Imports:
     glue,
     grDevices,
     grid,
-    httr2,
+    httr2 (>= 1.2.0),
     jsonlite,
     knitr,
-    lubridate,
+    lubridate (>= 1.9.0),
     mime,
     officer,
     patchwork,
@@ -57,5 +57,5 @@ Imports:
 Suggests:
     httptest2,
     mockery,
-    testthat (>= 3.0.0)
+    testthat (>= 3.2.0)
 Config/testthat/edition: 3

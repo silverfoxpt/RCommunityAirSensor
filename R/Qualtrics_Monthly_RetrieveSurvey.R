@@ -1,17 +1,15 @@
-#' Retrieve Monthly Survey Responses from Qualtrics API
+#' Retrieve monthly Qualtrics survey responses
 #'
-#' Download the latest monthly responses for a Qualtrics survey, keep only the
-#' most recent response per recipient, and save both the response table and a
-#' question description file to the specified upload folder.
+#' Monthly report generation uses a saved response table and a question
+#' description file. The function fetches the Qualtrics export and saves
+#' its question descriptions alongside the latest submission per recipient
+#' email.
 #'
 #' @details
-#' **Run:**
-#' 1. Validates required parameters and environment values
-#' 2. Uses `current_date` to select a month with a `SendSurvey` log entry
-#' 3. Looks up the survey id from the monthly log unless `surveyId` is provided
-#' 4. Retrieves the survey responses using the caller's Qualtrics configuration
-#' 5. Keeps only the latest response per `RecipientEmail`
-#' 6. Writes response and question description CSVs to the upload folder
+#' Retrieval requires a `SendSurvey` entry for the selected month. The
+#' function selects submissions by `RecordedDate`, writes both CSVs to
+#' `CSV/Qualtrics/Monthly/` under the upload root, and records their names in
+#' the monthly log. A successful fetch replaces existing CSVs for that month.
 #'
 #' During package setup, [setup_helper()] saves `QUALTRICS_API_KEY` and
 #' `QUALTRICS_BASE_URL`. Restart R after setup to load the saved settings.
@@ -29,8 +27,9 @@
 #' @param current_date Date. Date used to determine the target month. Defaults
 #'   to `Sys.Date()`.
 #'
-#' @return A named list with paths to the written files (invisibly). NULL is
-#'   returned invisibly on early exit (e.g. when survey has not been sent).
+#' @return Invisibly returns a list with character paths `main` (responses)
+#'   and `question_desc` (the question map), or `NULL` if the survey has
+#'   yet to be sent.
 #'
 #' @section Error handling:
 #' The function stops with a clear message if `upload_root_folder` or the
@@ -39,10 +38,12 @@
 #'
 #' @examples
 #' \dontrun{
-#' qualtrics_retrieve_monthly_response(upload_root_folder = "C:/project/uploads")
+#' # After the analyst submits a response for the selected month.
+#' files <- qualtrics_retrieve_monthly_response(current_date = as.Date("2026-06-01"))
+#' files$main
 #' }
 #'
-#' @seealso `get_monthly_log`, `write_to_monthly_log`
+#' @seealso [qualtrics_send_monthly_survey()], [qualtrics_generate_monthly_report()]
 #'
 #' @export
 #' @concept role:download

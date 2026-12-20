@@ -42,6 +42,10 @@ report_time <- function(timestamp, timezone) {
   lubridate::with_tz(instant, tzone = timezone)
 }
 
+# Keep clock mocks inside the package during tests.
+.workflow_today <- function() Sys.Date()
+.workflow_now <- function() Sys.time()
+
 #' Convert and check workflow dates
 #'
 #' `report_date_in_timezone()` takes the calendar date of a POSIX timestamp
@@ -74,7 +78,7 @@ checked_workflow_date <- function(date, argument = "current_date", timezone = NU
   if (!is.finite(date_value)) {
     stop(argument, " must specify one valid date.", call. = FALSE)
   }
-  today <- if (is.null(timezone)) Sys.Date() else as.Date(Sys.time(), tz = timezone)
+  today <- if (is.null(timezone)) .workflow_today() else as.Date(.workflow_now(), tz = timezone)
   if (date_value > today) {
     stop(argument, " cannot select a future date: ", date_value, call. = FALSE)
   }
@@ -105,34 +109,36 @@ report_template_params <- function(path, params, timezone) {
   params
 }
 
-#' Calculate Previous Month Date Boundaries
+#' Find the previous calendar month's boundaries
 #'
-#' Calculates the start and end timestamps for the previous month relative
-#' to a given date, with flexible formatting options.
+#' The function locates the calendar month before the reference date in
+#' the supplied timezone and returns its boundaries.
 #'
-#' @param time Date, POSIXct timestamp, or date string used to select a month.
-#' @param tz Character string specifying timezone (default: "UTC")
-#' @param iso8601 Logical indicating whether to format as ISO 8601 strings (default: TRUE)
-#' @param date_only Logical indicating whether to return only date strings (default: FALSE)
-#' @param nextMonth Logical. If `TRUE`, use the first instant of the reference
-#'   month as the exclusive end. By default, use the last second of the
-#'   preceding month.
+#' @param time One Date, POSIXct timestamp, or date string used as the reference.
+#' @param tz One timezone name, such as `"UTC"` (the default) or
+#'   `"America/New_York"`. This determines the reference calendar month
+#'   when `time` is a timestamp.
+#' @param iso8601 Logical. Return ISO 8601 timestamp strings when `TRUE`
+#'   (the default). Applies when `date_only = FALSE`.
+#' @param date_only Logical. Return date strings when `TRUE`. Defaults to `FALSE`.
+#' @param nextMonth Logical. If `TRUE`, return the first day or instant of the
+#'   reference month as the exclusive end. The default is the last day or
+#'   second of the preceding month.
 #'
-#' @return List with 'start' and 'end' elements containing formatted timestamps
+#' @return A list with `start` and `end` elements. With `date_only = TRUE`,
+#'   each is a `YYYY-MM-DD` string. Otherwise they are ISO 8601 timestamp
+#'   strings when `iso8601 = TRUE`, or POSIXct values when `FALSE`.
 #'
 #' @details
-#' When date_only=TRUE, returns "YYYY-MM-DD" format strings.
-#' When iso8601=TRUE, returns ISO 8601 formatted timestamp strings.
-#' Otherwise returns POSIXct objects.
+#' The download functions use UTC to select archive months. A report can
+#' use a local timezone for the history window and displayed timestamps.
+#' If the first midnight is skipped, the month begins at the first valid
+#' instant. If it occurs twice, the month begins at the earlier instant.
 #'
 #' @examples
-#' \dontrun{
-#' # Get previous month boundaries for current date
-#' bounds <- previous_month_bounds(Sys.Date())
-#'
-#' # Get date-only boundaries
-#' date_bounds <- previous_month_bounds(Sys.Date(), date_only = TRUE)
-#' }
+#' previous_month_bounds(as.Date("2026-06-01"), date_only = TRUE)
+#' previous_month_bounds(as.Date("2026-06-01"), nextMonth = TRUE)
+#' @seealso [save_clarity_to_csv()], [save_purpleAir_to_csv()]
 #'
 #' @export
 #' @concept role:helper
@@ -144,24 +150,18 @@ report_template_params <- function(path, params, timezone) {
 #' @concept cleanupDependenciesNamespace:true
 #' @concept addRoxygenComments:true
 previous_month_bounds <- function(time, tz = "UTC", iso8601 = TRUE, date_only = FALSE, nextMonth = FALSE) {
-  # Convert the input time to a POSIXct object in the specified timezone
-  if (inherits(time, "Date")) time <- as.character(time)
-  time <- as.POSIXct(time, tz = tz)
+  # Calendar inputs already name a local date. Only instants need a timezone
+  # conversion to determine the reference month.
+  calendar_tz <- if (inherits(time, "Date") || is.character(time)) "UTC" else tz
+  time <- as.POSIXct(time, tz = calendar_tz)
+  current_month <- as.Date(format(time, "%Y-%m-01", tz = calendar_tz), format = "%Y-%m-%d")
+  previous_month <- lubridate::floor_date(current_month - 1L, "month")
 
-  # Determine the first moment of the current month at midnight
-  current_month_start <- as.POSIXct(format(time, "%Y-%m-01 00:00:00", tz = tz), tz = tz)
-
-  # The last moment of the previous month is one second before the current month begins
-  previous_month_end <- current_month_start - 1
-
-  # The first moment of the previous month is at midnight on its first day
-  previous_month_start <- as.POSIXct(
-    paste0(format(previous_month_end, "%Y-%m-01", tz = tz), " 00:00:00"),
-    tz = tz
-  )
-
-  # Choose the appropriate end timestamp based on the nextMonth parameter
-  chosen_end <- if (nextMonth) current_month_start else previous_month_end
+  # Resolve missing or repeated midnights explicitly across platforms.
+  roll_dst <- c("boundary", "pre")
+  current_month_start <- lubridate::force_tz(current_month, tzone = tz, roll_dst = roll_dst)
+  previous_month_start <- lubridate::force_tz(previous_month, tzone = tz, roll_dst = roll_dst)
+  chosen_end <- if (nextMonth) current_month_start else current_month_start - 1
 
   # If only the day is required, return in "YYYY-MM-DD" format
   if (date_only) {

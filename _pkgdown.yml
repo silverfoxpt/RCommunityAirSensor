@@ -2,3 +2,79 @@ url: ~
 template:
   bootstrap: 5
 
+navbar:
+  structure:
+    left: [reference, articles, development_sandbox]
+  components:
+    development_sandbox:
+      text: Development Sandbox
+      href: articles/development-sandbox.html
+
+articles:
+  - title: Getting started
+    navbar: Getting started
+    contents:
+      - introduction
+      - setting-up
+  - title: Data workflows
+    navbar: Data workflows
+    contents:
+      - download-monthly-data
+      - monthly-qa-surveys
+      - weekly-community-surveys
+      - sensor-reports
+  - title: Concepts and methods
+    navbar: Concepts and methods
+    contents:
+      - data-model-and-conventions
+      - data-anomalies-screening
+      - data-quality-and-traceability
+  - title: Development
+    contents:
+      - articles/development-sandbox
+
+reference:
+  - title: Set up a monitoring project
+    contents:
+      - setup_helper
+      - setup_excel_file
+      - setup_folder_and_file_structure
+      - check_folder_and_file_structure
+      - check_excel_file
+      - read_monitor_info_from_monitor_tracking
+      - read_reference_info_from_monitor_tracking
+  - title: Download and read monthly archives
+    contents:
+      - previous_month_bounds
+      - save_clarity_to_csv
+      - save_purpleAir_to_csv
+      - load_data_from_month_clarity
+      - load_data_from_month_purpleAir
+  - title: Generate sensor reports
+    contents:
+      - generate_clarity_instant_report
+      - generate_purple_air_instant_report
+      - render_monthly_analysis_reports
+  - title: Run monthly Qualtrics surveys
+    contents:
+      - qualtrics_update_monthly_template_survey
+      - qualtrics_create_monthly_survey
+      - qualtrics_send_monthly_survey
+      - qualtrics_retrieve_monthly_response
+      - qualtrics_generate_monthly_report
+  - title: Run weekly Qualtrics surveys
+    contents:
+      - qualtrics_update_weekly_template_survey
+      - qualtrics_create_weekly_survey
+      - qualtrics_send_weekly_survey
+      - qualtrics_send_reminder_email
+      - qualtrics_retrieve_weekly_response
+      - qualtrics_generate_weekly_report
+  - title: Workflow helpers
+    contents:
+      - '-matches("^(setup_(helper|excel_file|folder_and_file_structure)|check_(excel_file|folder_and_file_structure))$")'
+      - '-matches("^read_(monitor|reference)_info_from_monitor_tracking$")'
+      - '-matches("^(previous_month_bounds|save_(clarity|purpleAir)_to_csv|load_data_from_month_(clarity|purpleAir))$")'
+      - '-matches("^(generate_(clarity|purple_air)_instant_report|render_monthly_analysis_reports)$")'
+      - '-matches("^qualtrics_(update_(weekly|monthly)_template_survey|create_(weekly|monthly)_survey|send_(weekly|monthly)_survey|send_reminder_email|retrieve_(weekly|monthly)_response|generate_(weekly|monthly)_report)$")'
+

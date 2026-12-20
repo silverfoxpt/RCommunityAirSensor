@@ -22,7 +22,9 @@ f09_run_setup <- function(original = NULL, smtp = FALSE, qualtrics = FALSE,
     "Enter your Qualtrics Directory ID:" = "DIR-test"
   )
   if (fail_rename) {
-    local_mocked_bindings(file.rename = function(...) FALSE, .package = "base")
+    save_settings <- save_setup_environment
+    mockery::stub(save_settings, "file.rename", function(...) FALSE)
+    local_mocked_bindings(save_setup_environment = save_settings, .package = "CoAirSensor")
   }
   local_mocked_bindings(
     ask_yes_no = function(prompt) {

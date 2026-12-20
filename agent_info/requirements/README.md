@@ -62,7 +62,7 @@ Legacy alias `REQ-F09-002`. Mapped cases [TEST-GEN-019](../testing/README.md#tes
 
 **Minimum R version. User-approved.** Declare R 4.4.2 or later in `DESCRIPTION`, verify package and dependency constraints on 4.4.2 and retain the standalone version note for manuscript revisions. [DOC-GEN-001](../documentation/README.md#doc-gen-001) · [VER-GEN-017](../verification/README.md#ver-gen-017)
 
-Legacy alias `REQ-F17-002`. Mapped cases [TEST-DNL-101](../testing/README.md#test-dnl-101) · [TEST-GEN-846](../testing/README.md#test-gen-846).
+Legacy alias `REQ-F17-002`. Mapped cases [TEST-DNL-101](../testing/README.md#test-dnl-101) · [TEST-GEN-846](../testing/README.md#test-gen-846) · [TEST-GEN-913](../testing/README.md#test-gen-913).
 
 ### REQ-GEN-119
 
@@ -92,7 +92,7 @@ Legacy alias `REQ-F20-003`. Mapped cases [TEST-GEN-003](../testing/README.md#tes
 
 **Calendar helpers. Documented.** Return the requested representation of previous-month bounds and duration. Use an independent calendar oracle including leap months and the documented last-second and exclusive next-month modes. [DOC-DNL-002](../documentation/README.md#doc-dnl-002)
 
-Legacy alias `REQ-UT-001`. Mapped cases [TEST-DNL-001](../testing/README.md#test-dnl-001).
+Legacy alias `REQ-UT-001`. Mapped cases [TEST-DNL-001](../testing/README.md#test-dnl-001) · [TEST-GEN-911](../testing/README.md#test-gen-911) · [TEST-GEN-912](../testing/README.md#test-gen-912).
 
 ### REQ-GEN-311
 
@@ -111,6 +111,12 @@ Legacy alias `REQ-UT-014`. Mapped cases [TEST-GEN-020](../testing/README.md#test
 **Directory and site code helpers. Documented.** Create the requested local directory and return unique, nonempty reference shortcodes as appropriate. [DOC-GEN-002](../documentation/README.md#doc-gen-002)
 
 Legacy alias `REQ-UT-019`. Mapped cases [TEST-GEN-003](../testing/README.md#test-gen-003).
+
+### REQ-GEN-320
+
+**Portable offline package tests. User-requested.** Run installed-package checks on Windows, macOS, and Linux, including the [REQ-GEN-117](#req-gen-117) minimum on Linux. Provider checks use local fixtures or in-memory requests, synthetic credentials, and temporary files. Tests that render a PDF use a provisioned Pandoc and pdfLaTeX toolchain. Routine CRAN checks run the portable suite with rendering-specific cases skipped. [CRAN Repository Policy](https://cran.r-project.org/web/packages/policies.html) · [Writing R Extensions](https://cran.r-project.org/doc/manuals/R-exts.html#Writing-portable-packages)
+
+Mapped checks [TEST-GEN-913](../testing/README.md#test-gen-913) · [TEST-MQL-244](../testing/README.md#test-mql-244) · [TEST-WQL-668](../testing/README.md#test-wql-668). [VER-GEN-311](../verification/README.md#ver-gen-311)
 
 ## download
 

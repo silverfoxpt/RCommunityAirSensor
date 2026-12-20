@@ -211,7 +211,7 @@ test_that("TC-F04-011: monthly template uses the selected snapshot, question fil
 
 test_that("MQ-I01: the monthly template uses the dated workbook and updates all selected questions", {
   today <- as.Date("2026-05-18")
-  local_mocked_bindings(Sys.Date = function() today, .package = "base")
+  local_mocked_bindings(.workflow_today = function() today, .package = "CoAirSensor")
   roots <- qualtrics_workflow_files()
   imports <- file.path(roots$b, "CSV", "Imports")
   source_workbook <- file.path(roots$records, "CAMNMonitorTracking.xlsx")
@@ -277,9 +277,7 @@ test_that("MQ-I01: the monthly template uses the dated workbook and updates all 
       if (identical(request$method, "GET")) {
         reply$result <- templates[[id]]
       } else {
-        wire <- capture.output(httr2::req_dry_run(request, pretty_json = FALSE))
-        expect_true(any(grepl("^Content-Type: application/json", wire, ignore.case = TRUE)))
-        captured$writes[[id]] <- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+        captured$writes[[id]] <- request_json_body(request)
         captured$log_lines <- c(captured$log_lines, length(readLines(update_log)))
       }
       if (startsWith(url, proxy_host)) {
@@ -322,7 +320,7 @@ test_that("MQ-I01: the monthly template uses the dated workbook and updates all 
 
 test_that("MQ-I02: a failed follow-up question update leaves the template log untouched", {
   today <- as.Date("2026-05-18")
-  local_mocked_bindings(Sys.Date = function() today, .package = "base")
+  local_mocked_bindings(.workflow_today = function() today, .package = "CoAirSensor")
   roots <- qualtrics_workflow_files()
   imports <- file.path(roots$b, "CSV", "Imports")
   exports <- file.path(roots$b, "CSV", "Exports")
@@ -535,7 +533,7 @@ test_that("MQ-I04: the sender submits the logged monthly survey to the analyst o
   preserved_hashes <- tools::md5sum(preserved_files)
 
   now <- as.POSIXct("2026-05-18 12:00:00", tz = "UTC")
-  local_mocked_bindings(Sys.time = function() now, .package = "base")
+  local_mocked_bindings(.workflow_now = function() now, .package = "CoAirSensor")
   create_list_and_contact <- create_and_add_contact_from_personnel_list
   mockery::stub(create_list_and_contact, "Sys.sleep", function(seconds) invisible(NULL))
   local_mocked_bindings(
@@ -568,8 +566,7 @@ test_that("MQ-I04: the sender submits the logged monthly survey to the analyst o
       stop("Unexpected monthly Qualtrics request: ", req$method, " ", url)
     }
     calls <<- c(calls, route)
-    wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-    bodies[[route]] <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+    bodies[[route]] <<- request_json_body(req)
     if (identical(route, "distribution")) {
       log_hash_at_submission <<- tools::md5sum(monthly_log)
     }
@@ -623,7 +620,7 @@ test_that("MQ-I05: an HTTP 500 from distribution leaves the monthly send eligibl
   original_hashes <- tools::md5sum(fixture_paths)
 
   now <- as.POSIXct("2026-05-18 12:00:00", tz = "UTC")
-  local_mocked_bindings(Sys.time = function() now, .package = "base")
+  local_mocked_bindings(.workflow_now = function() now, .package = "CoAirSensor")
   create_list_and_contact <- create_and_add_contact_from_personnel_list
   mockery::stub(create_list_and_contact, "Sys.sleep", function(seconds) invisible(NULL))
   local_mocked_bindings(
@@ -652,8 +649,7 @@ test_that("MQ-I05: an HTTP 500 from distribution leaves the monthly send eligibl
     calls <<- c(calls, route)
     reply <- list(meta = list(requestId = sprintf("00000000-0000-4000-8000-%012d", length(calls))))
     if (identical(route, "distribution")) {
-      wire <- capture.output(httr2::req_dry_run(req, pretty_json = FALSE))
-      attempted_distribution <<- jsonlite::fromJSON(grep("^\\{", wire, value = TRUE), simplifyVector = FALSE)
+      attempted_distribution <<- request_json_body(req)
       status <- 500L
       reply$meta$httpStatus <- "500 - Internal Server Error"
       reply$meta$error <- list(
