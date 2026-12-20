@@ -11,7 +11,7 @@ contacts and monthly data reviews from an analyst.
 
 ## Install from source
 
-Install R 4.4.2 or later and make Pandoc available to R so the
+Install R 4.4.0 or later and make Pandoc available to R so the
 installation can build the user guides. Clone or download the source
 repository, then run the following from its root directory. [Source
 repository](https://github.com/silverfoxpt/RCommunityAirSensor) ·

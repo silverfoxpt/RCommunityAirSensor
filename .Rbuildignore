@@ -16,3 +16,4 @@
 ^LICENSE\.md$
 ^\.RTestEnviron$
 ^inst/extdata/\.RExtEnvTest$
+^packageHelperCode$

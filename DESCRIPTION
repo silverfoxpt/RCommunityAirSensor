@@ -20,7 +20,7 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 VignetteBuilder: knitr
 Depends:
-    R (>= 4.4.2)
+    R (>= 4.4.0)
 Imports:
     base64enc,
     curl,

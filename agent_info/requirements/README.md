@@ -60,7 +60,7 @@ Legacy alias `REQ-F09-002`. Mapped cases [TEST-GEN-019](../testing/README.md#tes
 
 ### REQ-GEN-117
 
-**Minimum R version. User-approved.** Declare R 4.4.2 or later in `DESCRIPTION`, verify package and dependency constraints on 4.4.2 and retain the standalone version note for manuscript revisions. [DOC-GEN-001](../documentation/README.md#doc-gen-001) · [VER-GEN-017](../verification/README.md#ver-gen-017)
+**Minimum R version. User-approved.** Declare R 4.4.0 or later in `DESCRIPTION`, verify package and dependency constraints on 4.4.0, and retain the standalone version note for manuscript revisions. The verified R 4.4.0 baseline supersedes the earlier 4.4.2 decision. [DOC-GEN-001](../documentation/README.md#doc-gen-001) · [VER-GEN-313](../verification/README.md#ver-gen-313)
 
 Legacy alias `REQ-F17-002`. Mapped cases [TEST-DNL-101](../testing/README.md#test-dnl-101) · [TEST-GEN-846](../testing/README.md#test-gen-846) · [TEST-GEN-913](../testing/README.md#test-gen-913).
 

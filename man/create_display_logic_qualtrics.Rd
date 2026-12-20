@@ -36,7 +36,9 @@ The returned list follows the Qualtrics API structure for a BooleanExpression
 with a single If clause.
 }
 \examples{
-create_display_logic_qualtrics("EmbeddedField", "RecipientEmail", "EqualTo", "me@example.com", "Expression")
+create_display_logic_qualtrics(
+  "EmbeddedField", "RecipientEmail", "EqualTo", "me@example.com", "Expression"
+)
 
 }
 \concept{addRoxygenComments:true}

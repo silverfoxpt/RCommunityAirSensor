@@ -226,6 +226,14 @@ The source build used `R CMD build --no-manual` on Windows R 4.6.2 with testthat
 
 The installed weekly contact reader and main roster reader loaded the sanitized fixtures. The built tarball passed installation, examples, installed tests, and vignette rebuilds under `R CMD check --as-cran --no-manual` with `NOT_CRAN=true`, UTC, UTF-8, and TeX Live 2026. The tests passed 1,793 assertions with 65 existing test warnings and zero failures or skips, including both Qualtrics PDF cases. The package check reported the existing R 4.4.2 patch-level warning and notes for the `packageHelperCode` directory and long Rd example line. Remote incoming and system-clock checks were disabled for this local run. [TEST-GEN-903](../testing/README.md#test-gen-903) · [VER-GEN-311](#ver-gen-311)
 
+### VER-GEN-313
+
+**CRAN check cleanup and minimum R verification.** On December 20, 2026, a tracked copy of `acf9ef5` with the release fixes produced a source tarball with R 4.6.2. The archive excluded `packageHelperCode/` and the two local configuration paths, and it contained all nine vignettes. The standard R dependency check, top-level file check, and Rd line-width check all passed. [BUG-GEN-124](../known_bugs_and_findings/README.md#bug-gen-124) · [BUG-GEN-125](../known_bugs_and_findings/README.md#bug-gen-125) · [BUG-GEN-126](../known_bugs_and_findings/README.md#bug-gen-126)
+
+The same tarball ran on Windows R 4.6.2 and R 4.4.0 UCRT with `R CMD check --as-cran --no-manual` and `NOT_CRAN=true`. Both installed suites passed 1,793 assertions with zero failures or skips, including both Qualtrics PDF cases. The test runners logged 65 warnings on R 4.6.2 and 70 on R 4.4.0. The R 4.6.2 package check ended with `Status: OK`. The initial R 4.4.0 run warned that it could not find qpdf. A supplemental check with qpdf 11.9.1 on the same tarball used `--no-tests` after the suite had passed. Installation, examples, help, and vignette rebuilds passed. The older checker reported one note about the 27 non-default imports. [REQ-GEN-117](../requirements/README.md#req-gen-117) · [TEST-GEN-913](../testing/README.md#test-gen-913)
+
+The R 4.4.0 run used the archived CRAN Windows installer extracted into a temporary runtime, with 106 packages from CRAN's R 4.4 binary repository in a separate library. Relevant versions were httr2 1.2.2, lubridate 1.9.5, testthat 3.3.2, and rmarkdown 2.31. Both PDF runs used Pandoc 3.14 and TeX Live 2026. The network-enabled R 4.6.2 incoming check used the same tarball and reported only the expected first-submission note. The updated GitHub workflow was validated locally and Posit lists the exact R 4.4.0 build for the Ubuntu runner. [CRAN R 4.4.0 archive](https://cran.r-project.org/bin/windows/base/old/4.4.0/) · [CRAN submission checklist](https://cran.r-project.org/web/packages/submission_checklist.html)
+
 ## download
 
 ### VER-DNL-003

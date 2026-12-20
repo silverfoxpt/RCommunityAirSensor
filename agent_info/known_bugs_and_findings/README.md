@@ -120,6 +120,18 @@ Legacy alias `ISSUE-08`.
 
 **Fixed in the release files. Bundled examples contained personnel information.** The tracking workbook and personnel roster now use synthetic names and addresses. The workbook email links and personal author metadata were removed. Public sensor and reference data, site identifiers, and roster roles were preserved. [REQ-GEN-323](../requirements/README.md#req-gen-323) · [VER-GEN-312](../verification/README.md#ver-gen-312)
 
+### BUG-GEN-124
+
+**Fixed. Developer scripts triggered a package structure note.** The source tarball included the top-level `packageHelperCode/` directory. The build excludes it now. Run the demo and development sandbox from a repository checkout. [Build exclusions](../../.Rbuildignore) · [VER-GEN-313](../verification/README.md#ver-gen-313)
+
+### BUG-GEN-125
+
+**Fixed. The PDF reference manual could truncate a Qualtrics example.** The `create_display_logic_qualtrics()` example exceeded the Rd line-width limit. The roxygen example and generated help now use a wrapped call. [Example source](../../R/Qualtrics_Helper_LogicAndFlow.R) · [Help topic](../../man/create_display_logic_qualtrics.Rd) · [VER-GEN-313](../verification/README.md#ver-gen-313)
+
+### BUG-GEN-126
+
+**Fixed. The patch-level R minimum triggered a CRAN warning.** The user approved R 4.4.0 after compatibility verification. Package metadata, installation guidance, and the minimum-version CI job now use R 4.4.0. The workflow uses the default severity for R dependency checks. [REQ-GEN-117](../requirements/README.md#req-gen-117) · [VER-GEN-313](../verification/README.md#ver-gen-313)
+
 ## download
 
 ### BUG-DNL-003

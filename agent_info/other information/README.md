@@ -37,6 +37,8 @@ The portability follow-up records installed tests under CRAN settings, real PDF 
 
 The release follow-up verifies preservation of existing tracking workbooks, exclusion of local test configuration from source tarballs, and sanitization of bundled personnel files. [VER-GEN-312](../verification/README.md#ver-gen-312)
 
+The next release check cleared the CRAN patch-level warning and both packaging notes. Verification on R 4.4.0 and R 4.6.2 supports the revised minimum. [VER-GEN-313](../verification/README.md#ver-gen-313)
+
 ### INFO-GEN-003
 
 **Legacy sources and exact run evidence.** The predecessor files are available at commit `37204127bbc663f1afafcf95dc44ad990ad8127f`. The working registries retain expectations, results, decisions and provenance. Exact historical logs, mutation scripts, one-off R probes and CSV traceability snapshots remain retrievable by the original path. The old testing policy was at `AGENT.md` and `TESTING_PROTOCOL.md`; plans and their CSVs were under `test-plan/`; requirements, findings, the decision log, source investigations and execution evidence were under `verification/`. Paths named as provenance in a registry refer to this commit.
