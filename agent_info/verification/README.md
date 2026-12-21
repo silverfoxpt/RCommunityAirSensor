@@ -1049,6 +1049,10 @@ Use the same file filter with `testthat::test_check()` in the disposable coverag
 
 Four cases and ten assertions passed after correcting the threshold and plot labeling. Independent synthetic values used the 140°F to 60°C conversion and exact cutoff behavior. All four isolated cutoff, equality, label and range mutations were detected. The source-template case and full suite passed without skips in the source copy.
 
+**Windows incoming-check follow-up.** The CRAN Windows R-devel r91115 check failed in `TC-F05-004` because `params$myData` was atomic during plot setup. In a disposable copy of `59fa53b`, applying the template's extracted YAML defaults during `knitr::purl()` reproduced the error on Windows R 4.6.2 with knitr 1.52 and testthat 3.3.2. Setting the fixture after extraction passed all three plot assertions under the same probe. Fahrenheit-label and fixed-limit mutations still failed the case, and the template was restored after each run. The R-devel r91121 incoming file-URI check flagged `LICENSE.md` in the baseline tarball and found zero invalid file URIs in the corrected tarball.
+
+Windows R-devel r91121 built version 1.0.0 with `R CMD build --no-manual`. `R CMD check --as-cran` on that tarball finished with `Status: OK`, including vignette rebuilds and both reference manual formats. The installed tests passed 1,761 assertions with 59 test warnings and two CRAN-mode skips. The local check enabled incoming file-URI validation and disabled remote incoming and system-clock checks.
+
 **Provenance.** `verification/F05/` contains source-copy and baseline manifests, `run_mutations.R`, regression and docs logs, per-mutation results and restoration hashes.
 
 ### VER-INR-006

@@ -77,4 +77,4 @@ The sandbox guide covers a disposable installation, the offline test
 suite, and the configuration for live checks. [Development Sandbox
 source](https://github.com/silverfoxpt/RCommunityAirSensor/blob/main/vignettes/articles/development-sandbox.Rmd)
 
-CoAirSensor is distributed under the [MIT license](LICENSE.md).
+CoAirSensor is distributed under the MIT license. [Copyright information](LICENSE)

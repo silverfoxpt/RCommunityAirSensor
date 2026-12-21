@@ -18,24 +18,24 @@ f05_screen <- function(measurements, metric, ...) {
 }
 
 f05_temperature_plot <- function(measurements) {
-  template <- system.file("report-templates", "Report_ClarityTemplate.Rmd", package = "CoAirSensor", mustWork = TRUE)
-  # Installed/check layouts may omit repository source templates (F-18).
-  testthat::skip_if_not(file.exists(template), "Source Clarity report template unavailable")
+  template <- system.file("report-templates", "Report_ClarityTemplate.Rmd",
+    package = "CoAirSensor", mustWork = TRUE
+  )
   template_environment <- new.env(parent = environment())
   template_environment$`%>%` <- magrittr::`%>%`
-  template_environment$element_text <- ggplot2::element_text
-  template_environment$convert_to_time <- convert_to_time
+  template_environment$params <- list(debugTurnOn = TRUE)
+  # Extract actual template code without rendering or running unrelated chunks.
+  script <- knitr::purl(
+    text = readLines(template, encoding = "UTF-8", warn = FALSE),
+    documentation = 0, quiet = TRUE, envir = template_environment
+  )
+  expressions <- parse(text = script)
+  # Supply the render fixture after knitr processes the template parameters.
   template_environment$params <- list(
     debugTurnOn = TRUE,
     timezone = "Etc/GMT+5",
     myData = list(RecentSensorData = list(SYNTHETIC = measurements))
   )
-  # Extract actual template code without rendering or running unrelated chunks.
-  script <- knitr::purl(
-    text = readLines(template, warn = FALSE), documentation = 0,
-    quiet = TRUE, envir = template_environment
-  )
-  expressions <- parse(text = script)
   for (name in c("get_lineplot_info", "generate_scatter_plot_data", "tempGraph")) {
     assignment <- Filter(function(expression) {
       is.call(expression) && identical(expression[[1]], as.name("<-")) &&

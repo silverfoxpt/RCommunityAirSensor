@@ -17,7 +17,7 @@ Description: Downloads and archives hourly and daily air quality measurements
     monthly quality assurance surveys in 'Qualtrics', including response
     retrieval and reporting. The particulate matter report identifies the
     alternative calibration for 'PurpleAir' measurements described by Wallace
-    et al. (2021) <doi:10.1016/j.atmosenv.2021.118432>.
+    and colleagues (2021) <doi:10.1016/j.atmosenv.2021.118432>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
