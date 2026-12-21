@@ -1,3 +1,5 @@
+# CoAirSensor 1.0.0
+
 # CoAirSensor 0.1.0
 
 CoAirSensor requires R 4.4.0 or later.

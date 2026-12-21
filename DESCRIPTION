@@ -1,7 +1,7 @@
 Package: CoAirSensor
 Type: Package
 Title: Data Processing and Reporting for Community Air Sensors
-Version: 0.1.0
+Version: 1.0.0
 Authors@R: c(
     person(
       "Hung", "Nguyen",
